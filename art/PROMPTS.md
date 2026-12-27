@@ -27,6 +27,14 @@ Generator: Cursor's built-in image generation tool, December 2026.
 | `raccoon_boss.jpg` | none | white-keyed, 230 px |
 | `fence.jpg` | none | green-keyed (enclosed gaps cleared too), 130 px |
 | `wallet.jpg` | none | white-keyed, 34 px |
+| **Chapter 2: SynerGroup** | | |
+| `office_karen.jpg` | none | resized to 1280x720 → `assets/art/office_karen.jpg` |
+| `office_reality.jpg` | `office_karen.jpg` | resized to 1280x720 → `assets/art/office_reality.jpg` |
+| `dale.jpg` | none | white-keyed, 410 px |
+| `hr_vp.jpg` | none | white-keyed, 410 px |
+| `performer.jpg` | none | white-keyed, 400 px |
+| `stapley.jpg` | none | white-keyed, 150 px (also drawn small as the plain stapler) |
+| `coworker.jpg` | none | white-keyed, 300 px, stray confetti dropped (speck ratio 0.1) |
 
 ## cafe_karen
 
@@ -105,3 +113,33 @@ Generator: Cursor's built-in image generation tool, December 2026.
 ## wallet
 
 > Small game prop, flat Corporate Memphis vector illustration style, no outlines: a single worn brown leather wallet lying flat on the ground seen from slightly above, a little cash peeking out. Isolated on a pure flat solid white background, no shadow, no text.
+
+# Chapter 2: SynerGroup
+
+## office_karen
+
+> Video game background, flat Corporate Memphis vector illustration style (like tech company onboarding illustrations), pastel palette of lilac, mint, peach and soft yellow, clean geometric shapes, no outlines. Interior of a trendy open-plan tech startup office seen straight from the front, side-on 2D adventure game view. Left side: a glass-walled meeting room door with a frosted panel. Center-left: a row of three tidy desks with blank monitors, office chairs and a potted plant. Center back wall: a large BLANK wall-mounted TV screen, plain pale grey, completely empty. Right of center: a BLANK rectangular wall poster frame, plain cream, empty. Far right: a kitchenette with a snack bar of colourful jars, a water cooler and a coffee machine. A bean bag in the corner. Wide empty pastel floor across the bottom third for characters to walk on. Bright, sunny, sparkly, optimistic. Absolutely no people, no text, no letters, no numbers, no logos.
+
+## office_reality (reference: office_karen)
+
+> Redraw the reference office image with EXACTLY the same layout, camera, composition and object positions (glass meeting room door on the left, three desks with monitors and chairs in the center-left, blank wall screen and blank poster frame on the back wall, kitchenette with jars, water cooler and coffee machine on the right, bean bag), same flat vector style, but as the grim 'reality' version after the company collapsed: dim desaturated grey-brown and sickly green palette, flickering broken ceiling light, the glass door cracked, monitors dark and cracked, chairs knocked over, desks buried under unread paperwork and empty pizza boxes, the wall screen cracked and dead, the poster frame empty and crooked, snack jars empty, water cooler bottle empty and tipped, coffee machine broken with a blank paper sign taped on, the bean bag deflated and leaking, cobwebs, dead potted plants, scattered sticky notes on the floor. Gloomy and bleak but still flat cartoon vector style. No people, no text, no letters.
+
+## dale (Dale, the founder)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A weary but determined middle-aged startup founder standing in 3/4 view facing left, rolled-up shirt sleeves, loosened tie, a smudge of printer toner on his cheek, carrying a heavy cardboard box of paperwork, a pencil behind his ear, kind tired eyes, practical and competent. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## hr_vp (Brayden, VP of People & Belonging & Culture & Snacks)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A middle-aged corporate HR executive trying far too hard to look young, standing in 3/4 view facing right, a baseball cap worn backwards, a pastel hoodie under a smart blazer, a lanyard, chunky sneakers, doing double finger guns with an eager awkward grin. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## performer (Jo, top performer)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A highly productive young office worker standing in 3/4 view facing left, big over-ear headphones around the neck, holding an open laptop in one arm and a coffee in the other, focused calm expression, smart-casual sweater and trousers, a backpack. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## stapley (Stapley, an original stapler assistant)
+
+> Character for a 2D comedy video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines. An original cartoon office stapler mascot: a cheerful lilac desk stapler standing upright on its hinge end, with big round googly eyes, expressive raised eyebrows, a wide eager helpful smile and two little cartoon arms waving. Fully visible, isolated on a pure flat solid white background, no shadow, no text, no logos.
+
+## coworker (Marcus from Accounts)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. An exhausted middle-aged office worker sitting on an invisible office chair facing right, holding a phone in one hand and a mug in the other, loosened tie, worried hopeful expression looking at the phone, a crumpled printout of a timesheet on his lap. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
