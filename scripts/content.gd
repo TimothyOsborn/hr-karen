@@ -9,6 +9,7 @@ const CHAPTER_PATHS := [
 	"res://data/prologue.json",
 	"res://data/ch1_town_hall.json",
 	"res://data/ch2_synergroup.json",
+	"res://data/ch3_st_agora.json",
 ]
 
 

@@ -53,6 +53,20 @@ started.
    **Calendar Tetris**: drop meetings into Dale's week until he has no time left to work.
 5. The **All-Hands** debate against Dale, with the new move *Weaponised Tears*.
 
+### Chapter 3: St. Agora University (the fall of Greek reason)
+
+1. Socrates is still asking questions on the quad. New verb: **Add a Content Warning** (key `6`).
+2. Fix the university: evict Diogenes from his barrel for gatekeeping the sun, turn the debate
+   club into an *Affirmation Circle*, put a content warning on the library (*this building
+   contains ideas*), pause the trolley problem pending consultation, and give Sisyphus a
+   wellness day (the boulder takes the rest of the week off).
+3. Moral choice: Sam, a philosophy student, has an argument. Call it problematic, or listen to
+   the whole thing.
+4. With 3 impact goals, ask Socrates for his manager. He has none, so he gets a trial, which starts
+   the **Sensitivity Read**: red-pen Homer, Plato and Shakespeare before the clock runs out.
+   Karen finishes whatever you miss, so the canon always ends as one word: *the*.
+5. **The Trial of Socrates (Again)** debate; reason falls.
+
 The prologue takes 5-6 minutes; each chapter about 6.
 
 ### Requirements
@@ -74,6 +88,7 @@ godot --path . -- --start=debate               # prologue: room | debate | ladde
 godot --path . -- --start=town_hall            # chapter 1 from its card
 godot --path . -- --start=town_hall:rename_game  # card | room | rename_game | debate | review
 godot --path . -- --start=synergroup:calendar    # chapter 2: card | room | calendar | debate | review
+godot --path . -- --start=st_agora:redact        # chapter 3: card | room | redact | debate | review
 godot --path . -- --start=end_card             # or title
 ```
 
@@ -88,6 +103,7 @@ godot --path . -- --start=end_card             # or title
 | Advance dialogue / mash in the ladder | Click, `Space` or `Enter` | A |
 | Rename Everything | Type the name shown (capitals don't matter) | — |
 | Calendar Tetris | Click a day, or arrow keys then `Space` | D-pad then A |
+| Sensitivity Read | Click words to redact them | — |
 | Pick a choice | Click, or arrow keys then `Space`/`Enter` | D-pad then A |
 | Wellness Break (pause) | `Esc` | Start |
 
@@ -114,7 +130,7 @@ The build is a single ~80 MB binary with the game data embedded. `build/` is git
 
 For scripted playthroughs, `-- --trace=/tmp/trace.log` makes the game log UI events (a line is
 ready, buttons are armed, the room is idle, a screen changed, a Rename Everything sign is ready
-or done) so a driver such as `xdotool` can
+or done, a calendar block or a word on the Sensitivity Read page is ready) so a driver such as `xdotool` can
 wait on the game instead of guessing timings.
 
 ### Project layout
@@ -122,12 +138,12 @@ wait on the game instead of guessing timings.
 | Path | What |
 |---|---|
 | `data/common.json` | Shared content: Karen's verbs and their default replies, debate moves, common speakers, pause-menu lines. |
-| `data/prologue.json`, `data/ch1_town_hall.json`, `data/ch2_synergroup.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. Writers can edit these without touching code. |
+| `data/prologue.json`, `data/ch1_town_hall.json`, `data/ch2_synergroup.json`, `data/ch3_st_agora.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. Writers can edit these without touching code. |
 | `scripts/content.gd` | Loads the chapter files (listed in `CHAPTER_PATHS`) and merges in the shared data. |
 | `scripts/game_state.gd` | Autoload: dashboard metrics, hidden reality metrics, story flags, ending preview. |
 | `scripts/audio.gd` | Autoload: two music loops crossfaded by the lens, pooled SFX. |
 | `scripts/main.gd` | Screen flow: walks each chapter's `sequence`, autosaves at chapter starts, handles `--start`. |
-| `scripts/screens/` | One script per screen: title, chapter card, room, debate, review, end card, and one per mini-game (ladder, rename game, calendar). |
+| `scripts/screens/` | One script per screen: title, chapter card, room, debate, review, end card, and one per mini-game (ladder, rename game, calendar, redact). |
 | `scripts/ui/` | Dialogue box and Chronicle, verb bar, Impact Dashboard, Reality HUD, shared style. |
 | `shaders/reality_lens.gdshader` | Screen-space Reality Lens (desaturate, sepia, grain, vignette). |
 | `assets/` | Shipped art, audio and fonts. |

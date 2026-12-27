@@ -35,6 +35,15 @@ Generator: Cursor's built-in image generation tool, December 2026.
 | `performer.jpg` | none | white-keyed, 400 px |
 | `stapley.jpg` | none | white-keyed, 150 px (also drawn small as the plain stapler) |
 | `coworker.jpg` | none | white-keyed, 300 px, stray confetti dropped (speck ratio 0.1) |
+| **Chapter 3: St. Agora** | | |
+| `quad_karen.jpg` | none | resized to 1280x720 → `assets/art/quad_karen.jpg` |
+| `quad_reality.jpg` | `quad_karen.jpg` | resized to 1280x720 → `assets/art/quad_reality.jpg` |
+| `socrates.jpg` | none | white-keyed, 390 px |
+| `student.jpg` | none | white-keyed, 380 px |
+| `diogenes.jpg` | none | white-keyed, 200 px |
+| `sisyphus_white.jpg` | none | not shipped: the white tunic keyed out; kept as the reference for `sisyphus.jpg` |
+| `sisyphus.jpg` | `sisyphus_white.jpg` | green-keyed, 250 px |
+| `sisyphus_rest.jpg` | none | white-keyed, 210 px |
 
 ## cafe_karen
 
@@ -143,3 +152,37 @@ Generator: Cursor's built-in image generation tool, December 2026.
 ## coworker (Marcus from Accounts)
 
 > Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. An exhausted middle-aged office worker sitting on an invisible office chair facing right, holding a phone in one hand and a mug in the other, loosened tie, worried hopeful expression looking at the phone, a crumpled printout of a timesheet on his lap. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+# Chapter 3: St. Agora
+
+## quad_karen
+
+> Video game background, flat Corporate Memphis vector illustration style (like tech company onboarding illustrations), pastel palette of lilac, mint, peach and soft yellow, clean geometric shapes, no outlines. Exterior of a small classical university quad seen straight from the front, side-on 2D adventure game view. Center: a white neoclassical lecture hall / library with columns, a wide doorway and steps. Left side: an old wooden notice-board signpost with a BLANK wide sign, and an empty patch of lawn. Right side: a gentle grassy hill rising toward the right edge. Between the hall and the hill: a short stretch of old tram track with a simple railway switch lever and a BLANK small sign on a post. Olive trees, a stone bench, a small fountain. Wide empty pastel paved ground across the bottom third for characters to walk on. Bright, sunny, sparkly, optimistic. Absolutely no people, no text, no letters, no numbers, no logos.
+
+## quad_reality (reference: quad_karen)
+
+> Redraw the reference university quad image with EXACTLY the same layout, camera, composition and object positions (columned lecture hall with doorway and steps in the center-left, signpost with blank sign and tree on the left, fountain, stone bench, grassy hill with a tree on the right, tram track with a switch lever and a small blank sign on a post), same flat vector style, but as the grim 'reality' version after reason collapsed: dim desaturated grey-brown and sickly green palette, overcast smoggy sky, the lecture hall columns cracked and covered in peeling flyers with no readable text, the doorway boarded up with planks and police tape, the fountain dry and cracked, the bench smashed, the hill scarred by a deep rut where a huge boulder rolled down, the tram track twisted, the signpost leaning, litter and torn paper everywhere, dead trees and bushes. Gloomy and bleak but still flat cartoon vector style. No people, no text, no letters.
+
+## socrates (Socrates)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. An elderly ancient Greek philosopher standing in 3/4 view facing left, bald head with a big curly white beard, snub nose, simple off-white himation robe draped over one shoulder, sandals, one hand raised with a finger up as if asking a question, warm curious mischievous smile. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## student (Sam, philosophy student)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. An earnest young university philosophy student standing in 3/4 view facing left, round glasses, messy hair, a knitted sweater vest, clutching a stack of books and index cards to the chest, one finger raised eagerly mid-argument, hopeful expression. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## diogenes (Diogenes, in his barrel)
+
+> Character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A scruffy ancient Greek philosopher with a long unkempt grey beard sitting inside a large wooden barrel lying on its side, only his upper body poking out of the barrel opening, holding up a small lit oil lamp in broad daylight, grumpy unimpressed expression. Fully visible including the whole barrel, isolated on a pure flat solid white background, no shadow, no text.
+
+## sisyphus_white (Sisyphus, first render; not shipped)
+
+> Character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A muscular ancient Greek man in a short tunic and sandals pushing a huge round grey boulder uphill toward the right, seen from the side, leaning into it with both hands, strained but oddly content smile. The boulder is about as tall as he is. Fully visible man and boulder, isolated on a pure flat solid white background, no shadow, no ground, no text.
+
+## sisyphus (shipped; green background so the white tunic survives keying; reference: sisyphus_white)
+
+> Recreate exactly the same character and boulder as the reference image (muscular ancient Greek man in a short white tunic with a headband and sandals, pushing a huge round grey boulder toward the right, same pose, same flat Corporate Memphis vector style), fully visible, but on a pure flat solid chroma-key green background (#00FF00) instead of white. No shadow, no ground, no text.
+
+## sisyphus_rest (Sisyphus on his wellness day)
+
+> Character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A muscular ancient Greek man in a short tunic lounging on a striped deckchair facing left, wearing sunglasses, a cucumber face mask, holding a smoothie with a little umbrella, utterly relaxed. Fully visible man and deckchair, isolated on a pure flat solid white background, no shadow, no text.
