@@ -46,6 +46,9 @@ def key_out(img: Image.Image) -> Image.Image:
             if 0 <= ny < h and 0 <= nx < w and near_bg[ny, nx] and not background[ny, nx]:
                 background[ny, nx] = True
                 queue.append((ny, nx))
+    if is_chroma:
+        # Chroma green never belongs to a character, so also clear enclosed gaps (fence slats).
+        background |= near_bg
 
     alpha = Image.fromarray(np.where(background, 0, 255).astype(np.uint8))
     # Shrink by one pixel and feather to hide the JPEG halo around the silhouette.

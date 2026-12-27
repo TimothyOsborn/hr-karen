@@ -15,7 +15,9 @@ disclosure). This guide keeps generations consistent. Every prompt actually used
 | Text | None baked in (all text is drawn by the engine so it can change and be localised) | None baked in |
 
 The Reality background is generated *from* the Karen background as a reference image, so the
-two can crossfade in place. Keep the same camera, door / chalkboard / counter positions.
+two can crossfade in place. Keep the same camera and the same positions for every landmark the
+data places text or hotspots on (the café chalkboard, the town hall frieze and street sign...).
+Ask for those surfaces to be **blank**; the engine draws their text from the chapter data.
 
 ## Characters
 
@@ -23,8 +25,11 @@ two can crossfade in place. Keep the same camera, door / chalkboard / counter po
 - Generate on **pure white**; switch to **chroma green `#00FF00`** when the character has big
   pure-white areas (Karen's sneakers), re-using the first render as a reference image so the
   design doesn't drift.
+- Props with enclosed see-through gaps (fences, railings) also go on chroma green: the keyer
+  clears every green pixel, not just the background connected to the border.
 - Key and size with `tools/key_sprites.py` (heights in pixels at the 1280x720 base resolution):
   `python3 tools/key_sprites.py art/source assets/art karen:420 barista:400 manager:410 old_man:300 raccoon:220 glove:56`
+  Chapter 1: `judge:420 chair:400 officer:400 responder:400 raccoon_boss:230 fence:130 wallet:34`
 - Facing: Karen faces right; NPCs on the right face left. The engine flips sprites as needed.
 
 ## Content rules for prompts

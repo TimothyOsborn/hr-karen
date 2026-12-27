@@ -1,30 +1,30 @@
 extends Control
-## Prologue: Common Grounds Café. Point-and-click with Karen verbs, the Impact Dashboard vs the
-## Reality Lens, and the escalation into the manager debate.
+## A chapter's explorable room: point-and-click with Karen verbs, the Impact Dashboard vs the
+## Reality Lens, and the escalation event that ends the room. Everything placed in the room
+## (actors, text boards, signs, hotspots, events) comes from the chapter's data file.
 
 signal finished(next: String)
 
 const FLOOR_Y := 700.0
-const WALK_MIN := 110.0
-const WALK_MAX := 1010.0
 const WALK_SPEED := 300.0
 
 var data: Dictionary
+var room: Dictionary
 var busy := false
 var lens_amount := 0.0
 var _lens_tween: Tween
-var _shown_lens_line := false
 var _walking := false
 var _walk_time := 0.0
 var _hover := ""
+var _walk_min := 110.0
+var _walk_max := 1010.0
 
 var world: Node2D
 var bg_reality: Sprite2D
 var karen: Sprite2D
-var manager: Sprite2D
-var raccoon: Sprite2D
-var glove: Sprite2D
-var menu_text: VBoxContainer
+var actors := {}
+var _actor_shown := {}
+var _boards: Array = []
 var signs := {}
 var lens_overlay: ColorRect
 var sparkles: CPUParticles2D
@@ -36,28 +36,33 @@ var dialogue: Dialogue
 
 func _init(content: Dictionary) -> void:
 	data = content
+	room = data["room"]
 	Style.full_rect(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func _ready() -> void:
+	var walk: Array = room.get("walk", [110, 1010])
+	_walk_min = walk[0]
+	_walk_max = walk[1]
 	world = Node2D.new()
 	add_child(world)
-	_sprite("res://assets/art/cafe_karen.jpg", Vector2(640, 720))
-	bg_reality = _sprite("res://assets/art/cafe_reality.jpg", Vector2(640, 720))
+	_sprite(room["bg"], Vector2(640, 720))
+	bg_reality = _sprite(room["bg_reality"], Vector2(640, 720))
 	bg_reality.modulate.a = 0.0
-	_build_menu_board()
-	_build_signs()
-	var herb := _sprite("res://assets/art/old_man.png", Vector2(380, 560))
-	herb.scale = Vector2(0.9, 0.9)
-	glove = _sprite("res://assets/art/glove.png", Vector2(294, 612))
-	_sprite("res://assets/art/barista.png", Vector2(1192, 648))
-	raccoon = _sprite("res://assets/art/raccoon.png", Vector2(905, 700))
-	raccoon.modulate.a = 0.0
-	raccoon.scale = Vector2(0.72, 0.72)
-	manager = _sprite("res://assets/art/manager.png", Vector2(1400, 660))
-	manager.hide()
-	karen = _sprite("res://assets/art/karen.png", Vector2(560, FLOOR_Y))
+	for b in room.get("boards", []):
+		_build_board(b)
+	for s in room.get("signs", []):
+		signs[s["flag"]] = _sign(s)
+	for a in room.get("actors", []):
+		var s := _sprite(a["tex"], _v(a["feet"]))
+		var k: float = a.get("scale", 1.0)
+		s.scale = Vector2(k, k)
+		s.flip_h = a.get("flip", false)
+		if a.get("hidden", false):
+			s.hide()
+		actors[a["id"]] = s
+	karen = _sprite("res://assets/art/karen.png", Vector2(room.get("karen_x", 560), FLOOR_Y))
 
 	sparkles = _make_sparkles()
 	add_child(sparkles)
@@ -73,7 +78,7 @@ func _ready() -> void:
 	reality_hud.modulate.a = 0.0
 	reality_hud.hide()
 	add_child(reality_hud)
-	dashboard = Dashboard.new()
+	dashboard = Dashboard.new(room.get("dashboard_subtitle", ""), room.get("dashboard_rows", []))
 	add_child(dashboard)
 	verb_bar = VerbBar.new(data["verbs"])
 	verb_bar.lens_pressed.connect(toggle_lens)
@@ -82,7 +87,7 @@ func _ready() -> void:
 	dialogue = Dialogue.new(data["speakers"])
 	add_child(dialogue)
 
-	_refresh_props()
+	_refresh_props(true)
 	GameState.changed.connect(_refresh_props)
 	Audio.start_music()
 	_intro.call_deferred()
@@ -100,6 +105,10 @@ func _intro() -> void:
 
 # --- World construction -------------------------------------------------------------------
 
+static func _v(a: Array) -> Vector2:
+	return Vector2(a[0], a[1])
+
+
 ## Sprites are anchored at their bottom-centre ("feet") so they can be placed on the floor line.
 func _sprite(path: String, feet: Vector2) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -111,51 +120,53 @@ func _sprite(path: String, feet: Vector2) -> Sprite2D:
 	return s
 
 
-func _build_menu_board() -> void:
-	menu_text = VBoxContainer.new()
-	menu_text.position = Vector2(462, 156)
-	menu_text.custom_minimum_size = Vector2(258, 160)
-	menu_text.size = Vector2(258, 160)
-	menu_text.alignment = BoxContainer.ALIGNMENT_CENTER
-	menu_text.add_theme_constant_override("separation", 2)
-	menu_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	world.add_child(menu_text)
+## A chalkboard-style text area painted onto the background (menus, notice boards, banners).
+func _build_board(spec: Dictionary) -> void:
+	var box := VBoxContainer.new()
+	var r: Array = spec["rect"]
+	box.position = Vector2(r[0], r[1])
+	box.custom_minimum_size = Vector2(r[2], r[3])
+	box.size = Vector2(r[2], r[3])
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 2)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	world.add_child(box)
+	_boards.append({"box": box, "spec": spec, "shown": ""})
 
 
-func _set_menu(lines: Array, title: String, size: int) -> void:
-	for c in menu_text.get_children():
+func _fill_board(board: Dictionary, state: Dictionary) -> void:
+	var box: VBoxContainer = board["box"]
+	var width: float = board["spec"]["rect"][2]
+	var color := Color(board["spec"].get("color", "#fff8e1"))
+	for c in box.get_children():
 		c.queue_free()
-	var t := Style.label(title, 24, Color("fff8e1"), Style.ui_font(900))
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	menu_text.add_child(t)
-	for line in lines:
-		var l := Style.label(line, size, Color(1, 1, 1, 0.92), Style.ui_font(700))
+	if state.get("title", "") != "":
+		var t := Style.label(state["title"], int(state.get("title_size", 24)), color, Style.ui_font(900))
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		t.custom_minimum_size = Vector2(width, 0)
+		box.add_child(t)
+	for line in state.get("lines", []):
+		var l := Style.label(line, int(state.get("size", 18)), Color(color, 0.92), Style.ui_font(700))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.custom_minimum_size = Vector2(258, 0)
-		menu_text.add_child(l)
+		l.custom_minimum_size = Vector2(width, 0)
+		box.add_child(l)
 
 
-func _build_signs() -> void:
-	signs["espresso_fixed"] = _sign("ON WELLNESS BREAK", Vector2(778, 318), -6.0, Style.PEACH)
-	signs["tipjar_fixed"] = _sign("GRATITUDE-FREE\nSAFE SPACE", Vector2(918, 400), 4.0, Style.MINT)
-	signs["door_fixed"] = _sign("FOR ALL WHO\nHAVE PURCHASED,\nHAVE NOT, OR\nSIMPLY WANDERED IN", Vector2(146, 300), -3.0, Style.LILAC)
-	signs["pastry_fixed"] = _sign("FOOD-FREE\nFOOD SPACE", Vector2(1040, 312), 5.0, Color("f6d27a"))
-
-
-func _sign(text: String, pos: Vector2, degrees: float, color: Color) -> PanelContainer:
+func _sign(spec: Dictionary) -> PanelContainer:
 	var p := PanelContainer.new()
-	var sb := Style.panel(color, 8, Color.WHITE, 2)
+	var sb := Style.panel(Color(spec.get("color", "#b79ce0")), 8, Color.WHITE, 2)
 	sb.content_margin_left = 8
 	sb.content_margin_right = 8
 	sb.content_margin_top = 4
 	sb.content_margin_bottom = 4
 	p.add_theme_stylebox_override("panel", sb)
-	var l := Style.label(text, 12, Style.INK, Style.ui_font(900))
+	var l := Style.label(spec["text"], int(spec.get("size", 12)), Style.INK, Style.ui_font(900))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	p.add_child(l)
-	p.position = pos
-	p.rotation_degrees = degrees
+	p.position = _v(spec["pos"])
+	p.rotation_degrees = spec.get("rot", 0.0)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.hide()
 	world.add_child(p)
@@ -186,21 +197,51 @@ func _make_sparkles() -> CPUParticles2D:
 	return s
 
 
-func _refresh_props() -> void:
-	if GameState.has_flag("menu_fixed"):
-		_set_menu(["Coffee of the Americas (All 35, Equally)", "Flat Beverage, Colour Withheld", "Crescent-Shaped Pastry Experience"], "OFFERINGS", 15)
-	else:
-		_set_menu(["Americano ........ 4.00", "Flat White ........ 4.50", "Croissant ......... 3.50"], "MENU", 19)
+## The active state of a stateful spec (board or actor): the first entry whose flag is set.
+static func _active_state(spec: Dictionary) -> Dictionary:
+	for st in spec.get("states", []):
+		if GameState.has_flag(st["flag"]):
+			return st
+	return {}
+
+
+func _actor_present(a: Dictionary) -> bool:
+	if a.has("hide_flag") and GameState.has_flag(a["hide_flag"]):
+		return false
+	if a.has("show_flag") and not GameState.has_flag(a["show_flag"]):
+		return false
+	if a.get("needs_state", false) and _active_state(a).is_empty():
+		return false
+	return true
+
+
+func _refresh_props(initial := false) -> void:
+	for board in _boards:
+		var st := _active_state(board["spec"])
+		var key: String = st.get("flag", "")
+		if initial or key != board["shown"]:
+			board["shown"] = key
+			_fill_board(board, st if not st.is_empty() else board["spec"])
 	for flag in signs:
 		signs[flag].visible = GameState.has_flag(flag)
-	glove.visible = not GameState.has_flag("glove_gone")
-	if GameState.has_flag("tipjar_fixed"):
-		# Up on the counter, making off with the jar.
-		raccoon.position = Vector2(905, 402)
-		raccoon.flip_h = false
-	elif GameState.has_flag("door_fixed"):
-		raccoon.position = Vector2(230, 520)
-		raccoon.flip_h = true
+	for a in room.get("actors", []):
+		var s: Sprite2D = actors[a["id"]]
+		if a.get("hidden", false) and not s.visible:
+			continue
+		var present := _actor_present(a)
+		var st := _active_state(a)
+		var feet := _v(st.get("feet", a["feet"]))
+		s.flip_h = st.get("flip", a.get("flip", false))
+		var was: bool = _actor_shown.get(a["id"], false)
+		_actor_shown[a["id"]] = present
+		if not a.get("reality_only", false):
+			s.visible = present
+		if present and not was and not initial and a.has("enter_from"):
+			s.position = Vector2(a["enter_from"], feet.y)
+			var t := create_tween()
+			t.tween_property(s, "position", feet, float(a.get("enter_time", 2.0)))
+		else:
+			s.position = feet
 
 
 # --- Input ------------------------------------------------------------------------------
@@ -238,11 +279,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _hotspot_at(pos: Vector2) -> Dictionary:
 	var spots: Array = data["hotspots"]
-	# Later entries are smaller props drawn on top of larger ones, so test the small ones first.
+	# Smaller props are drawn on top of larger ones, so test the small ones first.
 	var ordered := spots.duplicate()
 	ordered.sort_custom(func(a, b): return a["rect"][2] * a["rect"][3] < b["rect"][2] * b["rect"][3])
 	for h in ordered:
 		if h.has("hidden_flag") and GameState.has_flag(h["hidden_flag"]):
+			continue
+		if h.has("show_flag") and not GameState.has_flag(h["show_flag"]):
 			continue
 		var r: Array = h["rect"]
 		if Rect2(r[0], r[1], r[2], r[3]).has_point(pos):
@@ -273,7 +316,7 @@ func _click(pos: Vector2, verb: String) -> void:
 # --- Interaction ------------------------------------------------------------------------
 
 func _walk_to(x: float) -> void:
-	x = clampf(x, WALK_MIN, WALK_MAX)
+	x = clampf(x, _walk_min, _walk_max)
 	var dist := absf(x - karen.position.x)
 	if dist < 4:
 		return
@@ -291,7 +334,7 @@ func _interact(h: Dictionary, verb: String) -> void:
 	await _walk_to(float(h["walk_x"]))
 	var r: Array = h["rect"]
 	karen.flip_h = (r[0] + r[2] / 2.0) < karen.position.x
-	var vars := {"name": h["name"], "impact": GameState.impact, "goal": GameState.IMPACT_GOAL}
+	var vars := {"name": h["name"], "impact": GameState.impact, "goal": GameState.impact_goal}
 	var verbs: Dictionary = h["verbs"]
 	if not verbs.has(verb):
 		await dialogue.play(data["defaults"][verb], vars)
@@ -309,8 +352,8 @@ func _interact(h: Dictionary, verb: String) -> void:
 			await _play_with_effects(option["lines"], option.get("effects", {}), vars)
 		else:
 			await _play_with_effects(entry["lines"], entry.get("effects", {}), vars, entry.get("once", ""))
-			if entry.get("event", "") == "manager_arrives":
-				await manager_arrives()
+			if entry.has("event"):
+				await _run_event(data["events"][entry["event"]])
 				return
 	verb_bar.set_enabled(true)
 	busy = false
@@ -340,16 +383,19 @@ func _play_with_effects(lines: Array, effects: Dictionary, vars: Dictionary, onc
 	await dialogue.play(lines.slice(split), vars)
 
 
-func manager_arrives() -> void:
-	manager.show()
-	manager.flip_h = false
-	Audio.play("whoosh")
-	var t := create_tween()
-	t.tween_property(manager, "position:x", 1060.0, 1.0).set_trans(Tween.TRANS_SINE)
-	await t.finished
-	await dialogue.play(data["manager_arrives"])
-	Audio.play("objection")
-	finished.emit("debate")
+## The room's closing beat: the boss walks in, says their piece, and the chapter moves on.
+func _run_event(ev: Dictionary) -> void:
+	if ev.has("actor"):
+		var s: Sprite2D = actors[ev["actor"]]
+		s.show()
+		s.flip_h = ev.get("flip", false)
+		Audio.play("whoosh")
+		var t := create_tween()
+		t.tween_property(s, "position:x", float(ev["to_x"]), 1.0).set_trans(Tween.TRANS_SINE)
+		await t.finished
+	await dialogue.play(ev["lines"])
+	Audio.play(ev.get("sfx", "objection"))
+	finished.emit("next")
 
 
 func toggle_lens() -> void:
@@ -371,11 +417,12 @@ func toggle_lens() -> void:
 	_lens_tween.tween_callback(func():
 		reality_hud.visible = GameState.lens_on
 		dashboard.visible = not GameState.lens_on)
-	if on and not _shown_lens_line and not busy and not dialogue.active:
-		_shown_lens_line = true
+	var first: Array = data.get("lens_first_time", [])
+	if on and not first.is_empty() and not GameState.has_flag("lens_seen") and not busy and not dialogue.active:
+		GameState.set_flag("lens_seen")
 		busy = true
 		await get_tree().create_timer(0.6).timeout
-		await dialogue.play(data["lens_first_time"])
+		await dialogue.play(first)
 		busy = false
 		GameState.trace("idle")
 
@@ -386,8 +433,9 @@ func _process(delta: float) -> void:
 	mat.set_shader_parameter("decline", GameState.decline)
 	lens_overlay.visible = lens_amount > 0.001
 	bg_reality.modulate.a = lens_amount * clampf(GameState.decline * 1.15, 0.0, 1.0)
-	var raccoon_here := GameState.has_flag("tipjar_fixed") or GameState.has_flag("door_fixed")
-	raccoon.modulate.a = lens_amount if raccoon_here else 0.0
+	for a in room.get("actors", []):
+		if a.get("reality_only", false):
+			actors[a["id"]].modulate.a = lens_amount if _actor_shown.get(a["id"], false) else 0.0
 	sparkles.modulate.a = 1.0 - lens_amount
 	dashboard.modulate.a = 1.0 - lens_amount
 	reality_hud.modulate.a = lens_amount

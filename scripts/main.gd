@@ -1,19 +1,24 @@
 extends Control
-## Screen flow (title → café → debate → ladder → review → end card), input actions, fades and
-## the "Wellness Break" pause menu.
-## Dev shortcut: `-- --start=debate` (or ladder, review, end_card) jumps straight to a screen.
+## Screen flow, input actions, fades and the "Wellness Break" pause menu.
+## Each chapter's data lists its screens in `sequence` (card, room, mini-game, debate, review);
+## screens emit `finished("next")` and this script walks the chapters in order.
+## Dev shortcut: `-- --start=<chapter id>[:<screen>]`, e.g. `--start=town_hall:debate`, or just a
+## prologue screen (`--start=debate`). Earlier chapters are fast-forwarded with plausible state.
 
-const CONTENT_PATH := "res://data/prologue.json"
 const SCREENS := {
 	"title": preload("res://scripts/screens/title.gd"),
-	"cafe": preload("res://scripts/screens/cafe.gd"),
+	"card": preload("res://scripts/screens/card.gd"),
+	"room": preload("res://scripts/screens/room.gd"),
 	"debate": preload("res://scripts/screens/debate.gd"),
 	"ladder": preload("res://scripts/screens/ladder.gd"),
+	"rename_game": preload("res://scripts/screens/rename_game.gd"),
 	"review": preload("res://scripts/screens/review.gd"),
 	"end_card": preload("res://scripts/screens/end_card.gd"),
 }
 
-var content: Dictionary
+var chapters: Array
+var chapter := 0
+var step := 0
 var _current: Control
 var _fade: ColorRect
 var _pause: Control
@@ -26,7 +31,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_input()
-	content = load_content()
+	chapters = Content.load_chapters()
 	_fade = ColorRect.new()
 	Style.full_rect(_fade)
 	_fade.color = Color(0.1, 0.07, 0.14, 1)
@@ -34,22 +39,15 @@ func _ready() -> void:
 	_fade.z_index = 100
 	add_child(_fade)
 	_build_pause()
-	var start := "title"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--start="):
-			start = arg.trim_prefix("--start=")
-	goto(start)
+			_dev_start(arg.trim_prefix("--start="))
+			return
+	goto("title")
 
 
 func _exit_tree() -> void:
 	Style.clear_cache()
-
-
-static func load_content() -> Dictionary:
-	var text := FileAccess.get_file_as_string(CONTENT_PATH)
-	var parsed = JSON.parse_string(text)
-	assert(parsed is Dictionary, "Could not parse %s" % CONTENT_PATH)
-	return parsed
 
 
 func _setup_input() -> void:
@@ -79,8 +77,54 @@ func _pad(button: JoyButton) -> InputEventJoypadButton:
 	return e
 
 
-func goto(screen: String) -> void:
-	if _switching or not SCREENS.has(screen):
+## `next` advances through the current chapter's sequence and then into the next chapter;
+## `start` and `continue` come from the title screen; anything else is a screen name.
+func goto(target: String) -> void:
+	if _switching:
+		return
+	match target:
+		"start":
+			GameState.reset()
+			_enter(0, 0)
+		"continue":
+			if GameState.load_game() and GameState.chapter < chapters.size():
+				_enter(GameState.chapter, 0)
+		"next":
+			var seq: Array = chapters[chapter]["sequence"]
+			if step + 1 < seq.size():
+				_show(chapter, step + 1)
+			elif chapter + 1 < chapters.size():
+				_enter(chapter + 1, 0)
+			else:
+				_switch("end_card", chapters[chapter])
+		"title":
+			GameState.reset()
+			Audio.stop_music()
+			_switch("title", _title_content())
+		_:
+			_switch(target, chapters[chapter])
+
+
+func _enter(index: int, at_step: int) -> void:
+	_begin_chapter(index)
+	_show(index, at_step)
+
+
+func _begin_chapter(index: int) -> void:
+	var c: Dictionary = chapters[index]
+	GameState.start_chapter(index, int(c.get("impact_goal", 3)), c["room"].get("productivity_label", "Output / hour"))
+	GameState.save_game()
+
+
+func _show(index: int, at_step: int) -> void:
+	chapter = index
+	step = at_step
+	_switch(chapters[index]["sequence"][at_step], chapters[index])
+
+
+func _switch(screen: String, content: Dictionary) -> void:
+	if not SCREENS.has(screen):
+		push_error("Unknown screen %s" % screen)
 		return
 	_switching = true
 	var t := create_tween()
@@ -88,14 +132,6 @@ func goto(screen: String) -> void:
 	await t.finished
 	if _current:
 		_current.queue_free()
-	if screen == "title":
-		GameState.reset()
-		Audio.stop_music()
-	elif screen != "cafe" and not GameState.has_flag("started"):
-		# Jumping straight to a later screen (dev shortcut): give it a plausible state.
-		_fake_progress()
-	if screen == "cafe":
-		GameState.set_flag("started")
 	_current = SCREENS[screen].new(content)
 	_current.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_current.finished.connect(goto)
@@ -110,14 +146,53 @@ func goto(screen: String) -> void:
 	GameState.trace("screen " + screen)
 
 
-func _fake_progress() -> void:
-	GameState.set_flag("started")
-	for flag in ["menu_fixed", "espresso_fixed", "tipjar_fixed"]:
-		for h in content["hotspots"]:
-			for v in h["verbs"].values():
-				if v.get("once", "") == flag:
-					GameState.apply(v.get("effects", {}))
-					GameState.set_flag(flag)
+func _title_content() -> Dictionary:
+	var last: String = chapters[-1]["title"]
+	var saved := GameState.saved_chapter()
+	return {
+		"subtitle": "Prologue – %s  ·  prototype" % last.get_slice(":", 0),
+		"continue": chapters[saved]["title"] if saved > 0 and saved < chapters.size() else "",
+	}
+
+
+func _dev_start(spec: String) -> void:
+	var parts := spec.split(":")
+	var index := 0
+	var screen := parts[0]
+	for i in chapters.size():
+		if chapters[i]["id"] == parts[0]:
+			index = i
+			screen = parts[1] if parts.size() > 1 else chapters[i]["sequence"][0]
+	if screen == "title" or screen == "end_card":
+		goto(screen)
+		return
+	var seq: Array = chapters[index]["sequence"]
+	var at := maxi(seq.find(screen), 0)
+	GameState.reset()
+	for i in index:
+		_fast_forward(chapters[i], true)
+	_begin_chapter(index)
+	if at > seq.find("room"):
+		_fast_forward(chapters[index], false)
+	_show(index, at)
+
+
+## Applies a chapter's fixes (all of them for finished chapters, just enough for the impact goal
+## otherwise) so a jumped-to screen has a plausible state behind it.
+func _fast_forward(c: Dictionary, finished_chapter: bool) -> void:
+	var applied := 0
+	for h in c.get("hotspots", []):
+		for e in h["verbs"].values():
+			if not e.has("once") or e.get("effects", {}).get("impact", 0) <= 0:
+				continue
+			if not finished_chapter and applied >= int(c.get("impact_goal", 3)):
+				continue
+			GameState.apply(e["effects"])
+			GameState.set_flag(e["once"])
+			applied += 1
+	if finished_chapter and c.has("debate"):
+		GameState.set_flag("%s_debate_won" % c["id"])
+		GameState.apply(c["debate"].get("effects", {}))
 
 
 func _build_pause() -> void:
@@ -156,7 +231,7 @@ func _build_pause() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") and _current and not (_current.get_script() == SCREENS["title"]):
+	if event.is_action_pressed("pause") and _current and not _switching and not (_current.get_script() == SCREENS["title"]):
 		_toggle_pause()
 		get_viewport().set_input_as_handled()
 
@@ -171,7 +246,7 @@ func _toggle_pause() -> void:
 
 
 func _speak_to_manager() -> void:
-	var lines: Array = content["pause_manager"]
+	var lines: Array = chapters[chapter]["pause_manager"]
 	_pause_line.text = lines[mini(_manager_lines, lines.size() - 1)]
 	_manager_lines += 1
 	GameState.meta += 1

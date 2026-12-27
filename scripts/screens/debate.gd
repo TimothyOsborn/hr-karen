@@ -1,6 +1,7 @@
 extends Control
-## Boss debate (Ace Attorney parody): Gary makes an argument, the player picks Karen's
-## rhetorical move. The right move lands an "EXCUSE ME?!"; wrong moves get a rebuttal and a retry.
+## Boss debate (Ace Attorney parody): the chapter's boss makes an argument, the player picks
+## Karen's rhetorical move. The right move lands an "EXCUSE ME?!"; wrong moves get a rebuttal and
+## a retry. The boss, backdrop, moves and rounds come from the chapter's `debate` data.
 
 signal finished(next: String)
 signal _move_chosen(id: String)
@@ -8,12 +9,13 @@ signal _move_chosen(id: String)
 var data: Dictionary
 var dialogue: Dialogue
 var _stage: Node2D
-var _gary: Sprite2D
+var _boss: Sprite2D
 var _karen: Sprite2D
-var _moves: HBoxContainer
+var _moves: GridContainer
 var _prompt: Label
 var _argument: Label
 var _composure := 3
+var _d: Dictionary
 var _composure_bar: HBoxContainer
 var _flash: ColorRect
 var _slam: Label
@@ -22,6 +24,8 @@ var _lines: Control
 
 func _init(content: Dictionary) -> void:
 	data = content
+	_d = data["debate"]
+	_composure = _d["rounds"].size()
 	Style.full_rect(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -30,7 +34,7 @@ func _ready() -> void:
 	_stage = Node2D.new()
 	add_child(_stage)
 	var bg := Sprite2D.new()
-	bg.texture = load("res://assets/art/cafe_karen.jpg")
+	bg.texture = load(_d["bg"])
 	bg.centered = false
 	bg.modulate = Color(0.55, 0.45, 0.7)
 	_stage.add_child(bg)
@@ -39,8 +43,10 @@ func _ready() -> void:
 	_lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_lines.draw.connect(_draw_speed_lines)
 	_stage.add_child(_lines)
-	_karen = _portrait("res://assets/art/karen.png", Vector2(300, 760), false)
-	_gary = _portrait("res://assets/art/manager.png", Vector2(990, 770), false)
+	_karen = _portrait("res://assets/art/karen.png", Vector2(300, 760), 1.35)
+	var boss: Dictionary = _d["boss"]
+	_boss = _portrait(boss["tex"], Vector2(boss["feet"][0], boss["feet"][1]), boss.get("scale", 1.35))
+	_boss.flip_h = boss.get("flip", false)
 
 	var vs := Style.label("VS", 64, Color.WHITE, Style.ui_font(900))
 	vs.add_theme_color_override("font_outline_color", Style.LILAC_DARK)
@@ -51,16 +57,16 @@ func _ready() -> void:
 	var top := VBoxContainer.new()
 	top.position = Vector2(860, 24)
 	add_child(top)
-	top.add_child(Style.label("GARY'S COMPOSURE", 18, Color.WHITE, Style.ui_font(900)))
+	top.add_child(Style.label("%s'S COMPOSURE" % boss["label"], 18, Color.WHITE, Style.ui_font(900)))
 	_composure_bar = HBoxContainer.new()
 	_composure_bar.add_theme_constant_override("separation", 6)
 	top.add_child(_composure_bar)
-	for i in 3:
+	for i in _composure:
 		var seg := Panel.new()
-		seg.custom_minimum_size = Vector2(110, 18)
+		seg.custom_minimum_size = Vector2(330.0 / _composure, 18)
 		seg.add_theme_stylebox_override("panel", Style.panel(Style.MINT, 6, Color.WHITE, 2, false))
 		_composure_bar.add_child(seg)
-	var title := Style.label("STAKEHOLDER DIALOGUE", 30, Color.WHITE, Style.ui_font(900))
+	var title := Style.label(_d.get("title", "STAKEHOLDER DIALOGUE"), 30, Color.WHITE, Style.ui_font(900))
 	title.add_theme_color_override("font_outline_color", Style.INK)
 	title.add_theme_constant_override("outline_size", 8)
 	title.position = Vector2(40, 24)
@@ -80,13 +86,16 @@ func _ready() -> void:
 	_prompt.add_theme_constant_override("outline_size", 6)
 	_prompt.position = Vector2(150, 384)
 	add_child(_prompt)
-	_moves = HBoxContainer.new()
+	var moves: Array = _d["moves"]
+	_moves = GridContainer.new()
+	_moves.columns = moves.size() if moves.size() <= 4 else 3
 	_moves.position = Vector2(150, 420)
-	_moves.add_theme_constant_override("separation", 12)
+	_moves.add_theme_constant_override("h_separation", 12)
+	_moves.add_theme_constant_override("v_separation", 10)
 	add_child(_moves)
-	for m in data["debate"]["moves"]:
+	for m in moves:
 		var b := Style.button(m["label"], 19, Style.LILAC_DARK)
-		b.custom_minimum_size = Vector2(232, 52)
+		b.custom_minimum_size = Vector2(232 if _moves.columns == 4 else 318, 52)
 		b.pressed.connect(func(): _move_chosen.emit(m["id"]))
 		_moves.add_child(b)
 	_show_moves(false)
@@ -112,14 +121,13 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
-func _portrait(path: String, feet: Vector2, flip: bool) -> Sprite2D:
+func _portrait(path: String, feet: Vector2, k: float) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = load(path)
 	s.centered = false
 	s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 	s.position = feet
-	s.scale = Vector2(1.35, 1.35)
-	s.flip_h = flip
+	s.scale = Vector2(k, k)
 	_stage.add_child(s)
 	return s
 
@@ -155,13 +163,14 @@ func _input(event: InputEvent) -> void:
 
 
 func _run() -> void:
-	var d: Dictionary = data["debate"]
+	var d := _d
+	var boss: Dictionary = d["boss"]
 	await get_tree().create_timer(0.3).timeout
 	await dialogue.play(d["intro"])
 	for round in d["rounds"]:
 		while true:
-			await dialogue.play([{"who": "manager", "text": round["argument"]}])
-			_argument.text = "GARY: \"%s\"" % round["argument"]
+			await dialogue.play([{"who": boss["speaker"], "text": round["argument"]}])
+			_argument.text = "%s: \"%s\"" % [boss["label"], round["argument"]]
 			_show_moves(true)
 			var move: String = await _move_chosen
 			_show_moves(false)
@@ -172,12 +181,12 @@ func _run() -> void:
 				_lose_composure()
 				break
 			GameState.apply({"purity": 1})
-			await dialogue.play(round["wrong"].get(move, [{"who": "manager", "text": "...I don't think that's how arguments work, ma'am."}]))
+			await dialogue.play(round["wrong"].get(move, d["wrong_default"]))
 	await get_tree().create_timer(0.4).timeout
-	GameState.set_flag("debate_won")
-	GameState.apply({"pillar": "LEX", "decline": 0.08, "belonging": 30, "headline": "MANAGER OVERRULED BY CUSTOMER; LEGAL SCHOLARS WEEP"})
+	GameState.set_flag("%s_debate_won" % data["id"])
+	GameState.apply(d.get("effects", {}))
 	await dialogue.play(d["outro"])
-	finished.emit("ladder")
+	finished.emit("next")
 
 
 func _excuse_me() -> void:
@@ -205,7 +214,7 @@ func _lose_composure() -> void:
 	else:
 		Audio.play("crack", 1.3, -6.0)
 	var t := create_tween()
-	t.tween_property(_gary, "rotation", -0.06, 0.08)
-	t.tween_property(_gary, "rotation", 0.04, 0.08)
-	t.tween_property(_gary, "rotation", 0.0, 0.08)
-	_gary.modulate = Color(1, 0.9, 0.9).darkened(0.12 * (3 - _composure))
+	t.tween_property(_boss, "rotation", -0.06, 0.08)
+	t.tween_property(_boss, "rotation", 0.04, 0.08)
+	t.tween_property(_boss, "rotation", 0.0, 0.08)
+	_boss.modulate = Color(1, 0.9, 0.9).darkened(0.36 * (1.0 - float(_composure) / _d["rounds"].size()))
