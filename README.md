@@ -82,7 +82,40 @@ started.
 5. **After-Service Tea (and Tribunal)** against the Vicar, who stays kind the whole time; grace
    falls anyway.
 
-The prologue takes 5-6 minutes; each chapter about 6.
+### Chapter 5: The Summit of Concern (the end of the matter)
+
+1. Four hundred private jets land for a global summit on everyone else's carbon footprint. New
+   verb: **Issue a Statement** (key `6`).
+2. Fix the world: give the summit the motto *All Your Base Are Belong to Inclusion*, press both
+   buttons on the two-button console (*ban private jets*, effective after the delegates fly home),
+   put the world under review by committee, and offset Karen's jet with a tree she planted in her
+   heart.
+3. Moral choice: Jess from the café, now in catering since the boulder flattened it. Send back
+   the oat milk, or take the tray and let her sit down.
+4. With 3 impact goals, ask Bev for the manager of the world. There isn't one, so Karen gives
+   the keynote, which starts **The Acknowledgements**: hold Space (or the mouse button) to
+   acknowledge each thing before the keynote can begin. The list only grows, the audience
+   leaves for its jets, and the summit ends without starting.
+5. **Karen vs. the Chronicle**: Karen finally hears the narrator, and debates history itself.
+6. The final Performance Review, one of **four endings**, the **epilogue** (archaeologists in
+   3026), and the credits.
+
+### Endings
+
+The ending is chosen from hidden variables the whole game has been tracking:
+
+| Ending | How to get it |
+|---|---|
+| **Speak to the Manager of Reality** | Use *Speak to the Manager* in the pause menu (`Esc`) at least 3 times. Karen files a refund request against the game. |
+| **Ratio'd** | Take the performative option in moral choices and complaints until Purity reaches 4. The movement cancels its founder. |
+| **Touch Grass** (secret) | Take the genuine option in at least 5 of the 6 moral choices. Karen logs off and sits in a field. |
+| **Utopia Achieved** | Anything else. A committee of Karens awards Karen a medal in a burning office. |
+
+The priority is top to bottom. Every ending is followed by the same epilogue and credits; after
+the Manager of Reality ending the credits come back as a formal grievance.
+
+The prologue takes 5-6 minutes; each chapter about 6, and the ending, epilogue and credits about
+three more.
 
 ### Requirements
 
@@ -105,6 +138,8 @@ godot --path . -- --start=town_hall:rename_game  # card | room | rename_game | d
 godot --path . -- --start=synergroup:calendar    # chapter 2: card | room | calendar | debate | review
 godot --path . -- --start=st_agora:redact        # chapter 3: card | room | redact | debate | review
 godot --path . -- --start=parish:pileon          # chapter 4: card | room | pileon | debate | review
+godot --path . -- --start=summit:acknowledge     # chapter 5: card | room | acknowledge | debate | review | ending | epilogue
+godot --path . -- --start=summit:ending --ending=touch_grass  # force an ending: utopia | ratiod | touch_grass | manager_of_reality
 godot --path . -- --start=end_card             # or title
 ```
 
@@ -121,6 +156,7 @@ godot --path . -- --start=end_card             # or title
 | Calendar Tetris | Click a day, or arrow keys then `Space` | D-pad then A |
 | Sensitivity Read | Click words to redact them | — |
 | Pile-On | `Left`/`Down`/`Right` or `A`/`S`/`D` on the beat, or click a lane | D-pad left / down / right |
+| The Acknowledgements | Hold `Space` (or the left mouse button) until the bar fills | Hold A |
 | Pick a choice | Click, or arrow keys then `Space`/`Enter` | D-pad then A |
 | Wellness Break (pause) | `Esc` | Start |
 
@@ -133,7 +169,9 @@ godot --headless --path . --script res://tests/test_game.gd
 For every chapter this checks the content data's integrity (every hotspot, verb, speaker,
 texture, event and debate move resolves; the sequence only names known screens), that the
 chapter's fixes meet its impact goal and crack pillars, and that exactly one impact-gated
-hotspot ends the room. It also checks the ending priority rules and the save round trip. It
+hotspot ends the room. For the finale it checks that all four endings and the epilogue exist and
+that their slides only use known speakers and existing art. It also checks the ending priority
+rules and the save round trip. It
 prints `PASS: 0 failure(s) across N chapter(s)` and exits non-zero on failure.
 
 ### Export a Linux build
@@ -147,7 +185,8 @@ The build is a single ~80 MB binary with the game data embedded. `build/` is git
 
 For scripted playthroughs, `-- --trace=/tmp/trace.log` makes the game log UI events (a line is
 ready, buttons are armed, the room is idle, a screen changed, a Rename Everything sign is ready
-or done, a calendar block or a word on the Sensitivity Read page is ready, Pile-On started (with its wall-clock start time) or a note was hit or missed) so a driver such as `xdotool` can
+or done, a calendar block or a word on the Sensitivity Read page is ready, Pile-On started (with its wall-clock start time) or a note was hit or missed, an acknowledgement
+started (with how long to hold) or finished, an ending was chosen or a slide shown) so a driver such as `xdotool` can
 wait on the game instead of guessing timings.
 
 ### Project layout
@@ -155,12 +194,12 @@ wait on the game instead of guessing timings.
 | Path | What |
 |---|---|
 | `data/common.json` | Shared content: Karen's verbs and their default replies, debate moves, common speakers, pause-menu lines. |
-| `data/prologue.json`, `data/ch1_town_hall.json`, `data/ch2_synergroup.json`, `data/ch3_st_agora.json`, `data/ch4_parish.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. Writers can edit these without touching code. |
+| `data/prologue.json`, `data/ch1_town_hall.json`, `data/ch2_synergroup.json`, `data/ch3_st_agora.json`, `data/ch4_parish.json`, `data/ch5_summit.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. The last chapter also holds the four endings, the epilogue and the credits as slides. Writers can edit these without touching code. |
 | `scripts/content.gd` | Loads the chapter files (listed in `CHAPTER_PATHS`) and merges in the shared data. |
 | `scripts/game_state.gd` | Autoload: dashboard metrics, hidden reality metrics, story flags, ending preview. |
 | `scripts/audio.gd` | Autoload: two music loops crossfaded by the lens, pooled SFX. |
 | `scripts/main.gd` | Screen flow: walks each chapter's `sequence`, autosaves at chapter starts, handles `--start`. |
-| `scripts/screens/` | One script per screen: title, chapter card, room, debate, review, end card, and one per mini-game (ladder, rename game, calendar, redact, pile-on). |
+| `scripts/screens/` | One script per screen: title, chapter card, room, debate, review, end card, one per mini-game (ladder, rename game, calendar, redact, pile-on, acknowledge), and the slide player (`slides.gd`) behind the ending and epilogue. |
 | `scripts/ui/` | Dialogue box and Chronicle, verb bar, Impact Dashboard, Reality HUD, shared style. |
 | `shaders/reality_lens.gdshader` | Screen-space Reality Lens (desaturate, sepia, grain, vignette). |
 | `assets/` | Shipped art, audio and fonts. |

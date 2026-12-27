@@ -2,7 +2,10 @@ extends SceneTree
 ## Headless checks for every chapter's content and the shared state logic.
 ## Run: godot --headless --path . --script res://tests/test_game.gd
 
-const SCREENS := ["card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "review"]
+const SCREENS := ["card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
+const ENDINGS := ["utopia", "ratiod", "touch_grass", "manager_of_reality"]
+## Screens whose data lives under a differently named section.
+const SECTIONS := {"ending": "endings"}
 
 var failures := 0
 
@@ -18,6 +21,7 @@ func _initialize() -> void:
 		_test_chapter(c)
 		_test_impact_gate(c, state)
 	check(chapters[-1].has("end_card"), "the last chapter needs an end_card")
+	check(chapters[-1].has("endings") and chapters[-1].has("epilogue"), "the last chapter needs the endings and the epilogue")
 	_test_endings(state)
 	_test_save_round_trip(state)
 	state.free()
@@ -40,7 +44,8 @@ func _test_chapter(c: Dictionary) -> void:
 	for screen in c["sequence"]:
 		check(screen in SCREENS, "%s: unknown screen %s in sequence" % [id, screen])
 		if screen != "ladder":
-			check(c.has(screen), "%s: sequence uses %s but there is no %s section" % [id, screen, screen])
+			var section: String = SECTIONS.get(screen, screen)
+			check(c.has(section), "%s: sequence uses %s but there is no %s section" % [id, screen, section])
 
 	_check_lines(id + "/intro", c.get("intro", []), speakers)
 	_check_lines(id + "/lens_first_time", c.get("lens_first_time", []), speakers)
@@ -132,6 +137,25 @@ func _test_chapter(c: Dictionary) -> void:
 			last = float(n[0])
 		check(float(po["father"]["beat"]) < last, "%s: the father must post before the last note" % id)
 
+	if c.has("acknowledge"):
+		var ack: Dictionary = c["acknowledge"]
+		_check_lines(id + "/acknowledge intro", ack["intro"], speakers)
+		_check_lines(id + "/acknowledge outro", ack["outro"], speakers)
+		var hold := 0.0
+		var left := 0
+		for it in ack["items"]:
+			check(float(it["hold"]) >= hold, "%s: acknowledgements should never get quicker" % id)
+			hold = float(it["hold"])
+			left += int(it.get("leave", 300))
+		check(left == int(ack.get("audience", 4000)), "%s: the whole audience should leave by the end, %d left" % [id, left])
+
+	if c.has("endings"):
+		for e in ENDINGS:
+			check(c["endings"].has(e), "%s: ending %s is missing" % [id, e])
+			_check_slides("%s/ending %s" % [id, e], c["endings"].get(e, {}).get("slides", []), speakers)
+	if c.has("epilogue"):
+		_check_slides(id + "/epilogue", c["epilogue"]["slides"], speakers)
+
 	var review: Dictionary = c["review"]
 	for f in review.get("facts", []):
 		check(f.has("flag") and f.has("text"), "%s: review facts need flag and text" % id)
@@ -141,6 +165,17 @@ func _check_lines(where: String, lines: Array, speakers: Dictionary) -> void:
 	for line in lines:
 		check(speakers.has(line.get("who", "")), "%s has unknown speaker %s" % [where, line.get("who")])
 		check(str(line.get("text", "")).length() > 0, "%s has an empty line" % where)
+
+
+func _check_slides(where: String, slides: Array, speakers: Dictionary) -> void:
+	check(slides.size() > 0, "%s has no slides" % where)
+	for s in slides:
+		_check_lines(where, s.get("lines", []), speakers)
+		if s.has("bg"):
+			check(ResourceLoader.exists(s["bg"]), "%s: missing slide background %s" % [where, s["bg"]])
+		for p in s.get("props", []):
+			check(ResourceLoader.exists(p["tex"]), "%s: missing slide prop %s" % [where, p["tex"]])
+		check(s.has("lines") or s.has("card") or s.has("title"), "%s: a slide needs lines, a card or a title" % where)
 
 
 func _all_lines(e: Dictionary) -> Array:

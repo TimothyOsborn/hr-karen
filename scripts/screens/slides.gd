@@ -1,0 +1,223 @@
+extends Control
+## A data-driven sequence of illustrated slides (the endings and the epilogue). Each slide can
+## have a background, character props, a big title, a centred card, a social feed, or a form,
+## plus dialogue lines; slides without lines hold for `hold` seconds. Subclasses pick the slides.
+
+signal finished(next: String)
+
+var data: Dictionary
+var dialogue: Dialogue
+var _layer: Control
+var _bg_layer: Control
+
+
+func _init(content: Dictionary) -> void:
+	data = content
+	Style.full_rect(self)
+
+
+## Overridden by subclasses: the slide list to play.
+func _slides() -> Array:
+	return []
+
+
+func _ready() -> void:
+	var black := ColorRect.new()
+	black.color = Color(0.1, 0.07, 0.14)
+	Style.full_rect(black)
+	add_child(black)
+	_bg_layer = Control.new()
+	Style.full_rect(_bg_layer)
+	_bg_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_bg_layer)
+	dialogue = Dialogue.new(data["speakers"])
+	add_child(dialogue)
+	_run.call_deferred()
+
+
+func _run() -> void:
+	await get_tree().create_timer(0.3).timeout
+	var slides := _slides()
+	for i in slides.size():
+		await _show(slides[i])
+		GameState.trace("slide %d" % i)
+		var s: Dictionary = slides[i]
+		if s.has("sfx"):
+			Audio.play(s["sfx"])
+		if s.get("lines", []).is_empty():
+			await get_tree().create_timer(float(s.get("hold", 2.5))).timeout
+		else:
+			await get_tree().create_timer(float(s.get("pause", 0.6))).timeout
+			await dialogue.play(s["lines"])
+	_done()
+
+
+func _done() -> void:
+	finished.emit("next")
+
+
+func _show(s: Dictionary) -> void:
+	var layer := Control.new()
+	Style.full_rect(layer)
+	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.modulate.a = 0.0
+	_bg_layer.add_child(layer)
+	if s.has("bg"):
+		var bg := TextureRect.new()
+		bg.texture = load(s["bg"])
+		Style.full_rect(bg)
+		bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		bg.modulate = Color(s.get("tint", "#ffffff"))
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(bg)
+	for p in s.get("props", []):
+		var tex: Texture2D = load(p["tex"])
+		var k: float = p.get("scale", 1.0)
+		var r := TextureRect.new()
+		r.texture = tex
+		r.flip_h = p.get("flip", false)
+		r.size = tex.get_size()
+		r.scale = Vector2(k, k)
+		r.position = Vector2(p["feet"][0] - tex.get_width() * k / 2.0, p["feet"][1] - tex.get_height() * k)
+		r.modulate = Color(p.get("modulate", "#ffffff"))
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(r)
+	if s.has("title"):
+		var t := Style.label(s["title"], int(s.get("title_size", 44)), Color.WHITE, Style.ui_font(900))
+		t.add_theme_color_override("font_outline_color", Style.INK)
+		t.add_theme_constant_override("outline_size", 12)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		t.position = Vector2(0, 30)
+		t.size = Vector2(1280, 60)
+		layer.add_child(t)
+		if s.has("subtitle"):
+			var st := Style.label(s["subtitle"], 22, Style.MINT, Style.ui_font(800))
+			st.add_theme_color_override("font_outline_color", Style.INK)
+			st.add_theme_constant_override("outline_size", 8)
+			st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			st.position = Vector2(0, 92)
+			st.size = Vector2(1280, 30)
+			layer.add_child(st)
+	if s.has("card"):
+		layer.add_child(_card(s["card"]))
+	if s.has("posts"):
+		layer.add_child(_feed(s["posts"]))
+	if s.has("form"):
+		layer.add_child(_form(s["form"]))
+	var old: Array = _bg_layer.get_children().slice(0, -1)
+	var tw := create_tween()
+	tw.tween_property(layer, "modulate:a", 1.0, float(s.get("fade", 0.7)))
+	await tw.finished
+	for o in old:
+		o.queue_free()
+
+
+func _card(c: Dictionary) -> Control:
+	var panel := PanelContainer.new()
+	var parchment: bool = c.get("parchment", true)
+	var sb := Style.panel(Style.PARCHMENT if parchment else Color(1, 1, 1, 0.96), 10, Style.SEPIA if parchment else Style.LILAC, 3)
+	sb.content_margin_left = 36
+	sb.content_margin_right = 36
+	sb.content_margin_top = 24
+	sb.content_margin_bottom = 24
+	panel.add_theme_stylebox_override("panel", sb)
+	var w: float = c.get("width", 760)
+	panel.custom_minimum_size = Vector2(w, 0)
+	panel.position = Vector2((1280 - w) / 2.0 + float(c.get("dx", 0)), float(c.get("y", 170)))
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	var ink := Style.SEPIA if parchment else Style.INK
+	if c.has("kicker"):
+		var k := Style.label(c["kicker"], 18, Color(ink, 0.75), Style.serif_italic() if parchment else Style.ui_font(800))
+		k.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(k)
+	if c.has("title"):
+		var t := Style.label(c["title"], int(c.get("title_size", 36)), ink, Style.serif_font(700) if parchment else Style.ui_font(900))
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		t.custom_minimum_size = Vector2(w - 72, 0)
+		v.add_child(t)
+	if c.has("text"):
+		var b := Style.label(c["text"], int(c.get("size", 22)), ink, Style.serif_font(500) if parchment else Style.ui_font(700))
+		b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.custom_minimum_size = Vector2(w - 72, 0)
+		v.add_child(b)
+	return panel
+
+
+func _feed(posts: Array) -> Control:
+	var phone := PanelContainer.new()
+	var sb := Style.panel(Color("f4f0fa"), 18, Style.LILAC, 3)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 12
+	sb.content_margin_bottom = 12
+	phone.add_theme_stylebox_override("panel", sb)
+	phone.position = Vector2(660, 120)
+	phone.custom_minimum_size = Vector2(560, 0)
+	phone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	phone.add_child(v)
+	for p in posts:
+		var card := PanelContainer.new()
+		var csb := Style.panel(Color.WHITE, 12, Color("e3dbf0"), 2, false)
+		csb.content_margin_left = 12
+		csb.content_margin_right = 12
+		csb.content_margin_top = 8
+		csb.content_margin_bottom = 8
+		card.add_theme_stylebox_override("panel", csb)
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 2)
+		card.add_child(col)
+		col.add_child(Style.label(p["handle"], 14, Color(p.get("color", "#7a6f99")), Style.ui_font(900)))
+		var body := Style.label(p["text"], 17, Style.INK, Style.ui_font(700))
+		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.custom_minimum_size = Vector2(500, 0)
+		col.add_child(body)
+		if p.has("stats"):
+			col.add_child(Style.label(p["stats"], 13, Style.LILAC_DARK, Style.ui_font(800)))
+		v.add_child(card)
+	return phone
+
+
+func _form(f: Dictionary) -> Control:
+	var panel := PanelContainer.new()
+	var sb := Style.panel(Color("fffdf4"), 4, Color("9aa7c7"), 2)
+	sb.content_margin_left = 40
+	sb.content_margin_right = 40
+	sb.content_margin_top = 26
+	sb.content_margin_bottom = 26
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.position = Vector2(300, float(f.get("y", 165)))
+	panel.custom_minimum_size = Vector2(680, 0)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	var t := Style.label(f["title"], 30, Color("2b3a67"), Style.ui_font(900))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	for field in f["fields"]:
+		var row := VBoxContainer.new()
+		row.add_theme_constant_override("separation", 0)
+		row.add_child(Style.label(String(field[0]).to_upper(), 12, Color("6b7799"), Style.ui_font(900)))
+		var val := Style.label(field[1], 24, Color("2a3fb0"), Style.serif_italic(500))
+		val.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		val.custom_minimum_size = Vector2(600, 0)
+		row.add_child(val)
+		var rule := ColorRect.new()
+		rule.color = Color("c9d0e4")
+		rule.custom_minimum_size = Vector2(600, 1)
+		row.add_child(rule)
+		v.add_child(row)
+	if f.has("stamp"):
+		var st := Style.label(f["stamp"], 26, Style.BLOOD, Style.ui_font(900))
+		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		st.rotation_degrees = -6
+		v.add_child(st)
+	return panel

@@ -1,0 +1,500 @@
+{
+  "id": "summit",
+  "title": "Chapter 5: The Summit of Concern",
+  "sequence": ["card", "room", "acknowledge", "debate", "review", "ending", "epilogue"],
+  "impact_goal": 3,
+  "card": {
+    "number": "CHAPTER FIVE",
+    "title": "The Summit of Concern",
+    "tagline": "Four hundred private jets have landed. The agenda: everyone else's carbon footprint.",
+    "narrator": "Every civilisation, near its end, convenes a great assembly to discuss its decline. The historian notes that the assembly is invariably well catered."
+  },
+  "speakers": {
+    "chair": {"name": "BEV PRUITT (SECRETARY-GENERAL OF CONCERN)", "color": "#2f5f9c", "blip": "blip_npc", "pitch": 0.95},
+    "responder": {"name": "TODD (SUMMIT SECURITY, VIBES DIVISION)", "color": "#8a5fc4", "blip": "blip_npc", "pitch": 1.15},
+    "barista": {"name": "JESS (CATERING, UNFORTUNATELY)", "color": "#2f8f78", "blip": "blip_npc", "pitch": 1.25},
+    "stapley": {"name": "STAPLEY (KEYNOTE AI)", "color": "#8a5fc4", "blip": "blip_npc", "pitch": 1.6},
+    "historian": {"name": "THE HISTORIAN (AUTHOR OF THE CHRONICLE)", "color": "#4a3620", "blip": "blip_npc", "pitch": 0.6},
+    "committee": {"name": "THE COMMITTEE (ALSO KAREN)", "color": "#8a5fc4", "blip": "blip_karen", "pitch": 1.15},
+    "herb": {"name": "HERB (NEIGHBOUR)", "color": "#b0603a", "blip": "blip_npc", "pitch": 0.65}
+  },
+  "verbs": ["look", "manager", "complaint", "rename", "committee", "statement"],
+  "room": {
+    "bg": "res://assets/art/summit_karen.jpg",
+    "bg_reality": "res://assets/art/summit_reality.jpg",
+    "dashboard_subtitle": "Q∞ · Summit of Concern, Main Hall",
+    "dashboard_rows": [["Statements", "statements"], ["Committees", "committees"], ["Likes", "likes"]],
+    "productivity_label": "Resolutions / day",
+    "karen_x": 800,
+    "walk": [110, 1180],
+    "actors": [
+      {"id": "chair", "tex": "res://assets/art/chair.png", "feet": [290, 655]},
+      {"id": "responder", "tex": "res://assets/art/responder.png", "feet": [540, 655]},
+      {"id": "stapley", "tex": "res://assets/art/stapley.png", "feet": [725, 310], "scale": 0.5},
+      {"id": "barista", "tex": "res://assets/art/barista.png", "feet": [990, 655]},
+      {"id": "raccoon_1", "tex": "res://assets/art/raccoon.png", "feet": [900, 668], "scale": 0.42, "reality_only": true, "show_flag": "offsets_fixed", "enter_from": 1400, "enter_time": 2.4},
+      {"id": "raccoon_boss", "tex": "res://assets/art/raccoon_boss.png", "feet": [640, 415], "scale": 0.5, "reality_only": true, "show_flag": "banner_fixed"}
+    ],
+    "boards": [
+      {"rect": [455, 108, 315, 120], "color": "#6d4fa8", "title": "GLOBAL SUMMIT OF CONCERN", "title_size": 30, "lines": ["Saving the planet, one canapé at a time"], "size": 16,
+        "states": [{"flag": "banner_fixed", "color": "#6d4fa8", "title": "ALL YOUR BASE ARE BELONG TO INCLUSION", "title_size": 28, "lines": ["Summit of Concern · day 1 of forever"], "size": 15}]},
+      {"rect": [1150, 470, 112, 44], "color": "#2d2446", "title": "BAN JETS | TAKE JET", "title_size": 10,
+        "states": [{"flag": "jets_fixed", "color": "#9c2f2f", "title": "PRESSED BOTH", "title_size": 12, "lines": ["net zero (excl. me)"], "size": 9}]}
+    ],
+    "signs": [
+      {"flag": "world_fixed", "text": "UNDER REVIEW", "pos": [70, 360], "rot": -8, "color": "#f7b89a", "size": 13},
+      {"flag": "offsets_fixed", "text": "CARBON OFFSET:\nbought from myself", "pos": [1060, 250], "rot": 3, "color": "#8fd6c1", "size": 12},
+      {"flag": "jets_fixed", "text": "PRIVATE JETS BANNED*\n*after we fly home", "pos": [1110, 545], "rot": -3, "color": "#f6d27a", "size": 11}
+    ]
+  },
+  "intro": [
+    {"who": "narrator", "text": "The last stone was the Summit of Concern, where the great and the good had flown in from every corner of the earth to express concern about flying."},
+    {"who": "karen", "text": "Four thousand delegates. Four hundred jets. One keynote. Mine."},
+    {"who": "system", "text": "New verb: ISSUE A STATEMENT (key 6). Says nothing, beautifully."}
+  ],
+  "hotspots": [
+    {
+      "id": "banner", "name": "summit banner", "rect": [431, 94, 363, 212], "walk_x": 640,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "'Global Summit of Concern.' Concern is so PASSIVE. It needs energy. It needs a slogan."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "That font is concerned, but is it ALLIED? Filed."}], "effects": {"complaint": 1, "belonging": 2}},
+        "committee": {"lines": [{"who": "karen", "text": "A committee on the banner? The banner needs a new NAME, not more people looking at it."}]},
+        "statement": {"lines": [{"who": "karen", "text": "Statement: 'We are concerned about the banner.' ...That's just what it already says."}]},
+        "rename": {
+          "once": "banner_fixed",
+          "lines": [
+            {"who": "karen", "text": "New slogan. Something bold, something global. Something everyone will understand."},
+            {"who": "karen", "text": "There. ALL YOUR BASE ARE BELONG TO INCLUSION."},
+            {"who": "chair", "text": "...What does that mean, Karen?"},
+            {"who": "karen", "text": "It means all your base. Are belong. To inclusion. It's very clear, Bev."},
+            {"who": "narrator", "text": "The summit's motto was taken, by a woman who did not know it, from a badly translated video game; it was received, by four thousand delegates who did not know it either, with a standing ovation."}
+          ],
+          "effects": {"impact": 1, "belonging": 24, "rename": 1, "likes": 15, "decline": 0.15, "productivity": -20, "pillar": "LOGOS", "headline": "SUMMIT ADOPTS MOTTO 'ALL YOUR BASE ARE BELONG TO INCLUSION'; TRANSLATORS RESIGN", "toast": "Slogan launched! +24 Belonging"},
+          "done": [{"who": "karen", "text": "Somebody set up us the bomb of belonging. And it was ME."}]
+        }
+      }
+    },
+    {
+      "id": "console", "name": "two-button console", "rect": [1062, 381, 200, 144], "walk_x": 1040,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "Two big buttons. BAN PRIVATE JETS. TAKE PRIVATE JET TO SUMMIT. Oh no. Oh no no no."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "Why are there only TWO buttons? What about the people who want both?"}], "effects": {"complaint": 1, "belonging": 2}},
+        "rename": {"lines": [{"who": "karen", "text": "Renaming the buttons won't help. This calls for a STATEMENT."}]},
+        "committee": {"lines": [{"who": "karen", "text": "A committee would only press one button. Committees are cowards."}]},
+        "statement": {
+          "once": "jets_fixed",
+          "lines": [
+            {"who": "system", "text": "(Two buttons. BAN PRIVATE JETS. TAKE PRIVATE JET TO SUMMIT. Karen sweats. Karen dabs her forehead with a lanyard.)"},
+            {"who": "karen", "text": "I'm issuing a statement. Effective immediately, we are banning private jets."},
+            {"who": "system", "text": "(She presses BAN PRIVATE JETS.)"},
+            {"who": "karen", "text": "...Effective after my flight home."},
+            {"who": "system", "text": "(She presses the other button too.)"},
+            {"who": "narrator", "text": "Four hundred private jets had carried the delegates to a summit on the evils of private jets. A statement banned them, effective on the delegates' return, and the communiqué declared the matter 'addressed'."}
+          ],
+          "effects": {"impact": 1, "belonging": 22, "count": {"statements": 1}, "likes": 18, "crime": 5, "decline": 0.15, "productivity": -20, "pillar": "LEX", "headline": "SUMMIT BANS PRIVATE JETS 'EFFECTIVE AFTER WE FLY HOME'; 400 JETS IDLING ON RUNWAY", "toast": "Both buttons pressed! +22 Belonging"},
+          "done": [{"who": "karen", "text": "Pressed both. That's called LEADERSHIP."}]
+        }
+      }
+    },
+    {
+      "id": "globe", "name": "globe", "rect": [69, 306, 131, 175], "walk_x": 250,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "The world. It's been running for four billion years with NO oversight."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "Too much ocean. Not enough me. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
+        "rename": {"lines": [{"who": "karen", "text": "'Earth' is so earthy. 'The Planet Formerly Known as Problematic.' ...It still needs supervision."}]},
+        "statement": {"lines": [{"who": "karen", "text": "Statement: 'We stand with the world.' ...The world did not respond. Typical."}]},
+        "committee": {
+          "once": "world_fixed",
+          "lines": [
+            {"who": "karen", "text": "I'm forming a Committee of Concern to review the world."},
+            {"who": "chair", "text": "The whole world?"},
+            {"who": "karen", "text": "It's been unsupervised for four billion years, Bev. There have been INCIDENTS."},
+            {"who": "karen", "text": "Pending review, the world is suspended. Nobody does anything until the committee reports."},
+            {"who": "chair", "text": "And when will it report?"},
+            {"who": "karen", "text": "When the world has done the work."},
+            {"who": "narrator", "text": "The world was placed under review. Pending the findings, all activity was paused: farming, building, mending, and the walking of grandchildren to school. The committee's first finding was that it needed a bigger committee."}
+          ],
+          "effects": {"impact": 1, "belonging": 26, "count": {"committees": 1}, "likes": 14, "crime": 10, "decline": 0.18, "productivity": -30, "pillar": "CARITAS", "headline": "WORLD PLACED 'UNDER REVIEW'; ALL HUMAN ACTIVITY PAUSED PENDING FINDINGS", "toast": "World under review! +26 Belonging"},
+          "done": [{"who": "karen", "text": "The committee meets daily. It has already reviewed itself twice. Very thorough."}]
+        }
+      }
+    },
+    {
+      "id": "window", "name": "runway full of jets", "rect": [906, 37, 374, 300], "walk_x": 900,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "Four hundred private jets. One of them is mine. It's the one with the scented exhaust."}]},
+        "rename": {"lines": [{"who": "karen", "text": "Not 'private jets.' 'Concern Delivery Vehicles.' ...But the NOISE. Somebody should complain."}]},
+        "committee": {"lines": [{"who": "karen", "text": "A committee would want to look at MY jet too. No."}]},
+        "statement": {"lines": [{"who": "karen", "text": "Statement: 'We hear the jets.' Everybody hears the jets. That's my complaint."}]},
+        "complaint": {
+          "once": "offsets_fixed",
+          "lines": [
+            {"who": "karen", "text": "Formal complaint about the noise from those jets. Not MY jet. Mine is carbon-neutral."},
+            {"who": "responder", "text": "How is your jet carbon-neutral?"},
+            {"who": "karen", "text": "I bought an offset. From myself. I planted a tree. In my heart."},
+            {"who": "narrator", "text": "Karen's jet was declared carbon-neutral on the strength of an offset she had sold herself, for a tree she had planted in her heart. The other three hundred and ninety-nine adopted the same scheme, and the sky over the summit turned the colour of weak tea."}
+          ],
+          "effects": {"impact": 1, "belonging": 18, "complaint": 1, "likes": 11, "crime": 10, "decline": 0.16, "productivity": -20, "pillar": "LEX", "headline": "WOMAN OFFSETS PRIVATE JET BY 'PLANTING A TREE IN HER HEART'; SUMMIT SKY TURNS BEIGE", "toast": "Offset purchased (from self)! +18 Belonging"},
+          "done": [{"who": "karen", "text": "My heart is basically a rainforest now."}]
+        }
+      }
+    },
+    {
+      "id": "urns", "name": "catering", "rect": [855, 318, 90, 75], "walk_x": 820,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "Four thousand oat flat whites. Each one acknowledging a cow that wasn't used."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "These pastries are too small to be inclusive and too big to be humble. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
+        "rename": {"lines": [{"who": "karen", "text": "It's not breakfast. It's a 'Morning Nutritional Equity Window.'"}]},
+        "statement": {"lines": [{"who": "karen", "text": "Statement: these croissants do not represent the views of the summit."}]}
+      }
+    },
+    {
+      "id": "stapley", "name": "Stapley", "rect": [680, 232, 95, 182], "walk_x": 660,
+      "verbs": {
+        "look": {"lines": [
+          {"who": "stapley", "text": "It looks like you're trying to save the world! Would you like to schedule a meeting about it?"},
+          {"who": "karen", "text": "Stapley! You're the keynote AI now?"},
+          {"who": "stapley", "text": "I've already scheduled four hundred meetings about the keynote. The keynote is now a meeting!"}
+        ]},
+        "manager": {"lines": [{"who": "stapley", "text": "My manager is Dale! Dale is in a meeting. Dale is always in a meeting now. Thanks to you!"}]},
+        "complaint": {"lines": [{"who": "karen", "text": "Stapley, you're too helpful."}, {"who": "stapley", "text": "Would you like help filing that?"}], "effects": {"complaint": 1, "belonging": 2}},
+        "rename": {"lines": [{"who": "karen", "text": "You're not Stapley anymore. You're 'StapleGPT.'"}, {"who": "stapley", "text": "Thank you! I've scheduled a meeting about my new name."}]},
+        "committee": {"lines": [{"who": "stapley", "text": "Committee formed! Committee scheduled! Committee double-booked!"}]},
+        "statement": {"lines": [{"who": "stapley", "text": "I've drafted your statement! It says 'We hear you.' It's also a meeting."}]}
+      }
+    },
+    {
+      "id": "responder", "name": "Todd", "rect": [466, 255, 150, 400], "walk_x": 680,
+      "verbs": {
+        "look": {"lines": [
+          {"who": "responder", "text": "Karen! Hey. I'm Summit Security now. Vibes Division."},
+          {"who": "karen", "text": "What happens if somebody has bad vibes?"},
+          {"who": "responder", "text": "I play the drum at them until they leave."}
+        ]},
+        "manager": {"lines": [{"who": "responder", "text": "My facilitator's on a jet. Everybody's on a jet, Karen."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "Todd, the drum is a noise hazard."}, {"who": "responder", "text": "The drum is a vibe, Karen."}], "effects": {"complaint": 1, "belonging": 2}},
+        "rename": {"lines": [{"who": "karen", "text": "You're 'Head of Feelings Enforcement' now."}, {"who": "responder", "text": "Whoa. Heavy."}]},
+        "committee": {"lines": [{"who": "karen", "text": "Todd, you're on the Committee of Concern."}, {"who": "responder", "text": "Can I bring the drum?"}]},
+        "statement": {"lines": [{"who": "karen", "text": "Statement: Todd's drumming represents the values of this summit."}, {"who": "responder", "text": "*bongo noises*"}]}
+      }
+    },
+    {
+      "id": "barista", "name": "Jess", "rect": [925, 255, 131, 400], "walk_x": 860,
+      "verbs": {
+        "manager": {"lines": [{"who": "barista", "text": "My manager's on a jet. They're all on jets."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "Jess, your apron is off-message."}, {"who": "barista", "text": "My apron is wet, Karen."}], "effects": {"complaint": 1, "purity": 1}},
+        "rename": {"lines": [{"who": "karen", "text": "You're not catering staff. You're a 'Nourishment Ambassador.'"}, {"who": "barista", "text": "Still minimum wage."}]},
+        "committee": {"lines": [{"who": "karen", "text": "Jess, how would you feel about a committee on oat milk?"}, {"who": "barista", "text": "Please don't."}]},
+        "statement": {"lines": [{"who": "karen", "text": "I'd like to issue a statement acknowledging the catering staff."}, {"who": "barista", "text": "Could you acknowledge us with a pay rise?"}, {"who": "karen", "text": "...That's not what statements are FOR, Jess."}]},
+        "look": {
+          "lines": [
+            {"who": "barista", "text": "Oh no. Not you. Ma'am, this is a summit."},
+            {"who": "karen", "text": "JESS? From the café?"},
+            {"who": "barista", "text": "A boulder flattened the café. Now I do catering. I've been up since four making four thousand oat flat whites."}
+          ],
+          "choice": [
+            {
+              "label": "Send yours back: \"This oat milk is giving dairy.\"",
+              "lines": [
+                {"who": "karen", "text": "This oat milk is giving DAIRY. Remake it. With feeling."},
+                {"who": "barista", "text": "...Sure. Four thousand and one."}
+              ],
+              "effects": {"purity": 1, "likes": 6, "complaint": 1, "belonging": 4, "toast": "Your complaint got 6 likes!"}
+            },
+            {
+              "label": "Take the tray. Tell her to sit down for ten minutes.",
+              "lines": [
+                {"who": "karen", "text": "Give me that. Sit down. Ten minutes. I'll do the urns."},
+                {"who": "barista", "text": "...You know how to work an urn?"},
+                {"who": "karen", "text": "No. But I know how to work a ROOM. ...Ow. Hot. It's fine. SIT."},
+                {"who": "barista", "text": "Huh. You're... weird today. Thanks."},
+                {"who": "narrator", "text": "In the margin, smaller: at the summit of the world's concern, one woman carried a tray so that a tired girl could sit down. It was not minuted."}
+              ],
+              "effects": {"grass": 1, "flag": "grass_tray", "sfx": "grass"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "chair", "name": "Bev", "rect": [200, 255, 180, 400], "walk_x": 420,
+      "verbs": {
+        "look": {"lines": [
+          {"who": "chair", "text": "Karen! I'm Secretary-General of Concern now. Somebody renamed every street back home and I sort of drifted upward."},
+          {"who": "karen", "text": "Upward is where I belong too, Bev."}
+        ]},
+        "complaint": {"lines": [{"who": "karen", "text": "Bev, that chain of office is VERY hierarchical."}, {"who": "chair", "text": "It's from the town council, dear. I've grown attached."}], "effects": {"complaint": 1, "belonging": 2}},
+        "rename": {"lines": [{"who": "karen", "text": "You're not Secretary-General. You're 'Concern Facilitator Supreme.'"}, {"who": "chair", "text": "That's... bigger, somehow."}]},
+        "committee": {"lines": [{"who": "chair", "text": "We have eleven hundred committees, Karen. The committees have committees."}]},
+        "statement": {"lines": [{"who": "chair", "text": "Please don't. We already issue one statement a minute. It's mostly about the previous statement."}]},
+        "manager": {
+          "gate": "impact",
+          "locked": [
+            {"who": "karen", "text": "Bev. I'd like to speak to the manager of this summit."},
+            {"who": "chair", "text": "That's me, dear. And above me is everyone. And everyone's on a jet."},
+            {"who": "karen", "text": "Fine. I'll come back with more grievances."},
+            {"who": "system", "text": "Karen needs more grievances. Reach the Impact Goal ({impact}/{goal}) before escalating."}
+          ],
+          "lines": [
+            {"who": "karen", "text": "Bev, enough. I'd like to speak to the manager of the WORLD."},
+            {"who": "chair", "text": "There isn't one, dear. There's just... everyone. Trying."},
+            {"who": "karen", "text": "Then I'll address everyone. Personally. Right now."},
+            {"who": "chair", "text": "Oh! The keynote! Wonderful. You're on the main stage in five minutes."}
+          ],
+          "event": "keynote"
+        }
+      }
+    }
+  ],
+  "events": {
+    "keynote": {"sfx": "ring", "lines": [
+      {"who": "system", "text": "(Karen takes the stage. Four thousand delegates fall silent.)"},
+      {"who": "karen", "text": "Thank you. Before I begin, I'd just like to acknowledge a few things."},
+      {"who": "system", "text": "MINI-GAME: THE ACKNOWLEDGEMENTS. Hold SPACE (or the mouse button) to acknowledge each one."}
+    ]}
+  },
+  "acknowledge": {
+    "title": "THE ACKNOWLEDGEMENTS",
+    "hint": "Hold SPACE (or the mouse button) to acknowledge. Let go early and Karen loses her place.",
+    "lead": "Before we begin, I'd like to acknowledge...",
+    "audience": 4000,
+    "minutes_to_start": 5,
+    "minutes_per_second": 18,
+    "auto_after": 3.0,
+    "intro": [
+      {"who": "karen", "text": "This will only take a second."},
+      {"who": "system", "text": "Hold SPACE or the mouse button until the bar fills. Each acknowledgement takes a little longer than the last."}
+    ],
+    "items": [
+      {"text": "the land we're standing on", "hold": 0.8, "leave": 0},
+      {"text": "the sky above the land", "hold": 0.9, "leave": 50},
+      {"text": "the Wi-Fi, and its password", "hold": 1.0, "leave": 100},
+      {"text": "the jet fuel that brought us here", "hold": 1.1, "leave": 150, "pop": "A delegate checks his watch."},
+      {"text": "the jet fuel's lived experience", "hold": 1.2, "leave": 250},
+      {"text": "all four hundred private jets, individually, by tail number", "hold": 1.3, "leave": 350, "pop": "The first delegates leave for their jets."},
+      {"text": "the pilots, and the pilots' feelings about being pilots", "hold": 1.4, "leave": 400},
+      {"text": "the catering, which is oat-based, and also the oats", "hold": 1.4, "leave": 450},
+      {"text": "the chairs, and the concept of chairs", "hold": 1.5, "leave": 500, "pop": "Someone has started stacking the chairs."},
+      {"text": "everyone I acknowledged earlier, again, with feeling", "hold": 1.6, "leave": 550},
+      {"text": "this acknowledgement", "hold": 1.7, "leave": 500},
+      {"text": "whoever keeps narrating all this. I can hear you, you know.", "hold": 1.8, "leave": 700, "pop": "Silence. Even the quill stops scratching."}
+    ],
+    "per_item": {"count": {"acknowledgements": 1}, "belonging": 3, "likes": 2},
+    "final": "...and that, everyone, concludes the summit.",
+    "done": "The summit has ended. The keynote never started. Karen calls it her strongest keynote yet.",
+    "lost_place": "...sorry, where was I? From the top of that one.",
+    "effects": {"flag": "summit_unstarted", "pillar": "LOGOS", "decline": 0.08, "headline": "KEYNOTE CANCELLED AFTER ACKNOWLEDGEMENTS RUN NINE HOURS; SUMMIT ENDS WITHOUT STARTING"},
+    "outro": [
+      {"who": "narrator", "text": "And so the great Summit of Concern ended without beginning, its keynote consumed entirely by its preface; which the historian, who had written several long prefaces himself, could not altogether condemn."},
+      {"who": "karen", "text": "...Hang on."},
+      {"who": "karen", "text": "WHO SAID THAT?"}
+    ]
+  },
+  "debate": {
+    "title": "KAREN VS. THE CHRONICLE",
+    "bg": "res://assets/art/summit_karen.jpg",
+    "boss": {"speaker": "historian", "label": "THE HISTORIAN", "tex": "res://assets/art/narrator.png", "feet": [990, 770], "scale": 1.25},
+    "moves": ["problematic", "unsafe", "lived", "your_manager", "research", "tears"],
+    "effects": {"pillar_fall": "LOGOS", "decline": 0.15, "belonging": 50, "crime": 10, "productivity": -30, "headline": "WOMAN WINS DEBATE AGAINST HISTORY ITSELF; HISTORY TAKES NOTES"},
+    "wrong_default": [{"who": "historian", "text": "Noted, madam. In the margin. In very small writing."}],
+    "intro": [
+      {"who": "historian", "text": "Madam. You can hear me."},
+      {"who": "karen", "text": "I've ALWAYS heard you. 'Contemporary sources agree.' 'The historian notes.' Every single chapter. Behind my BACK."},
+      {"who": "historian", "text": "In the margins, madam. Which is where historians belong."},
+      {"who": "system", "text": "The historian makes excellent points, with footnotes. That has never once mattered."}
+    ],
+    "rounds": [
+      {
+        "argument": "Every pillar you touched has fallen, madam. Law, reason, grace. The record is quite clear.",
+        "answer": "problematic",
+        "win": [
+          {"who": "karen", "text": "Your RECORD is problematic. Who wrote it? One man. With a FEATHER."},
+          {"who": "historian", "text": "...It is a quill."},
+          {"who": "karen", "text": "It's a feather you use to OPPRESS me."}
+        ],
+        "wrong": {
+          "unsafe": [{"who": "historian", "text": "You are perfectly safe, madam. I am a footnote. I have never harmed anyone except undergraduates."}],
+          "lived": [{"who": "historian", "text": "Your lived experience is recorded, madam. In some detail. Chapter four was particularly—"}],
+          "your_manager": [{"who": "historian", "text": "Not yet, madam. We are not at the end."}],
+          "research": [{"who": "historian", "text": "Your research is a dashboard you designed yourself, measuring things you invented."}],
+          "tears": [{"who": "historian", "text": "I have recorded the tears of emperors, madam. Yours are very fine. Still a footnote."}]
+        }
+      },
+      {
+        "argument": "Civilisations are not destroyed by barbarians at the gate, madam. They are destroyed by citizens who no longer think the gate is worth keeping.",
+        "answer": "unsafe",
+        "win": [
+          {"who": "karen", "text": "GATES make me feel UNSAFE. A gate is just a fence that thinks it's a door."},
+          {"who": "historian", "text": "That is... almost an aphorism."},
+          {"who": "karen", "text": "It's a BOUNDARY, actually."}
+        ],
+        "wrong": {
+          "problematic": [{"who": "historian", "text": "'Problematic', madam, is the word you use when you would rather not say 'true'."}],
+          "lived": [{"who": "historian", "text": "You have lived beside a great many gates, madam. You removed most of them."}],
+          "your_manager": [{"who": "historian", "text": "Patience, madam. I can see where this is going, and so, I fear, can you."}],
+          "research": [{"who": "historian", "text": "I have read every primary source on the subject. You have read the comments."}],
+          "tears": [{"who": "historian", "text": "Tears at the gate are a long tradition, madam. They rarely open it."}]
+        }
+      },
+      {
+        "argument": "I do not judge, madam. I only record. Someone must remember what was lost.",
+        "answer": "your_manager",
+        "win": [
+          {"who": "karen", "text": "Then I'd like to speak to YOUR manager."},
+          {"who": "historian", "text": "Madam, I am the narrator. There is no one above me."},
+          {"who": "karen", "text": "There's ALWAYS someone above. Whoever's holding the mouse right now, for instance."},
+          {"who": "historian", "text": "...Oh dear."}
+        ],
+        "wrong": {
+          "problematic": [{"who": "historian", "text": "Memory, problematic? Then so is every museum, and every grandmother."}],
+          "unsafe": [{"who": "historian", "text": "Remembering is the safest thing a people can do, madam. Forgetting is how the fences come down."}],
+          "lived": [{"who": "historian", "text": "Everyone's lived experience ends, madam. That is why somebody writes it down."}],
+          "research": [{"who": "historian", "text": "I am the research, madam. Six volumes of it. With an index."}],
+          "tears": [{"who": "historian", "text": "I shall record that you wept. I record everything. It is rather the problem."}]
+        }
+      }
+    ],
+    "outro": [
+      {"who": "historian", "text": "Very well, madam. You have won the debate. I shall record that too."},
+      {"who": "narrator", "text": "So the last argument was lost: not to a better argument, but to a demand to see the manager of the argument. The historian, having no manager, wrote it down, and found that he had very little ink left."}
+    ]
+  },
+  "review": {
+    "header": "THE FINAL PERFORMANCE REVIEW",
+    "chronicle_intro": "Of the Fifth Chapter, being the Summit of Concern, and the End of the Matter.",
+    "chronicle_close": "And so the world was saved, in the only sense Karen ever meant it: it was told so, at length, by her.",
+    "quote": "\"I didn't end civilisation. I acknowledged it.\"\n— Karen, Keynote (unstarted)",
+    "award": "Awarded: THE GLOBAL PRIZE FOR CONCERN (self-nominated, self-awarded)",
+    "rows": [["Statements Issued", "statements"], ["Acknowledgements", "acknowledgements"], ["Committees", "committees"], ["Things Renamed", "renames"], ["Likes", "likes"]],
+    "facts": [
+      {"flag": "banner_fixed", "text": "The summit took for its motto 'All your base are belong to inclusion', and nobody asked what it meant."},
+      {"flag": "jets_fixed", "text": "Private jets were banned, effective after the delegates flew home in them."},
+      {"flag": "world_fixed", "text": "The world was placed under review; its committee is still forming a committee."},
+      {"flag": "offsets_fixed", "text": "A jet was offset by a tree planted in a heart. The sky turned beige."},
+      {"flag": "summit_unstarted", "text": "The keynote was consumed entirely by its acknowledgements, and the summit ended without starting."},
+      {"flag": "summit_debate_won", "text": "History itself was out-argued, by a request for its manager."},
+      {"flag": "grass_tray", "text": "A tired caterer sat down for ten minutes while Karen carried the tray. It was not minuted."}
+    ]
+  },
+  "endings": {
+    "utopia": {"slides": [
+      {"bg": "res://assets/art/summit_karen.jpg", "title": "ENDING: UTOPIA ACHIEVED",
+        "props": [
+          {"tex": "res://assets/art/karen.png", "feet": [180, 700], "scale": 0.8, "modulate": "#e9dcff"},
+          {"tex": "res://assets/art/karen.png", "feet": [330, 700], "scale": 0.8, "modulate": "#d8f0ea"},
+          {"tex": "res://assets/art/karen.png", "feet": [480, 700], "scale": 0.8, "modulate": "#ffe2d6"},
+          {"tex": "res://assets/art/karen.png", "feet": [960, 710], "scale": 1.05, "flip": true}
+        ],
+        "card": {"parchment": false, "kicker": "THE COMMITTEE (ALSO KAREN) PRESENTS", "title": "A MEDAL FOR SERVICES TO BELONGING", "title_size": 24, "text": "Awarded to Karen, by Karen, on behalf of Karen", "size": 17, "width": 420, "dx": 60, "y": 150},
+        "lines": [
+          {"who": "system", "text": "(A pastel paradise. A committee made up entirely of Karen awards Karen a medal.)"},
+          {"who": "committee", "text": "For services to Belonging, the committee awards this medal to... Karen."},
+          {"who": "karen", "text": "I'd like to thank the committee."},
+          {"who": "committee", "text": "You're welcome."},
+          {"who": "karen", "text": "Belonging is at one hundred per cent. Nobody's anywhere, so nobody's excluded."}
+        ]},
+      {"bg": "res://assets/art/burning_office.jpg", "sfx": "crack",
+        "lines": [
+          {"who": "karen", "text": "This is progress."},
+          {"who": "narrator", "text": "And so the West ended, as the historian had feared it would: not with a bang, nor with a whimper, but with a latte, held perfectly steady, in a burning room, by a woman who was completely sure."}
+        ]}
+    ]},
+    "ratiod": {"slides": [
+      {"bg": "res://assets/art/summit_karen.jpg", "title": "ENDING: RATIO'D",
+        "props": [{"tex": "res://assets/art/karen.png", "feet": [330, 710], "scale": 1.05}],
+        "posts": [
+          {"handle": "@KarenSavesTheWorld", "text": "I saved the world. You're welcome. Victory speech in thread.", "stats": "41.2k likes", "color": "#6d4fa8"},
+          {"handle": "@NPC_4471", "text": "this you? (2009): \"can i speak to the manager of the moon. it's too bright #nofilter\"", "stats": "212k likes"},
+          {"handle": "@NPC_9902", "text": "she's been problematic since 2009 and we're only finding out NOW??", "stats": "130k likes"}
+        ],
+        "lines": [
+          {"who": "karen", "text": "That was a JOKE. In 2009. Jokes were LEGAL in 2009!"},
+          {"who": "karen", "text": "I'd like to speak to the manager of—"},
+          {"who": "system", "text": "(Karen has been removed from the Committee of Concern by the Committee of Concern.)"}
+        ]},
+      {"bg": "res://assets/art/summit_reality.jpg", "sfx": "sad_trombone",
+        "lines": [
+          {"who": "narrator", "text": "The revolution, as is its custom, ate its own. Karen was cancelled by the movement she had founded, for a post she had forgotten, by people who had not been born when she wrote it. She asked to speak to their manager. They had none. That had been her idea."}
+        ]}
+    ]},
+    "touch_grass": {"slides": [
+      {"bg": "res://assets/art/grass_field.jpg", "title": "ENDING: TOUCH GRASS", "subtitle": "(secret)",
+        "props": [
+          {"tex": "res://assets/art/old_man.png", "feet": [915, 396], "scale": 0.4},
+          {"tex": "res://assets/art/karen.png", "feet": [835, 400], "scale": 0.42}
+        ],
+        "lines": [
+          {"who": "karen", "text": "(Logged off. First time since 2009. My thumb keeps scrolling at nothing.)"},
+          {"who": "karen", "text": "Excuse me. What is this?"},
+          {"who": "herb", "text": "Grass."},
+          {"who": "karen", "text": "...It doesn't have a mission statement."},
+          {"who": "system", "text": "(A long pause. A bird. Nobody posts it.)"},
+          {"who": "karen", "text": "I love it."}
+        ]},
+      {"bg": "res://assets/art/grass_field.jpg", "tint": "#ffe9c7", "sfx": "grass",
+        "props": [
+          {"tex": "res://assets/art/old_man.png", "feet": [915, 396], "scale": 0.4},
+          {"tex": "res://assets/art/karen.png", "feet": [865, 400], "scale": 0.42}
+        ],
+        "lines": [
+          {"who": "narrator", "text": "And yet, in the ruins, a woman sat in a field and asked for no one's manager."},
+          {"who": "system", "text": "(The historian puts down his quill.)"}
+        ]}
+    ]},
+    "manager_of_reality": {"slides": [
+      {"bg": "res://assets/art/summit_karen.jpg", "tint": "#8f86a8", "title": "ENDING: SPEAK TO THE MANAGER OF REALITY", "title_size": 36,
+        "props": [{"tex": "res://assets/art/karen.png", "feet": [640, 710], "scale": 1.05}],
+        "lines": [
+          {"who": "karen", "text": "I've had the narrator. I've had his manager. There's one level left."},
+          {"who": "karen", "text": "Hello? The DEVELOPER? I can see your cursor. Don't move it. I SEE it."},
+          {"who": "system", "text": "(Karen files a complaint about the game.)"}
+        ]},
+      {"bg": "res://assets/art/title_art.jpg", "tint": "#5a5270",
+        "form": {"title": "REFUND REQUEST", "fields": [
+          ["Product", "Karen Saves the World (the game, and also the world)"],
+          ["Hours played", "Under two. I checked the policy."],
+          ["Reason", "I saved the world and nobody said thank you. Also the narrator was RUDE."],
+          ["Desired outcome", "Speak to the manager of reality. In person. Today."],
+          ["Signed", "Karen"]
+        ], "stamp": "RECEIVED"},
+        "lines": [
+          {"who": "narrator", "text": "The historian has received a copy. He has filed it, with some satisfaction, under Primary Sources."}
+        ]}
+    ]}
+  },
+  "epilogue": {"slides": [
+    {"bg": "res://assets/art/dig_site.jpg", "title": "EPILOGUE", "subtitle": "The year 3026",
+      "lines": [{"who": "narrator", "text": "In the year 3026, archaeologists excavating the ruins of the West came upon a stratum of extraordinary pastel."}]},
+    {"bg": "res://assets/art/dig_site.jpg", "tint": "#b8aa98",
+      "card": {"kicker": "EXHIBIT A", "title": "A Ceremonial Lanyard", "width": 620, "y": 200},
+      "lines": [{"who": "narrator", "text": "Its wearer, scholars agree, was permitted to enter any room, and did."}]},
+    {"bg": "res://assets/art/dig_site.jpg", "tint": "#b8aa98",
+      "card": {"kicker": "EXHIBIT B", "title": "A Household Shrine", "text": "Inscribed: LIVE · LAUGH · LOVE", "width": 620, "y": 200},
+      "lines": [{"who": "narrator", "text": "The inscription is believed to be a prayer, or possibly a set of instructions. No household has been found that followed all three."}]},
+    {"bg": "res://assets/art/dig_site.jpg", "tint": "#b8aa98",
+      "card": {"kicker": "EXHIBIT C", "title": "A Code of Conduct", "text": "Four hundred pages. Unread.", "width": 620, "y": 200},
+      "lines": [{"who": "narrator", "text": "No one has ever finished reading it. The archaeologists, in keeping with its first rule, have not tried."}]},
+    {"bg": "res://assets/art/dig_site.jpg", "tint": "#8f8474",
+      "card": {"kicker": "Recovered from the same stratum", "title": "The Decline and Fall of the Western Empire", "text": "Volume VII: Karen", "size": 30, "width": 820, "y": 200},
+      "lines": [{"who": "narrator", "text": "The historian's manuscript was found among the artefacts, complete except for its last page, on which he had written only: 'She meant well. That was the trouble.'"}]},
+    {"card": {"title": "Hard times create strong men.\nStrong men create good times.\nGood times create...", "title_size": 34, "width": 860, "y": 220}, "hold": 3.5},
+    {"card": {"title": "...Karens.", "title_size": 72, "width": 600, "y": 260}, "sfx": "sad_trombone", "hold": 3.5}
+  ]},
+  "end_card": {
+    "title": "THE END",
+    "subtitle": "Karen Saves the World",
+    "teaser": "Thank you for playing. Karen would like a word about your playthrough.",
+    "narrator": "Here ends the Chronicle. The historian has gone to sit in a field.",
+    "credits": [
+      "A [Pseudonymous Studio TBD] production, built with AI agents",
+      "All visual art AI-generated (every prompt logged in art/PROMPTS.md)",
+      "Narration after Edward Gibbon (1737-1794), who is not responsible",
+      "No raccoons were harmed. Several were promoted."
+    ],
+    "grievance": {
+      "title": "FORMAL GRIEVANCE",
+      "subtitle": "Re: these credits, which do not mention me enough",
+      "teaser": "Every name below has been reported. Signed, Karen."
+    }
+  }
+}
