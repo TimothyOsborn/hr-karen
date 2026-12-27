@@ -44,6 +44,12 @@ Generator: Cursor's built-in image generation tool, December 2026.
 | `sisyphus_white.jpg` | none | not shipped: the white tunic keyed out; kept as the reference for `sisyphus.jpg` |
 | `sisyphus.jpg` | `sisyphus_white.jpg` | green-keyed, 250 px |
 | `sisyphus_rest.jpg` | none | white-keyed, 210 px |
+| **Chapter 4: The Parish** | | |
+| `parish_karen.jpg` | none | cropped to 16:9 (rows 20-722 of 832) and resized to 1280x720 → `assets/art/parish_karen.jpg` |
+| `parish_reality.jpg` | `parish_karen.jpg` | same crop and resize → `assets/art/parish_reality.jpg` |
+| `vicar.jpg` | none | white-keyed, 410 px |
+| `parishioner.jpg` | none | green-keyed (silver hair), 290 px |
+| `churchwarden.jpg` | none | white-keyed, 400 px |
 
 ## cafe_karen
 
@@ -186,3 +192,27 @@ Generator: Cursor's built-in image generation tool, December 2026.
 ## sisyphus_rest (Sisyphus on his wellness day)
 
 > Character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A muscular ancient Greek man in a short tunic lounging on a striped deckchair facing left, wearing sunglasses, a cucumber face mask, holding a smoothie with a little umbrella, utterly relaxed. Fully visible man and deckchair, isolated on a pure flat solid white background, no shadow, no text.
+
+# Chapter 4: The Parish
+
+The church is drawn warmly on purpose: it is the pillar being lost, and the joke is Karen's rebrand.
+
+## parish_karen
+
+> Video game background, flat Corporate Memphis vector illustration style (like tech company onboarding illustrations), pastel palette of lilac, mint, peach and soft yellow with warm golden light, clean geometric shapes, no outlines. Interior of a small, cosy, much-loved old village parish church seen straight from the front, side-on 2D adventure game view. Left side: an open arched wooden church door with sunlight, and next to it a wooden notice board on an easel with a BLANK cream board. Center: a stone altar step and a big round colourful stained-glass window of abstract geometric shapes (no figures, no symbols, no letters) pouring warm coloured light; below the window a long BLANK cream fabric banner hanging on the wall. Center-left: two short rows of wooden pews. Right side: a trestle table with a tea urn, teacups and a plate of biscuits, and beside it a wooden food bank crate full of tins; on the right wall a BLANK small framed embroidered sampler. Flowers in vases, candles. Wide empty stone floor across the bottom third for characters to walk on. Warm, welcoming, gentle, sunny. Absolutely no people, no text, no letters, no numbers, no logos.
+
+## parish_reality (reference: parish_karen)
+
+> Redraw the reference church interior image with EXACTLY the same layout, camera, composition and object positions (arched wooden door on the left, easel notice board, round stained-glass window at the top center with a hanging cloth banner below it, stone altar step with a vase and candles, two wooden pews at the front left, trestle table with tea urn and cups at the right, wooden food crate under it, framed sampler on the right wall, small stool and plant at the far right), same flat vector style, but as the grim 'reality' version after the parish closed: dim desaturated grey-brown and cold blue palette, rain dripping through a hole in the roof into a tin bucket, the stained-glass window cracked with a missing pane boarded over, the banner torn and sagging, the flowers dead and the candles burnt out, the pews dusty with a broken leg, the door shut and chained with a padlock, the tea urn cold and dented, the food crate empty and tipped over, the sampler frame hanging crooked, cobwebs, scattered dead leaves on the stone floor. Lonely and bleak, but still flat cartoon vector style. No people, no text, no letters.
+
+## vicar (the Rev. Tom Ashby)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A kindly, gentle middle-aged village vicar standing in 3/4 view facing left, black clergy shirt with a small white clerical collar, a soft grey knitted cardigan, corduroy trousers, holding a cream-coloured teapot in one hand and a small plate of biscuits in the other, warm patient smile, slightly rumpled greying hair. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## parishioner (Edith, pew four)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A sweet, lonely elderly lady sitting on an invisible bench facing right, wearing a lavender felt hat over silver hair, a dusty-pink coat, holding a small handbag on her lap and a little hymn book, a slightly wistful, quiet expression as if waiting for someone to talk to. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text.
+
+## churchwarden (Derek)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A fussy but well-meaning middle-aged village churchwarden standing in 3/4 view facing left, tweed jacket with elbow patches, a knitted tie, a big ring of old iron keys on his belt, holding a clipboard, eager-to-please slightly anxious expression, neat side parting. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
