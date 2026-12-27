@@ -193,7 +193,7 @@ func _form(f: Dictionary) -> Control:
 	sb.content_margin_top = 26
 	sb.content_margin_bottom = 26
 	panel.add_theme_stylebox_override("panel", sb)
-	panel.position = Vector2(300, 60)
+	panel.position = Vector2(300, float(f.get("y", 165)))
 	panel.custom_minimum_size = Vector2(680, 0)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var v := VBoxContainer.new()

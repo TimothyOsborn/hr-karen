@@ -42,7 +42,7 @@ func _ready() -> void:
 	parchment.add_child(n)
 	v.add_child(parchment)
 	for line in e.get("credits", []):
-		var c := Style.label(("[REPORTED]  " if grievance else "") + String(line), 17, Style.BLOOD if grievance else Color(0.9, 0.86, 0.98), Style.ui_font(700))
+		var c := Style.label(("[REPORTED]  " if grievance else "") + String(line), 17, Color("ffb3a7") if grievance else Color(0.9, 0.86, 0.98), Style.ui_font(700))
 		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		c.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		c.custom_minimum_size = Vector2(800, 0)
