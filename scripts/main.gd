@@ -13,6 +13,7 @@ const SCREENS := {
 	"ladder": preload("res://scripts/screens/ladder.gd"),
 	"rename_game": preload("res://scripts/screens/rename_game.gd"),
 	"calendar": preload("res://scripts/screens/calendar.gd"),
+	"redact": preload("res://scripts/screens/redact.gd"),
 	"review": preload("res://scripts/screens/review.gd"),
 	"end_card": preload("res://scripts/screens/end_card.gd"),
 }

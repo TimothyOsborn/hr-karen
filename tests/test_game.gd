@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless checks for every chapter's content and the shared state logic.
 ## Run: godot --headless --path . --script res://tests/test_game.gd
 
-const SCREENS := ["card", "room", "debate", "ladder", "rename_game", "calendar", "review"]
+const SCREENS := ["card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "review"]
 
 var failures := 0
 
@@ -112,6 +112,14 @@ func _test_chapter(c: Dictionary) -> void:
 			check(int(b["hours"]) >= 1 and int(b["hours"]) <= 8, "%s: bad meeting length for %s" % [id, b["name"]])
 			hours += int(b["hours"])
 		check(hours >= 40, "%s: the meetings should fill the whole 40-hour week, got %d" % [id, hours])
+
+	if c.has("redact"):
+		var rd: Dictionary = c["redact"]
+		_check_lines(id + "/redact intro", rd["intro"], speakers)
+		_check_lines(id + "/redact outro", rd["outro"], speakers)
+		for p in rd["passages"]:
+			check(" the " in (" " + String(p["text"]).to_lower() + " "), "%s: every passage should contain 'the' (it's what survives)" % id)
+			check(p.has("source"), "%s: passages need a source" % id)
 
 	var review: Dictionary = c["review"]
 	for f in review.get("facts", []):
