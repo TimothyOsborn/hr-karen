@@ -1,0 +1,122 @@
+class_name Dashboard
+extends Control
+## Karen's view: a pastel SaaS "Impact Dashboard" card with toasts and confetti.
+
+var _belonging_shown := 0.0
+var _rows := {}
+var _goal_bar: ProgressBar
+var _goal_label: Label
+var _card: PanelContainer
+var _toasts: VBoxContainer
+var _confetti: CPUParticles2D
+
+
+func _ready() -> void:
+	Style.full_rect(self)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card = PanelContainer.new()
+	_card.add_theme_stylebox_override("panel", Style.panel(Color(1, 1, 1, 0.93), 22, Style.LILAC, 3))
+	_card.position = Vector2(978, 14)
+	_card.custom_minimum_size = Vector2(288, 0)
+	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_card)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	_card.add_child(v)
+	v.add_child(Style.label("IMPACT DASHBOARD", 17, Style.LILAC_DARK, Style.ui_font(900)))
+	v.add_child(Style.label("Q4 · Common Grounds Café", 12, Color(0.5, 0.45, 0.65)))
+	_goal_label = Style.label("", 15, Style.INK, Style.ui_font(800))
+	v.add_child(_goal_label)
+	_goal_bar = ProgressBar.new()
+	_goal_bar.show_percentage = false
+	_goal_bar.custom_minimum_size = Vector2(0, 14)
+	_goal_bar.max_value = GameState.IMPACT_GOAL
+	var bg := Style.panel(Color("ece4f7"), 7, Color.TRANSPARENT, 0, false)
+	bg.content_margin_top = 0
+	bg.content_margin_bottom = 0
+	var fill := Style.panel(Style.MINT, 7, Color.TRANSPARENT, 0, false)
+	fill.content_margin_top = 0
+	fill.content_margin_bottom = 0
+	_goal_bar.add_theme_stylebox_override("background", bg)
+	_goal_bar.add_theme_stylebox_override("fill", fill)
+	v.add_child(_goal_bar)
+	for key in ["Belonging Score", "Complaints Filed", "Things Renamed", "Likes"]:
+		var h := HBoxContainer.new()
+		var name_label := Style.label(key, 15, Style.INK, Style.ui_font(650))
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(name_label)
+		var value := Style.label("0", 17, Style.LILAC_DARK, Style.ui_font(900))
+		h.add_child(value)
+		v.add_child(h)
+		_rows[key] = value
+
+	_toasts = VBoxContainer.new()
+	_toasts.position = Vector2(978, 236)
+	_toasts.custom_minimum_size = Vector2(288, 0)
+	_toasts.add_theme_constant_override("separation", 6)
+	_toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_toasts)
+
+	_confetti = CPUParticles2D.new()
+	_confetti.emitting = false
+	_confetti.one_shot = true
+	_confetti.amount = 90
+	_confetti.lifetime = 1.6
+	_confetti.explosiveness = 0.95
+	_confetti.position = Vector2(1120, 120)
+	_confetti.direction = Vector2(0, -1)
+	_confetti.spread = 80
+	_confetti.initial_velocity_min = 220
+	_confetti.initial_velocity_max = 420
+	_confetti.gravity = Vector2(0, 520)
+	_confetti.scale_amount_min = 4
+	_confetti.scale_amount_max = 8
+	_confetti.angular_velocity_min = -300
+	_confetti.angular_velocity_max = 300
+	var ramp := Gradient.new()
+	ramp.colors = PackedColorArray([Style.LILAC, Style.MINT, Style.PEACH, Color("f6d27a"), Color("f59ac0")])
+	ramp.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
+	ramp.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	_confetti.color_initial_ramp = ramp
+	add_child(_confetti)
+
+	GameState.changed.connect(_refresh)
+	GameState.toast.connect(_on_toast)
+	_belonging_shown = GameState.belonging
+	_rows["Belonging Score"].text = str(GameState.belonging)
+	_refresh()
+
+
+func _process(delta: float) -> void:
+	if absf(_belonging_shown - GameState.belonging) > 0.5:
+		_belonging_shown = move_toward(_belonging_shown, GameState.belonging, delta * 40.0)
+		_rows["Belonging Score"].text = str(roundi(_belonging_shown))
+
+
+func _refresh() -> void:
+	_goal_label.text = "Impact Goals: %d / %d%s" % [mini(GameState.impact, GameState.IMPACT_GOAL), GameState.IMPACT_GOAL, "  - ESCALATE!" if GameState.impact_goal_met() else ""]
+	create_tween().tween_property(_goal_bar, "value", float(mini(GameState.impact, GameState.IMPACT_GOAL)), 0.5)
+	_rows["Complaints Filed"].text = str(GameState.complaints)
+	_rows["Things Renamed"].text = str(GameState.renames)
+	_rows["Likes"].text = str(GameState.likes)
+
+
+func _on_toast(text: String) -> void:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Style.panel(Style.MINT.lightened(0.35), 14, Style.MINT, 2))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := Style.label("+ " + text, 15, Style.INK, Style.ui_font(800))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(250, 0)
+	p.add_child(l)
+	_toasts.add_child(p)
+	p.modulate.a = 0.0
+	var t := create_tween()
+	t.tween_property(p, "modulate:a", 1.0, 0.25)
+	t.tween_interval(3.2)
+	t.tween_property(p, "modulate:a", 0.0, 0.5)
+	t.tween_callback(p.queue_free)
+	if visible:
+		_confetti.restart()
+		_confetti.emitting = true
+		Audio.play("impact", 1.0, -4.0)
