@@ -40,7 +40,20 @@ started.
    Own Research*. Roman Law falls.
 6. The Performance Review, then a *To Be Continued* card for Chapter 2.
 
-The prologue takes 5-6 minutes; Chapter 1 about 6.
+### Chapter 2: SynerGroup Ltd (the death of work)
+
+1. Karen is the new Chief Belonging Officer. New verb: **Mandate a Training** (key `6`).
+2. Fix the company: a committee stops measuring output (*Belonging: STONKS*), the whole staff
+   goes into the four-hour module *Unpacking Your Lunch*, the top performer is told her results
+   are exclusionary (*"Ight. Imma head out."*), and the stapler becomes **Stapley**, an AI
+   Belonging Assistant who turns every task into a meeting.
+3. Moral choice: Marcus wants to see his daughter's school play. Post about it, or quietly cover
+   his shift.
+4. With 3 impact goals, ask Brayden for his manager to bring in Dale, the founder, and start
+   **Calendar Tetris**: drop meetings into Dale's week until he has no time left to work.
+5. The **All-Hands** debate against Dale, with the new move *Weaponised Tears*.
+
+The prologue takes 5-6 minutes; each chapter about 6.
 
 ### Requirements
 
@@ -60,6 +73,7 @@ godot --path .
 godot --path . -- --start=debate               # prologue: room | debate | ladder | review
 godot --path . -- --start=town_hall            # chapter 1 from its card
 godot --path . -- --start=town_hall:rename_game  # card | room | rename_game | debate | review
+godot --path . -- --start=synergroup:calendar    # chapter 2: card | room | calendar | debate | review
 godot --path . -- --start=end_card             # or title
 ```
 
@@ -73,6 +87,7 @@ godot --path . -- --start=end_card             # or title
 | Reality Lens | `Tab` or `R`, or the lens button | Y |
 | Advance dialogue / mash in the ladder | Click, `Space` or `Enter` | A |
 | Rename Everything | Type the name shown (capitals don't matter) | — |
+| Calendar Tetris | Click a day, or arrow keys then `Space` | D-pad then A |
 | Pick a choice | Click, or arrow keys then `Space`/`Enter` | D-pad then A |
 | Wellness Break (pause) | `Esc` | Start |
 
@@ -107,12 +122,12 @@ wait on the game instead of guessing timings.
 | Path | What |
 |---|---|
 | `data/common.json` | Shared content: Karen's verbs and their default replies, debate moves, common speakers, pause-menu lines. |
-| `data/prologue.json`, `data/ch1_town_hall.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. Writers can edit these without touching code. |
+| `data/prologue.json`, `data/ch1_town_hall.json`, `data/ch2_synergroup.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. Writers can edit these without touching code. |
 | `scripts/content.gd` | Loads the chapter files (listed in `CHAPTER_PATHS`) and merges in the shared data. |
 | `scripts/game_state.gd` | Autoload: dashboard metrics, hidden reality metrics, story flags, ending preview. |
 | `scripts/audio.gd` | Autoload: two music loops crossfaded by the lens, pooled SFX. |
 | `scripts/main.gd` | Screen flow: walks each chapter's `sequence`, autosaves at chapter starts, handles `--start`. |
-| `scripts/screens/` | One script per screen: title, chapter card, room, debate, ladder, rename game, review, end card. |
+| `scripts/screens/` | One script per screen: title, chapter card, room, debate, review, end card, and one per mini-game (ladder, rename game, calendar). |
 | `scripts/ui/` | Dialogue box and Chronicle, verb bar, Impact Dashboard, Reality HUD, shared style. |
 | `shaders/reality_lens.gdshader` | Screen-space Reality Lens (desaturate, sepia, grain, vignette). |
 | `assets/` | Shipped art, audio and fonts. |

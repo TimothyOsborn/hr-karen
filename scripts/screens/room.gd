@@ -137,7 +137,7 @@ func _build_board(spec: Dictionary) -> void:
 func _fill_board(board: Dictionary, state: Dictionary) -> void:
 	var box: VBoxContainer = board["box"]
 	var width: float = board["spec"]["rect"][2]
-	var color := Color(board["spec"].get("color", "#fff8e1"))
+	var color := Color(state.get("color", board["spec"].get("color", "#fff8e1")))
 	for c in box.get_children():
 		c.queue_free()
 	if state.get("title", "") != "":
