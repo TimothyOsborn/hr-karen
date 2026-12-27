@@ -33,6 +33,7 @@ Ask for those surfaces to be **blank**; the engine draws their text from the cha
   Chapter 2: `dale:410 hr_vp:410 performer:400 stapley:150 coworker:300:0.1`
   Chapter 3: `socrates:390 student:380 diogenes:200 sisyphus:250 sisyphus_rest:210`
   Chapter 4: `vicar:410 churchwarden:400 parishioner:290`
+  Chapter 5: `narrator:420`
 - The generator sometimes scatters confetti shapes around a character. The keyer drops detached
   blobs below a size ratio of the main body; pass a third value (`name:height:ratio`) to raise it,
   but keep it below the size of detached body parts (Stapley's gloves are about 0.009).

@@ -4,6 +4,7 @@ extends Control
 ## screens emit `finished("next")` and this script walks the chapters in order.
 ## Dev shortcut: `-- --start=<chapter id>[:<screen>]`, e.g. `--start=town_hall:debate`, or just a
 ## prologue screen (`--start=debate`). Earlier chapters are fast-forwarded with plausible state.
+## Add `--ending=<id>` to force one of the four endings.
 
 const SCREENS := {
 	"title": preload("res://scripts/screens/title.gd"),
@@ -15,7 +16,10 @@ const SCREENS := {
 	"calendar": preload("res://scripts/screens/calendar.gd"),
 	"redact": preload("res://scripts/screens/redact.gd"),
 	"pileon": preload("res://scripts/screens/pileon.gd"),
+	"acknowledge": preload("res://scripts/screens/acknowledge.gd"),
 	"review": preload("res://scripts/screens/review.gd"),
+	"ending": preload("res://scripts/screens/ending.gd"),
+	"epilogue": preload("res://scripts/screens/epilogue.gd"),
 	"end_card": preload("res://scripts/screens/end_card.gd"),
 }
 

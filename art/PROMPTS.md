@@ -50,6 +50,13 @@ Generator: Cursor's built-in image generation tool, December 2026.
 | `vicar.jpg` | none | white-keyed, 410 px |
 | `parishioner.jpg` | none | green-keyed (silver hair), 290 px |
 | `churchwarden.jpg` | none | white-keyed, 400 px |
+| **Chapter 5: The Summit, endings and epilogue** | | |
+| `summit_karen.jpg` | none | generated at 1280x720 → `assets/art/summit_karen.jpg` |
+| `summit_reality.jpg` | `summit_karen.jpg` | generated at 1280x720 → `assets/art/summit_reality.jpg` |
+| `narrator.jpg` | none | green-keyed (white cravat and quill), 420 px |
+| `grass_field.jpg` | none | generated at 1280x720 → `assets/art/grass_field.jpg` (Touch Grass ending) |
+| `burning_office.jpg` | `karen.jpg` | generated at 1280x720 → `assets/art/burning_office.jpg` (Utopia ending) |
+| `dig_site.jpg` | none | generated at 1280x720 → `assets/art/dig_site.jpg` (epilogue) |
 
 ## cafe_karen
 
@@ -216,3 +223,31 @@ The church is drawn warmly on purpose: it is the pillar being lost, and the joke
 ## churchwarden (Derek)
 
 > Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A fussy but well-meaning middle-aged village churchwarden standing in 3/4 view facing left, tweed jacket with elbow patches, a knitted tie, a big ring of old iron keys on his belt, holding a clipboard, eager-to-please slightly anxious expression, neat side parting. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+# Chapter 5: The Summit, endings and epilogue
+
+The summit's flags are blank on purpose: no real countries, and no real leaders anywhere in the scene.
+
+## summit_karen
+
+> Video game background, flat Corporate Memphis vector illustration style (like tech company onboarding illustrations), pastel palette of lilac, mint, peach and soft yellow, clean geometric shapes, no outlines, 16:9 wide. Interior of a glitzy international summit conference hall seen straight from the front, side-on 2D adventure game view. Center: a raised stage with a sleek glass podium and a huge BLANK wide hanging banner above it, plain cream, completely empty. Left: a row of colourful BLANK flags on poles (plain solid pastel colours, no symbols, no real countries), and a large decorative globe on a stand. Right: a tall floor-to-ceiling window showing an airport runway outside crowded with dozens of small white private jets parked nose to tail. In front of the window: a catering table with coffee urns and tiny pastries, and a futuristic console with two big round arcade buttons side by side (one red, one green), both BLANK. Rows of empty chairs suggested at the front edge. Wide empty pastel floor across the bottom third for characters to walk on. Bright, sunny, sparkly, self-important. Absolutely no people, no text, no letters, no numbers, no logos.
+
+## summit_reality (reference: summit_karen)
+
+> Redraw the reference summit hall image with EXACTLY the same layout, camera, composition and object positions (row of flags and a globe on the left, stage with a hanging banner screen and glass podium in the center, big window with a runway of private jets on the right, catering table with two coffee urns, two-button console, rows of chairs at the front left and right), same flat vector style, but as the grim 'reality' version after civilisation gave up: dim desaturated grey-brown and sickly orange smoggy palette, the banner screen torn and hanging by one corner, the podium cracked, flags faded and drooping, the globe knocked off its stand and dented, chairs knocked over and scattered, the catering table collapsed with spilled coffee, the console smashed and sparking, the window cracked and the runway outside choked with black jet exhaust smoke under a hazy orange sky, litter and paper everywhere. Gloomy and bleak but still flat cartoon vector style. No people, no text, no letters.
+
+## narrator (the Historian, author of the Chronicle; an original character, not a portrait of anyone)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, muted parchment and sepia palette with a little burgundy. A portly, dignified 18th-century gentleman historian standing in 3/4 view facing left, powdered grey wig tied at the back, burgundy frock coat with brass buttons, cream waistcoat, white cravat, breeches and buckled shoes, holding a long white feather quill in one hand and a thick leather-bound volume in the other, one eyebrow raised in dry, weary disapproval. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text.
+
+## grass_field (Touch Grass ending)
+
+> Video game background, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, 16:9 wide. A wide open green meadow on a calm late afternoon: soft rolling grass hills, a few wildflowers, one old oak tree on the right with a simple wooden bench under it, a low dry-stone wall, a big pale sky with gentle clouds, warm golden low sunlight. Peaceful, quiet, ordinary and lovely, natural greens and golds rather than pastel corporate colours. Wide empty grass across the bottom third for characters to stand on. No people, no animals, no text, no letters.
+
+## burning_office (Utopia ending; reference: karen. An original composition, deliberately not the "this is fine" dog)
+
+> Video game scene, 16:9 wide, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines. The same woman as the reference image (blonde asymmetric bob, sunglasses pushed up on her head, lilac cardigan, white top, lanyard) sits calmly at a small office desk in the middle of a pastel open-plan office that is completely on fire: flames climbing the walls and desks, smoke curling across the ceiling, papers burning, a cracked window. She holds a takeaway latte in both hands, eyes closed, with a serene, deeply satisfied smile, totally unbothered. An original composition: no dog, no hat, no speech bubble. Warm orange firelight against the pastel office. No text, no letters, no logos.
+
+## dig_site (epilogue)
+
+> Video game background, flat vector illustration style, clean geometric shapes, no outlines, muted parchment, sepia and dusty teal palette, 16:9 wide. A far-future archaeological dig site in the year 3026: a wide excavation trench with string grid lines and little marker flags (blank), layers of soil, half-buried ruins of a pastel open-plan office and a fallen classical column. Two archaeologists in sleek futuristic white field suits with small hovering drone lights, one kneeling and brushing dirt off a buried object, one holding a glowing tablet. A plain wooden specimen table on the right with three empty spots. Dusty golden evening light, a ruined city skyline faint on the horizon. Contemplative, gently comic. No text, no letters, no logos.

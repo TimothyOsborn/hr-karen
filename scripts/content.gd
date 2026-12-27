@@ -11,6 +11,7 @@ const CHAPTER_PATHS := [
 	"res://data/ch2_synergroup.json",
 	"res://data/ch3_st_agora.json",
 	"res://data/ch4_parish.json",
+	"res://data/ch5_summit.json",
 ]
 
 
