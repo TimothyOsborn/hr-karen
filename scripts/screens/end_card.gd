@@ -48,7 +48,7 @@ func _ready() -> void:
 	quit.pressed.connect(func(): get_tree().quit())
 	buttons.add_child(quit)
 	again.grab_focus.call_deferred()
-	var credits := Style.label("Prototype v0.4 (Prologue + Chapters 1-3)  ·  All art AI-generated  ·  Audio synthesised in code  ·  Fonts: Nunito, EB Garamond (SIL OFL)  ·  Made with Godot Engine", 13, Color(0.85, 0.8, 0.95), Style.ui_font(600))
+	var credits := Style.label("Prototype v0.5 (Prologue + Chapters 1-4)  ·  All art AI-generated  ·  Audio synthesised in code  ·  Fonts: Nunito, EB Garamond (SIL OFL)  ·  Made with Godot Engine", 13, Color(0.85, 0.8, 0.95), Style.ui_font(600))
 	credits.position = Vector2(0, 690)
 	credits.size = Vector2(1280, 20)
 	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

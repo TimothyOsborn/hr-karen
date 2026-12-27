@@ -32,9 +32,12 @@ Ask for those surfaces to be **blank**; the engine draws their text from the cha
   Chapter 1: `judge:420 chair:400 officer:400 responder:400 raccoon_boss:230 fence:130 wallet:34`
   Chapter 2: `dale:410 hr_vp:410 performer:400 stapley:150 coworker:300:0.1`
   Chapter 3: `socrates:390 student:380 diogenes:200 sisyphus:250 sisyphus_rest:210`
+  Chapter 4: `vicar:410 churchwarden:400 parishioner:290`
 - The generator sometimes scatters confetti shapes around a character. The keyer drops detached
   blobs below a size ratio of the main body; pass a third value (`name:height:ratio`) to raise it,
   but keep it below the size of detached body parts (Stapley's gloves are about 0.009).
+- Backgrounds that come out at 3:2 are cropped to 16:9 (keep the window and signs, trim the floor)
+  with the same crop for the Karen and Reality versions, so they stay aligned.
 - Facing: Karen faces right; NPCs on the right face left. The engine flips sprites as needed.
 
 ## Content rules for prompts

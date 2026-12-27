@@ -67,6 +67,21 @@ started.
    Karen finishes whatever you miss, so the canon always ends as one word: *the*.
 5. **The Trial of Socrates (Again)** debate; reason falls.
 
+### Chapter 4: The Parish (the fall of Christian grace)
+
+1. Karen chairs the parish council of St. Barnabas. New verb: **Post About It** (key `6`).
+2. Fix the parish: rebrand the church as **The Space**, refer forgiveness to a committee (it becomes
+   an *Accountability Journey (Non-Terminating)*), give *Love thy neighbour* an asterisk (*pending
+   background check and vibes audit*), and post one tin for the food bank (then take it back).
+3. Moral choice: Edith, alone in pew four. Film it for the feed, or sit down next to her and keep
+   the phone in the tote.
+4. With 3 impact goals, ask the Vicar for his manager. He points upward; Karen escalates to the
+   timeline instead, which starts **Pile-On**, a three-lane rhythm game: quote-post every dunk on
+   the Prodigal Son's two-thousand-year-old apology as it reaches the line. Halfway through, his
+   father forgives him. Publicly. With a party.
+5. **After-Service Tea (and Tribunal)** against the Vicar, who stays kind the whole time; grace
+   falls anyway.
+
 The prologue takes 5-6 minutes; each chapter about 6.
 
 ### Requirements
@@ -89,6 +104,7 @@ godot --path . -- --start=town_hall            # chapter 1 from its card
 godot --path . -- --start=town_hall:rename_game  # card | room | rename_game | debate | review
 godot --path . -- --start=synergroup:calendar    # chapter 2: card | room | calendar | debate | review
 godot --path . -- --start=st_agora:redact        # chapter 3: card | room | redact | debate | review
+godot --path . -- --start=parish:pileon          # chapter 4: card | room | pileon | debate | review
 godot --path . -- --start=end_card             # or title
 ```
 
@@ -104,6 +120,7 @@ godot --path . -- --start=end_card             # or title
 | Rename Everything | Type the name shown (capitals don't matter) | — |
 | Calendar Tetris | Click a day, or arrow keys then `Space` | D-pad then A |
 | Sensitivity Read | Click words to redact them | — |
+| Pile-On | `Left`/`Down`/`Right` or `A`/`S`/`D` on the beat, or click a lane | D-pad left / down / right |
 | Pick a choice | Click, or arrow keys then `Space`/`Enter` | D-pad then A |
 | Wellness Break (pause) | `Esc` | Start |
 
@@ -130,7 +147,7 @@ The build is a single ~80 MB binary with the game data embedded. `build/` is git
 
 For scripted playthroughs, `-- --trace=/tmp/trace.log` makes the game log UI events (a line is
 ready, buttons are armed, the room is idle, a screen changed, a Rename Everything sign is ready
-or done, a calendar block or a word on the Sensitivity Read page is ready) so a driver such as `xdotool` can
+or done, a calendar block or a word on the Sensitivity Read page is ready, Pile-On started (with its wall-clock start time) or a note was hit or missed) so a driver such as `xdotool` can
 wait on the game instead of guessing timings.
 
 ### Project layout
@@ -138,12 +155,12 @@ wait on the game instead of guessing timings.
 | Path | What |
 |---|---|
 | `data/common.json` | Shared content: Karen's verbs and their default replies, debate moves, common speakers, pause-menu lines. |
-| `data/prologue.json`, `data/ch1_town_hall.json`, `data/ch2_synergroup.json`, `data/ch3_st_agora.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. Writers can edit these without touching code. |
+| `data/prologue.json`, `data/ch1_town_hall.json`, `data/ch2_synergroup.json`, `data/ch3_st_agora.json`, `data/ch4_parish.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. Writers can edit these without touching code. |
 | `scripts/content.gd` | Loads the chapter files (listed in `CHAPTER_PATHS`) and merges in the shared data. |
 | `scripts/game_state.gd` | Autoload: dashboard metrics, hidden reality metrics, story flags, ending preview. |
 | `scripts/audio.gd` | Autoload: two music loops crossfaded by the lens, pooled SFX. |
 | `scripts/main.gd` | Screen flow: walks each chapter's `sequence`, autosaves at chapter starts, handles `--start`. |
-| `scripts/screens/` | One script per screen: title, chapter card, room, debate, review, end card, and one per mini-game (ladder, rename game, calendar, redact). |
+| `scripts/screens/` | One script per screen: title, chapter card, room, debate, review, end card, and one per mini-game (ladder, rename game, calendar, redact, pile-on). |
 | `scripts/ui/` | Dialogue box and Chronicle, verb bar, Impact Dashboard, Reality HUD, shared style. |
 | `shaders/reality_lens.gdshader` | Screen-space Reality Lens (desaturate, sepia, grain, vignette). |
 | `assets/` | Shipped art, audio and fonts. |
