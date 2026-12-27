@@ -1,0 +1,190 @@
+class_name Dialogue
+extends Control
+## Plays dialogue line arrays from the content data. Character lines appear in a speech box at
+## the bottom; narrator lines appear on parchment at the top. Both wait for the player to advance.
+
+signal _advanced
+signal _chosen(index: int)
+
+const CHAR_DELAY := 0.016
+const NARRATOR_CHAR_DELAY := 0.012
+
+var speakers := {}
+var active := false
+var _typing := false
+var _choosing := false
+
+var _box: PanelContainer
+var _name: Label
+var _text: RichTextLabel
+var _hint: Label
+var _narr_box: PanelContainer
+var _narr_text: RichTextLabel
+var _choices: VBoxContainer
+
+
+func _init(speaker_data: Dictionary) -> void:
+	speakers = speaker_data
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Style.full_rect(self)
+
+
+func _ready() -> void:
+	_box = PanelContainer.new()
+	_box.add_theme_stylebox_override("panel", Style.panel(Color(1, 0.98, 0.95, 0.96), 22, Style.LILAC, 3))
+	_box.position = Vector2(150, 488)
+	_box.size = Vector2(980, 128)
+	_box.custom_minimum_size = Vector2(980, 128)
+	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_box)
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_box.add_child(v)
+	_name = Style.label("", 18, Style.LILAC_DARK, Style.ui_font(900))
+	v.add_child(_name)
+	_text = _rich(Style.ui_font(650), 22, Style.INK, Style.ui_italic())
+	v.add_child(_text)
+	_hint = Style.label("click / space »", 13, Color(0.45, 0.4, 0.6))
+	_hint.position = Vector2(1010, 596)
+	add_child(_hint)
+
+	_narr_box = PanelContainer.new()
+	var parchment := Style.panel(Style.PARCHMENT, 6, Style.SEPIA, 2)
+	parchment.content_margin_left = 26
+	parchment.content_margin_right = 26
+	parchment.content_margin_top = 12
+	parchment.content_margin_bottom = 14
+	_narr_box.add_theme_stylebox_override("panel", parchment)
+	_narr_box.position = Vector2(170, 40)
+	_narr_box.custom_minimum_size = Vector2(760, 0)
+	_narr_box.size = Vector2(760, 0)
+	_narr_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_narr_box)
+	var nv := VBoxContainer.new()
+	nv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_narr_box.add_child(nv)
+	var header := Style.label("— THE CHRONICLE —", 14, Style.SEPIA, Style.serif_font(700))
+	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nv.add_child(header)
+	_narr_text = _rich(Style.serif_font(500), 23, Style.SEPIA, Style.serif_italic())
+	nv.add_child(_narr_text)
+
+	_choices = VBoxContainer.new()
+	_choices.add_theme_constant_override("separation", 10)
+	_choices.position = Vector2(290, 300)
+	_choices.custom_minimum_size = Vector2(700, 0)
+	add_child(_choices)
+	_hide_all()
+
+
+func _rich(font: Font, size: int, color: Color, italic: Font) -> RichTextLabel:
+	var r := RichTextLabel.new()
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.scroll_active = false
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.custom_minimum_size = Vector2(700, 0)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.add_theme_font_override("normal_font", font)
+	r.add_theme_font_size_override("normal_font_size", size)
+	r.add_theme_font_override("italics_font", italic)
+	r.add_theme_font_size_override("italics_font_size", size)
+	r.add_theme_color_override("default_color", color)
+	return r
+
+
+func _hide_all() -> void:
+	_box.hide()
+	_hint.hide()
+	_narr_box.hide()
+	_choices.hide()
+
+
+## Plays a list of {who, text} dictionaries. Placeholders in braces are filled from `vars`.
+func play(lines: Array, vars := {}) -> void:
+	if lines.is_empty():
+		return
+	active = true
+	for line in lines:
+		await _show_line(line, vars)
+	_hide_all()
+	active = false
+
+
+func _show_line(line: Dictionary, vars: Dictionary) -> void:
+	var who: String = line.get("who", "system")
+	var text: String = String(line.get("text", "")).format(vars)
+	var spk: Dictionary = speakers.get(who, speakers.get("system", {}))
+	var label: RichTextLabel
+	var delay := CHAR_DELAY
+	if who == "narrator":
+		_box.hide()
+		_hint.hide()
+		_narr_box.show()
+		_narr_text.text = "[i]%s[/i]" % text
+		label = _narr_text
+		delay = NARRATOR_CHAR_DELAY
+	else:
+		_narr_box.hide()
+		_box.show()
+		_hint.show()
+		_name.text = spk.get("name", "")
+		_name.add_theme_color_override("font_color", Color(spk.get("color", "#6d4fa8")))
+		_text.text = ("[i]%s[/i]" % text) if who == "system" else text
+		label = _text
+	label.visible_characters = 0
+	_typing = true
+	var total := label.get_total_character_count()
+	var shown := 0
+	var blip: String = spk.get("blip", "")
+	while _typing and shown < total:
+		shown += 1
+		label.visible_characters = shown
+		if blip != "" and shown % 4 == 1:
+			Audio.play(blip, float(spk.get("pitch", 1.0)) * randf_range(0.95, 1.05), -6.0)
+		await get_tree().create_timer(delay).timeout
+	label.visible_characters = -1
+	_typing = false
+	GameState.trace("line " + who)
+	await _advanced
+	Audio.play("click", 1.0, -10.0)
+
+
+## Shows choice buttons and returns the chosen index.
+func choose(labels: Array) -> int:
+	active = true
+	_choosing = true
+	for c in _choices.get_children():
+		c.queue_free()
+	for i in labels.size():
+		var b := Style.button(labels[i], 20, Style.LILAC_DARK)
+		b.pressed.connect(func(): _chosen.emit(i))
+		b.disabled = true
+		_choices.add_child(b)
+	_choices.show()
+	Style.arm_buttons(_choices)
+	var index: int = await _chosen
+	_choices.hide()
+	_choosing = false
+	active = false
+	Audio.play("click")
+	return index
+
+
+func _input(event: InputEvent) -> void:
+	if _choosing:
+		Style.focus_first_on_nav(_choices, event)
+		return
+	if not active:
+		return
+	var advance := false
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		advance = true
+	elif event.is_action_pressed("advance"):
+		advance = true
+	if advance:
+		get_viewport().set_input_as_handled()
+		if _typing:
+			_typing = false
+		else:
+			_advanced.emit()
