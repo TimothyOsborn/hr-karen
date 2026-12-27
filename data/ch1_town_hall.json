@@ -1,0 +1,440 @@
+{
+  "id": "town_hall",
+  "title": "Chapter 1: Town Hall",
+  "sequence": ["card", "room", "rename_game", "debate", "review"],
+  "impact_goal": 3,
+  "card": {
+    "number": "CHAPTER ONE",
+    "title": "Town Hall",
+    "tagline": "Karen has noticed a fence. Nobody remembers why it's there. She is going to fix that.",
+    "narrator": "Rome endured a thousand years on one stubborn idea: that the law is the same for everyone. It had not reckoned on a woman with a clipboard and a free afternoon."
+  },
+  "speakers": {
+    "chair": {"name": "COUNCILLOR BEV PRUITT (CHAIR)", "color": "#2f5f9c", "blip": "blip_npc", "pitch": 0.95},
+    "officer": {"name": "OFFICER DAN", "color": "#28406e", "blip": "blip_npc", "pitch": 0.8},
+    "responder": {"name": "TODD (COMMUNITY VIBES RESPONDER)", "color": "#8a5fc4", "blip": "blip_npc", "pitch": 1.15},
+    "herb": {"name": "HERB (STILL HERE)", "color": "#b0603a", "blip": "blip_npc", "pitch": 0.65},
+    "raccoon_boss": {"name": "REGINALD (RACCOON, NEW IN TOWN)", "color": "#555555", "blip": "blip_npc", "pitch": 1.45},
+    "judge": {"name": "JUDGE ULPIAN MARSH", "color": "#3b2f2f", "blip": "blip_npc", "pitch": 0.7},
+    "dispatch": {"name": "AMBULANCE DISPATCH", "color": "#b03030", "blip": "blip_npc", "pitch": 1.1}
+  },
+  "verbs": ["look", "manager", "complaint", "rename", "committee"],
+  "room": {
+    "bg": "res://assets/art/townhall_karen.jpg",
+    "bg_reality": "res://assets/art/townhall_reality.jpg",
+    "dashboard_subtitle": "Q1 · Town Hall & Civic Square",
+    "dashboard_rows": [["Committees Formed", "committees"], ["Things Renamed", "renames"], ["Likes", "likes"]],
+    "productivity_label": "Permits / hour",
+    "karen_x": 620,
+    "walk": [110, 1150],
+    "actors": [
+      {"id": "fence", "tex": "res://assets/art/fence.png", "feet": [505, 560], "hide_flag": "fence_down"},
+      {"id": "herb", "tex": "res://assets/art/old_man.png", "feet": [135, 568], "scale": 0.8},
+      {"id": "wallet", "tex": "res://assets/art/wallet.png", "feet": [262, 624], "hide_flag": "wallet_gone"},
+      {"id": "officer", "tex": "res://assets/art/officer.png", "feet": [868, 645], "scale": 0.95, "hide_flag": "police_fixed"},
+      {"id": "responder", "tex": "res://assets/art/responder.png", "feet": [868, 645], "scale": 0.95, "show_flag": "police_fixed", "enter_from": 1400, "enter_time": 2.2},
+      {"id": "chair", "tex": "res://assets/art/chair.png", "feet": [1010, 650], "scale": 0.9, "flip": true},
+      {"id": "raccoon_1", "tex": "res://assets/art/raccoon.png", "feet": [240, 668], "scale": 0.42, "reality_only": true, "show_flag": "fence_down", "enter_from": -160, "enter_time": 2.4},
+      {"id": "raccoon_2", "tex": "res://assets/art/raccoon.png", "feet": [320, 672], "scale": 0.42, "reality_only": true, "show_flag": "fence_down", "enter_from": -80, "enter_time": 2.6},
+      {"id": "raccoon_3", "tex": "res://assets/art/raccoon.png", "feet": [742, 520], "scale": 0.42, "reality_only": true, "flip": true, "show_flag": "police_fixed"},
+      {"id": "raccoon_4", "tex": "res://assets/art/raccoon.png", "feet": [1160, 600], "scale": 0.42, "reality_only": true, "flip": true, "show_flag": "frieze_fixed"},
+      {"id": "raccoon_boss", "tex": "res://assets/art/raccoon_boss.png", "feet": [505, 642], "scale": 0.9, "show_flag": "fence_down", "enter_from": -120, "enter_time": 2.8}
+    ],
+    "boards": [
+      {"rect": [700, 228, 390, 34], "color": "#6d5a96", "lines": ["INNOCENT UNTIL PROVEN GUILTY"], "size": 18,
+        "states": [{"flag": "frieze_fixed", "lines": ["BELIEVE ALL VIBES"], "size": 24}]},
+      {"rect": [1122, 238, 97, 26], "color": "#ffffff", "lines": ["MAIN ST"], "size": 13,
+        "states": [{"flag": "streets_renamed", "lines": ["EQUAL ST"], "size": 13}]}
+    ],
+    "signs": [
+      {"flag": "fence_down", "text": "FENCE-FREE\nZONE", "pos": [598, 492], "rot": 4, "color": "#8fd6c1"},
+      {"flag": "police_fixed", "text": "COMMUNITY VIBES\nRESPONDER", "pos": [604, 330], "rot": -5, "color": "#f6d27a"},
+      {"flag": "board_fixed", "text": "BAKE SALE\nPOSTPONED PENDING\nCOMMITTEE\n(MEETS NEVER)", "pos": [160, 352], "rot": 3, "color": "#f7b89a"}
+    ]
+  },
+  "intro": [
+    {"who": "narrator", "text": "The second stone was the Town Hall, where the town kept its law, its bake sale, and a fence whose purpose no living soul could recall."},
+    {"who": "karen", "text": "Town Hall! Where democracy happens. Badly. Without me. Until NOW."},
+    {"who": "system", "text": "New verb: FORM A COMMITTEE (key 5). A committee turns any decision into an endless meeting."}
+  ],
+  "hotspots": [
+    {
+      "id": "fence", "name": "fence", "rect": [322, 430, 366, 130], "walk_x": 505, "hidden_flag": "fence_down",
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "A fence. In the middle of the square. Fencing off... nothing. Or is it fencing IN something? Like my potential?"}]},
+        "complaint": {"lines": [{"who": "karen", "text": "Formal complaint: this fence is a barrier, and barriers are exclusionary. A gate is just a door with a superiority complex."}], "effects": {"complaint": 1, "belonging": 2}},
+        "rename": {"lines": [{"who": "karen", "text": "The 'Boundary of Unknown Purpose.' ...Honest. But it still STANDS there, judging me."}]},
+        "manager": {"lines": [
+          {"who": "karen", "text": "Who manages this fence?"},
+          {"who": "chair", "text": "Nobody, dear. It was here before the council."},
+          {"who": "karen", "text": "So it answers to NO ONE. Chilling."}
+        ]},
+        "committee": {
+          "once": "fence_down",
+          "lines": [
+            {"who": "karen", "text": "I'm forming a committee on the future of this fence. Councillor? You're on it. Congratulations."},
+            {"who": "chair", "text": "...Motion to keep the fence?"},
+            {"who": "karen", "text": "Why is there a fence?"},
+            {"who": "chair", "text": "Well, nobody quite remembers—"},
+            {"who": "karen", "text": "Then it's CLEARLY a relic of oppression. All in favour? Me. Motion carried. Down it comes!"},
+            {"who": "system", "text": "(Raccoons enter, single file, in tiny hats.)"},
+            {"who": "narrator", "text": "Mr. Chesterton was not consulted, being dead. Had he been, he would have observed that a fence whose purpose you cannot see is a fence whose purpose you are about to discover."}
+          ],
+          "effects": {"impact": 1, "belonging": 22, "count": {"committees": 1, "fences": 1}, "likes": 8, "crime": 30, "decline": 0.22, "productivity": -20, "pillar": "LEX", "headline": "FENCE REMOVED BY COMMITTEE THAT DID NOT KNOW WHY IT WAS THERE; RACCOONS KNEW", "toast": "Barrier dismantled! +22 Belonging"},
+          "done": [{"who": "karen", "text": "The square feels so much more OPEN now. Anyone can come in. Everyone has."}]
+        }
+      }
+    },
+    {
+      "id": "officer", "name": "Officer Dan", "rect": [803, 268, 130, 377], "walk_x": 730, "hidden_flag": "police_fixed",
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "Officer Dan. Badge, hat, coffee. A walking hierarchy with a pastry habit."}]},
+        "manager": {"lines": [
+          {"who": "karen", "text": "Officer. Who is your manager?"},
+          {"who": "officer", "text": "The Chief."},
+          {"who": "karen", "text": "And theirs?"},
+          {"who": "officer", "text": "The Commissioner. And above her, the law, ma'am."},
+          {"who": "karen", "text": "The LAW? Who elected the law?"}
+        ]},
+        "complaint": {"lines": [
+          {"who": "karen", "text": "Officer, I'd like to report a crime."},
+          {"who": "officer", "text": "What crime?"},
+          {"who": "karen", "text": "Your energy."},
+          {"who": "officer", "text": "That's not— fine. I'll write it down. 'Energy.'"}
+        ], "effects": {"complaint": 1, "belonging": 3}},
+        "committee": {"lines": [
+          {"who": "karen", "text": "I'm forming a committee on policing."},
+          {"who": "officer", "text": "Great. When does it meet?"},
+          {"who": "karen", "text": "Constantly. That's the point. You'll never get anything else done."}
+        ]},
+        "rename": {
+          "once": "police_fixed",
+          "lines": [
+            {"who": "karen", "text": "Officer, the word 'police' is giving 'enforcement.' From today you are a COMMUNITY VIBES RESPONDER."},
+            {"who": "officer", "text": "What do I respond to?"},
+            {"who": "karen", "text": "Vibes. Bad ones. With good ones."},
+            {"who": "officer", "text": "And if someone robs the bank?"},
+            {"who": "karen", "text": "Drum circle. Verbal hug. Restorative journalling. Possibly a zine."},
+            {"who": "officer", "text": "I'm going to go home, ma'am. Todd from Parks will cover."},
+            {"who": "narrator", "text": "The constable laid down his hat and the town took up a bongo. Crime, which had been waiting politely across the road, crossed it."}
+          ],
+          "effects": {"impact": 1, "belonging": 25, "rename": 1, "likes": 12, "crime": 40, "decline": 0.25, "productivity": -25, "pillar": "LEX", "headline": "POLICE RENAMED 'COMMUNITY VIBES RESPONDERS'; BURGLARS REPORT 'GREAT VIBES'", "toast": "Enforcement rebranded! +25 Belonging"},
+          "done": [{"who": "responder", "text": "Hey. I'm Todd. I respond to vibes. Your vibe is... loud."}]
+        }
+      }
+    },
+    {
+      "id": "responder", "name": "Todd", "rect": [798, 268, 140, 377], "walk_x": 730, "show_flag": "police_fixed",
+      "verbs": {
+        "look": {"lines": [
+          {"who": "karen", "text": "Todd! Our new Community Vibes Responder. Look at him. Pure vibe. Zero arrests."},
+          {"who": "responder", "text": "We're holding space for the bank robbery right now."}
+        ]},
+        "manager": {"lines": [{"who": "responder", "text": "I don't have a manager. I have a facilitator. She's also on a drum."}]},
+        "complaint": {"lines": [
+          {"who": "karen", "text": "Todd, there's a raccoon on the courthouse steps."},
+          {"who": "responder", "text": "I hear that. I'm not going to DO anything. But I hear that."}
+        ]},
+        "rename": {"lines": [
+          {"who": "karen", "text": "Todd, you're now 'Todd (he/vibes).'"},
+          {"who": "responder", "text": "Honoured."}
+        ]},
+        "committee": {"lines": [{"who": "responder", "text": "Already on four committees. We drum the minutes."}]}
+      }
+    },
+    {
+      "id": "frieze", "name": "courthouse motto", "rect": [700, 212, 390, 54], "walk_x": 700,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "'INNOCENT UNTIL PROVEN GUILTY.' Carved in stone. Very rigid. Very 'I've never been to therapy.'"}]},
+        "complaint": {"lines": [{"who": "karen", "text": "Stone is a hostile material for a feelings-forward community. Complaint filed. In crayon. To soften it."}], "effects": {"complaint": 1, "belonging": 2}},
+        "committee": {"lines": [{"who": "karen", "text": "A committee on the motto? No. The motto needs ACTION. And by action, I mean different words."}]},
+        "rename": {
+          "once": "frieze_fixed",
+          "lines": [
+            {"who": "karen", "text": "'Proven.' Proven by WHOM? A JURY? Twelve randoms who couldn't get out of it?"},
+            {"who": "chair", "text": "That's... the jury system, dear. It's rather important."},
+            {"who": "karen", "text": "New motto: BELIEVE ALL VIBES. Short. Punchy. Unappealable."},
+            {"who": "narrator", "text": "The motto above the courthouse door, which had stood since the founding, was amended by Tuesday. Henceforth the accused would be judged by the vibe of the room; and the room, as rooms do, mostly vibed guilty."}
+          ],
+          "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 9, "crime": 20, "decline": 0.2, "productivity": -15, "pillar": "LEX", "headline": "COURTHOUSE MOTTO NOW 'BELIEVE ALL VIBES'; ACQUITTALS DOWN 100%", "toast": "Justice modernised! +20 Belonging"},
+          "done": [{"who": "karen", "text": "Believe All Vibes. I believe it. I believe it SO hard."}]
+        }
+      }
+    },
+    {
+      "id": "townhall", "name": "town hall", "rect": [690, 268, 400, 182], "walk_x": 700,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "Columns. Steps. A triangle on top. My husband thinks about the Roman Empire daily. I've filed a complaint. About him AND it."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "These columns are aggressively upright. Have they considered leaning? Leaning is relatable."}], "effects": {"complaint": 1, "belonging": 2}},
+        "rename": {"lines": [{"who": "karen", "text": "The 'Building of Gathering.' ...No. It's still Roman. It's still giving 'law.'"}]},
+        "committee": {"lines": [{"who": "karen", "text": "A committee on the town hall, in the town hall, about the town hall. That's three meetings minimum. Delicious."}]},
+        "manager": {"lines": [{"who": "karen", "text": "Who manages this building? ...Bev. It's always Bev."}]}
+      }
+    },
+    {
+      "id": "board", "name": "notice board", "rect": [140, 316, 185, 120], "walk_x": 250,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "Bake sale. Lost cat. Neighbourhood Watch. It's a WALL of unchecked privilege."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "'Neighbourhood WATCH'? Surveillance. Vigilantism. Also it's run by Linda, and I don't like Linda."}], "effects": {"complaint": 1, "belonging": 2}},
+        "rename": {"lines": [{"who": "karen", "text": "'Lost Cat' is now 'Cat Exploring Independence.' Empowering. You're welcome, cat."}]},
+        "committee": {
+          "once": "board_fixed",
+          "lines": [
+            {"who": "karen", "text": "This bake sale has had ZERO oversight."},
+            {"who": "chair", "text": "It's run by the Women's Institute, dear. Since 1931."},
+            {"who": "karen", "text": "Exactly. I'm forming the Bake Sale Oversight Committee. First meeting: whenever. Agenda: TBD. Bake sale: POSTPONED."},
+            {"who": "chair", "text": "Until when?"},
+            {"who": "karen", "text": "Until the committee is diverse enough. It currently has one member. Me."},
+            {"who": "narrator", "text": "The bake sale, which had paid for the cottage hospital's roof every spring for ninety years, was referred to committee. The committee met once, to agree on a font."}
+          ],
+          "effects": {"impact": 1, "belonging": 15, "count": {"committees": 1}, "likes": 6, "decline": 0.15, "productivity": -30, "pillar": "CARITAS", "headline": "BAKE SALE POSTPONED PENDING COMMITTEE; HOSPITAL ROOF POSTPONED PENDING BAKE SALE", "toast": "Oversight established! +15 Belonging"},
+          "done": [{"who": "karen", "text": "The committee is in recess. Permanently. It's incredibly efficient."}]
+        }
+      }
+    },
+    {
+      "id": "sign", "name": "street sign", "rect": [1108, 228, 130, 220], "walk_x": 1100,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "Main Street. 'MAIN.' As if every other street is a side character."}]},
+        "rename": {"lines": [{"who": "karen", "text": "One street? Amateur hour. I need ALL the streets. And a bigger keyboard. I'll take it up with Bev."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "The sign is green. Green is the colour of envy. And of 'go.' Bit pushy."}]}
+      }
+    },
+    {
+      "id": "herb", "name": "Herb", "rect": [80, 335, 115, 232], "walk_x": 230,
+      "verbs": {
+        "look": {"lines": [
+          {"who": "karen", "text": "Herb? From the café? It closed, Herb. Move on."},
+          {"who": "herb", "text": "Lost my wallet now, too. Bad week, love."}
+        ]},
+        "manager": {"lines": [{"who": "herb", "text": "I told you last chapter, love. Nobody manages me."}]},
+        "complaint": {"lines": [
+          {"who": "karen", "text": "Herb, you're loitering."},
+          {"who": "herb", "text": "I'm sitting."},
+          {"who": "karen", "text": "Seated loitering. It's worse."}
+        ], "effects": {"complaint": 1, "purity": 1}},
+        "committee": {"lines": [
+          {"who": "karen", "text": "Herb, would you like to join a committee?"},
+          {"who": "herb", "text": "Are there biscuits?"},
+          {"who": "karen", "text": "Biscuits are under review."},
+          {"who": "herb", "text": "Then no."}
+        ]},
+        "rename": {"lines": [
+          {"who": "karen", "text": "Herb, you're a 'Bench Ambassador' now."},
+          {"who": "herb", "text": "Does it pay?"},
+          {"who": "karen", "text": "In exposure."},
+          {"who": "herb", "text": "I'm eighty-four."}
+        ]}
+      }
+    },
+    {
+      "id": "wallet", "name": "lost wallet", "rect": [240, 586, 44, 42], "walk_x": 320, "hidden_flag": "wallet_gone",
+      "verbs": {
+        "complaint": {"lines": [{"who": "karen", "text": "A wallet on the ground. A trip hazard AND a temptation. Double violation."}]},
+        "rename": {"lines": [{"who": "karen", "text": "'Leather Rectangle of Privilege.' Hm. Still has money in it, though."}]},
+        "committee": {"lines": [{"who": "karen", "text": "A committee to determine whose wallet this is would take eight months. It's Herb's. Ugh."}]},
+        "manager": {"lines": [{"who": "karen", "text": "Whose wallet is this? I want its manager. ...Its owner. Herb. It's obviously Herb."}]},
+        "look": {
+          "lines": [{"who": "karen", "text": "A wallet. Herb's, obviously. It's got a bus pass and a photo of a dog that died in 1998."}],
+          "choice": [
+            {
+              "label": "Post about it: \"Who leaves a WALLET lying around?\"",
+              "lines": [
+                {"who": "karen", "text": "'Who leaves a WALLET on the ground? Some of us have to LOOK at that. #accountability' ...Posted. With his library card."},
+                {"who": "herb", "text": "Has anyone seen my wallet? It's got my bus pass in it."}
+              ],
+              "effects": {"purity": 1, "likes": 6, "belonging": 6, "flag": "wallet_gone", "toast": "Your post got 6 likes!"}
+            },
+            {
+              "label": "Give it back. Don't post about it.",
+              "lines": [
+                {"who": "karen", "text": "Herb. Your wallet."},
+                {"who": "herb", "text": "Oh! Bless you, love. That's my whole pension in there."},
+                {"who": "karen", "text": "I didn't count it."},
+                {"who": "karen", "text": "(I didn't post about it either. My thumb is twitching. Is this... integrity? Gross. Weirdly not gross.)"},
+                {"who": "narrator", "text": "In the margin, smaller: she returned a wallet with every coin in it and told no one. The raccoons, who had been watching, found this deeply unsettling."}
+              ],
+              "effects": {"grass": 1, "flag": ["wallet_gone", "grass_wallet"], "sfx": "grass"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "raccoon_boss", "name": "Reginald", "rect": [440, 436, 130, 206], "walk_x": 380, "show_flag": "fence_down",
+      "verbs": {
+        "look": {"lines": [
+          {"who": "karen", "text": "A new community member! Look at his little suit. Very entrepreneurial."},
+          {"who": "raccoon_boss", "text": "We live in a society, toots. Thanks to you, a society without fences."}
+        ]},
+        "manager": {"lines": [
+          {"who": "karen", "text": "Excuse me, who is your manager?"},
+          {"who": "raccoon_boss", "text": "Lady, I AM the manager. Of the bins. All the bins. Since about ten minutes ago."}
+        ]},
+        "complaint": {"lines": [
+          {"who": "karen", "text": "Sir, you're holding a crowbar in a public space."},
+          {"who": "raccoon_boss", "text": "It's a 'community access tool.' Your committee approved it. Page four."}
+        ]},
+        "rename": {"lines": [
+          {"who": "karen", "text": "You're no longer a burglar. You're a 'Neighbour Experiencing Acquisitiveness.'"},
+          {"who": "raccoon_boss", "text": "Love it. Put it on my business cards. I stole some."}
+        ]},
+        "committee": {"lines": [
+          {"who": "karen", "text": "Would you like to join the Committee for Community Safety?"},
+          {"who": "raccoon_boss", "text": "Already chair it, sweetheart. We meet in your garage."}
+        ]}
+      }
+    },
+    {
+      "id": "chair", "name": "Councillor Pruitt", "rect": [926, 292, 168, 358], "walk_x": 900,
+      "verbs": {
+        "look": {"lines": [{"who": "karen", "text": "Councillor Bev Pruitt. Chair of the council, the planning committee and the committee that chairs committees. My kind of woman. My kind of RIVAL."}]},
+        "complaint": {"lines": [
+          {"who": "karen", "text": "Bev, your chain is giving 'feudal.'"},
+          {"who": "chair", "text": "It's the mayoral chain, dear. From 1802."},
+          {"who": "karen", "text": "Exactly."}
+        ], "effects": {"complaint": 1, "belonging": 2}},
+        "committee": {"lines": [
+          {"who": "karen", "text": "I'd like to form a committee on your committees."},
+          {"who": "chair", "text": "That's... actually our biggest committee."}
+        ]},
+        "rename": {"lines": [
+          {"who": "karen", "text": "Bev, you're now 'Facilitator of Shared Municipal Feelings.'"},
+          {"who": "chair", "text": "That's longer than my actual title."},
+          {"who": "karen", "text": "Growth."}
+        ]},
+        "manager": {
+          "gate": "impact",
+          "locked": [
+            {"who": "karen", "text": "Councillor, I'd like to speak to your manager."},
+            {"who": "chair", "text": "I'm elected, dear. My manager is the voters."},
+            {"who": "karen", "text": "...Then I'll need more grievances before I take on the VOTERS."},
+            {"who": "system", "text": "Karen needs more grievances. Reach the Impact Goal ({impact}/{goal}) before escalating."}
+          ],
+          "lines": [
+            {"who": "karen", "text": "Bev. I'd like to speak to your manager."},
+            {"who": "chair", "text": "The voters?"},
+            {"who": "karen", "text": "The voters. All of them. Starting with the street names."},
+            {"who": "chair", "text": "The street names don't vote, dear."},
+            {"who": "karen", "text": "And whose fault is THAT, Bev?"}
+          ],
+          "event": "rename_spree"
+        }
+      }
+    }
+  ],
+  "events": {
+    "rename_spree": {"sfx": "ring", "lines": [
+      {"who": "chair", "text": "Fine. FINE. The renaming keyboard is in the basement. Nobody's used it since 1066."},
+      {"who": "system", "text": "MINI-GAME: RENAME EVERYTHING. Type each new street name before the sign falls back down."}
+    ]}
+  },
+  "rename_game": {
+    "intro": [
+      {"who": "karen", "text": "Every street in this town is named after a king, a church, a battle or a shop. That's four different oppressions."},
+      {"who": "system", "text": "Type Karen's new name for each sign. Capitals don't matter. You can't lose; Karen won't let you."}
+    ],
+    "signs": [
+      {"old": "Main Street", "new": "Equal Street", "time": 14, "pop": "+ No street is the main street now!"},
+      {"old": "King's Road", "new": "Non-Hierarchical Road", "time": 15, "pop": "+ Monarchy abolished (locally)!"},
+      {"old": "Church Lane", "new": "Interfaith Wellness Lane", "time": 15, "pop": "+ The lane is now spiritual but not religious!"},
+      {"old": "Market Square", "new": "Post-Capitalist Gathering Space", "time": 17, "pop": "+ The market closed. Nobody could find it!"},
+      {"old": "Victory Avenue", "new": "Everyone Participated Avenue", "time": 16, "pop": "+ Nobody won. Everybody won!"},
+      {"old": "Town", "new": "Inclusive Intersectional Community Thoroughfare Network of Shared Belonging, Lived Experience and Ongoing Accountability (Formerly Town)", "time": 7, "timeout": "Time! KAREN: 'I'll finish that one in committee.'"}
+    ],
+    "per_sign": {"belonging": 6, "rename": 1, "count": {"streets": 1}, "crime": 4, "productivity": -6},
+    "effects": {"flag": "streets_renamed", "pillar": "LEX", "decline": 0.08, "headline": "EVERY STREET RENAMED OVERNIGHT; AMBULANCES FOUND IN RIVER (NOW 'WET PATHWAY')"},
+    "outro": [
+      {"who": "dispatch", "text": "Dispatch to all units: where is 'Equal Street'?"},
+      {"who": "karen", "text": "EVERYWHERE, Brenda. Equality is everywhere."},
+      {"who": "narrator", "text": "By nightfall every street had a new name and no map had any of them. The ambulances, unable to find a single address, were themselves renamed 'Lost', which was at least accurate."}
+    ]
+  },
+  "debate": {
+    "title": "COURT OF PUBLIC OPINION",
+    "bg": "res://assets/art/townhall_karen.jpg",
+    "boss": {"speaker": "judge", "label": "JUDGE MARSH", "tex": "res://assets/art/judge.png", "feet": [990, 760], "scale": 1.3},
+    "moves": ["problematic", "unsafe", "lived", "your_manager", "research"],
+    "effects": {"pillar_fall": "LEX", "decline": 0.1, "belonging": 35, "crime": 20, "headline": "JUDGE OVERRULED BY VIBES; COURTHOUSE REOPENS AS 'LISTENING SPACE'"},
+    "wrong_default": [{"who": "judge", "text": "Madam, that is not an argument. That is a noise with a hashtag."}],
+    "intro": [
+      {"who": "judge", "text": "Order. ORDER. Madam, you have renamed every street in this town. The ambulances are in the river."},
+      {"who": "karen", "text": "The river's been renamed too, Ulpian. It's a 'Wet Pathway' now. Keep up."},
+      {"who": "system", "text": "New rhetorical move unlocked: DO YOUR OWN RESEARCH."}
+    ],
+    "rounds": [
+      {
+        "argument": "The fence stood for ninety years, madam. The wise course is to learn WHY a thing was built before you tear it down.",
+        "answer": "research",
+        "win": [
+          {"who": "karen", "text": "Oh, I researched it, Your Honour. Forty seconds. On a forum. The fence was a relic."},
+          {"who": "judge", "text": "A relic of what?"},
+          {"who": "karen", "text": "Of SOMETHING, Ulpian. Do your own research."}
+        ],
+        "wrong": {
+          "problematic": [{"who": "judge", "text": "Everything is problematic to someone, madam. That is why we have courts, and why we have fences."}],
+          "unsafe": [{"who": "judge", "text": "You feel unsafe because of a fence? Madam, the fence was keeping out the raccoons."}],
+          "lived": [{"who": "judge", "text": "Your lived experience of the fence is that you walked past it this morning."}],
+          "your_manager": [{"who": "judge", "text": "I am a judge. I have no manager. I have an appeals court, and it agrees with me."}]
+        }
+      },
+      {
+        "argument": "Innocent until proven guilty has protected the citizen from the mob for two thousand years.",
+        "answer": "problematic",
+        "win": [
+          {"who": "karen", "text": "'Proven.' Proven by WHOM, Your Honour?"},
+          {"who": "judge", "text": "...By evidence. Before a judge."},
+          {"who": "karen", "text": "An OLD MAN. With a BOOK. Problematic."},
+          {"who": "judge", "text": "I... I am an old man with a book."}
+        ],
+        "wrong": {
+          "unsafe": [{"who": "judge", "text": "The presumption of innocence exists precisely so that nobody's feelings can convict you. Including yours, madam."}],
+          "lived": [{"who": "judge", "text": "Lived experience is testimony, madam. Testimony is weighed."}, {"who": "karen", "text": "How DARE you weigh me."}],
+          "your_manager": [{"who": "judge", "text": "The appeals court upheld the presumption in 1473, 1688 and last Thursday."}],
+          "research": [{"who": "judge", "text": "I did research it, madam. For forty years."}, {"who": "karen", "text": "But did you do your OWN?"}, {"who": "judge", "text": "...I did literally everyone's."}]
+        }
+      },
+      {
+        "argument": "The law applies to everyone equally, madam. Including you. Especially you.",
+        "answer": "lived",
+        "win": [
+          {"who": "karen", "text": "My lived experience, Ulpian, is that rules are for OTHER people."},
+          {"who": "judge", "text": "That is... the precise legal definition of tyranny."},
+          {"who": "karen", "text": "Thank you! Finally, somebody SEES me."}
+        ],
+        "wrong": {
+          "problematic": [{"who": "judge", "text": "Equality is problematic? You campaigned for it on Tuesday."}],
+          "unsafe": [{"who": "judge", "text": "Feeling unsafe is not a legal exemption, madam. I checked. Twice. In Latin."}],
+          "your_manager": [{"who": "judge", "text": "No one is above the law. That is, I'm afraid, rather the point of it."}],
+          "research": [{"who": "judge", "text": "Madam, your 'research' is a screenshot of a screenshot of a man in a car."}]
+        }
+      }
+    ],
+    "outro": [
+      {"who": "narrator", "text": "So fell Roman Law in the Town Hall: not to a barbarian at the gate, but to a committee that removed the gate, and a woman who explained to the gate why it had to go. Judge Marsh retired that evening to write a book. Nobody read it. It had no content warning."}
+    ]
+  },
+  "review": {
+    "header": "CHAPTER 1 COMPLETE · PERFORMANCE REVIEW",
+    "chronicle_intro": "Of the First Chapter, being the Fall of Roman Law in the Town Hall.",
+    "chronicle_close": "And so the town was made safe. Nobody has been safe there since.",
+    "quote": "\"Crime is a feeling. And I feel GREAT.\"\n— Karen, to the Town Gazette (now the Town Vibe)",
+    "award": "Awarded: KEY TO THE CITY (lock removed for inclusivity)",
+    "rows": [["Committees Formed", "committees"], ["Things Renamed", "renames"], ["Streets Renamed", "streets"], ["Fences Liberated", "fences"], ["Likes", "likes"]],
+    "facts": [
+      {"flag": "fence_down", "text": "A fence was removed by a committee that did not know why it was there. The raccoons knew."},
+      {"flag": "police_fixed", "text": "The constabulary became the Community Vibes Responders, and answered burglaries with a drum circle."},
+      {"flag": "frieze_fixed", "text": "'Innocent Until Proven Guilty' became 'Believe All Vibes'; the vibes, it emerged, were mostly guilty."},
+      {"flag": "board_fixed", "text": "The bake sale was referred to committee, where it remains."},
+      {"flag": "streets_renamed", "text": "Every street was renamed, and the ambulances, unable to find any of them, were renamed 'Lost'."},
+      {"flag": "town_hall_debate_won", "text": "The law, which had applied to everyone, was found to apply to everyone except Karen, which was held to be the same thing."},
+      {"flag": "grass_wallet", "text": "A wallet was returned with every coin and no post. The historian checked the ledger twice."}
+    ]
+  },
+  "end_card": {
+    "title": "TO BE CONTINUED",
+    "subtitle": "Chapter 2: SynerGroup Ltd",
+    "teaser": "Karen has been hired as Chief Belonging Officer. Nobody at SynerGroup remembers hiring her. HR has already been renamed.",
+    "narrator": "The historian turns to a fresh page headed PRODUCTIVITY, and, after some thought, leaves it blank."
+  }
+}

@@ -1,0 +1,174 @@
+extends SceneTree
+## Headless checks for every chapter's content and the shared state logic.
+## Run: godot --headless --path . --script res://tests/test_game.gd
+
+const SCREENS := ["card", "room", "debate", "ladder", "rename_game", "review"]
+
+var failures := 0
+
+
+func _initialize() -> void:
+	var chapters: Array = load("res://scripts/content.gd").load_chapters()
+	var state: Node = load("res://scripts/game_state.gd").new()
+	check(chapters.size() >= 2, "expected the prologue plus at least one chapter")
+	var ids := {}
+	for c in chapters:
+		check(not ids.has(c["id"]), "duplicate chapter id %s" % c["id"])
+		ids[c["id"]] = true
+		_test_chapter(c)
+		_test_impact_gate(c, state)
+	check(chapters[-1].has("end_card"), "the last chapter needs an end_card")
+	_test_endings(state)
+	_test_save_round_trip(state)
+	state.free()
+	print("%s: %d failure(s) across %d chapter(s)" % ["FAIL" if failures else "PASS", failures, chapters.size()])
+	quit(1 if failures else 0)
+
+
+func check(cond: bool, msg: String) -> void:
+	if not cond:
+		failures += 1
+		printerr("  ✗ " + msg)
+
+
+func _test_chapter(c: Dictionary) -> void:
+	var id: String = c["id"]
+	var speakers: Dictionary = c["speakers"]
+	var verb_ids: Array = c["verbs"].map(func(v): return v["id"])
+	for v in verb_ids:
+		check(c["defaults"].has(v), "%s: default response missing for verb %s" % [id, v])
+	for screen in c["sequence"]:
+		check(screen in SCREENS, "%s: unknown screen %s in sequence" % [id, screen])
+		if screen != "ladder":
+			check(c.has(screen), "%s: sequence uses %s but there is no %s section" % [id, screen, screen])
+
+	_check_lines(id + "/intro", c.get("intro", []), speakers)
+	_check_lines(id + "/lens_first_time", c.get("lens_first_time", []), speakers)
+	for name in c.get("events", {}):
+		_check_lines(id + "/event " + name, c["events"][name]["lines"], speakers)
+
+	var room: Dictionary = c["room"]
+	for key in ["bg", "bg_reality"]:
+		check(ResourceLoader.exists(room[key]), "%s: missing %s" % [id, room[key]])
+	var actor_ids := {}
+	for a in room.get("actors", []):
+		check(ResourceLoader.exists(a["tex"]), "%s: missing actor texture %s" % [id, a["tex"]])
+		actor_ids[a["id"]] = true
+	for name in c.get("events", {}):
+		var ev: Dictionary = c["events"][name]
+		check(not ev.has("actor") or actor_ids.has(ev["actor"]), "%s: event %s uses unknown actor" % [id, name])
+
+	var fixes := 0
+	var events_used := 0
+	for h in c["hotspots"]:
+		check(h["rect"].size() == 4, "%s/%s rect must have 4 numbers" % [id, h["id"]])
+		for verb in h["verbs"]:
+			check(verb in verb_ids, "%s/%s uses unknown verb %s" % [id, h["id"], verb])
+			var e: Dictionary = h["verbs"][verb]
+			_check_lines("%s/%s/%s" % [id, h["id"], verb], _all_lines(e), speakers)
+			if e.has("once") and e.get("effects", {}).get("impact", 0) > 0:
+				fixes += 1
+				check(e.has("done"), "%s/%s/%s should have 'done' lines" % [id, h["id"], verb])
+			if e.has("event"):
+				events_used += 1
+				check(c.get("events", {}).has(e["event"]), "%s: unknown event %s" % [id, e["event"]])
+				check(e.get("gate", "") == "impact", "%s: the escalation event should be impact-gated" % id)
+	check(fixes >= int(c.get("impact_goal", 3)), "%s: need at least impact_goal fixable problems, found %d" % [id, fixes])
+	check(events_used == 1, "%s: exactly one hotspot should end the room, found %d" % [id, events_used])
+
+	if c.has("debate"):
+		var d: Dictionary = c["debate"]
+		var moves: Array = d["moves"].map(func(m): return m["id"])
+		check(ResourceLoader.exists(d["boss"]["tex"]), "%s: missing debate boss texture" % id)
+		check(speakers.has(d["boss"]["speaker"]), "%s: unknown debate boss speaker" % id)
+		_check_lines(id + "/debate intro", d["intro"], speakers)
+		_check_lines(id + "/debate outro", d["outro"], speakers)
+		_check_lines(id + "/debate wrong_default", d.get("wrong_default", []), speakers)
+		var answers := {}
+		for r in d["rounds"]:
+			check(r["answer"] in moves, "%s: debate answer %s is not a move" % [id, r["answer"]])
+			answers[r["answer"]] = true
+			_check_lines(id + "/debate win", r["win"], speakers)
+			for m in moves:
+				check(m == r["answer"] or r["wrong"].has(m), "%s: debate round missing wrong reply for %s" % [id, m])
+			for m in r["wrong"]:
+				_check_lines(id + "/debate wrong " + m, r["wrong"][m], speakers)
+		check(answers.size() == d["rounds"].size(), "%s: each debate round should need a different move" % id)
+
+	if c.has("rename_game"):
+		var g: Dictionary = c["rename_game"]
+		_check_lines(id + "/rename intro", g["intro"], speakers)
+		_check_lines(id + "/rename outro", g["outro"], speakers)
+		check(g["signs"].size() >= 3, "%s: the rename game needs signs" % id)
+		for s in g["signs"]:
+			check(s["new"].length() > 0 and float(s["time"]) > 0.0, "%s: bad rename sign %s" % [id, s["old"]])
+
+	var review: Dictionary = c["review"]
+	for f in review.get("facts", []):
+		check(f.has("flag") and f.has("text"), "%s: review facts need flag and text" % id)
+
+
+func _check_lines(where: String, lines: Array, speakers: Dictionary) -> void:
+	for line in lines:
+		check(speakers.has(line.get("who", "")), "%s has unknown speaker %s" % [where, line.get("who")])
+		check(str(line.get("text", "")).length() > 0, "%s has an empty line" % where)
+
+
+func _all_lines(e: Dictionary) -> Array:
+	var out: Array = []
+	for key in ["lines", "done", "locked"]:
+		out.append_array(e.get(key, []))
+	for option in e.get("choice", []):
+		out.append_array(option["lines"])
+	return out
+
+
+func _test_impact_gate(c: Dictionary, s: Node) -> void:
+	s.reset()
+	s.start_chapter(c["index"], int(c.get("impact_goal", 3)), "x")
+	check(not s.impact_goal_met(), "%s: impact goal should start unmet" % c["id"])
+	var cracked_before := 0
+	for p in s.PILLARS:
+		cracked_before += s.pillars[p]
+	for h in c["hotspots"]:
+		for e in h["verbs"].values():
+			if e.has("once") and e.get("effects", {}).get("impact", 0) > 0:
+				s.apply(e["effects"])
+	check(s.impact_goal_met(), "%s: all fixes should meet the impact goal" % c["id"])
+	check(s.productivity < s.PRODUCTIVITY_BASE, "%s: fixes should reduce productivity" % c["id"])
+	check(s.decline > 0.0, "%s: fixes should raise decline" % c["id"])
+	var cracked := 0
+	for p in s.PILLARS:
+		cracked += s.pillars[p]
+	check(cracked > cracked_before, "%s: fixes should crack pillars" % c["id"])
+
+
+func _test_endings(s: Node) -> void:
+	s.reset()
+	check(s.ending_preview() == "utopia", "default ending should be utopia")
+	s.apply({"grass": 5})
+	check(s.ending_preview() == "touch_grass", "five grass moments should lead to touch grass")
+	s.apply({"purity": 4})
+	check(s.ending_preview() == "ratiod", "purity should override grass")
+	s.meta = 3
+	check(s.ending_preview() == "manager_of_reality", "meta should override everything")
+
+
+func _test_save_round_trip(s: Node) -> void:
+	# The tests share user:// with the game, so keep any real save intact.
+	var existing := FileAccess.get_file_as_string(s.SAVE_PATH) if FileAccess.file_exists(s.SAVE_PATH) else ""
+	s.reset()
+	s.start_chapter(1, 3, "x")
+	s.apply({"belonging": 10, "count": {"committees": 2}, "pillar": "LEX", "flag": ["a", "b"]})
+	s.save_game()
+	var pillars: Dictionary = s.pillars.duplicate()
+	s.reset()
+	check(s.load_game(), "load_game should find the save")
+	check(s.chapter == 1, "save should keep the chapter")
+	check(s.stat("committees") == 2, "save should keep counts")
+	check(s.pillars == pillars, "save should keep pillar damage")
+	check(s.has_flag("b"), "save should keep flags")
+	if existing != "":
+		FileAccess.open(s.SAVE_PATH, FileAccess.WRITE).store_string(existing)
+	else:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(s.SAVE_PATH))

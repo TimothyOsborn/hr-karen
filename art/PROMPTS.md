@@ -17,6 +17,16 @@ Generator: Cursor's built-in image generation tool, December 2026.
 | `old_man.jpg` | none | white-keyed, 300 px |
 | `raccoon.jpg` | none | white-keyed, 220 px |
 | `glove.jpg` | none | white-keyed, 56 px |
+| **Chapter 1: Town Hall** | | |
+| `townhall_karen.jpg` | none | resized to 1280x720 → `assets/art/townhall_karen.jpg` |
+| `townhall_reality.jpg` | `townhall_karen.jpg` | resized to 1280x720 → `assets/art/townhall_reality.jpg` |
+| `judge.jpg` | none | white-keyed, 420 px |
+| `chair.jpg` | none | white-keyed, 400 px |
+| `officer.jpg` | none | white-keyed, 400 px |
+| `responder.jpg` | none | white-keyed, 400 px |
+| `raccoon_boss.jpg` | none | white-keyed, 230 px |
+| `fence.jpg` | none | green-keyed (enclosed gaps cleared too), 130 px |
+| `wallet.jpg` | none | white-keyed, 34 px |
 
 ## cafe_karen
 
@@ -57,3 +67,41 @@ Generator: Cursor's built-in image generation tool, December 2026.
 ## glove
 
 > Small game prop, flat Corporate Memphis vector illustration style, no outlines: a single dropped knitted woolen glove in muted green with a cream cuff, lying flat on the floor seen from slightly above. Isolated on a pure flat solid white background, no shadow, no text.
+
+# Chapter 1: Town Hall
+
+## townhall_karen
+
+> Video game background, flat Corporate Memphis vector illustration style (like tech company onboarding illustrations), pastel palette of lilac, mint, peach and soft yellow, clean geometric shapes, no outlines. Exterior of a small-town civic square seen straight from the front, side-on 2D adventure game view. Center-right: a small neoclassical town hall building with four white columns, wide front steps and a large BLANK smooth stone frieze band above the columns with absolutely no lettering. Left side: a wooden community notice board standing on two posts with a few blank pinned papers. Far right edge: a tall street-sign pole with one BLANK green street sign plate. Middle-left of the square: empty open cobblestone space. A park bench at the front left. Round pastel trees and bushes, two lamp posts, a string of bunting. Wide empty pastel cobblestone ground across the bottom third for characters to walk on. Bright, sunny, sparkly, optimistic. Absolutely no people, no text, no letters, no numbers, no logos.
+
+## townhall_reality (reference: townhall_karen)
+
+> Redraw the reference town square image with EXACTLY the same layout, camera, composition and object positions (notice board and bench on the left, lamp posts, columned town hall with steps center-right, street-sign pole at far right, cobblestone ground), same flat vector style, but as the grim 'reality' version after civic order collapsed: dim desaturated grey-brown and sickly green palette, overcast smoggy sky, the town hall columns cracked and stained, windows boarded up with planks, police tape across the steps, overturned rubbish bins and scattered litter, bunting torn and hanging, one lamp post bent and broken, notice board papers ripped, bench broken, potholes in the cobblestones, small raccoon paw prints everywhere, dead bushes. Gloomy and bleak but still flat cartoon vector style. No people, no animals, no text, no letters.
+
+## judge (Judge Ulpian Marsh)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. An elderly, dignified judge standing in 3/4 view facing left, black judicial robe, white curly barrister wig, half-moon reading glasses, holding a wooden gavel and a thick old law book, calm reasonable patient expression with one eyebrow raised. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## chair (Councillor Bev Pruitt)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A middle-aged town council chairperson standing in 3/4 view facing right, wearing a navy blazer with a big golden mayoral chain of office, holding a clipboard and a small gavel, tired polite smile, slightly frazzled hair. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## officer (Officer Dan)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A friendly, slightly bored small-town police officer standing in 3/4 view facing left, generic navy uniform with a plain blank badge (no insignia, no text), peaked cap, hands on belt, holding a paper coffee cup, calm competent expression. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## responder (Todd, Community Vibes Responder)
+
+> Full-body character for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A clean-cut, earnest young civil servant standing in 3/4 view facing left, short neat hair, wearing a pastel lilac high-visibility safety vest over a white shirt and beige chinos, a lanyard, playing a small bongo drum held under one arm, eyes closed in a blissful overly sincere smile. Proportions slightly exaggerated like tech company illustrations. Fully visible head to toe, isolated on a pure flat solid white background, no shadow, no text.
+
+## raccoon_boss (Reginald)
+
+> Character for a 2D comedy video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines. A smug cartoon raccoon crime boss standing upright on two legs facing left, wearing a tiny grey pinstripe suit, a tiny fedora and a gold chain, holding a crowbar casually over one shoulder, confident half-lidded grin. Fully visible, isolated on a pure flat solid white background, no shadow, no text.
+
+## fence
+
+> Game prop for a 2D video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, pastel palette. A short section of old white wooden picket fence with a little gate, standing upright, seen straight from the front, slightly weathered but tidy, about three times wider than tall. Isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no ground, no text.
+
+## wallet
+
+> Small game prop, flat Corporate Memphis vector illustration style, no outlines: a single worn brown leather wallet lying flat on the ground seen from slightly above, a little cash peeking out. Isolated on a pure flat solid white background, no shadow, no text.

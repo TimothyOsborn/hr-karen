@@ -2,13 +2,23 @@ class_name Dashboard
 extends Control
 ## Karen's view: a pastel SaaS "Impact Dashboard" card with toasts and confetti.
 
+const DEFAULT_ROWS := [["Complaints Filed", "complaints"], ["Things Renamed", "renames"], ["Likes", "likes"]]
+
 var _belonging_shown := 0.0
 var _rows := {}
+var _subtitle: String
+var _row_specs: Array
 var _goal_bar: ProgressBar
 var _goal_label: Label
 var _card: PanelContainer
 var _toasts: VBoxContainer
 var _confetti: CPUParticles2D
+
+
+## `rows` lists [label, GameState.stat key] pairs shown under the Belonging Score.
+func _init(subtitle := "", rows := []) -> void:
+	_subtitle = subtitle
+	_row_specs = rows if not rows.is_empty() else DEFAULT_ROWS
 
 
 func _ready() -> void:
@@ -24,13 +34,13 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 4)
 	_card.add_child(v)
 	v.add_child(Style.label("IMPACT DASHBOARD", 17, Style.LILAC_DARK, Style.ui_font(900)))
-	v.add_child(Style.label("Q4 · Common Grounds Café", 12, Color(0.5, 0.45, 0.65)))
+	v.add_child(Style.label(_subtitle, 12, Color(0.5, 0.45, 0.65)))
 	_goal_label = Style.label("", 15, Style.INK, Style.ui_font(800))
 	v.add_child(_goal_label)
 	_goal_bar = ProgressBar.new()
 	_goal_bar.show_percentage = false
 	_goal_bar.custom_minimum_size = Vector2(0, 14)
-	_goal_bar.max_value = GameState.IMPACT_GOAL
+	_goal_bar.max_value = GameState.impact_goal
 	var bg := Style.panel(Color("ece4f7"), 7, Color.TRANSPARENT, 0, false)
 	bg.content_margin_top = 0
 	bg.content_margin_bottom = 0
@@ -40,7 +50,7 @@ func _ready() -> void:
 	_goal_bar.add_theme_stylebox_override("background", bg)
 	_goal_bar.add_theme_stylebox_override("fill", fill)
 	v.add_child(_goal_bar)
-	for key in ["Belonging Score", "Complaints Filed", "Things Renamed", "Likes"]:
+	for key in ["Belonging Score"] + _row_specs.map(func(r): return r[0]):
 		var h := HBoxContainer.new()
 		var name_label := Style.label(key, 15, Style.INK, Style.ui_font(650))
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -94,11 +104,10 @@ func _process(delta: float) -> void:
 
 
 func _refresh() -> void:
-	_goal_label.text = "Impact Goals: %d / %d%s" % [mini(GameState.impact, GameState.IMPACT_GOAL), GameState.IMPACT_GOAL, "  - ESCALATE!" if GameState.impact_goal_met() else ""]
-	create_tween().tween_property(_goal_bar, "value", float(mini(GameState.impact, GameState.IMPACT_GOAL)), 0.5)
-	_rows["Complaints Filed"].text = str(GameState.complaints)
-	_rows["Things Renamed"].text = str(GameState.renames)
-	_rows["Likes"].text = str(GameState.likes)
+	_goal_label.text = "Impact Goals: %d / %d%s" % [mini(GameState.impact, GameState.impact_goal), GameState.impact_goal, "  - ESCALATE!" if GameState.impact_goal_met() else ""]
+	create_tween().tween_property(_goal_bar, "value", float(mini(GameState.impact, GameState.impact_goal)), 0.5)
+	for r in _row_specs:
+		_rows[r[0]].text = str(GameState.stat(r[1]))
 
 
 func _on_toast(text: String) -> void:

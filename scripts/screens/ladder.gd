@@ -216,4 +216,4 @@ func _finish() -> void:
 	GameState.set_flag("ladder_done")
 	GameState.apply({"pillar": "LEX", "decline": 0.1, "belonging": 40, "headline": "WOMAN REACHES 'HEAD OF ESCALATIONS'; HEAVEN ISSUES STATEMENT"})
 	await dialogue.play(data["ladder"]["outro"])
-	finished.emit("review")
+	finished.emit("next")

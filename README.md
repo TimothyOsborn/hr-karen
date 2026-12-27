@@ -5,9 +5,15 @@ believes she is saving the world; the player can see she is ending civilisation,
 menu board at a time. The design and production plan lives outside this repo (see the PR
 description for its location).
 
-## Prologue prototype
+## What's playable
 
-The playable prototype covers the prologue, the Common Grounds café, end to end:
+The game is built chapter by chapter, one stacked PR per chapter. Every chapter follows the same
+loop: an explorable room with Karen's verbs, the **Impact Dashboard** versus the **Reality Lens**,
+a mini-game, a boss **debate**, and a two-sided **Performance Review**. The game autosaves at the
+start of each chapter; the title screen offers *Continue* once a chapter after the prologue has
+started.
+
+### Prologue: The Café
 
 1. **Title** → **café**: point-and-click with four Karen verbs (*Look*, *Speak to the Manager*,
    *File a Complaint*, *Rename It*). Fix the café (rename the menu, furlough the espresso machine,
@@ -18,10 +24,23 @@ The playable prototype covers the prologue, the Common Grounds café, end to end
 3. A small moral choice (the dropped glove) feeds a hidden ending variable.
 4. With 3 impact goals, *Speak to the Manager* starts the **Stakeholder Dialogue** debate against
    Gary, then the **Escalation Ladder** mash mini-game (Gary → ... → Head of Escalations, Heaven).
-5. A two-sided **Performance Review** (Karen's five stars vs the Chronicle's verdict) and a
-   *To Be Continued* card.
+5. The Performance Review (Karen's five stars vs the Chronicle's verdict).
 
-A full playthrough takes 5-6 minutes.
+### Chapter 1: Town Hall (the fall of Roman Law)
+
+1. A chapter card, then the civic square. New verb: **Form a Committee** (key `5`).
+2. Fix the town: dismantle a fence nobody remembers the purpose of (Chesterton's fence; the
+   raccoons remember), rename the police to *Community Vibes Responders*, change the courthouse
+   motto to *Believe All Vibes*, and refer the bake sale to committee.
+3. Moral choice: Herb's lost wallet. Post about it, or quietly give it back.
+4. With 3 impact goals, ask Councillor Pruitt for her manager (the voters) to start **Rename
+   Everything**, a typing mini-game: type Karen's new name for every street before the sign
+   resets. The names get longer. The last one cannot be typed in time, which is the joke.
+5. The **Court of Public Opinion** debate against Judge Ulpian Marsh, with the new move *Do Your
+   Own Research*. Roman Law falls.
+6. The Performance Review, then a *To Be Continued* card for Chapter 2.
+
+The prologue takes 5-6 minutes; Chapter 1 about 6.
 
 ### Requirements
 
@@ -36,8 +55,12 @@ A full playthrough takes 5-6 minutes.
 # From the editor: open project.godot and press F5. Or from a terminal:
 godot --path .
 
-# Jump straight to a later screen (dev shortcut; fakes a plausible run state):
-godot --path . -- --start=debate      # title | cafe | debate | ladder | review | end_card
+# Dev shortcut: jump to a chapter, or a screen within it. Earlier chapters are fast-forwarded
+# (all their fixes applied) so the run state is plausible.
+godot --path . -- --start=debate               # prologue: room | debate | ladder | review
+godot --path . -- --start=town_hall            # chapter 1 from its card
+godot --path . -- --start=town_hall:rename_game  # card | room | rename_game | debate | review
+godot --path . -- --start=end_card             # or title
 ```
 
 ### Controls
@@ -46,21 +69,24 @@ godot --path . -- --start=debate      # title | cafe | debate | ladder | review 
 |---|---|---|
 | Use the selected verb on a hotspot / walk | Left click | — |
 | Look at a hotspot | Right click | — |
-| Select verb | Click the verb bar, `1`–`4`, or the mouse wheel | LB / RB |
+| Select verb | Click the verb bar, number keys, or the mouse wheel | LB / RB |
 | Reality Lens | `Tab` or `R`, or the lens button | Y |
 | Advance dialogue / mash in the ladder | Click, `Space` or `Enter` | A |
+| Rename Everything | Type the name shown (capitals don't matter) | — |
 | Pick a choice | Click, or arrow keys then `Space`/`Enter` | D-pad then A |
 | Wellness Break (pause) | `Esc` | Start |
 
 ### Tests
 
 ```bash
-godot --headless --path . --script res://tests/test_prologue.gd
+godot --headless --path . --script res://tests/test_game.gd
 ```
 
-This checks the content data's integrity (every hotspot, verb, speaker, pillar and flag
-resolves), the impact gate on the manager, and the ending priority rules. It prints
-`PASS: 0 failure(s)` and exits non-zero on failure.
+For every chapter this checks the content data's integrity (every hotspot, verb, speaker,
+texture, event and debate move resolves; the sequence only names known screens), that the
+chapter's fixes meet its impact goal and crack pillars, and that exactly one impact-gated
+hotspot ends the room. It also checks the ending priority rules and the save round trip. It
+prints `PASS: 0 failure(s) across N chapter(s)` and exits non-zero on failure.
 
 ### Export a Linux build
 
@@ -72,17 +98,21 @@ godot --headless --path . --export-release "Linux" build/linux/KarenSavesTheWorl
 The build is a single ~80 MB binary with the game data embedded. `build/` is git-ignored.
 
 For scripted playthroughs, `-- --trace=/tmp/trace.log` makes the game log UI events (a line is
-ready, buttons are armed, the café is idle, a screen changed) so a driver such as `xdotool` can
+ready, buttons are armed, the room is idle, a screen changed, a Rename Everything sign is ready
+or done) so a driver such as `xdotool` can
 wait on the game instead of guessing timings.
 
 ### Project layout
 
 | Path | What |
 |---|---|
-| `data/prologue.json` | All prologue content: dialogue, hotspots, verb responses, effects, debate, ladder, review text. Writers can edit this without touching code. |
+| `data/common.json` | Shared content: Karen's verbs and their default replies, debate moves, common speakers, pause-menu lines. |
+| `data/prologue.json`, `data/ch1_town_hall.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. Writers can edit these without touching code. |
+| `scripts/content.gd` | Loads the chapter files (listed in `CHAPTER_PATHS`) and merges in the shared data. |
 | `scripts/game_state.gd` | Autoload: dashboard metrics, hidden reality metrics, story flags, ending preview. |
 | `scripts/audio.gd` | Autoload: two music loops crossfaded by the lens, pooled SFX. |
-| `scripts/screens/` | One script per screen: title, café, debate, ladder, review, end card. |
+| `scripts/main.gd` | Screen flow: walks each chapter's `sequence`, autosaves at chapter starts, handles `--start`. |
+| `scripts/screens/` | One script per screen: title, chapter card, room, debate, ladder, rename game, review, end card. |
 | `scripts/ui/` | Dialogue box and Chronicle, verb bar, Impact Dashboard, Reality HUD, shared style. |
 | `shaders/reality_lens.gdshader` | Screen-space Reality Lens (desaturate, sepia, grain, vignette). |
 | `assets/` | Shipped art, audio and fonts. |

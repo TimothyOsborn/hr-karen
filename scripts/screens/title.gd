@@ -3,8 +3,12 @@ extends Control
 
 signal finished(next: String)
 
+## {"subtitle": String, "continue": chapter title to resume, or ""}
+var data: Dictionary
 
-func _init(_content: Dictionary) -> void:
+
+func _init(content: Dictionary) -> void:
+	data = content
 	Style.full_rect(self)
 
 
@@ -29,7 +33,7 @@ func _ready() -> void:
 	saves.add_theme_constant_override("outline_size", 12)
 	saves.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	logo.add_child(saves)
-	var sub := Style.label("Prologue: The Café  ·  prototype", 20, Style.INK, Style.serif_font(600))
+	var sub := Style.label(data.get("subtitle", ""), 20, Style.INK, Style.serif_font(600))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	logo.add_child(sub)
 	var buttons := VBoxContainer.new()
@@ -38,13 +42,19 @@ func _ready() -> void:
 	buttons.add_theme_constant_override("separation", 12)
 	add_child(buttons)
 	var start := Style.button("Start", 26, Style.LILAC_DARK)
-	start.pressed.connect(func(): finished.emit("cafe"))
+	start.pressed.connect(func(): finished.emit("start"))
 	buttons.add_child(start)
+	if data.get("continue", "") != "":
+		var cont := Style.button("Continue: %s" % data["continue"], 18, Style.LILAC)
+		cont.pressed.connect(func(): finished.emit("continue"))
+		buttons.add_child(cont)
+		buttons.position.x = 640 - 150
+		buttons.custom_minimum_size.x = 300
 	var quit := Style.button("Quit", 20, Color("8a7fa8"))
 	quit.pressed.connect(func(): get_tree().quit())
 	buttons.add_child(quit)
 	start.grab_focus.call_deferred()
-	var hint := Style.label("Mouse: click to act, right-click to look  ·  1-4 / wheel: verbs  ·  TAB: Reality Lens  ·  ESC: Wellness Break", 15, Style.INK, Style.ui_font(700))
+	var hint := Style.label("Mouse: click to act, right-click to look  ·  number keys / wheel: verbs  ·  TAB: Reality Lens  ·  ESC: Wellness Break", 15, Style.INK, Style.ui_font(700))
 	hint.position = Vector2(0, 686)
 	hint.size = Vector2(1280, 24)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -83,13 +83,13 @@ func _draw() -> void:
 		draw_string(Style.serif_font(500), base + Vector2(-14, COLUMN_H + 50), names[p], HORIZONTAL_ALIGNMENT_CENTER, COLUMN_W + 28, 11, Style.SEPIA)
 	var g := Rect2(r.position + Vector2(14, 246), Vector2(150, 60))
 	draw_rect(g, Color(0, 0, 0, 0.06))
-	draw_string(serif, g.position + Vector2(0, -4), "Coffees / hour: %d" % roundi(GameState.productivity), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Style.SEPIA)
+	draw_string(serif, g.position + Vector2(0, -4), "%s: %d" % [GameState.productivity_label, roundi(GameState.productivity)], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Style.SEPIA)
 	var hist := GameState.productivity_history
 	if hist.size() >= 1:
 		var pts := PackedVector2Array()
 		var n := maxi(hist.size() - 1, 1)
 		for k in hist.size():
-			pts.append(g.position + Vector2(g.size.x * k / n, g.size.y * (1.0 - hist[k] / 120.0)))
+			pts.append(g.position + Vector2(g.size.x * k / n, g.size.y * (1.0 - hist[k] / GameState.PRODUCTIVITY_BASE)))
 		if pts.size() == 1:
 			pts.append(pts[0] + Vector2(g.size.x, 0))
 		draw_polyline(pts, Style.BLOOD, 3.0, true)
@@ -100,11 +100,13 @@ func _draw() -> void:
 func _draw_column(pos: Vector2, stage: int) -> void:
 	var w := COLUMN_W
 	var h := COLUMN_H
-	var stone := Style.STONE.darkened(0.08 * stage)
-	draw_rect(Rect2(pos + Vector2(-8, 0), Vector2(w + 16, 12)), stone.darkened(0.1))
-	draw_rect(Rect2(pos + Vector2(-4, 12), Vector2(w + 8, 6)), stone)
+	var fallen := stage >= GameState.PILLAR_MAX
+	var stone := Style.STONE.darkened(0.05 * stage)
+	if not fallen:
+		draw_rect(Rect2(pos + Vector2(-8, 0), Vector2(w + 16, 12)), stone.darkened(0.1))
+		draw_rect(Rect2(pos + Vector2(-4, 12), Vector2(w + 8, 6)), stone)
 	var shaft_h := h - 30
-	if stage >= 3:
+	if fallen:
 		shaft_h *= 0.55
 	var shaft_top := pos.y + 18 + (h - 30 - shaft_h)
 	draw_rect(Rect2(Vector2(pos.x, shaft_top), Vector2(w, shaft_h)), stone)
@@ -112,7 +114,7 @@ func _draw_column(pos: Vector2, stage: int) -> void:
 		var fx := pos.x + 8 + f * 12
 		draw_line(Vector2(fx, shaft_top + 2), Vector2(fx, shaft_top + shaft_h - 2), stone.darkened(0.15), 2)
 	draw_rect(Rect2(pos + Vector2(-8, h - 12), Vector2(w + 16, 12)), stone.darkened(0.1))
-	if stage >= 3:
+	if fallen:
 		# Fallen capital lying beside the broken shaft.
 		draw_rect(Rect2(pos + Vector2(w - 2, h - 24), Vector2(28, 12)), stone.darkened(0.15))
 	var crack := Color(0.2, 0.12, 0.08)

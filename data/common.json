@@ -1,0 +1,34 @@
+{
+  "speakers": {
+    "karen": {"name": "KAREN", "color": "#6d4fa8", "blip": "blip_karen", "pitch": 1.0},
+    "raccoon": {"name": "DENNIS (RACCOON)", "color": "#555555", "blip": "blip_npc", "pitch": 1.7},
+    "system": {"name": "", "color": "#7a6f99", "blip": "", "pitch": 1.0},
+    "narrator": {"name": "THE CHRONICLE", "color": "#4a3620", "blip": "", "pitch": 1.0}
+  },
+  "verbs": {
+    "look": {"label": "Look", "default": [{"who": "karen", "text": "The {name}. I'm sure it's problematic somehow. I just haven't been offended by it yet."}]},
+    "manager": {"label": "Speak to the Manager", "default": [{"who": "karen", "text": "I'd like to speak to whoever manages the {name}. ...Nobody? Classic."}]},
+    "complaint": {"label": "File a Complaint", "default": [{"who": "karen", "text": "I could file a complaint about the {name}, but I don't want to look petty. Yet."}]},
+    "rename": {"label": "Rename It", "default": [{"who": "karen", "text": "The {name} is fine as a name. For now. I'm watching it."}]},
+    "committee": {"label": "Form a Committee", "default": [{"who": "karen", "text": "A committee on the {name}? Hm. First I'd need a committee to decide if it needs a committee."}]},
+    "training": {"label": "Mandate a Training", "default": [{"who": "karen", "text": "I'd mandate a training for the {name}, but it doesn't have a calendar. Yet."}]},
+    "warning": {"label": "Add a Content Warning", "default": [{"who": "karen", "text": "CONTENT WARNING: {name}. ...Hm. Not dangerous enough to warn about. Disappointing."}]},
+    "post": {"label": "Post About It", "default": [{"who": "karen", "text": "Nobody would engage with a post about the {name}. The algorithm craves VILLAINS."}]},
+    "statement": {"label": "Issue a Statement", "default": [{"who": "karen", "text": "'We are aware of the {name}.' ...Nobody asked? Then I'll issue it later, with more feeling."}]}
+  },
+  "moves": {
+    "problematic": "That's Problematic",
+    "unsafe": "I Feel Unsafe",
+    "lived": "Lived Experience",
+    "your_manager": "Ask for YOUR Manager",
+    "tears": "Weaponised Tears",
+    "research": "Do Your Own Research"
+  },
+  "pause_manager": [
+    "KAREN: I'd like to speak to the manager of this pause menu.",
+    "KAREN: Hello? I KNOW someone designed this. I can see the rounded corners.",
+    "KAREN: Fine. I'm leaving a one-star review of the concept of pausing.",
+    "THE CHRONICLE: The historian notes, with some alarm, that she has begun to suspect him.",
+    "KAREN: Whoever is writing this: I can hear your quill. Put it down. We need to talk."
+  ]
+}

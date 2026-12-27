@@ -26,11 +26,13 @@ func _ready() -> void:
 	bar.size = Vector2(1280, 68)
 	add_child(bar)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 10)
+	# Later chapters carry up to six verbs; shrink the type so the bar still fits 1280 px.
+	var font_size: int = {4: 18, 5: 16}.get(_labels.size(), 15 if _labels.size() > 5 else 18)
+	h.add_theme_constant_override("separation", 10 if _labels.size() <= 4 else 7)
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	bar.add_child(h)
 	for id in _labels:
-		var b := Style.button(_labels[id], 18, Style.LILAC_DARK)
+		var b := Style.button(_labels[id], font_size, Style.LILAC_DARK)
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(0, 46)
@@ -40,7 +42,7 @@ func _ready() -> void:
 	var spacer := Control.new()
 	spacer.custom_minimum_size = Vector2(24, 0)
 	h.add_child(spacer)
-	_lens_button = Style.button("Reality Lens [TAB]", 18, Color("4b4b4b"))
+	_lens_button = Style.button("Reality Lens [TAB]", font_size, Color("4b4b4b"))
 	_lens_button.custom_minimum_size = Vector2(0, 46)
 	_lens_button.focus_mode = Control.FOCUS_NONE
 	_lens_button.pressed.connect(func(): lens_pressed.emit())

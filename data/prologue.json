@@ -1,24 +1,39 @@
 {
+  "id": "prologue",
+  "title": "Prologue: The Café",
+  "sequence": ["room", "debate", "ladder", "review"],
   "speakers": {
-    "karen": {"name": "KAREN", "color": "#6d4fa8", "blip": "blip_karen", "pitch": 1.0},
     "barista": {"name": "JESS (BARISTA)", "color": "#2f8f78", "blip": "blip_npc", "pitch": 1.25},
     "manager": {"name": "GARY (MANAGER)", "color": "#2f5f9c", "blip": "blip_npc", "pitch": 0.8},
-    "herb": {"name": "HERB (REGULAR SINCE 1974)", "color": "#b0603a", "blip": "blip_npc", "pitch": 0.65},
-    "raccoon": {"name": "DENNIS (RACCOON)", "color": "#555555", "blip": "blip_npc", "pitch": 1.7},
-    "system": {"name": "", "color": "#7a6f99", "blip": "", "pitch": 1.0},
-    "narrator": {"name": "THE CHRONICLE", "color": "#4a3620", "blip": "", "pitch": 1.0}
+    "herb": {"name": "HERB (REGULAR SINCE 1974)", "color": "#b0603a", "blip": "blip_npc", "pitch": 0.65}
   },
-  "verbs": [
-    {"id": "look", "label": "Look"},
-    {"id": "manager", "label": "Speak to the Manager"},
-    {"id": "complaint", "label": "File a Complaint"},
-    {"id": "rename", "label": "Rename It"}
-  ],
-  "defaults": {
-    "look": [{"who": "karen", "text": "The {name}. I'm sure it's problematic somehow. I just haven't been offended by it yet."}],
-    "manager": [{"who": "karen", "text": "I'd like to speak to whoever manages the {name}. ...Nobody? Classic."}],
-    "complaint": [{"who": "karen", "text": "I could file a complaint about the {name}, but I don't want to look petty. Yet."}],
-    "rename": [{"who": "karen", "text": "The {name} is fine as a name. For now. I'm watching it."}]
+  "verbs": ["look", "manager", "complaint", "rename"],
+  "room": {
+    "bg": "res://assets/art/cafe_karen.jpg",
+    "bg_reality": "res://assets/art/cafe_reality.jpg",
+    "dashboard_subtitle": "Q4 · Common Grounds Café",
+    "productivity_label": "Coffees / hour",
+    "karen_x": 560,
+    "actors": [
+      {"id": "herb", "tex": "res://assets/art/old_man.png", "feet": [380, 560], "scale": 0.9},
+      {"id": "glove", "tex": "res://assets/art/glove.png", "feet": [294, 612], "hide_flag": "glove_gone"},
+      {"id": "barista", "tex": "res://assets/art/barista.png", "feet": [1192, 648]},
+      {"id": "raccoon", "tex": "res://assets/art/raccoon.png", "feet": [905, 700], "scale": 0.72, "reality_only": true, "needs_state": true, "states": [
+        {"flag": "tipjar_fixed", "feet": [905, 402]},
+        {"flag": "door_fixed", "feet": [230, 520], "flip": true}
+      ]},
+      {"id": "manager", "tex": "res://assets/art/manager.png", "feet": [1400, 660], "hidden": true}
+    ],
+    "boards": [
+      {"rect": [462, 156, 258, 160], "title": "MENU", "size": 19, "lines": ["Americano ........ 4.00", "Flat White ........ 4.50", "Croissant ......... 3.50"],
+        "states": [{"flag": "menu_fixed", "title": "OFFERINGS", "size": 15, "lines": ["Coffee of the Americas (All 35, Equally)", "Flat Beverage, Colour Withheld", "Crescent-Shaped Pastry Experience"]}]}
+    ],
+    "signs": [
+      {"flag": "espresso_fixed", "text": "ON WELLNESS BREAK", "pos": [778, 318], "rot": -6, "color": "#f7b89a"},
+      {"flag": "tipjar_fixed", "text": "GRATITUDE-FREE\nSAFE SPACE", "pos": [918, 400], "rot": 4, "color": "#8fd6c1"},
+      {"flag": "door_fixed", "text": "FOR ALL WHO\nHAVE PURCHASED,\nHAVE NOT, OR\nSIMPLY WANDERED IN", "pos": [146, 300], "rot": -3, "color": "#b79ce0"},
+      {"flag": "pastry_fixed", "text": "FOOD-FREE\nFOOD SPACE", "pos": [1040, 312], "rot": 5, "color": "#f6d27a"}
+    ]
   },
   "intro": [
     {"who": "narrator", "text": "It was in the autumn of the Year of the Pumpkin Spice that the first stone was loosened from the arch. The stone was a café. The hand was Karen's."},
@@ -169,7 +184,7 @@
                 {"who": "karen", "text": "(Why do I feel... fine? Nobody even saw that. Weird.)"},
                 {"who": "narrator", "text": "In the margin of the chronicle, in a smaller hand: she returned a glove, and told no one. The historian records it because it will not happen often."}
               ],
-              "effects": {"grass": 1, "flag": "glove_gone", "sfx": "grass"}
+              "effects": {"grass": 1, "flag": ["glove_gone", "grass_glove"], "sfx": "grass"}
             }
           ]
         }
@@ -208,22 +223,24 @@
       }
     }
   ],
-  "manager_arrives": [
-    {"who": "manager", "text": "Hi, hello, yes, Gary, Manager, how can I make your day amazing?"},
-    {"who": "karen", "text": "Gary. Sit down. We need to talk about this space."},
-    {"who": "system", "text": "A MANAGER APPROACHES. Prepare your rhetoric."}
-  ],
+  "events": {
+    "manager_arrives": {"actor": "manager", "to_x": 1060, "lines": [
+      {"who": "manager", "text": "Hi, hello, yes, Gary, Manager, how can I make your day amazing?"},
+      {"who": "karen", "text": "Gary. Sit down. We need to talk about this space."},
+      {"who": "system", "text": "A MANAGER APPROACHES. Prepare your rhetoric."}
+    ]}
+  },
   "debate": {
+    "title": "STAKEHOLDER DIALOGUE",
+    "bg": "res://assets/art/cafe_karen.jpg",
+    "boss": {"speaker": "manager", "label": "GARY", "tex": "res://assets/art/manager.png", "feet": [990, 770], "scale": 1.35},
+    "effects": {"pillar": "LEX", "decline": 0.08, "belonging": 30, "headline": "MANAGER OVERRULED BY CUSTOMER; LEGAL SCHOLARS WEEP"},
+    "wrong_default": [{"who": "manager", "text": "...I don't think that's how arguments work, ma'am."}],
     "intro": [
       {"who": "manager", "text": "Ma'am, with respect, everything was working fine until about four minutes ago."},
       {"who": "karen", "text": "'Fine' is a dog whistle for 'not fine,' Gary."}
     ],
-    "moves": [
-      {"id": "problematic", "label": "That's Problematic"},
-      {"id": "unsafe", "label": "I Feel Unsafe"},
-      {"id": "lived", "label": "Lived Experience"},
-      {"id": "your_manager", "label": "Ask for YOUR Manager"}
-    ],
+    "moves": ["problematic", "unsafe", "lived", "your_manager"],
     "rounds": [
       {
         "argument": "We've called it an Americano since 1952. It's... just coffee, ma'am.",
@@ -288,30 +305,20 @@
     ]
   },
   "review": {
-    "karen_title": "KAREN'S SELF-ASSESSMENT",
-    "chronicle_title": "THE CHRONICLE",
+    "header": "PROLOGUE COMPLETE · PERFORMANCE REVIEW",
     "chronicle_intro": "Of the Prologue, being the Fall of Common Grounds.",
     "chronicle_close": "And so the café was saved. It closed on a Tuesday.",
-    "fact_lines": {
-      "menu_fixed": "The menu was rendered unreadable, and the citizens, unable to order, ordered nothing.",
-      "espresso_fixed": "The machine was furloughed for its tone; output fell to nothing.",
-      "tipjar_fixed": "Gratitude was abolished; a raccoon in a trench coat abolished the jar.",
-      "door_fixed": "The restroom was opened to all, and annexed by one.",
-      "pastry_fixed": "Bread, which had fed Rome, was banished for its own safety.",
-      "glove_gone_grass": "A glove was returned, quietly. The historian does not know what to make of this.",
-      "debate": "The manager's rule was overthrown by appeal to a higher manager, and then a higher one, until there were no rules, only managers."
-    }
-  },
-  "end_card": {
-    "title": "TO BE CONTINUED",
-    "subtitle": "Chapter 1: Town Hall",
-    "teaser": "Karen has noticed a fence. Nobody remembers why it's there. She is going to fix that.",
-    "narrator": "The historian sharpens his quill. He suspects he will need it."
-  },
-  "pause_manager": [
-    "KAREN: I'd like to speak to the manager of this pause menu.",
-    "KAREN: Hello? I KNOW someone designed this. I can see the rounded corners.",
-    "KAREN: Fine. I'm leaving a one-star review of the concept of pausing.",
-    "THE CHRONICLE: The historian notes, with some alarm, that she has begun to suspect him."
-  ]
+    "quote": "\"Honestly? Transformational. I'd hire me.\"\n— Karen, on Karen",
+    "award": "Awarded: CERTIFICATE OF IMPACT (Heaven, Main Office)",
+    "rows": [["Complaints Filed", "complaints"], ["Things Renamed", "renames"], ["Likes", "likes"], ["Managers Escalated Past", "=6"], ["Spaces Made Safer", "#fixes"]],
+    "facts": [
+      {"flag": "menu_fixed", "text": "The menu was rendered unreadable, and the citizens, unable to order, ordered nothing."},
+      {"flag": "espresso_fixed", "text": "The machine was furloughed for its tone; output fell to nothing."},
+      {"flag": "tipjar_fixed", "text": "Gratitude was abolished; a raccoon in a trench coat abolished the jar."},
+      {"flag": "door_fixed", "text": "The restroom was opened to all, and annexed by one."},
+      {"flag": "pastry_fixed", "text": "Bread, which had fed Rome, was banished for its own safety."},
+      {"flag": "prologue_debate_won", "text": "The manager's rule was overthrown by appeal to a higher manager, and then a higher one, until there were no rules, only managers."},
+      {"flag": "grass_glove", "text": "A glove was returned, quietly. The historian does not know what to make of this."}
+    ]
+  }
 }
