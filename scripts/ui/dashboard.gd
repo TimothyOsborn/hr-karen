@@ -16,11 +16,14 @@ var _confetti: CPUParticles2D
 var _fix_flags: Array
 var _fixes_label: Label
 var _gags_label: Label
+var _goal: Dictionary
+var _goal_text: Label
 
 
 ## `rows` lists [label, GameState.stat key] pairs shown under the Belonging Score. `fix_flags` are
 ## the room's fixes, counted on a "Fixes found" line so completionists know to keep looking.
-func _init(subtitle := "", rows := [], fix_flags := []) -> void:
+func _init(subtitle := "", rows := [], fix_flags := [], goal := {}) -> void:
+	_goal = goal
 	_subtitle = subtitle
 	_row_specs = rows if not rows.is_empty() else DEFAULT_ROWS
 	_fix_flags = fix_flags
@@ -40,6 +43,11 @@ func _ready() -> void:
 	_card.add_child(v)
 	v.add_child(Style.label("IMPACT DASHBOARD", 17, Style.LILAC_DARK, Style.ui_font(900)))
 	v.add_child(Style.label(_subtitle, 12, Color(0.5, 0.45, 0.65)))
+	_goal_text = Style.label("", 14, Style.HAZARD, Style.ui_font(900))
+	_goal_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_goal_text.custom_minimum_size = Vector2(264, 0)
+	_goal_text.visible = _goal.has("text")
+	v.add_child(_goal_text)
 	_goal_label = Style.label("", 15, Style.INK, Style.ui_font(800))
 	v.add_child(_goal_label)
 	_goal_bar = ProgressBar.new()
@@ -115,7 +123,11 @@ func _process(delta: float) -> void:
 
 
 func _refresh() -> void:
-	_goal_label.text = "Impact Goals: %d / %d%s" % [mini(GameState.impact, GameState.impact_goal), GameState.impact_goal, "  - ESCALATE!" if GameState.impact_goal_met() else ""]
+	var goal_done: bool = not _goal.has("flag") or GameState.has_flag(_goal["flag"])
+	if _goal.has("text"):
+		_goal_text.text = ("GOAL: %s  ✓" if goal_done else "GOAL: %s") % _goal["text"]
+		_goal_text.add_theme_color_override("font_color", Color("2f8f4e") if goal_done else Style.HAZARD)
+	_goal_label.text = "Impact: %d / %d%s" % [mini(GameState.impact, GameState.impact_goal), GameState.impact_goal, "  - ESCALATE!" if GameState.impact_goal_met() and goal_done else ""]
 	create_tween().tween_property(_goal_bar, "value", float(mini(GameState.impact, GameState.impact_goal)), 0.5)
 	for r in _row_specs:
 		_rows[r[0]].text = str(GameState.stat(r[1]))

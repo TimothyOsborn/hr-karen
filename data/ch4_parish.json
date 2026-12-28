@@ -17,6 +17,7 @@
   },
   "verbs": ["look", "manager", "complaint", "rename", "committee", "post"],
   "room": {
+    "goal": {"text": "Rebrand the parish and make its charity PUBLIC.", "flag": "charity_posted", "locked": [{"who": "vicar", "text": "The food bank does lovely work, Karen. Quietly."}, {"who": "karen", "text": "QUIETLY? Not on my watch."}]},
     "bg": "res://assets/art/parish_karen.jpg",
     "bg_reality": "res://assets/art/parish_reality.jpg",
     "dashboard_subtitle": "Q4 · St. Barnabas Parish (rebrand pending)",
@@ -49,7 +50,7 @@
     {"who": "system", "text": "New verb: POST ABOUT IT (key 6). If it isn't posted, did it even help?"}
   ],
   "hotspots": [
-    {"id": "receipt", "name": "raccoon in the crate", "rect": [972, 578, 56, 66], "walk_x": 940, "show_flag": "charity_posted", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon in the food bank crate. Eating. Without POSTING. Somebody should post this."}]}, "manager": {"lines": [{"who": "raccoon", "text": "The vicar, ma'am. He forgave me in advance. Twice."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "The vicar's already forgiven me, ma'am. You'd need a bigger audience."}]}, "post": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Hold still. #Blessed. #FoodBankHero. #NotARaccoon."}, {"who": "raccoon", "text": "Taking it to the shelter, ma'am. Vicar's orders. Here's your receipt."}, {"who": "karen", "text": "Did you at least get a PHOTO?"}, {"who": "raccoon", "text": "You just took it, ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON DELIVERS FOOD BANK, KEEPS 'A FEW TINS FOR ADMIN'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer has never forgiven anyone. Worth every penny."}]}}},
+    {"id": "receipt", "name": "raccoon in the crate", "rect": [972, 578, 56, 66], "walk_x": 940, "show_flag": "charity_posted", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon eating from the food bank crate. Charity, and nobody's even watching. What a waste."}]}, "manager": {"lines": [{"who": "raccoon", "text": "The vicar, ma'am. He forgave me in advance. Twice."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me. That's CHARITY. Where's the CONTENT?"}, {"who": "raccoon", "text": "Taking it to the shelter, ma'am. Vicar's orders. Here's your receipt."}, {"who": "karen", "text": "Did you at least get a PHOTO?"}, {"who": "raccoon", "text": "No, ma'am. That's rather the point."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON DELIVERS FOOD BANK, KEEPS 'A FEW TINS FOR ADMIN'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer has never forgiven anyone. Worth every penny."}]}, "post": {"lines": [{"who": "raccoon", "text": "No photos, ma'am. The vicar says the left hand shouldn't know what the right hand's posting."}]}}},
     {
       "id": "board", "name": "church sign", "rect": [228, 365, 116, 150], "walk_x": 400,
       "verbs": {
@@ -57,17 +58,7 @@
         "complaint": {"lines": [{"who": "karen", "text": "'Tea after.' After WHAT? Vague. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "committee": {"lines": [{"who": "karen", "text": "A committee for a sign? No. This place needs a whole new IDENTITY."}]},
         "post": {"lines": [{"who": "karen", "text": "Posted: 'Nine hundred years and STILL no rebrand.' Zero engagement. It needs a rebrand."}]},
-        "rename": {
-          "once": "space_fixed",
-          "lines": [
-            {"who": "karen", "text": "St. Barnabas Parish Church is now... THE SPACE."},
-            {"who": "derek", "text": "The space for what?"},
-            {"who": "karen", "text": "Just 'The Space.' Kombucha. Sound baths. Absolutely no mention of sin."},
-            {"who": "narrator", "text": "St. Barnabas survived the Danes, the Reformation and the Blitz. It did not survive the rebrand."}
-          ],
-          "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 10, "crime": 10, "decline": 0.18, "productivity": -20, "pillar": "CARITAS", "headline": "900-YEAR-OLD CHURCH REBRANDED 'THE SPACE'; NOBODY KNOWS WHAT FOR", "toast": "Rebrand launched! +20 Belonging"},
-          "done": [{"who": "karen", "text": "Doesn't it feel more welcoming? Nobody's come in yet, but you can FEEL it."}]
-        }
+        "rename": {"once": "space_fixed", "lines": [{"who": "karen", "text": "St. Barnabas Parish Church is now... THE SPACE."}, {"who": "derek", "text": "The space for what?"}, {"who": "karen", "text": "Just 'The Space.' Kombucha. Sound baths. Absolutely no mention of sin."}, {"who": "narrator", "text": "St. Barnabas survived the Danes, the Reformation and the Blitz. It did not survive the rebrand."}], "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 10, "crime": 10, "decline": 0.18, "productivity": -20, "pillar": "CARITAS", "headline": "900-YEAR-OLD CHURCH REBRANDED 'THE SPACE'; NOBODY KNOWS WHAT FOR", "toast": "Rebrand launched! +20 Belonging"}, "done": [{"who": "karen", "text": "Doesn't it feel more welcoming? Nobody's come in yet, but you can FEEL it."}], "requires": "derek_keys", "locked": [{"who": "karen", "text": "It's behind GLASS. Locked. Who locks a SIGN?"}, {"who": "derek", "text": "That'd be me, I'm afraid."}], "requires_hint": "That sign's locked behind glass, and Derek has the keys to everything. Derek needs a reason to use them."}
       }
     },
     {
@@ -136,13 +127,13 @@
       }
     },
     {
-      "id": "window", "name": "stained-glass window", "rect": [556, 14, 256, 255], "walk_x": 700,
+      "id": "window", "herring": true, "name": "stained-glass window", "rect": [556, 14, 256, 255], "walk_x": 700,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "Stained glass. Abstract shapes. You can't be offended by abstract shapes."}, {"who": "karen", "text": "...I'll find a way."}]},
+        "look": {"lines": [{"who": "karen", "text": "Stained glass. The only bit of a church anyone photographs. A post HERE would go viral."}, {"who": "karen", "text": "...I'll find a way."}]},
         "complaint": {"lines": [{"who": "karen", "text": "That big triangle is sitting ON TOP of the little circles. Hierarchical. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "'Window' implies we're letting things in. It's a 'Light Boundary' now."}]},
         "committee": {"lines": [{"who": "karen", "text": "The Committee on Stained-Glass Representation. First finding: far too much glass."}]},
-        "post": {"lines": [{"who": "karen", "text": "Posting the window. Filter on. ...It still looks like a church. Delete."}]}
+        "post": {"lines": [{"who": "karen", "text": "Posting the window. Filter on. ...Four likes. Stained glass doesn't do numbers without a STORY. A sad one. With a tin in it."}]}
       }
     },
     {
@@ -177,7 +168,7 @@
           {"who": "derek", "text": "They're for the gate, yes."}
         ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not a churchwarden. You're our 'Space Holder.'"}, {"who": "derek", "text": "Oh. I quite like that, actually."}]},
-        "committee": {"lines": [{"who": "karen", "text": "Derek, you're on every committee now."}, {"who": "derek", "text": "Is there cake? There's usually cake."}]},
+        "committee": {"once": "derek_keys", "lines": [{"who": "karen", "text": "Derek, you're on the Rebrand Committee. Secretary. First duty: unlock that sign."}, {"who": "derek", "text": "Is there cake? There's usually cake."}, {"who": "karen", "text": "There's a VISION, Derek."}, {"who": "derek", "text": "...Go on, then. *jangle*"}], "done": [{"who": "derek", "text": "Sign's unlocked, boss. The cake situation remains unclear."}]},
         "post": {"lines": [{"who": "karen", "text": "Selfie with the churchwarden! Caption: 'Teaching the older generation about inclusion.' ...Derek, stop doing a thumbs up. Look GRATEFUL."}, {"who": "derek", "text": "Sorry. Reflex."}]}
       }
     },

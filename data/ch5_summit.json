@@ -21,6 +21,7 @@
   },
   "verbs": ["look", "manager", "complaint", "rename", "committee", "statement"],
   "room": {
+    "goal": {"text": "Earn the keynote. Bev wants the summit to have DONE something.", "flag": "world_fixed", "locked": [{"who": "chair", "text": "The world's still unreviewed, Karen. The keynote goes to whoever reviews it."}, {"who": "karen", "text": "Then hand me the WORLD, Bev."}]},
     "bg": "res://assets/art/summit_karen.jpg",
     "bg_reality": "res://assets/art/summit_reality.jpg",
     "dashboard_subtitle": "Q∞ · Summit of Concern, Main Hall",
@@ -54,7 +55,7 @@
   ],
   "baggage": {"sign": "VIBE SECURITY\nALL CONCERN MUST BE DECLARED", "start": 940, "limit": 100, "after": 1280, "intro": [{"who": "narrator", "text": "The last stone was the Summit of Concern, where the great and the good flew in to express concern about flying."}, {"who": "responder", "text": "On the scale, ma'am. Summit rules: nobody goes in signalling over a hundred decibels."}, {"who": "karen", "text": "Nine hundred and forty. That's not baggage, Todd. That's my JOURNEY."}, {"who": "responder", "text": "Then your journey goes on the belt. Click it off, one item at a time. I'm salaried."}], "items": [{"id": "lanyards", "label": "14 lanyards", "at": [750, 150], "signal": 760, "quip": "Fourteen lanyards. Thirteen conferences. One was a funeral."}, {"id": "pins", "label": "Slogan pins", "at": [750, 204], "signal": 600, "quip": "'I DID THE MODULE.' 'ASK ME ABOUT MY JOURNEY.' Nobody has. Ever."}, {"id": "septum", "label": "Clip-on septum", "at": [750, 258], "signal": 470, "quip": "Clip-on. It's been pinching since Athens. She calls it resilience."}, {"id": "streak", "label": "Blue streak ($199)", "at": [750, 312], "signal": 300, "quip": "Electric Rebellion Blue. Tag still on. The rebellion is returnable."}, {"id": "cards", "label": "Café loyalty cards", "at": [750, 366], "signal": 160, "quip": "One for every café she got closed down. All fully stamped. None redeemed."}, {"id": "tan", "label": "Spray tan (peel)", "at": [750, 420], "signal": 0, "last": true, "quip": "Off in one sheet, like a face mask. Underneath: a woman nobody has ever met."}], "before_tan": [{"who": "responder", "text": "Still a hundred and sixty. Ma'am... is that a tan?"}, {"who": "karen", "text": "It's a LIFESTYLE."}], "phone": "1 follower (Greg)", "stripped": [{"who": "responder", "text": "Zero decibels. Cleared. Ma'am? You're shaking."}, {"who": "karen", "text": "Who AM I? I'm just a woman. In beige. With one follower. And it's GREG."}], "receipt": {"head": "DUTY FREE  ·  RECEIPT", "title": "Activist Starter Kit\n(Concern Blue edition)", "lines": ["14 lanyards (pre-worn)", "2 slogan pins", "1 clip-on septum", "1 blue streak, tag included", "9 loyalty cards (cafés now closed)", "1 spray tan, extra orange"], "total": "TOTAL $1,999.99  ·  NO REFUNDS"}, "after_limit": "OVER  ·  DUTY FREE EXEMPT", "outro": [{"who": "responder", "text": "Twelve hundred and eighty. Duty free's exempt. Enjoy the summit, ma'am."}, {"who": "karen", "text": "I will. Loudly. At everyone."}]},
   "hotspots": [
-    {"id": "receipt", "name": "raccoon with a jerry can", "rect": [872, 578, 56, 66], "walk_x": 860, "show_flag": "offsets_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon siphoning fuel from MY jet. Into a reusable container. This calls for a STATEMENT."}]}, "manager": {"lines": [{"who": "raccoon", "text": "The manager of the world, ma'am? We looked. There isn't one. We checked the bins and everything."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "Complaints are for things that are illegal, ma'am. You banned the jets, not us."}]}, "statement": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Statement: 'We are aware of the raccoon with the jerry can. We take raccoons very seriously.'"}, {"who": "raccoon", "text": "Offsetting your fuel, ma'am. From you. Here's your receipt."}, {"who": "karen", "text": "Is it... tax deductible?"}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON STEALS JET FUEL; SUMMIT CALLS IT 'THE ONLY ACTION TAKEN'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer is a raccoon now. Honestly? Best one I've had."}]}}},
+    {"id": "receipt", "name": "raccoon with a jerry can", "rect": [872, 578, 56, 66], "walk_x": 860, "show_flag": "offsets_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon siphoning fuel from MY jet. Into a reusable container. Somebody should REPORT this."}]}, "manager": {"lines": [{"who": "raccoon", "text": "The manager of the world, ma'am? We looked. There isn't one. We checked the bins and everything."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me. That's MY fuel."}, {"who": "raccoon", "text": "Offsetting it, ma'am. From you. Here's your receipt."}, {"who": "karen", "text": "Is it... tax deductible?"}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON STEALS JET FUEL; SUMMIT CALLS IT 'THE ONLY ACTION TAKEN'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer is a raccoon now. Honestly? Best one I've had."}]}, "statement": {"lines": [{"who": "raccoon", "text": "Statements are for things you're sorry about, ma'am. You're not. Neither are we."}]}}},
     {
       "id": "banner", "name": "summit banner", "rect": [431, 94, 363, 212], "walk_x": 640,
       "verbs": {
@@ -103,17 +104,7 @@
         "complaint": {"lines": [{"who": "karen", "text": "Too much ocean. Not enough me. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "'Earth' is so earthy. 'The Planet Formerly Known as Problematic.' ...It still needs supervision."}]},
         "statement": {"lines": [{"who": "karen", "text": "Statement: 'We stand with the world.' Pinned. Comments off. Standing with people is SO much easier when they can't reply."}]},
-        "committee": {
-          "once": "world_fixed",
-          "lines": [
-            {"who": "karen", "text": "Committee of Concern, reviewing the world. Four billion years unsupervised. There have been INCIDENTS."},
-            {"who": "karen", "text": "Pending review, the world is suspended."},
-            {"who": "chair", "text": "Until when?"},
-            {"who": "karen", "text": "Until the world has done the work."}
-          ],
-          "effects": {"impact": 1, "belonging": 26, "count": {"committees": 1}, "likes": 14, "crime": 10, "decline": 0.18, "productivity": -30, "pillar": "CARITAS", "headline": "WORLD PLACED 'UNDER REVIEW'; ALL HUMAN ACTIVITY PAUSED PENDING FINDINGS", "toast": "World under review! +26 Belonging"},
-          "done": [{"who": "karen", "text": "The committee meets daily. It reviewed itself. It passed."}]
-        }
+        "committee": {"once": "world_fixed", "lines": [{"who": "karen", "text": "Committee of Concern, reviewing the world. Four billion years unsupervised. There have been INCIDENTS."}, {"who": "karen", "text": "Pending review, the world is suspended."}, {"who": "chair", "text": "Until when?"}, {"who": "karen", "text": "Until the world has done the work."}], "effects": {"impact": 1, "belonging": 26, "count": {"committees": 1}, "likes": 14, "crime": 10, "decline": 0.18, "productivity": -30, "pillar": "CARITAS", "headline": "WORLD PLACED 'UNDER REVIEW'; ALL HUMAN ACTIVITY PAUSED PENDING FINDINGS", "toast": "World under review! +26 Belonging"}, "done": [{"who": "karen", "text": "The committee meets daily. It reviewed itself. It passed."}], "requires": "offsets_fixed", "locked": [{"who": "chair", "text": "The Committee of Concern only reviews the world once delegates have offset, Karen. Rules."}, {"who": "karen", "text": "Fine. I'll offset. LOUDLY."}]}
       }
     },
     {
@@ -137,12 +128,12 @@
       }
     },
     {
-      "id": "urns", "name": "catering", "rect": [855, 318, 90, 75], "walk_x": 820,
+      "id": "urns", "herring": true, "name": "catering", "rect": [855, 318, 90, 75], "walk_x": 820,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "Oat flat whites. Each one acknowledging a cow that wasn't used."}]},
+        "look": {"lines": [{"who": "karen", "text": "Oat flat whites. Each one acknowledging a cow that wasn't used. If anything here needs a STATEMENT, it's the milk."}]},
         "complaint": {"lines": [{"who": "karen", "text": "These pastries are too small to be inclusive and too big to be humble. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "It's not breakfast. It's a 'Morning Nutritional Equity Window.'"}]},
-        "statement": {"lines": [{"who": "karen", "text": "Statement: these croissants do not represent the views of the summit."}]}
+        "statement": {"lines": [{"who": "karen", "text": "Statement: these croissants do not represent the views of the summit."}, {"who": "karen", "text": "...Nobody clapped. Catering isn't the crisis, apparently. The PLANET is."}]}
       }
     },
     {

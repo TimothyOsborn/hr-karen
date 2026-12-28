@@ -25,6 +25,7 @@
   },
   "verbs": ["look", "manager", "complaint", "rename", "training", "warning"],
   "room": {
+    "goal": {"text": "Make the quad a Safe Space: no debate, no choices, no ideas.", "flag": "library_warned", "locked": [{"who": "socrates", "text": "You have quietened much, friend. Yet the library still stands, unlabelled."}, {"who": "karen", "text": "Not for long, Socrates. Not for LONG."}]},
     "bg": "res://assets/art/quad_karen.jpg",
     "bg_reality": "res://assets/art/quad_reality.jpg",
     "dashboard_subtitle": "Q3 · St. Agora University, Main Quad",
@@ -60,7 +61,7 @@
     {"who": "system", "text": "New verb: ADD A CONTENT WARNING (key 6). Buries anything under warnings."}
   ],
   "hotspots": [
-    {"id": "receipt", "name": "raccoon with forty library books", "rect": [495, 392, 50, 78], "walk_x": 520, "show_flag": "library_warned", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon taking forty books out of the library. Good. But they're not even LABELLED."}]}, "manager": {"lines": [{"who": "raccoon", "text": "Diogenes, ma'am. He's in a skip now. Great guy."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "Complaints about books go ON the books, ma'am. As a sticker."}]}, "warning": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Those need a warning. 'Contains: forty overdue library books.'"}, {"who": "raccoon", "text": "Read every word, ma'am. That's why we're taking them. Here's your receipt."}, {"who": "karen", "text": "Due back WHEN?"}, {"who": "raccoon", "text": "Ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON BORROWS ENTIRE PHILOSOPHY SECTION; LIBRARIAN 'JUST GLAD SOMEONE ASKED'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer's been redacted to 'the'. He's appealing."}]}}},
+    {"id": "receipt", "name": "raccoon with forty library books", "rect": [495, 392, 50, 78], "walk_x": 520, "show_flag": "library_warned", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon leaving the library with forty overdue books. Somebody should SAY something."}]}, "manager": {"lines": [{"who": "raccoon", "text": "Diogenes, ma'am. He's in a skip now. Great guy."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me. Those are OVERDUE."}, {"who": "raccoon", "text": "Read every word, ma'am. That's why we're taking them. Here's your receipt."}, {"who": "karen", "text": "Due back WHEN?"}, {"who": "raccoon", "text": "Ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON BORROWS ENTIRE PHILOSOPHY SECTION; LIBRARIAN 'JUST GLAD SOMEONE ASKED'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer's been redacted to 'the'. He's appealing."}]}, "warning": {"lines": [{"who": "raccoon", "text": "Warnings go ON the books, ma'am. As a sticker. We read past them."}]}}},
     {
       "id": "diogenes", "name": "Diogenes", "rect": [82, 448, 176, 200], "walk_x": 300, "hidden_flag": "diogenes_gone",
       "verbs": {
@@ -125,38 +126,17 @@
         "complaint": {"lines": [{"who": "karen", "text": "There's a book in here called 'The Prince.' A PRINCE. I haven't read it. I don't NEED to. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The library is now the 'Knowledge Wellness Hub.' The books are still in there, though. Menacingly."}]},
         "training": {"lines": [{"who": "karen", "text": "Mandatory training for the books? Books don't listen."}]},
-        "warning": {
-          "once": "library_warned",
-          "lines": [
-            {"who": "karen", "text": "Content warning on the library door: THIS BUILDING CONTAINS IDEAS."},
-            {"who": "socrates", "text": "Isn't that the point of a library?"},
-            {"who": "karen", "text": "Some of those ideas are OLD, Socrates. Some are by DEAD MEN. Some are by YOU."}
-          ],
-          "effects": {"impact": 1, "belonging": 22, "count": {"warnings": 1}, "likes": 10, "decline": 0.2, "productivity": -30, "pillar": "LOGOS", "headline": "LIBRARY ATTENDANCE DROPS 100% AFTER 'CONTAINS IDEAS' WARNING", "toast": "Students protected! +22 Belonging"},
-          "done": [{"who": "karen", "text": "Nobody's been in for weeks. Except Greg. He says it's 'quiet.' Rude."}]
-        }
+        "warning": {"once": "library_warned", "lines": [{"who": "karen", "text": "Content warning on the library door: THIS BUILDING CONTAINS IDEAS."}, {"who": "socrates", "text": "Isn't that the point of a library?"}, {"who": "karen", "text": "Some of those ideas are OLD, Socrates. Some are by DEAD MEN. Some are by YOU."}], "effects": {"impact": 1, "belonging": 22, "count": {"warnings": 1}, "likes": 10, "decline": 0.2, "productivity": -30, "pillar": "LOGOS", "headline": "LIBRARY ATTENDANCE DROPS 100% AFTER 'CONTAINS IDEAS' WARNING", "toast": "Students protected! +22 Belonging"}, "done": [{"who": "karen", "text": "Nobody's been in for weeks. Except Greg. He says it's 'quiet.' Rude."}], "requires": "trolley_paused", "locked": [{"who": "socrates", "text": "A warning on ideas, friend? While a live moral choice is happening forty feet away?"}, {"who": "karen", "text": "...Fine. Choices first. THEN ideas."}]}
       }
     },
     {
       "id": "trolley", "name": "trolley lever", "rect": [926, 420, 80, 115], "walk_x": 900,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "The trolley problem. Live demo, 2pm. Pull the lever or don't. CHOICE. Gross."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "A trolley? On a campus? Who approved this?! ...The philosophy department. Of course."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"once": "trolley_paused", "requires": "circle_fixed", "locked": [{"who": "student", "text": "The debate club will argue about your complaint for weeks."}, {"who": "karen", "text": "Then the debate club needs to STOP debating. Lovingly. With a new sign."}], "lines": [{"who": "karen", "text": "Complaint: this demo forces CHOICES on people. Live demo PAUSED, pending stakeholder consultation."}, {"who": "student", "text": "There are six people tied to the tracks. Right now."}, {"who": "karen", "text": "And they'll ALL be consulted. Equally. In order."}, {"who": "narrator", "text": "The framework is on its fourth consultation."}], "effects": {"impact": 1, "belonging": 16, "count": {"warnings": 1}, "likes": 8, "crime": 10, "decline": 0.15, "productivity": -15, "pillar": "LOGOS", "headline": "TROLLEY PROBLEM PAUSED 'PENDING CONSULTATION'; SIX PEOPLE STILL ON TRACKS", "toast": "Ethics avoided! +16 Belonging"}, "done": [{"who": "karen", "text": "Nobody pulled the lever. Nobody NOT-pulled the lever. Perfect neutrality."}]},
         "rename": {"lines": [{"who": "karen", "text": "It's not a 'problem.' It's a 'trolley opportunity.'"}]},
         "training": {"lines": [{"who": "karen", "text": "Training for the trolley driver: 'Multi-Track Drifting Is Not a Strategy.'"}]},
-        "warning": {
-          "once": "trolley_paused",
-          "requires": "circle_fixed",
-          "locked": [{"who": "student", "text": "The debate club will argue about the warning for weeks."}, {"who": "karen", "text": "Then the debate club needs to STOP debating. Lovingly. With a new sign."}],
-          "lines": [
-            {"who": "karen", "text": "Content warning: trolleys, choices, consequences. Demo PAUSED, pending stakeholder consultation."},
-            {"who": "student", "text": "There are six people tied to the tracks. Right now."},
-            {"who": "karen", "text": "And they'll ALL be consulted. Equally. In order."},
-            {"who": "narrator", "text": "The framework is on its fourth consultation."}
-          ],
-          "effects": {"impact": 1, "belonging": 16, "count": {"warnings": 1}, "likes": 8, "crime": 10, "decline": 0.15, "productivity": -15, "pillar": "LOGOS", "headline": "TROLLEY PROBLEM PAUSED 'PENDING CONSULTATION'; SIX PEOPLE STILL ON TRACKS", "toast": "Ethics avoided! +16 Belonging"},
-          "done": [{"who": "karen", "text": "Nobody pulled the lever. Nobody NOT-pulled the lever. Perfect neutrality."}]
-        }
+        "warning": {"lines": [{"who": "karen", "text": "CW: trolley. ...That's it. That's the warning. It's a trolley."}]}
       }
     },
     {
@@ -200,10 +180,10 @@
       }
     },
     {
-      "id": "fountain", "name": "fountain", "rect": [756, 306, 168, 160], "walk_x": 840,
+      "id": "fountain", "herring": true, "name": "fountain", "rect": [756, 306, 168, 160], "walk_x": 840,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "The Fountain of Knowledge. Unsupervised. Who KNOWS what they're absorbing."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "This fountain is spraying knowledge in all directions without consent. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
+        "look": {"lines": [{"who": "karen", "text": "The Fountain of Knowledge. If the questions are coming from ANYWHERE, it's here."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "This fountain is spraying knowledge in all directions without consent. Filed."}, {"who": "karen", "text": "...They're still asking questions. It's just a fountain. Apparently the ideas live in the LIBRARY."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The 'Hydration Equity Feature.' There. No knowledge implied."}]},
         "warning": {"lines": [{"who": "karen", "text": "CW: unfiltered. ...Like me. Respect. Leave it."}]}
       }

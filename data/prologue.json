@@ -11,6 +11,7 @@
   },
   "verbs": ["look", "manager", "complaint", "rename"],
   "room": {
+    "goal": {"text": "Make Jess crack. Everyone has a breaking point.", "flag": "tipjar_fixed", "locked": [{"who": "barista", "text": "Door, machine, pastries. I'm still FINE, ma'am."}, {"who": "karen", "text": "Nobody's fine, Jess. I'll find it."}]},
     "bg": "res://assets/art/cafe_karen.jpg",
     "bg_reality": "res://assets/art/cafe_reality.jpg",
     "dashboard_subtitle": "Q4 · Common Grounds Café",
@@ -164,49 +165,19 @@
       }
     },
     {
-      "id": "glove", "name": "dropped glove", "rect": [262, 560, 64, 56], "walk_x": 190, "hidden_flag": "glove_gone",
+      "id": "glove", "herring": true, "name": "dropped glove", "rect": [262, 560, 64, 56], "walk_x": 190, "hidden_flag": "glove_gone",
       "verbs": {
         "complaint": {"lines": [{"who": "karen", "text": "Trip hazard. Somebody could fall. Somebody could SUE. Somebody could be ME."}]},
         "rename": {"lines": [{"who": "karen", "text": "It's a 'finger community' now. And somebody ABANDONED it."}]},
         "manager": {"lines": [{"who": "karen", "text": "Whose glove is this? I want its manager. ...Its owner. Whatever."}]},
-        "look": {
-          "lines": [{"who": "karen", "text": "Herb's glove. Cold hands, cold heart, probably."}],
-          "choice": [
-            {
-              "label": "Post about it: \"Who drops a GLOVE in a public space?\"",
-              "lines": [
-                {"who": "karen", "text": "'Who drops a GLOVE in a public space? Some of us have to WALK here. #accountability' ...Posted. Geotagged his bench."},
-                {"who": "herb", "text": "Has anyone seen my glove? My hands get cold."}
-              ],
-              "effects": {"purity": 1, "likes": 3, "belonging": 5, "flag": "glove_gone", "toast": "Your post got 3 likes!"}
-            },
-            {
-              "label": "Just hand it back. Don't post about it.",
-              "lines": [
-                {"who": "karen", "text": "Herb. You dropped this."},
-                {"who": "herb", "text": "Oh! Thank you, love. My hands get cold."},
-                {"who": "karen", "text": "...You're welcome."},
-                {"who": "karen", "text": "(Nobody saw that. Weird.)"},
-                {"who": "narrator", "text": "In the margin, smaller: she returned a glove. She told no one."}
-              ],
-              "effects": {"grass": 1, "flag": ["glove_gone", "grass_glove"], "sfx": "grass"}
-            }
-          ]
-        }
+        "look": {"lines": [{"who": "karen", "text": "Herb's glove. Dropped right by the tip jar. Coincidence? I don't believe in those."}], "choice": [{"label": "Post about it: \"Who drops a GLOVE in a public space?\"", "lines": [{"who": "karen", "text": "'Who drops a GLOVE in a public space? Some of us have to WALK here. #accountability' ...Posted. Geotagged his bench."}, {"who": "herb", "text": "Has anyone seen my glove? My hands get cold."}], "effects": {"purity": 1, "likes": 3, "belonging": 5, "flag": "glove_gone", "toast": "Your post got 3 likes!"}}, {"label": "Just hand it back. Don't post about it.", "lines": [{"who": "karen", "text": "Herb. You dropped this."}, {"who": "herb", "text": "Oh! Thank you, love. My hands get cold."}, {"who": "karen", "text": "...You're welcome."}, {"who": "karen", "text": "(Nobody saw that. Weird.)"}, {"who": "narrator", "text": "In the margin, smaller: she returned a glove. She told no one."}], "effects": {"grass": 1, "flag": ["glove_gone", "grass_glove"], "sfx": "grass"}}]}
       }
     },
     {
       "id": "barista", "name": "Jess", "rect": [1128, 240, 132, 400], "walk_x": 1010,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Jess. Nose ring, dead eyes, and a video about 'a customer' with four million views. It was about me."}]},
-        "complaint": {"lines": [
-          {"who": "karen", "text": "I'd like to file a complaint about your face."},
-          {"who": "barista", "text": "My face?"},
-          {"who": "karen", "text": "Your FACIAL EXPRESSION. It's narrating me. To four million people."},
-          {"who": "barista", "text": "Ma'am, you've been glaring at my tip jar for six minutes."},
-          {"who": "karen", "text": "YOUR tip jar. Interesting. Very interesting."}
-        ], "once": "jess_complained", "effects": {"complaint": 1, "belonging": 2},
-        "done": [{"who": "karen", "text": "Your face is on file. It's a thick file. Now, about that JAR."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "I'd like to file a complaint about your face."}, {"who": "barista", "text": "My face?"}, {"who": "karen", "text": "Your FACIAL EXPRESSION. It's narrating me. To four million people."}, {"who": "barista", "text": "Ma'am, you've been glaring at my tip jar for six minutes."}, {"who": "karen", "text": "YOUR tip jar. Interesting. Very interesting."}], "once": "jess_complained", "effects": {"complaint": 1, "belonging": 2}, "done": [{"who": "karen", "text": "Your face is on file. It's a thick file. Now, about that JAR."}], "requires": "menu_fixed", "locked": [{"who": "karen", "text": "Her face is neutral. SUSPICIOUSLY neutral."}, {"who": "karen", "text": "I need to give it something to react TO. Something she has to read out loud all day."}]},
         "rename": {"lines": [
           {"who": "karen", "text": "You're 'Coffee Ally' now. Unpaid, but you get a lanyard. The lanyard IS the pay."},
           {"who": "barista", "text": "My name's Jess."},

@@ -233,8 +233,31 @@ func _test_room_puzzles(c: Dictionary) -> void:
 			receipts += 1
 			check(not h.has("show_flag") or fix_flags.has(h["show_flag"]), "%s: the receipt should appear after a fix" % id)
 			check(h["verbs"].values().any(func(e): return e.has("once") and e.get("effects", {}).get("impact", 0) == 0), "%s: the receipt should be collectable and not count as a fix" % id)
-	check(gated >= 1, "%s: the room needs at least one two-step fix" % id)
+	check(gated >= 2, "%s: the room needs at least two gates that depend on something learned" % id)
 	check(receipts == 1, "%s: the room should hide exactly one receipt, found %d" % [id, receipts])
+
+	var goal: Dictionary = c["room"].get("goal", {})
+	check(goal.has("text") and goal.has("locked") and once_flags.has(goal.get("flag", "")), "%s: the room needs one goal, set by a once flag in the room, with locked lines" % id)
+	var chain: Array = load("res://scripts/screens/room.gd").goal_chain(c)
+	check(chain.size() >= 2, "%s: the goal should wait on an earlier step, chain %s" % [id, chain])
+	var herrings: Array = c["hotspots"].filter(func(h): return h.get("herring", false))
+	check(herrings.size() == 1, "%s: the room needs exactly one red herring, found %d" % [id, herrings.size()])
+	for h in herrings:
+		check(not h["verbs"].values().any(func(e): return e.has("once")), "%s: the red herring %s must not hide a fix" % [id, h["id"]])
+	if c["index"] > 0:
+		var newest: String = c["verbs"][-1]["id"]
+		var opens := 0
+		for h in c["hotspots"]:
+			if h["verbs"].has(newest) and fix_flags.has(h["verbs"][newest].get("once", "")):
+				opens += 1
+		check(opens == 1, "%s: the newest verb %s should open exactly one fix, opens %d" % [id, newest, opens])
+		for h in c["hotspots"]:
+			if h.get("lens_only", false):
+				for v in h["verbs"]:
+					if h["verbs"][v].has("once"):
+						check(v != newest, "%s: the receipt should use an older verb than %s" % [id, newest])
+						var look: String = " ".join(h["verbs"]["look"]["lines"].map(func(l): return l["text"])).to_lower()
+						check(not look.contains(v), "%s: the receipt's Look line names its verb %s" % [id, v])
 
 
 func _check_lines(where: String, lines: Array, speakers: Dictionary) -> void:
