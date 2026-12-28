@@ -119,7 +119,7 @@ func _gallery() -> Control:
 func _open_select() -> void:
 	_buttons.hide()
 	_select = PanelContainer.new()
-	var sb := Style.panel(Color(1, 1, 1, 0.95), 18, Style.LILAC_DARK, 3)
+	var sb := Style.panel(Color("fbf8ff"), 18, Style.LILAC_DARK, 3)
 	sb.content_margin_left = 18
 	sb.content_margin_right = 18
 	sb.content_margin_top = 12
