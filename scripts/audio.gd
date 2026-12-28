@@ -9,16 +9,46 @@ var _reality: AudioStreamPlayer
 var _sfx: Array[AudioStreamPlayer] = []
 var _streams := {}
 var _fade: Tween
+var _track: AudioStreamPlayer
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	for bus in ["Music", "SFX"]:
+		if AudioServer.get_bus_index(bus) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
 	_karen = _make_music("res://assets/audio/music_karen.wav")
 	_reality = _make_music("res://assets/audio/music_reality.wav")
 	for i in 6:
 		var p := AudioStreamPlayer.new()
+		p.bus = "SFX"
 		add_child(p)
 		_sfx.append(p)
+	_track = AudioStreamPlayer.new()
+	_track.volume_db = MUSIC_DB + 2.0
+	_track.bus = "Music"
+	add_child(_track)
+	set_volumes(GameState.settings["music"], GameState.settings["sfx"])
+
+
+## Linear volumes from the settings panel, 0 to 1.
+func set_volumes(music: float, sfx: float) -> void:
+	for pair in [["Music", music], ["SFX", sfx]]:
+		var i := AudioServer.get_bus_index(pair[0])
+		AudioServer.set_bus_mute(i, pair[1] <= 0.01)
+		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(pair[1], 0.01)))
+
+
+## A one-off track (the Pile-On beat) in place of the looping music.
+func play_track(name: String) -> void:
+	stop_music()
+	_track.stream = load("res://assets/audio/%s.wav" % name)
+	_track.play()
+
+
+func stop_track() -> void:
+	_track.stop()
 
 
 func _make_music(path: String) -> AudioStreamPlayer:
@@ -28,6 +58,7 @@ func _make_music(path: String) -> AudioStreamPlayer:
 	stream.loop_end = stream.get_length() * stream.mix_rate
 	var p := AudioStreamPlayer.new()
 	p.stream = stream
+	p.bus = "Music"
 	p.volume_db = SILENT_DB
 	add_child(p)
 	return p

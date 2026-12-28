@@ -11,6 +11,10 @@ const PILLARS := ["LEX", "LOGOS", "CARITAS"]
 const PILLAR_MAX := 5
 const PRODUCTIVITY_BASE := 120.0
 const SAVE_PATH := "user://save.json"
+const RECORDS_PATH := "user://records.json"
+const SETTINGS_PATH := "user://settings.cfg"
+const GRADES := [[92.0, "S"], [78.0, "A"], [58.0, "B"], [38.0, "C"], [0.0, "D"]]
+const SCORE_WEIGHTS := {"room": 0.30, "minigame": 0.35, "debate": 0.35}
 
 # Karen's view. `impact` and `impact_goal` are per chapter; the rest accumulate over the game.
 var impact := 0
@@ -39,6 +43,18 @@ var meta := 0
 var flags := {}
 var lens_on := false
 
+# Per-chapter scores (0-100) for the room, the mini-game and the debate, keyed by chapter index.
+var scores := {}
+## Per chapter, [bespoke verb gags tried, total] in the room ("Grievances logged"). Session only.
+var gags := {}
+# Kept across runs: endings seen, the best score per chapter, and raccoon receipts found.
+var records := {"endings": [], "best": {}, "receipts": [], "moves": {}}
+# A run started from chapter select: scores count, endings don't.
+var practice := false
+## Player settings, saved apart from the run. `relaxed` makes every timer 1.5x longer, marks grades
+## RELAXED and keeps them out of the personal bests.
+var settings := {"music": 0.8, "sfx": 0.9, "fullscreen": false, "text_speed": 1.0, "relaxed": false, "streamer": ""}
+
 var _trace: FileAccess
 
 
@@ -46,6 +62,8 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--trace="):
 			_trace = FileAccess.open(arg.trim_prefix("--trace="), FileAccess.WRITE)
+	_load_records()
+	_load_settings()
 	reset()
 
 
@@ -79,6 +97,8 @@ func reset() -> void:
 	meta = 0
 	flags = {}
 	lens_on = false
+	scores = {}
+	practice = false
 	changed.emit()
 
 
@@ -165,7 +185,7 @@ func productivity_change_percent() -> int:
 
 # --- Save / continue: one autosave at the start of each chapter -----------------------------
 
-const _SAVED := ["belonging", "complaints", "renames", "likes", "counts", "chapter", "pillars", "crime", "decline", "headlines", "purity", "grass", "meta", "flags"]
+const _SAVED := ["belonging", "complaints", "renames", "likes", "counts", "chapter", "pillars", "crime", "decline", "headlines", "purity", "grass", "meta", "flags", "scores"]
 
 
 func save_game() -> void:
@@ -199,8 +219,8 @@ func load_game() -> bool:
 			for k in d[key]:
 				ints[k] = int(d[key][k])
 			set(key, ints)
-		elif key == "flags":
-			flags = d[key]
+		elif key == "flags" or key == "scores":
+			set(key, d[key])
 		elif key == "decline":
 			decline = float(d[key])
 		else:
@@ -218,3 +238,138 @@ func ending_preview() -> String:
 	if grass >= 5:
 		return "touch_grass"
 	return "utopia"
+
+
+# --- Scores and the Damage Grade -------------------------------------------------------------
+
+func record_score(kind: String, value: float) -> void:
+	var key := str(chapter)
+	if not scores.has(key):
+		scores[key] = {}
+	scores[key][kind] = clampf(value, 0.0, 100.0)
+
+
+## The weighted average of whatever the chapter recorded, or -1 when it recorded nothing.
+func chapter_score(index: int) -> float:
+	var s: Dictionary = scores.get(str(index), {})
+	if s.is_empty():
+		return -1.0
+	var total := 0.0
+	var weight := 0.0
+	for k in s:
+		var w: float = SCORE_WEIGHTS.get(k, 0.3)
+		total += float(s[k]) * w
+		weight += w
+	return total / weight
+
+
+func overall_score() -> float:
+	var total := 0.0
+	var n := 0
+	for key in scores:
+		var v := chapter_score(int(key))
+		if v >= 0.0:
+			total += v
+			n += 1
+	return total / n if n > 0 else -1.0
+
+
+static func grade(score: float) -> String:
+	for g in GRADES:
+		if score >= g[0]:
+			return g[1]
+	return "D"
+
+
+## Stores a chapter's score if it beats the best so far; returns true for a new best.
+func record_best(chapter_id: String, score: float) -> bool:
+	if settings["relaxed"]:
+		return false
+	var best: Dictionary = records["best"]
+	if score <= float(best.get(chapter_id, -1.0)):
+		return false
+	best[chapter_id] = score
+	_save_records()
+	return true
+
+
+func record_ending(id: String) -> void:
+	if not id in records["endings"]:
+		records["endings"].append(id)
+		_save_records()
+
+
+func _load_records() -> void:
+	if not FileAccess.file_exists(RECORDS_PATH):
+		return
+	var d = JSON.parse_string(FileAccess.get_file_as_string(RECORDS_PATH))
+	if d is Dictionary:
+		records["endings"] = d.get("endings", [])
+		records["best"] = d.get("best", {})
+		records["receipts"] = d.get("receipts", [])
+		records["moves"] = d.get("moves", {})
+
+
+func record_receipt(chapter_id: String) -> void:
+	if not chapter_id in records["receipts"]:
+		records["receipts"].append(chapter_id)
+		_save_records()
+
+
+## Debate moves landed, across every run: a move's "beats:" tell hides once it has landed twice.
+func count_move(id: String) -> void:
+	records["moves"][id] = int(records["moves"].get(id, 0)) + 1
+	_save_records()
+
+
+func move_count(id: String) -> int:
+	return int(records["moves"].get(id, 0))
+
+
+## Keeps the highest value seen for a run statistic (best combo and so on).
+func count_max(key: String, value: int) -> void:
+	counts[key] = maxi(int(counts.get(key, 0)), value)
+
+
+func timer_scale() -> float:
+	return 1.5 if settings["relaxed"] else 1.0
+
+
+## The streamer's name for Karen to use, or "you" when none is set.
+func streamer_vars() -> Dictionary:
+	var name: String = settings["streamer"]
+	if name == "":
+		return {"streamer": "you", "Streamer": "You", "streamers": "your"}
+	return {"streamer": name, "Streamer": name, "streamers": name + "'s"}
+
+
+func set_setting(key: String, value) -> void:
+	settings[key] = value
+	apply_settings(key)
+	var cfg := ConfigFile.new()
+	for k in settings:
+		cfg.set_value("settings", k, settings[k])
+	cfg.save(SETTINGS_PATH)
+
+
+func apply_settings(only := "") -> void:
+	if only in ["", "music", "sfx"]:
+		Audio.set_volumes(settings["music"], settings["sfx"])
+	if only == "fullscreen" or (only == "" and settings["fullscreen"]):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if settings["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED)
+
+
+func _load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) != OK:
+		return
+	for k in settings:
+		var v = cfg.get_value("settings", k, settings[k])
+		if typeof(v) == typeof(settings[k]):
+			settings[k] = v
+
+
+func _save_records() -> void:
+	var f := FileAccess.open(RECORDS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(records))

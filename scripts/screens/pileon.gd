@@ -2,7 +2,9 @@ extends Control
 ## Chapter 4 mini-game, "Pile-On": a three-lane rhythm game. The Prodigal Son posted two thousand
 ## years ago and Karen has only just seen it. Dunks slide along the lanes; press the lane's key
 ## (Left/A, Down/S, Right/D, or click its pad) as each one reaches the line to quote-post it.
-## Missed dunks are posted by Karen anyway. You can't lose; the son goes home regardless.
+## Missed dunks are posted by Karen anyway. After the father posts, kind replies ("hearts") ride
+## the lanes too: let those pass, because hitting one quote-dunks a well-wisher. The lanes speed up
+## once the father forgives him. You can't lose; the son goes home regardless.
 
 signal finished(next: String)
 
@@ -14,8 +16,11 @@ const LANE_PADS := [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_
 const LANE_GLYPHS := ["<\nA", "v\nS", ">\nD"]
 const LANE_COLORS := ["f7b89a", "8fd6c1", "b79ce0"]
 const PAD := 76.0
-const WINDOW := 0.16
-const PERFECT := 0.07
+const WINDOW := 0.10
+const RELAXED_WINDOW := 0.18
+const PERFECT := 0.045
+## Misses and stray presses in a row before Karen is shadowbanned (a score penalty and a flash).
+const SHADOWBAN_AFTER := 8
 const FEED := Rect2(40, 96, 560, 500)
 const FEED_MAX := 4
 
@@ -40,6 +45,15 @@ var _posts := 0
 var _combo := 0
 var _best_combo := 0
 var _father_shown := false
+var _hearts_hit := 0
+var _hearts_spared := 0
+var _travel_fast := 1.35
+var _perfects := 0
+## Dunks that landed, [text, perfect], for the TOP DUNKS recap.
+var _landed: Array = []
+var _strays := 0
+var _cold := 0
+var _shadowbans := 0
 
 
 func _init(content: Dictionary) -> void:
@@ -49,6 +63,7 @@ func _init(content: Dictionary) -> void:
 	_beat = float(g.get("beat", 0.5))
 	_lead = float(g.get("lead", 2.5))
 	_travel = float(g.get("travel", 1.8))
+	_travel_fast = float(g.get("travel_fast", _travel))
 
 
 func _ready() -> void:
@@ -183,23 +198,72 @@ func _build_lanes() -> void:
 func _run() -> void:
 	await get_tree().create_timer(0.3).timeout
 	await dialogue.play(g["intro"])
+	var fast_from := float(g["father"].get("beat", 16))
 	for i in g["notes"].size():
 		var n: Array = g["notes"][i]
-		_notes.append({"i": i, "t": _lead + float(n[0]) * _beat, "lane": int(n[1]), "text": String(n[2]), "node": null, "done": false})
+		var heart: bool = n.size() > 3 and n[3] == "heart"
+		var travel := _travel_fast if float(n[0]) >= fast_from else _travel
+		_notes.append({"i": i, "t": _lead + float(n[0]) * _beat, "lane": int(n[1]), "text": String(n[2]), "node": null, "done": false, "heart": heart, "travel": travel})
+	if g.has("track"):
+		Audio.play_track(g["track"])
 	_start_ms = Time.get_ticks_msec()
 	_running = true
 	GameState.trace("pileon_start %.3f" % Time.get_unix_time_from_system())
 	while _running:
 		await get_tree().process_frame
 	await get_tree().create_timer(0.8).timeout
+	if g.has("track"):
+		Audio.stop_track()
+		Audio.start_music()
 	_pop.add_theme_color_override("font_color", Style.MINT)
 	_pop.text = String(g.get("done", "RATIO'D. {posts} quote-posts. The son went home anyway.")).format({"posts": _posts, "hits": _hits})
 	Audio.play("objection")
+	var dunks := _notes.filter(func(n): return not n["heart"]).size()
+	GameState.record_score("minigame", (_hits + 0.5 * _perfects) * 100.0 / maxf(1.0, dunks) - _hearts_hit * 15.0 - _strays * 2.0 - _shadowbans * 10.0)
 	GameState.trace("pileon_done %d %d" % [_hits, _notes.size()])
-	await get_tree().create_timer(2.4).timeout
+	_top_dunks()
+	await get_tree().create_timer(3.2).timeout
 	await dialogue.play(g["outro"])
 	GameState.apply(g["effects"])
 	finished.emit("next")
+
+
+## The three best dunks, perfects first then the longest, with numbers Karen will screenshot.
+func _top_dunks() -> void:
+	if _landed.is_empty():
+		return
+	var ranked := _landed.duplicate()
+	ranked.sort_custom(func(a, b): return a[1] and not b[1] if a[1] != b[1] else String(a[0]).length() > String(b[0]).length())
+	var panel := PanelContainer.new()
+	var sb := Style.panel(Color(1, 1, 1, 0.97), 14, Style.HAZARD, 4)
+	sb.content_margin_left = 22
+	sb.content_margin_right = 22
+	sb.content_margin_top = 14
+	sb.content_margin_bottom = 16
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.custom_minimum_size = Vector2(560, 0)
+	panel.position = Vector2(360, 150)
+	panel.rotation_degrees = -2
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	panel.add_child(v)
+	var head := Style.label("TOP DUNKS", 30, Style.HAZARD, Style.ui_font(900))
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(head)
+	var likes := ["48.2K", "12.9K", "3.1K"]
+	for i in mini(3, ranked.size()):
+		var row := Style.label("%d.  %s" % [i + 1, ranked[i][0]], 19, Style.INK, Style.ui_font(800))
+		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.custom_minimum_size = Vector2(516, 0)
+		v.add_child(row)
+		var stat := Style.label("%s likes%s" % [likes[i], "  ·  PERFECT RATIO" if ranked[i][1] else ""], 13, Style.LILAC_DARK, Style.ui_font(800))
+		v.add_child(stat)
+	add_child(panel)
+	panel.scale = Vector2(0.6, 0.6)
+	panel.pivot_offset = Vector2(280, 120)
+	create_tween().tween_property(panel, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK)
+	Audio.play("stamp", 1.1, -4.0)
 
 
 func _now() -> float:
@@ -211,7 +275,7 @@ func _process(_delta: float) -> void:
 		return
 	var now := _now()
 	var last_t: float = _notes[-1]["t"]
-	while _next_tick * _beat <= minf(now, last_t):
+	while not g.has("track") and _next_tick * _beat <= minf(now, last_t):
 		Audio.play("click", 1.5 if _next_tick % 4 == 0 else 1.2, -18.0)
 		_next_tick += 1
 	if not _father_shown and now >= _lead + float(g["father"].get("beat", 16)) * _beat:
@@ -225,32 +289,68 @@ func _process(_delta: float) -> void:
 			continue
 		pending = true
 		var dt: float = n["t"] - now
-		if dt > _travel:
+		if dt > n["travel"]:
 			continue
 		if n["node"] == null:
 			n["node"] = _make_note(n)
 		var node: Control = n["node"]
-		node.position.x = HIT_X - PAD / 2.0 + dt / _travel * (SPAWN_X - HIT_X)
-		if dt < -WINDOW:
-			_judge(n, false, 1.0)
+		node.position.x = HIT_X - PAD / 2.0 + dt / n["travel"] * (SPAWN_X - HIT_X)
+		if dt < -_window():
+			if n["heart"]:
+				_spare(n)
+			else:
+				_judge(n, false, 1.0)
 	if not pending:
 		_running = false
 
 
 func _make_note(n: Dictionary) -> PanelContainer:
 	var p := PanelContainer.new()
-	var sb := Style.panel(Color(LANE_COLORS[n["lane"]]), 14, Color.WHITE, 3)
+	var heart: bool = n["heart"]
+	var sb := Style.panel(Color.WHITE if heart else Color(LANE_COLORS[n["lane"]]), 14, Color("e64980") if heart else Color.WHITE, 4 if heart else 3)
 	sb.content_margin_left = 14
 	sb.content_margin_right = 14
 	p.add_theme_stylebox_override("panel", sb)
 	p.custom_minimum_size = Vector2(PAD, PAD - 12)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := Style.label(n["text"], 18, Style.INK, Style.ui_font(900))
+	var l := Style.label(("<3 " + n["text"]) if heart else n["text"], 18, Color("c2255c") if heart else Style.INK, Style.ui_font(900))
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	p.add_child(l)
 	p.position = Vector2(SPAWN_X, float(LANE_Y[n["lane"]]) - (PAD - 12) / 2.0)
 	add_child(p)
 	return p
+
+
+## A kind reply that the player let pass.
+func _spare(n: Dictionary) -> void:
+	n["done"] = true
+	_hearts_spared += 1
+	_flash(String(g.get("spared", "Restraint! You let a kind word through.")), Style.MINT)
+	GameState.trace("spare %d" % n["i"])
+	var node: Control = n["node"]
+	if node:
+		var t := create_tween()
+		t.tween_property(node, "modulate:a", 0.0, 0.18)
+		t.tween_callback(node.queue_free)
+
+
+## Hitting a kind reply: Karen quote-dunks a well-wisher. The worst kind of hit.
+func _dunk_heart(n: Dictionary) -> void:
+	n["done"] = true
+	_hearts_hit += 1
+	_combo = 0
+	_flash(String(g.get("heart_hit", "You dunked on '{text}'. Even the chat thinks that's too far.")).format({"text": n["text"]}), Style.BLOOD)
+	Audio.play("buzzer", 1.0, -6.0)
+	GameState.trace("heart_hit %d" % n["i"])
+	var node: Control = n["node"]
+	if node:
+		node.queue_free()
+	var shake := create_tween()
+	for k in 6:
+		shake.tween_property(self, "position", Vector2(randf_range(-10, 10), randf_range(-6, 6)), 0.03)
+	shake.tween_property(self, "position", Vector2.ZERO, 0.03)
+	_add_quote_post("\"%s\"? Cringe. Blocked." % n["text"], true)
+	_update_counter()
 
 
 func _judge(n: Dictionary, hit: bool, err: float) -> void:
@@ -260,9 +360,13 @@ func _judge(n: Dictionary, hit: bool, err: float) -> void:
 	if hit:
 		_hits += 1
 		_combo += 1
+		_cold = 0
+		if err <= PERFECT:
+			_perfects += 1
+		_landed.append([n["text"], err <= PERFECT])
 		_best_combo = maxi(_best_combo, _combo)
 		GameState.apply(g.get("per_hit", {}))
-		_flash(("PERFECT RATIO!" if err <= PERFECT else "QUOTE-POSTED!") + ("  x%d" % _combo if _combo >= 3 else ""), Style.MINT)
+		_flash(("PERFECT RATIO! x1.5" if err <= PERFECT else "QUOTE-POSTED!") + ("  x%d" % _combo if _combo >= 3 else ""), Style.MINT)
 		Audio.play("impact", randf_range(0.95, 1.15), -6.0)
 		var pad := _pads[n["lane"]]
 		pad.scale = Vector2(1.18, 1.18)
@@ -273,6 +377,7 @@ func _judge(n: Dictionary, hit: bool, err: float) -> void:
 		GameState.apply(g.get("per_miss", {}))
 		_flash(String(g.get("miss", "Karen posted it anyway.")), Style.PEACH)
 		GameState.trace("miss %d" % n["i"])
+		_go_cold()
 	if node:
 		var t := create_tween()
 		t.tween_property(node, "modulate:a", 0.0, 0.18)
@@ -305,7 +410,7 @@ func _update_counter() -> void:
 func _press(lane: int) -> void:
 	var now := _now()
 	var best: Dictionary = {}
-	var best_err := WINDOW + 1.0
+	var best_err := _window() + 1.0
 	for n in _notes:
 		if n["done"] or n["lane"] != lane:
 			continue
@@ -313,10 +418,30 @@ func _press(lane: int) -> void:
 		if err < best_err:
 			best_err = err
 			best = n
-	if not best.is_empty() and best_err <= WINDOW:
-		_judge(best, true, best_err)
+	if not best.is_empty() and best_err <= _window():
+		if best["heart"]:
+			_dunk_heart(best)
+		else:
+			_judge(best, true, best_err)
 	else:
+		_strays += 1
+		_combo = 0
 		Audio.play("click", 0.8, -14.0)
+		_flash("Posted into the void. Streak lost.", Style.PEACH)
+		GameState.trace("stray")
+		_go_cold()
+
+
+## Too many misses or stray presses in a row: the algorithm buries Karen.
+func _go_cold() -> void:
+	_cold += 1
+	if _cold < SHADOWBAN_AFTER:
+		return
+	_cold = 0
+	_shadowbans += 1
+	_flash("SHADOWBANNED. -10. The algorithm has seen enough.", Style.BLOOD)
+	Audio.play("buzzer", 0.8, -4.0)
+	GameState.trace("shadowban")
 
 
 func _input(event: InputEvent) -> void:
@@ -339,3 +464,7 @@ func _input(event: InputEvent) -> void:
 				_press(lane)
 				get_viewport().set_input_as_handled()
 				return
+
+
+func _window() -> float:
+	return RELAXED_WINDOW if GameState.settings["relaxed"] else WINDOW

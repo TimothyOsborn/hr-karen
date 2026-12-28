@@ -13,17 +13,52 @@ a mini-game, a boss **debate**, and a two-sided **Performance Review**. The game
 start of each chapter; the title screen offers *Continue* once a chapter after the prologue has
 started.
 
+### How a chapter plays (and scores)
+
+- **Room.** Every fix is a verb on a hotspot, but each room has one **two-step fix**: the hotspot
+  refuses (with a joke) until another fix has gone in first, e.g. the tip jar can't be abolished
+  while the espresso machine is still judging you. The Impact Dashboard counts *Fixes found*.
+  Each room also hides a **raccoon receipt** that only exists in the Reality Lens (`Tab`) once
+  its heist has started. Collect it with the right verb (each chapter wants a different one;
+  looking at the raccoon hints which). The room score rewards fixes
+  found, few wasted actions and the receipt. After 75 seconds without a new fix, Karen points at
+  the next one that's ready (once per fix).
+- **Debate.** Each boss argument has a *tell*: a word or phrase that the right move answers, shown
+  as a small tag under each move button (*since / tradition* → *That's Problematic*). You have 8
+  seconds per argument and 3 **Credibility**. A wrong move or a timeout costs one; losing all three
+  gets Karen **escorted out** by raccoon security (a freeze frame, a running tally, more raccoons
+  each time) and the debate starts again. A right answer within 3 seconds on the first try is an
+  **INSTANT TAKE** bonus and builds a streak; the boss gets knocked back and topples at the end.
+  From chapter 2 one argument per debate also *pre-empts* a move ("and don't cry about it,
+  Karen"): that button is shut down for the round, so read for the point, not the keyword. In
+  the finale every move can only be used once. Lost composure and strikes stay visible: the boss
+  leans further back, Karen gets redder.
+- **Damage Grade.** Room 30 %, mini-game 35 %, debate 35 %, graded S / A / B / C / D at the
+  Performance Review. The end screen shows an overall *My Run* card (grade, Karen Rank, ending,
+  endings found, times escorted out, best streak, receipts) with **Save card** (a PNG in the
+  user folder) and **Copy** (a one-line summary) buttons.
+- **Chapter Select** appears on the title once any chapter has a best grade. A practice run keeps
+  new bests but doesn't overwrite the save or unlock endings. The title's gallery lists endings
+  found and raccoon receipts collected.
+- **Settings** (title screen and the `Esc` Wellness Break): music and sound volume, fullscreen,
+  text speed, **Relaxed Timers** (every timer 1.5x longer and a wider Pile-On window; grades are
+  marked RELAXED and don't count as personal bests) and a **streamer name** that Karen uses in a
+  few barks and her Steam review. Settings are saved to `user://settings.cfg`.
+- Hold `Ctrl` to fast-forward dialogue.
+
 ### Prologue: The Café
 
 1. **Title** → **café**: point-and-click with four Karen verbs (*Look*, *Speak to the Manager*,
    *File a Complaint*, *Rename It*). Fix the café (rename the menu, furlough the espresso machine,
-   abolish the tip jar...) to raise Karen's **Impact Dashboard**.
+   abolish the tip jar, but only after the espresso machine is gone...) to raise Karen's
+   **Impact Dashboard**. It opens on a freeze-frame cold open (*yep, that's me*).
 2. Toggle the **Reality Lens** at any time to see what is really happening: the café falls apart,
    the *Pillars of Civilisation* crack, productivity collapses and a raccoon in a trench coat
    takes the tip jar. A pompous historian narrates both worlds in the Chronicle.
 3. A small moral choice (the dropped glove) feeds a hidden ending variable.
 4. With 3 impact goals, *Speak to the Manager* starts the **Stakeholder Dialogue** debate against
-   Gary, then the **Escalation Ladder** mash mini-game (Gary → ... → Head of Escalations, Heaven).
+   Gary, then the **Escalation Ladder**: hit each arrow prompt before the current manager hangs
+   up, climbing from Gary to the Head of Escalations in Heaven, who issues a certificate.
 5. The Performance Review (Karen's five stars vs the Chronicle's verdict).
 
 ### Chapter 1: Town Hall (the fall of Roman Law)
@@ -63,8 +98,10 @@ started.
 3. Moral choice: Sam, a philosophy student, has an argument. Call it problematic, or listen to
    the whole thing.
 4. With 3 impact goals, ask Socrates for his manager. He has none, so he gets a trial, which starts
-   the **Sensitivity Read**: red-pen Homer, Plato and Shakespeare before the clock runs out.
-   Karen finishes whatever you miss, so the canon always ends as one word: *the*.
+   the **Sensitivity Read**: red-pen Homer, Plato, Shakespeare and Newton before the clock runs
+   out, following a different Guideline each page (capitalised words, long words, negative words,
+   words of more than one syllable, then everything except *the*). Words outside the Guideline
+   cost you; Karen finishes whatever you miss, so the canon always ends as one word: *the*.
 5. **The Trial of Socrates (Again)** debate; reason falls.
 
 ### Chapter 4: The Parish (the fall of Christian grace)
@@ -77,8 +114,9 @@ started.
    the phone in the tote.
 4. With 3 impact goals, ask the Vicar for his manager. He points upward; Karen escalates to the
    timeline instead, which starts **Pile-On**, a three-lane rhythm game: quote-post every dunk on
-   the Prodigal Son's two-thousand-year-old apology as it reaches the line. Halfway through, his
-   father forgives him. Publicly. With a party.
+   the Prodigal Son's two-thousand-year-old apology on the beat of a synthesised backing track,
+   and let the heart replies pass. Halfway through, his father forgives him. Publicly. With a
+   party (and an organ).
 5. **After-Service Tea (and Tribunal)** against the Vicar, who stays kind the whole time; grace
    falls anyway.
 
@@ -153,10 +191,12 @@ godot --path . -- --start=end_card             # or title
 | Reality Lens | `Tab` or `R`, or the lens button | Y |
 | Advance dialogue / mash in the ladder | Click, `Space` or `Enter` | A |
 | Rename Everything | Type the name shown (capitals don't matter) | — |
-| Calendar Tetris | Click a day, or arrow keys then `Space` | D-pad then A |
+| Calendar Tetris (a ghost shows where the block lands; red means it double-books) | Click a day, or arrow keys then `Space` | D-pad then A |
 | Sensitivity Read | Click words to redact them | — |
-| Pile-On | `Left`/`Down`/`Right` or `A`/`S`/`D` on the beat, or click a lane | D-pad left / down / right |
-| The Acknowledgements | Hold `Space` (or the left mouse button) until the bar fills | Hold A |
+| Pile-On | `Left`/`Down`/`Right` or `A`/`S`/`D` on the beat, or click a lane; let hearts pass | D-pad left / down / right |
+| The Acknowledgements | Hold `Space` (or the left mouse button) and let go in the green zone | Hold A |
+| Debate | Click a move (or arrow keys then `Space`) before the timer runs out | D-pad then A |
+| Fast-forward dialogue | Hold `Ctrl` | — |
 | Pick a choice | Click, or arrow keys then `Space`/`Enter` | D-pad then A |
 | Wellness Break (pause) | `Esc` | Start |
 
@@ -169,7 +209,11 @@ godot --headless --path . --script res://tests/test_game.gd
 For every chapter this checks the content data's integrity (every hotspot, verb, speaker,
 texture, event and debate move resolves; the sequence only names known screens), that the
 chapter's fixes meet its impact goal and crack pillars, and that exactly one impact-gated
-hotspot ends the room. For the finale it checks that all four endings and the epilogue exist and
+hotspot ends the room. It checks each room's two-step fix (the flag it needs is set by another
+fix, and it has a refusal line) and its single raccoon receipt; that every debate argument
+contains its answer's tell and no other move's tell (except the one it pre-empts); that every Sensitivity Read Guideline
+catches enough words; the Pile-On backing track; the Damage Grade weighting; and that Relaxed
+Timers stretch timers and skip personal bests, and the streamer name falls back to "you". For the finale it checks that all four endings and the epilogue exist and
 that their slides only use known speakers and existing art. It also checks the ending priority
 rules and the save round trip. It
 prints `PASS: 0 failure(s) across N chapter(s)` and exits non-zero on failure.
@@ -184,10 +228,13 @@ godot --headless --path . --export-release "Linux" build/linux/KarenSavesTheWorl
 The build is a single ~80 MB binary with the game data embedded. `build/` is git-ignored.
 
 For scripted playthroughs, `-- --trace=/tmp/trace.log` makes the game log UI events (a line is
-ready, buttons are armed, the room is idle, a screen changed, a Rename Everything sign is ready
-or done, a calendar block or a word on the Sensitivity Read page is ready, Pile-On started (with its wall-clock start time) or a note was hit or missed, an acknowledgement
-started (with how long to hold) or finished, an ending was chosen or a slide shown) so a driver such as `xdotool` can
-wait on the game instead of guessing timings.
+ready, buttons are armed, the room is idle, a screen changed, a hotspot refused, a receipt was
+collected, Karen gave a stuck hint, a debate move was pre-empted, a ladder prompt appeared or
+Heaven answered, the My Run card's Save button is ready or the card was saved, a Rename Everything sign is ready or done,
+a calendar block or a word on the Sensitivity Read page is ready, Pile-On started (with its
+wall-clock start time) or a note was hit or missed, an acknowledgement started (with how long to
+hold) or finished, the debate boss fell or Karen was escorted out, an ending was chosen or a
+slide shown) so a driver such as `xdotool` can wait on the game instead of guessing timings.
 
 ### Project layout
 
@@ -197,10 +244,10 @@ wait on the game instead of guessing timings.
 | `data/prologue.json`, `data/ch1_town_hall.json`, `data/ch2_synergroup.json`, `data/ch3_st_agora.json`, `data/ch4_parish.json`, `data/ch5_summit.json` | One file per chapter: sequence of screens, room layout (actors, boards, signs), hotspots, dialogue, effects, mini-game, debate, review text. The last chapter also holds the four endings, the epilogue and the credits as slides. Writers can edit these without touching code. |
 | `scripts/content.gd` | Loads the chapter files (listed in `CHAPTER_PATHS`) and merges in the shared data. |
 | `scripts/game_state.gd` | Autoload: dashboard metrics, hidden reality metrics, story flags, ending preview. |
-| `scripts/audio.gd` | Autoload: two music loops crossfaded by the lens, pooled SFX. |
+| `scripts/audio.gd` | Autoload: two music loops crossfaded by the lens, a one-off track player (the Pile-On beat), pooled SFX. |
 | `scripts/main.gd` | Screen flow: walks each chapter's `sequence`, autosaves at chapter starts, handles `--start`. |
 | `scripts/screens/` | One script per screen: title, chapter card, room, debate, review, end card, one per mini-game (ladder, rename game, calendar, redact, pile-on, acknowledge), and the slide player (`slides.gd`) behind the ending and epilogue. |
-| `scripts/ui/` | Dialogue box and Chronicle, verb bar, Impact Dashboard, Reality HUD, shared style. |
+| `scripts/ui/` | Dialogue box and Chronicle, verb bar, Impact Dashboard, Reality HUD, settings panel, shared style. |
 | `shaders/reality_lens.gdshader` | Screen-space Reality Lens (desaturate, sepia, grain, vignette). |
 | `assets/` | Shipped art, audio and fonts. |
 | `art/` | AI source images, the generation log (`PROMPTS.md`) and style guide (`STYLE.md`). Not shipped. |

@@ -7,6 +7,10 @@ signal finished(next: String)
 
 const FLOOR_Y := 700.0
 const WALK_SPEED := 300.0
+const IDLE_BARK_AFTER := 30.0
+## Seconds without a new fix before Karen points at one that is ready to do.
+const HINT_AFTER := 75.0
+const HINTS := ["That %s has had ZERO oversight. Somebody should look into it.", "Is nobody going to do anything about the %s? Fine. Point me at it.", "The %s is looking at me. It knows what it did."]
 
 var data: Dictionary
 var room: Dictionary
@@ -18,6 +22,13 @@ var _walk_time := 0.0
 var _hover := ""
 var _walk_min := 110.0
 var _walk_max := 1010.0
+var _idle_time := 0.0
+var _since_fix := 0.0
+var _found := -1
+var _hinted := {}
+var _barks_played := 0
+var _tabbed_out := false
+var _tried := {}
 
 var world: Node2D
 var bg_reality: Sprite2D
@@ -27,6 +38,10 @@ var _actor_shown := {}
 var _boards: Array = []
 var signs := {}
 var lens_overlay: ColorRect
+## Karen ignores reality: under the lens a copy of her is drawn above the grime, with a glow.
+var _karen_above: Node2D
+var _karen_copy: Sprite2D
+var _karen_glow: Sprite2D
 var sparkles: CPUParticles2D
 var dashboard: Dashboard
 var reality_hud: RealityHud
@@ -63,6 +78,7 @@ func _ready() -> void:
 			s.hide()
 		actors[a["id"]] = s
 	karen = _sprite("res://assets/art/karen.png", Vector2(room.get("karen_x", 560), FLOOR_Y))
+	karen.texture = Style.karen_tex()
 
 	sparkles = _make_sparkles()
 	add_child(sparkles)
@@ -73,12 +89,31 @@ func _ready() -> void:
 	mat.shader = load("res://shaders/reality_lens.gdshader")
 	lens_overlay.material = mat
 	add_child(lens_overlay)
+	_karen_above = Node2D.new()
+	_karen_above.visible = false
+	add_child(_karen_above)
+	var glow := GradientTexture2D.new()
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(0.5, 0.5)
+	glow.fill_to = Vector2(0.5, 0.0)
+	glow.width = 320
+	glow.height = 520
+	var g := Gradient.new()
+	g.set_color(0, Color(0.85, 0.7, 1.0, 0.55))
+	g.set_color(1, Color(0.85, 0.7, 1.0, 0.0))
+	glow.gradient = g
+	_karen_glow = Sprite2D.new()
+	_karen_glow.texture = glow
+	_karen_above.add_child(_karen_glow)
+	_karen_copy = Sprite2D.new()
+	_karen_copy.centered = false
+	_karen_above.add_child(_karen_copy)
 
 	reality_hud = RealityHud.new()
 	reality_hud.modulate.a = 0.0
 	reality_hud.hide()
 	add_child(reality_hud)
-	dashboard = Dashboard.new(room.get("dashboard_subtitle", ""), room.get("dashboard_rows", []))
+	dashboard = Dashboard.new(room.get("dashboard_subtitle", ""), room.get("dashboard_rows", []), fixes(data).map(func(f): return f["flag"]))
 	add_child(dashboard)
 	verb_bar = VerbBar.new(data["verbs"])
 	verb_bar.lens_pressed.connect(toggle_lens)
@@ -247,6 +282,8 @@ func _refresh_props(initial := false) -> void:
 # --- Input ------------------------------------------------------------------------------
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton or event is InputEventKey or event is InputEventJoypadButton:
+		_idle_time = 0.0
 	# Handled before GUI focus navigation so TAB always toggles the lens.
 	if event.is_action_pressed("lens"):
 		toggle_lens()
@@ -286,6 +323,8 @@ func _hotspot_at(pos: Vector2) -> Dictionary:
 		if h.has("hidden_flag") and GameState.has_flag(h["hidden_flag"]):
 			continue
 		if h.has("show_flag") and not GameState.has_flag(h["show_flag"]):
+			continue
+		if h.get("lens_only", false) and not GameState.lens_on:
 			continue
 		var r: Array = h["rect"]
 		if Rect2(r[0], r[1], r[2], r[3]).has_point(pos):
@@ -336,12 +375,18 @@ func _interact(h: Dictionary, verb: String) -> void:
 	karen.flip_h = (r[0] + r[2] / 2.0) < karen.position.x
 	var vars := {"name": h["name"], "impact": GameState.impact, "goal": GameState.impact_goal}
 	var verbs: Dictionary = h["verbs"]
+	if verb != "look" and verbs.has(verb):
+		_tried["%s:%s" % [h["name"], verb]] = true
+		GameState.gags[str(GameState.chapter)] = [_tried.size(), gag_count(data)]
 	if not verbs.has(verb):
 		await dialogue.play(data["defaults"][verb], vars)
 	else:
 		var entry: Dictionary = verbs[verb]
 		if entry.has("once") and GameState.has_flag(entry["once"]):
 			await dialogue.play(entry.get("done", entry["lines"]), vars)
+		elif entry.has("requires") and not GameState.has_flag(entry["requires"]):
+			GameState.trace("locked %s" % h["id"])
+			await dialogue.play(entry["locked"], vars)
 		elif entry.get("gate", "") == "impact" and not GameState.impact_goal_met():
 			await dialogue.play(entry["locked"], vars)
 		elif entry.has("choice"):
@@ -352,6 +397,9 @@ func _interact(h: Dictionary, verb: String) -> void:
 			await _play_with_effects(option["lines"], option.get("effects", {}), vars)
 		else:
 			await _play_with_effects(entry["lines"], entry.get("effects", {}), vars, entry.get("once", ""))
+			if h.get("lens_only", false) and entry.has("once"):
+				GameState.record_receipt(data["id"])
+				GameState.trace("receipt")
 			if entry.has("event"):
 				await _run_event(data["events"][entry["event"]])
 				return
@@ -375,16 +423,21 @@ func _play_with_effects(lines: Array, effects: Dictionary, vars: Dictionary, onc
 		GameState.changed.emit()
 	if not effects.is_empty():
 		GameState.apply(effects)
+		if effects.get("impact", 0) > 0:
+			Audio.play("mmhmm", 1.0 + 0.06 * GameState.chapter, -2.0)
 		if effects.has("sfx"):
 			Audio.play(effects["sfx"])
 		if effects.has("pillar") and not GameState.lens_on:
 			Audio.play("crack", 0.7, -16.0)
 		await get_tree().create_timer(0.5).timeout
+		if effects.has("headline"):
+			await HeadlineSpin.show_on(self, effects["headline"])
 	await dialogue.play(lines.slice(split), vars)
 
 
 ## The room's closing beat: the boss walks in, says their piece, and the chapter moves on.
 func _run_event(ev: Dictionary) -> void:
+	GameState.record_score("room", room_score())
 	if ev.has("actor"):
 		var s: Sprite2D = actors[ev["actor"]]
 		s.show()
@@ -396,6 +449,106 @@ func _run_event(ev: Dictionary) -> void:
 	await dialogue.play(ev["lines"])
 	Audio.play(ev.get("sfx", "objection"))
 	finished.emit("next")
+
+
+## Every once-only fix that raises impact in a chapter's room.
+static func fixes(content: Dictionary) -> Array:
+	var out := []
+	for h in content.get("hotspots", []):
+		for e in h["verbs"].values():
+			if e.has("once") and e.get("effects", {}).get("impact", 0) > 0:
+				out.append({"name": h["name"], "flag": e["once"], "requires": e.get("requires", ""), "show_flag": h.get("show_flag", ""), "hint": e.get("hint", ""), "requires_hint": e.get("requires_hint", "")})
+	return out
+
+
+static func fix_count(content: Dictionary) -> int:
+	return fixes(content).size()
+
+
+func fixes_found() -> int:
+	return fixes(data).filter(func(f): return GameState.has_flag(f["flag"])).size()
+
+
+## The flag set by the room's Reality-Lens-only receipt, or "" when the room has none.
+static func receipt_flag(content: Dictionary) -> String:
+	for h in content.get("hotspots", []):
+		if h.get("lens_only", false):
+			for e in h["verbs"].values():
+				if e.has("once"):
+					return e["once"]
+	return ""
+
+
+## Every bespoke (non-Look) verb gag in a room: the "Grievances logged" collection.
+static func gag_count(content: Dictionary) -> int:
+	var n := 0
+	for h in content.get("hotspots", []):
+		n += h["verbs"].keys().filter(func(v): return v != "look").size()
+	return n
+
+
+## Fixes found are worth 50, grievances logged 30 (half the room's verb gags earns it all; trying
+## things is the point of a comedy room) and the receipt 20. Rooms without a receipt scale to 100.
+func room_score() -> float:
+	var n := fix_count(data)
+	var score := 50.0 * fixes_found() / maxf(1.0, n)
+	score += 30.0 * minf(1.0, _tried.size() / maxf(1.0, gag_count(data) * 0.5))
+	var receipt := receipt_flag(data)
+	if receipt == "":
+		return score * 100.0 / 80.0
+	return score + (20.0 if GameState.has_flag(receipt) else 0.0)
+
+
+## A free nudge for a player who has stopped finding fixes: once per fix, pointing at the thing,
+## not the verb.
+func _check_stuck(delta: float) -> void:
+	var found := fixes_found()
+	if found != _found:
+		_found = found
+		_since_fix = 0.0
+	_since_fix += delta
+	if _since_fix < HINT_AFTER or busy:
+		return
+	_since_fix = 0.0
+	for f in fixes(data):
+		if GameState.has_flag(f["flag"]) or _hinted.has(f["flag"]):
+			continue
+		if f["requires"] != "" and not GameState.has_flag(f["requires"]):
+			# A gate that isn't itself a fix (a conversation) carries its own nudge.
+			if f["requires_hint"] != "" and not _hinted.has(f["requires"]):
+				_hinted[f["requires"]] = true
+				GameState.trace("hint " + f["requires"])
+				_bark([{"who": "karen", "text": f["requires_hint"]}])
+				return
+			continue
+		if f["show_flag"] != "" and not GameState.has_flag(f["show_flag"]):
+			continue
+		_hinted[f["flag"]] = true
+		var text: String = f["hint"] if f["hint"] != "" else HINTS[(_hinted.size() - 1) % HINTS.size()] % f["name"]
+		GameState.trace("hint " + f["flag"])
+		_bark([{"who": "karen", "text": text}])
+		return
+
+
+## Karen gets bored when the player does: barks after a long idle, and once on tabbing back in.
+func _bark(lines: Array) -> void:
+	busy = true
+	verb_bar.set_enabled(false)
+	await dialogue.play(lines)
+	verb_bar.set_enabled(true)
+	busy = false
+	_idle_time = 0.0
+	GameState.trace("idle")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_tabbed_out = true
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and _tabbed_out:
+		_tabbed_out = false
+		if is_inside_tree() and not busy and not dialogue.active and not GameState.has_flag("tabout_bark"):
+			GameState.set_flag("tabout_bark")
+			_bark.call_deferred(data.get("tabout_bark", []))
 
 
 func toggle_lens() -> void:
@@ -428,6 +581,13 @@ func toggle_lens() -> void:
 
 
 func _process(delta: float) -> void:
+	if not busy and not dialogue.active and not get_tree().paused:
+		_idle_time += delta
+		var barks: Array = data.get("idle_barks", [])
+		if _idle_time > IDLE_BARK_AFTER and _barks_played < mini(2, barks.size()):
+			_barks_played += 1
+			_bark(barks[(_barks_played - 1 + GameState.chapter) % barks.size()])
+		_check_stuck(delta)
 	var mat := lens_overlay.material as ShaderMaterial
 	mat.set_shader_parameter("amount", lens_amount)
 	mat.set_shader_parameter("decline", GameState.decline)
@@ -439,6 +599,18 @@ func _process(delta: float) -> void:
 	sparkles.modulate.a = 1.0 - lens_amount
 	dashboard.modulate.a = 1.0 - lens_amount
 	reality_hud.modulate.a = lens_amount
+	_karen_above.visible = lens_amount > 0.001 and karen.visible
+	if _karen_above.visible:
+		_karen_above.transform = world.transform
+		_karen_above.modulate.a = lens_amount
+		_karen_copy.texture = karen.texture
+		_karen_copy.position = karen.position
+		_karen_copy.offset = karen.offset
+		_karen_copy.rotation = karen.rotation
+		_karen_copy.scale = karen.scale
+		_karen_copy.flip_h = karen.flip_h
+		_karen_copy.modulate = karen.modulate
+		_karen_glow.position = karen.position + Vector2(0, -karen.texture.get_height() * karen.scale.y * 0.5)
 	if _walking:
 		_walk_time += delta
 		karen.offset.y = -karen.texture.get_height() - absf(sin(_walk_time * 11.0)) * 7.0

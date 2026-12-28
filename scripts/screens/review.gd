@@ -5,6 +5,7 @@ extends Control
 
 signal finished(next: String)
 
+const MAX_FACTS := 4
 const PILLAR_STATES := ["intact", "cracked", "fractured", "crumbling", "tottering", "FALLEN"]
 const ENDING_NAMES := {"utopia": "Utopia Achieved", "ratiod": "Ratio'd", "touch_grass": "Touch Grass", "manager_of_reality": "Speak to the Manager of Reality"}
 
@@ -38,6 +39,74 @@ func _ready() -> void:
 	add_child(cont)
 	cont.grab_focus.call_deferred()
 	Audio.play("impact")
+	_stamps.call_deferred()
+
+
+## The Chronicle's verdict, stamped on after a beat: the chapter's Damage Grade and the pillar
+## that fell in the debate.
+func _stamps() -> void:
+	var score := GameState.chapter_score(data["index"])
+	await get_tree().create_timer(0.7).timeout
+	if not is_inside_tree():
+		return
+	var fallen: String = data.get("debate", {}).get("effects", {}).get("pillar_fall", "")
+	if fallen != "":
+		_stamp(["%s HAS FALLEN" % fallen], [30], Vector2(1000, 66), 9.0)
+		await get_tree().create_timer(0.45).timeout
+	if score < 0.0:
+		return
+	var best := GameState.record_best(data["id"], score)
+	var parts := []
+	var s: Dictionary = GameState.scores.get(str(data["index"]), {})
+	for k in [["room", "Room"], ["minigame", "Mini-game"], ["debate", "Debate"]]:
+		if s.has(k[0]):
+			parts.append("%s %d" % [k[1], roundi(s[k[0]])])
+	var g: Array = GameState.gags.get(str(data["index"]), [])
+	if not g.is_empty():
+		parts.append("Grievances logged %d/%d" % g)
+	var missed := preload("res://scripts/screens/room.gd").fix_count(data) - _count_fixed()
+	var lines := ["DAMAGE GRADE", GameState.grade(score), "  ·  ".join(parts)]
+	var sizes := [18, 84, 13]
+	if missed > 0:
+		lines.append("%d fix%s left undone. Replay to finish the job." % [missed, "" if missed == 1 else "es"])
+		sizes.append(12)
+	if best:
+		lines.append("NEW PERSONAL BEST")
+		sizes.append(14)
+	if GameState.settings["relaxed"]:
+		lines.append("RELAXED TIMERS")
+		sizes.append(14)
+	_stamp(lines, sizes, Vector2(985, 392), -9.0)
+	GameState.trace("grade %s" % GameState.grade(score))
+
+
+func _stamp(lines: Array, sizes: Array, pos: Vector2, angle: float) -> void:
+	var p := PanelContainer.new()
+	var sb := Style.panel(Color(1, 0.96, 0.9, 0.82), 10, Style.BLOOD, 5)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 8
+	p.add_theme_stylebox_override("panel", sb)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", -4)
+	p.add_child(v)
+	for i in lines.size():
+		var l := Style.label(lines[i], sizes[i], Style.BLOOD, Style.ui_font(900))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(l)
+	add_child(p)
+	p.reset_size()
+	p.position = Vector2(minf(pos.x, 1255.0 - p.size.x), pos.y)
+	p.pivot_offset = p.size / 2.0
+	p.rotation_degrees = angle
+	p.scale = Vector2(2.2, 2.2)
+	p.modulate.a = 0.0
+	var t := create_tween().set_parallel(true)
+	t.tween_property(p, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_property(p, "modulate:a", 1.0, 0.1)
+	await t.finished
+	Audio.play("stamp")
 
 
 func _stat_value(spec: String) -> String:
@@ -67,7 +136,7 @@ func _karen_card() -> Control:
 	h.add_theme_constant_override("separation", 18)
 	v.add_child(h)
 	var portrait := TextureRect.new()
-	portrait.texture = load("res://assets/art/karen.png")
+	portrait.texture = Style.karen_tex("smug")
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
 	portrait.custom_minimum_size = Vector2(130, 360)
@@ -107,11 +176,16 @@ func _chronicle_card() -> Control:
 	card.add_child(v)
 	v.add_child(Style.label(r.get("chronicle_title", "THE CHRONICLE"), 22, Style.SEPIA, Style.serif_font(800)))
 	var body := [r["chronicle_intro"]]
-	for fact in r["facts"]:
-		if GameState.has_flag(fact["flag"]):
+	var facts: Array = r["facts"].filter(func(f): return GameState.has_flag(f["flag"]))
+	# At most MAX_FACTS: the debate and the genuine moment always make the cut.
+	var key := facts.filter(func(f): return f["flag"].ends_with("_debate_won") or f["flag"].begins_with("grass"))
+	var rest := facts.filter(func(f): return not f in key)
+	var shown := rest.slice(0, maxi(0, MAX_FACTS - key.size())) + key
+	for fact in facts:
+		if fact in shown:
 			body.append(fact["text"])
 	body.append(r["chronicle_close"])
-	var text := Style.label("\n".join(body), 16 if body.size() > 7 else 17, Style.SEPIA, Style.serif_font(500))
+	var text := Style.label("\n".join(body), 17, Style.SEPIA, Style.serif_font(500))
 	text.add_theme_constant_override("line_spacing", 2)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.custom_minimum_size = Vector2(530, 0)
@@ -121,7 +195,7 @@ func _chronicle_card() -> Control:
 	v.add_child(h)
 	var portrait := Control.new()
 	portrait.custom_minimum_size = Vector2(90, 150)
-	var tex: Texture2D = load("res://assets/art/karen.png")
+	var tex: Texture2D = Style.karen_tex("smug")
 	var stage: int = data["index"] + 1
 	portrait.draw.connect(func():
 		var k := 150.0 / tex.get_height()
@@ -144,7 +218,7 @@ func _chronicle_card() -> Control:
 
 ## "Putting on clown makeup", one panel per chapter: nose, cheeks, face paint, grin, wig, hat.
 static func _draw_clown(c: Control, w: float, stage: int) -> void:
-	var face := Vector2(w * 0.56, 150 * 0.085)
+	var face := Vector2(w * 0.63, 150 * 0.16)
 	if stage >= 3:
 		c.draw_circle(face + Vector2(0, 1), 6.5, Color(1, 1, 1, 0.75))
 	if stage >= 2:

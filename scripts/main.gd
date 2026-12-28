@@ -8,6 +8,9 @@ extends Control
 
 const SCREENS := {
 	"title": preload("res://scripts/screens/title.gd"),
+	"cold_open": preload("res://scripts/screens/cold_open.gd"),
+	"stinger": preload("res://scripts/screens/stinger.gd"),
+	"grwm": preload("res://scripts/screens/grwm.gd"),
 	"card": preload("res://scripts/screens/card.gd"),
 	"room": preload("res://scripts/screens/room.gd"),
 	"debate": preload("res://scripts/screens/debate.gd"),
@@ -46,6 +49,7 @@ func _ready() -> void:
 	_fade.z_index = 100
 	add_child(_fade)
 	_build_pause()
+	GameState.apply_settings()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--start="):
 			_dev_start(arg.trim_prefix("--start="))
@@ -62,6 +66,7 @@ func _setup_input() -> void:
 		"advance": [_key(KEY_SPACE), _key(KEY_ENTER), _key(KEY_KP_ENTER), _pad(JOY_BUTTON_A)],
 		"lens": [_key(KEY_TAB), _key(KEY_R), _pad(JOY_BUTTON_Y)],
 		"pause": [_key(KEY_ESCAPE), _pad(JOY_BUTTON_START)],
+		"skip": [_key(KEY_CTRL), _pad(JOY_BUTTON_X)],
 		"verb_next": [_pad(JOY_BUTTON_RIGHT_SHOULDER)],
 		"verb_prev": [_pad(JOY_BUTTON_LEFT_SHOULDER)],
 	}
@@ -109,7 +114,26 @@ func goto(target: String) -> void:
 			Audio.stop_music()
 			_switch("title", _title_content())
 		_:
-			_switch(target, chapters[chapter])
+			if target.begins_with("chapter:"):
+				var parts := target.split(":")
+				_practice(int(parts[1]), parts[2] if parts.size() > 2 else "")
+			else:
+				_switch(target, chapters[chapter])
+
+
+## Chapter select: earlier chapters are fast-forwarded and the run is a practice run, so it keeps
+## scores and bests but never touches the save. Endings reached in practice still count; `path`
+## ("posting" or "offline") replays the finale as if the earlier choices had gone that way.
+func _practice(index: int, path := "") -> void:
+	GameState.reset()
+	GameState.practice = true
+	for i in index:
+		_fast_forward(chapters[i], true)
+	if path == "posting":
+		GameState.purity = 4
+	elif path == "offline":
+		GameState.grass = 5
+	_enter(index, 0)
 
 
 func _enter(index: int, at_step: int) -> void:
@@ -120,11 +144,13 @@ func _enter(index: int, at_step: int) -> void:
 func _begin_chapter(index: int) -> void:
 	var c: Dictionary = chapters[index]
 	GameState.start_chapter(index, int(c.get("impact_goal", 3)), c["room"].get("productivity_label", "Output / hour"))
-	GameState.save_game()
+	if not GameState.practice:
+		GameState.save_game()
 
 
 func _show(index: int, at_step: int) -> void:
 	chapter = index
+	Style.outfit = chapters[index].get("karen_outfit", "")
 	step = at_step
 	_switch(chapters[index]["sequence"][at_step], chapters[index])
 
@@ -154,11 +180,11 @@ func _switch(screen: String, content: Dictionary) -> void:
 
 
 func _title_content() -> Dictionary:
-	var last: String = chapters[-1]["title"]
 	var saved := GameState.saved_chapter()
 	return {
-		"subtitle": "Prologue – %s  ·  prototype" % last.get_slice(":", 0),
+		"subtitle": "%d chapters  ·  4 endings  ·  1 manager" % chapters.size(),
 		"continue": chapters[saved]["title"] if saved > 0 and saved < chapters.size() else "",
+		"chapters": chapters.map(func(c): return {"id": c["id"], "title": c["title"]}),
 	}
 
 
@@ -227,7 +253,7 @@ func _build_pause() -> void:
 	var sub := Style.label("The game is paused. So is civilisation, briefly.", 16, Style.INK, Style.ui_font(600))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(sub)
-	for spec in [["Resume", _toggle_pause], ["Speak to the Manager", _speak_to_manager], ["Quit to Title", _quit_to_title], ["Quit Game", func(): get_tree().quit()]]:
+	for spec in [["Resume", _toggle_pause], ["Settings", func(): _pause.add_child(SettingsPanel.new())], ["Speak to the Manager", _speak_to_manager], ["Quit to Title", _quit_to_title], ["Quit Game", func(): get_tree().quit()]]:
 		var b := Style.button(spec[0], 20, Style.LILAC_DARK)
 		b.pressed.connect(spec[1])
 		v.add_child(b)
@@ -254,9 +280,10 @@ func _toggle_pause() -> void:
 
 func _speak_to_manager() -> void:
 	var lines: Array = chapters[chapter]["pause_manager"]
-	_pause_line.text = lines[mini(_manager_lines, lines.size() - 1)]
 	_manager_lines += 1
 	GameState.meta += 1
+	var count: Array = ["", " (That's ONE.)", " (That's TWO.)", " (That's THREE. Something has changed.)"]
+	_pause_line.text = String(lines[mini(_manager_lines - 1, lines.size() - 1)]).format(GameState.streamer_vars()) + (count[_manager_lines] if _manager_lines < count.size() else "")
 	Audio.play("blip_karen")
 
 

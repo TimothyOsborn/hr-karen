@@ -175,7 +175,79 @@ def sfx():
     nn = int(0.5 * SR)
     out["whoosh"] = lowpass(rng.uniform(-1, 1, nn), 0.25) * np.sin(np.linspace(0, np.pi, nn))
     out["ring"] = np.concatenate([tone(1400, 0.08) + tone(1750, 0.08) for _ in range(6)])
+    nn = int(0.35 * SR)
+    tt = np.arange(nn) / SR
+    out["stamp"] = lowpass(rng.uniform(-1, 1, nn), 0.4) * np.exp(-tt * 30) + np.sin(2 * np.pi * 80 * tt) * np.exp(-tt * 14) * 1.6
+    nn = int(0.55 * SR)
+    tt = np.arange(nn) / SR
+    sweep = 2 * np.pi * np.cumsum(900 - 1500 * np.abs(np.sin(np.pi * tt / 0.55 * 1.5))) / SR
+    out["scratch"] = (np.sin(sweep) * 0.4 + lowpass(rng.uniform(-1, 1, nn), 0.5)) * np.sin(np.linspace(0, np.pi, nn))
+    out["buzzer"] = lowpass(tone(110, 0.45, "saw", attack=0.005, release=0.08) + tone(116, 0.45, "saw", attack=0.005, release=0.08), 0.35)
+    combo = np.zeros(int(0.45 * SR))
+    for k, n_ in enumerate([76, 81, 88]):
+        mix_into(combo, tone(midi_hz(n_), 0.25, "bell"), k * 0.06)
+    out["combo"] = combo
+    tt = np.arange(int(1.6 * SR)) / SR
+    wail = 2 * np.pi * np.cumsum(700 + 250 * np.sin(2 * np.pi * 2.5 * tt)) / SR
+    out["siren"] = np.sin(wail) * np.minimum(1, (1.6 - tt) / 0.3)
+    choir = np.zeros(int(2.6 * SR))
+    for n_ in (60, 64, 67, 72, 76):
+        mix_into(choir, tone(midi_hz(n_), 2.4, "saw", attack=0.25, release=0.9, vibrato=0.006), 0.0, 0.16)
+    out["choir"] = lowpass(choir, 0.18)
+    out["mmhmm"] = mmhmm()
     return out
+
+
+def mmhmm():
+    """Karen's signature closed-mouth, nasal 'mm-HMM' and a pen click."""
+    local = np.random.default_rng(11)
+    first = int(0.09 * SR)
+    second = int(0.25 * SR)
+    gap = int(0.04 * SR)
+    f = np.concatenate([np.full(first, 220.0), np.full(gap, 220.0), 220.0 * 2 ** (5 / 12 * np.minimum(1, np.arange(second) / (0.12 * SR)))])
+    t = np.arange(len(f)) / SR
+    f = f * (1 + 0.015 * np.sin(2 * np.pi * 6 * t) * (t > (first + gap) / SR))
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    saw = 2 * ((phase / (2 * np.pi)) % 1.0) - 1
+    env = np.ones(len(f))
+    env[first:first + gap] = 0.0
+    env[:first] *= np.minimum(1, np.arange(first) / (0.01 * SR)) * 0.7
+    env[first + gap:] *= np.minimum(1, np.arange(second) / (0.015 * SR)) * np.minimum(1, (second - np.arange(second)) / (0.06 * SR))
+    hum = lowpass(lowpass(saw * env, 0.35), 0.5)
+    hum = hum - lowpass(hum, 0.05)
+    out = np.zeros(len(hum) + int(0.16 * SR))
+    mix_into(out, hum, 0.0, 1.0)
+    burst = local.uniform(-1, 1, int(0.002 * SR) + 1)
+    click = burst - lowpass(burst, 0.2)
+    mix_into(out, click, len(hum) / SR + 0.02, 0.8)
+    mix_into(out, click, len(hum) / SR + 0.08, 0.6)
+    return out
+
+
+def pileon_track(lead=2.5, beats=70, beat=0.5, father=16):
+    """Pile-On backing track at 120 bpm. Beat 0 of the chart lands at `lead` seconds; the father's
+    post (chart beat `father`) brings in warm organ chords under the drums."""
+    total = lead + (beats + 4) * beat
+    track = np.zeros(int(total * SR) + SR)
+    kick_t = np.arange(int(0.25 * SR)) / SR
+    kick = np.sin(2 * np.pi * np.cumsum(55 + 90 * np.exp(-kick_t * 30)) / SR) * np.exp(-kick_t * 14)
+    snare = lowpass(rng.uniform(-1, 1, int(0.18 * SR)), 0.5) * np.exp(-np.arange(int(0.18 * SR)) / SR * 22)
+    hat = rng.uniform(-1, 1, int(0.04 * SR)) * np.exp(-np.arange(int(0.04 * SR)) / SR * 120)
+    bass = [45, 45, 48, 50, 41, 41, 43, 47]
+    organ = [[57, 61, 64], [54, 57, 61], [50, 54, 57], [52, 56, 59]]
+    for i in range(4):
+        mix_into(track, hat, lead - (4 - i) * beat, 0.35)
+    for b in range(beats + 2):
+        t = lead + b * beat
+        mix_into(track, kick, t, 0.9)
+        if b % 2 == 1:
+            mix_into(track, snare, t, 0.45)
+        mix_into(track, hat, t + beat / 2, 0.2)
+        mix_into(track, pluck(midi_hz(bass[(b // 2) % len(bass)]), beat * 0.9, decay=0.995, bright=0.4), t, 0.5)
+        if b >= father and b % 4 == 0:
+            for n in organ[(b // 4) % len(organ)]:
+                mix_into(track, tone(midi_hz(n), 4 * beat, "sine", attack=0.05, release=0.3, vibrato=0.002), t, 0.12)
+    return track
 
 
 def main():
@@ -185,6 +257,7 @@ def main():
     save(dest / "music_reality.wav", music(MINOR, reality=True), 0.7)
     for name, data in sfx().items():
         save(dest / f"{name}.wav", data)
+    save(dest / "pileon_track.wav", pileon_track(), 0.8)
     print("wrote", sorted(p.name for p in dest.iterdir()))
 
 

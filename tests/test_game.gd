@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless checks for every chapter's content and the shared state logic.
 ## Run: godot --headless --path . --script res://tests/test_game.gd
 
-const SCREENS := ["card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
+const SCREENS := ["cold_open", "stinger", "grwm", "card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
 const ENDINGS := ["utopia", "ratiod", "touch_grass", "manager_of_reality"]
 ## Screens whose data lives under a differently named section.
 const SECTIONS := {"ending": "endings"}
@@ -24,6 +24,9 @@ func _initialize() -> void:
 	check(chapters[-1].has("endings") and chapters[-1].has("epilogue"), "the last chapter needs the endings and the epilogue")
 	_test_endings(state)
 	_test_save_round_trip(state)
+	_test_scores(state)
+	_test_settings(state)
+	_test_scripts_compile("res://scripts")
 	state.free()
 	print("%s: %d failure(s) across %d chapter(s)" % ["FAIL" if failures else "PASS", failures, chapters.size()])
 	quit(1 if failures else 0)
@@ -48,6 +51,9 @@ func _test_chapter(c: Dictionary) -> void:
 			check(c.has(section), "%s: sequence uses %s but there is no %s section" % [id, screen, section])
 
 	_check_lines(id + "/intro", c.get("intro", []), speakers)
+	_check_lines(id + "/tabout_bark", c["tabout_bark"], speakers)
+	for bark in c["idle_barks"]:
+		_check_lines(id + "/idle bark", bark, speakers)
 	_check_lines(id + "/lens_first_time", c.get("lens_first_time", []), speakers)
 	for name in c.get("events", {}):
 		_check_lines(id + "/event " + name, c["events"][name]["lines"], speakers)
@@ -80,6 +86,7 @@ func _test_chapter(c: Dictionary) -> void:
 				check(e.get("gate", "") == "impact", "%s: the escalation event should be impact-gated" % id)
 	check(fixes >= int(c.get("impact_goal", 3)), "%s: need at least impact_goal fixable problems, found %d" % [id, fixes])
 	check(events_used == 1, "%s: exactly one hotspot should end the room, found %d" % [id, events_used])
+	_test_room_puzzles(c)
 
 	if c.has("debate"):
 		var d: Dictionary = c["debate"]
@@ -99,6 +106,18 @@ func _test_chapter(c: Dictionary) -> void:
 			for m in r["wrong"]:
 				_check_lines(id + "/debate wrong " + m, r["wrong"][m], speakers)
 		check(answers.size() == d["rounds"].size(), "%s: each debate round should need a different move" % id)
+		for r in d["rounds"]:
+			var arg := String(r["argument"]).to_lower()
+			for m in d["moves"]:
+				var told: bool = m["words"].any(func(w): return arg.contains(w))
+				if m["id"] == r["answer"]:
+					check(told, "%s: the argument '%s' has no tell for its answer %s" % [id, r["argument"], m["id"]])
+				elif m["id"] == r.get("preempt", ""):
+					check(told, "%s: the argument '%s' pre-empts %s without its tell" % [id, r["argument"], m["id"]])
+				else:
+					check(not told, "%s: the argument '%s' also shows a tell for %s" % [id, r["argument"], m["id"]])
+			check(r.get("preempt", "") != r["answer"], "%s: a round cannot pre-empt its own answer" % id)
+			check(d.has("boss_fall"), "%s: the debate needs a boss_fall caption" % id)
 
 	if c.has("rename_game"):
 		var g: Dictionary = c["rename_game"]
@@ -125,6 +144,9 @@ func _test_chapter(c: Dictionary) -> void:
 		for p in rd["passages"]:
 			check(" the " in (" " + String(p["text"]).to_lower() + " "), "%s: every passage should contain 'the' (it's what survives)" % id)
 			check(p.has("source"), "%s: passages need a source" % id)
+			var rd_script: GDScript = load("res://scripts/screens/redact.gd")
+			var hits: int = Array(String(p["text"]).split(" ", false)).filter(func(w): return rd_script.matches(p["rule"], w)).size()
+			check(hits >= 3, "%s: the Guideline '%s' should cover at least 3 words, covers %d" % [id, p["rule"].get("label", ""), hits])
 
 	if c.has("pileon"):
 		var po: Dictionary = c["pileon"]
@@ -136,6 +158,7 @@ func _test_chapter(c: Dictionary) -> void:
 			check(float(n[0]) > last, "%s: pile-on notes must be in time order" % id)
 			last = float(n[0])
 		check(float(po["father"]["beat"]) < last, "%s: the father must post before the last note" % id)
+		check(not po.has("track") or FileAccess.file_exists("res://assets/audio/%s.wav" % po["track"]), "%s: missing pile-on track" % id)
 
 	if c.has("acknowledge"):
 		var ack: Dictionary = c["acknowledge"]
@@ -155,10 +178,42 @@ func _test_chapter(c: Dictionary) -> void:
 			_check_slides("%s/ending %s" % [id, e], c["endings"].get(e, {}).get("slides", []), speakers)
 	if c.has("epilogue"):
 		_check_slides(id + "/epilogue", c["epilogue"]["slides"], speakers)
+	for section in ["cold_open", "stinger"]:
+		if c.has(section):
+			_check_slides("%s/%s" % [id, section], c[section]["slides"], speakers)
 
 	var review: Dictionary = c["review"]
 	for f in review.get("facts", []):
 		check(f.has("flag") and f.has("text"), "%s: review facts need flag and text" % id)
+
+
+## Gated fixes must unlock from another fix in the same room, and every room hides exactly one
+## Reality-Lens-only receipt that appears once one of the room's fixes is done.
+func _test_room_puzzles(c: Dictionary) -> void:
+	var id: String = c["id"]
+	var fix_flags := {}
+	var once_flags := {}
+	for h in c["hotspots"]:
+		for e in h["verbs"].values():
+			if e.has("once"):
+				once_flags[e["once"]] = true
+			if e.has("once") and e.get("effects", {}).get("impact", 0) > 0:
+				fix_flags[e["once"]] = true
+	var gated := 0
+	var receipts := 0
+	for h in c["hotspots"]:
+		for e in h["verbs"].values():
+			if e.has("requires"):
+				gated += 1
+				var nudged: bool = e.has("requires_hint") and once_flags.has(e["requires"])
+				check((fix_flags.has(e["requires"]) or nudged) and e["requires"] != e.get("once", ""), "%s/%s requires %s, which no other fix sets (or no requires_hint)" % [id, h["id"], e["requires"]])
+				check(e.has("locked"), "%s/%s needs 'locked' lines to hint at what is missing" % [id, h["id"]])
+		if h.get("lens_only", false):
+			receipts += 1
+			check(not h.has("show_flag") or fix_flags.has(h["show_flag"]), "%s: the receipt should appear after a fix" % id)
+			check(h["verbs"].values().any(func(e): return e.has("once") and e.get("effects", {}).get("impact", 0) == 0), "%s: the receipt should be collectable and not count as a fix" % id)
+	check(gated >= 1, "%s: the room needs at least one two-step fix" % id)
+	check(receipts == 1, "%s: the room should hide exactly one receipt, found %d" % [id, receipts])
 
 
 func _check_lines(where: String, lines: Array, speakers: Dictionary) -> void:
@@ -175,7 +230,11 @@ func _check_slides(where: String, slides: Array, speakers: Dictionary) -> void:
 			check(ResourceLoader.exists(s["bg"]), "%s: missing slide background %s" % [where, s["bg"]])
 		for p in s.get("props", []):
 			check(ResourceLoader.exists(p["tex"]), "%s: missing slide prop %s" % [where, p["tex"]])
-		check(s.has("lines") or s.has("card") or s.has("title"), "%s: a slide needs lines, a card or a title" % where)
+		check(s.has("lines") or s.has("card") or s.has("title") or s.has("steam_review"), "%s: a slide needs lines, a card, a title or a review" % where)
+		if s.has("steam_review"):
+			var stats := {"streamer": "x", "Streamer": "x", "streamers": "x", "hours": 1, "complaint_hours": 1, "escorts": 0, "grade": "A", "receipts": 6, "escort_line": "x"}
+			for key in s["steam_review"]:
+				check(not String(s["steam_review"][key]).format(stats).contains("{"), "%s: unfilled placeholder in steam_review.%s" % [where, key])
 
 
 func _all_lines(e: Dictionary) -> Array:
@@ -216,6 +275,19 @@ func _test_endings(s: Node) -> void:
 	check(s.ending_preview() == "ratiod", "purity should override grass")
 	s.meta = 3
 	check(s.ending_preview() == "manager_of_reality", "meta should override everything")
+	check(_choice_purity_only(), "purity should only come from moral choices, so wrong guesses and complaints can't force Ratio'd")
+
+
+## Purity decides Ratio'd, so only the performative side of a moral choice may raise it.
+func _choice_purity_only() -> bool:
+	var ok := true
+	for c in load("res://scripts/content.gd").load_chapters():
+		for h in c["hotspots"]:
+			for e in h["verbs"].values():
+				if e.get("effects", {}).get("purity", 0) > 0:
+					ok = false
+	var src := FileAccess.get_file_as_string("res://scripts/screens/debate.gd")
+	return ok and not src.contains("\"purity\"")
 
 
 func _test_save_round_trip(s: Node) -> void:
@@ -236,3 +308,40 @@ func _test_save_round_trip(s: Node) -> void:
 		FileAccess.open(s.SAVE_PATH, FileAccess.WRITE).store_string(existing)
 	else:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(s.SAVE_PATH))
+
+
+func _test_scripts_compile(dir: String) -> void:
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".gd"):
+			var script: GDScript = load(dir + "/" + f)
+			check(script != null and script.can_instantiate(), "%s/%s does not compile" % [dir, f])
+	for d in DirAccess.get_directories_at(dir):
+		_test_scripts_compile(dir + "/" + d)
+
+
+func _test_scores(s: Node) -> void:
+	s.reset()
+	check(s.chapter_score(0) < 0.0, "a chapter with no scores should report none")
+	s.record_score("room", 100.0)
+	s.record_score("debate", 40.0)
+	s.record_score("minigame", 250.0)
+	check(is_equal_approx(s.chapter_score(0), 79.0), "chapter score should weight the clamped parts 30/35/35")
+	check(s.grade(95.0) == "S" and s.grade(80.0) == "A" and s.grade(60.0) == "B" and s.grade(40.0) == "C" and s.grade(5.0) == "D", "grade thresholds")
+	check(s.grade(91.0) == "A", "S should need 92")
+	s.reset()
+	check(s.scores.is_empty(), "reset should clear scores")
+
+
+func _test_settings(s: Node) -> void:
+	var saved: Dictionary = s.settings.duplicate()
+	s.settings["relaxed"] = true
+	check(is_equal_approx(s.timer_scale(), 1.5), "Relaxed Timers should stretch timers 1.5x")
+	var before: Dictionary = s.records["best"].duplicate()
+	check(not s.record_best("prologue", 1000.0) and s.records["best"] == before, "relaxed runs must not set personal bests")
+	s.settings["relaxed"] = false
+	check(is_equal_approx(s.timer_scale(), 1.0), "normal timers")
+	s.settings["streamer"] = ""
+	check(s.streamer_vars()["Streamer"] == "You" and s.streamer_vars()["streamers"] == "your", "an empty streamer name falls back to 'you'")
+	s.settings["streamer"] = "Dee"
+	check("{Streamer} tabbed out.".format(s.streamer_vars()) == "Dee tabbed out." and s.streamer_vars()["streamers"] == "Dee's", "streamer name substitution")
+	s.settings = saved

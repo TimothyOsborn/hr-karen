@@ -10,6 +10,8 @@ const CHAR_DELAY := 0.016
 const NARRATOR_CHAR_DELAY := 0.012
 
 var speakers := {}
+## Right-click is also Look: a press that started the line doesn't count as skipping it.
+static var _rmb_stale := false
 var active := false
 var _typing := false
 var _choosing := false
@@ -32,7 +34,7 @@ func _init(speaker_data: Dictionary) -> void:
 func _ready() -> void:
 	_box = PanelContainer.new()
 	_box.add_theme_stylebox_override("panel", Style.panel(Color(1, 0.98, 0.95, 0.96), 22, Style.LILAC, 3))
-	_box.position = Vector2(150, 488)
+	_box.position = Vector2(150, 562)
 	_box.size = Vector2(980, 128)
 	_box.custom_minimum_size = Vector2(980, 128)
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -44,8 +46,8 @@ func _ready() -> void:
 	v.add_child(_name)
 	_text = _rich(Style.ui_font(650), 22, Style.INK, Style.ui_italic())
 	v.add_child(_text)
-	_hint = Style.label("click / space »", 13, Color(0.45, 0.4, 0.6))
-	_hint.position = Vector2(1010, 596)
+	_hint = Style.label("click / space »   hold ctrl to skip", 13, Color(0.45, 0.4, 0.6))
+	_hint.position = Vector2(905, 670)
 	add_child(_hint)
 
 	_narr_box = PanelContainer.new()
@@ -105,6 +107,7 @@ func play(lines: Array, vars := {}) -> void:
 	if lines.is_empty():
 		return
 	active = true
+	_rmb_stale = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 	for line in lines:
 		await _show_line(line, vars)
 	_hide_all()
@@ -113,7 +116,9 @@ func play(lines: Array, vars := {}) -> void:
 
 func _show_line(line: Dictionary, vars: Dictionary) -> void:
 	var who: String = line.get("who", "system")
-	var text: String = String(line.get("text", "")).format(vars)
+	var all := GameState.streamer_vars()
+	all.merge(vars, true)
+	var text: String = String(line.get("text", "")).format(all)
 	var spk: Dictionary = speakers.get(who, speakers.get("system", {}))
 	var label: RichTextLabel
 	var delay := CHAR_DELAY
@@ -138,16 +143,52 @@ func _show_line(line: Dictionary, vars: Dictionary) -> void:
 	var shown := 0
 	var blip: String = spk.get("blip", "")
 	while _typing and shown < total:
+		if skipping():
+			break
 		shown += 1
 		label.visible_characters = shown
 		if blip != "" and shown % 4 == 1:
 			Audio.play(blip, float(spk.get("pitch", 1.0)) * randf_range(0.95, 1.05), -6.0)
-		await get_tree().create_timer(delay).timeout
+		await get_tree().create_timer(delay / float(GameState.settings["text_speed"])).timeout
 	label.visible_characters = -1
 	_typing = false
+	GameState.trace("words %d" % text.split(" ", false).size())
 	GameState.trace("line " + who)
-	await _advanced
+	await _wait_advance()
 	Audio.play("click", 1.0, -10.0)
+
+
+## Fast-forward: Ctrl, the right mouse button or the pad's X button skips typing and lines.
+static func skipping() -> bool:
+	var rmb := Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	if not rmb:
+		_rmb_stale = false
+	return Input.is_action_pressed("skip") or (rmb and not _rmb_stale)
+
+
+func _wait_advance() -> void:
+	var done := [false]
+	var on_advance := func(): done[0] = true
+	_advanced.connect(on_advance, CONNECT_ONE_SHOT)
+	var held := 0.0
+	while not done[0]:
+		await get_tree().process_frame
+		held = held + get_process_delta_time() if skipping() else 0.0
+		if held > 0.07:
+			break
+	if _advanced.is_connected(on_advance):
+		_advanced.disconnect(on_advance)
+
+
+## Streamer mode: a ten-second "CHAT DECIDES" countdown above the choices. The streamer still clicks.
+func _poll_countdown(banner: Label) -> void:
+	for left in range(10, 0, -1):
+		if not is_instance_valid(banner) or not _choosing:
+			return
+		banner.text = "CHAT DECIDES: type 1 or 2  ·  %d" % left
+		await get_tree().create_timer(1.0).timeout
+	if is_instance_valid(banner) and _choosing:
+		banner.text = "CHAT HAS SPOKEN. (Probably.) Click it, {0}.".format([GameState.streamer_vars()["streamer"]])
 
 
 ## Shows choice buttons and returns the chosen index.
@@ -156,13 +197,23 @@ func choose(labels: Array) -> int:
 	_choosing = true
 	for c in _choices.get_children():
 		c.queue_free()
+	var poll: bool = GameState.settings["streamer"] != ""
+	var banner: Label = null
+	if poll:
+		banner = Style.label("", 26, Color.WHITE, Style.ui_font(900))
+		banner.add_theme_color_override("font_outline_color", Style.HAZARD)
+		banner.add_theme_constant_override("outline_size", 10)
+		banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_choices.add_child(banner)
 	for i in labels.size():
-		var b := Style.button(labels[i], 20, Style.LILAC_DARK)
+		var b := Style.button(("%d. %s" % [i + 1, labels[i]]) if poll else labels[i], 20, Style.LILAC_DARK)
 		b.pressed.connect(func(): _chosen.emit(i))
 		b.disabled = true
 		_choices.add_child(b)
 	_choices.show()
 	Style.arm_buttons(_choices)
+	if poll:
+		_poll_countdown(banner)
 	var index: int = await _chosen
 	_choices.hide()
 	_choosing = false

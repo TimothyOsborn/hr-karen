@@ -10,8 +10,8 @@ Generator: Cursor's built-in image generation tool, December 2026.
 |---|---|---|
 | `cafe_karen.jpg` | none | resized to 1280x720 → `assets/art/cafe_karen.jpg` |
 | `cafe_reality.jpg` | `cafe_karen.jpg` | resized to 1280x720 → `assets/art/cafe_reality.jpg` |
-| `title_art.jpg` | first Karen render (white background) | resized to 1280x720 → `assets/art/title_art.jpg` |
-| `karen.jpg` | first Karen render (white background) | green-keyed, 420 px tall |
+| `title_art_v1.jpg` | first Karen render (white background) | not shipped since round 4 |
+| `karen_v1.jpg` | first Karen render (white background) | not shipped since round 4 |
 | `barista.jpg` | none | white-keyed, 400 px |
 | `manager.jpg` | none | white-keyed, 410 px |
 | `old_man.jpg` | none | white-keyed, 300 px |
@@ -55,8 +55,17 @@ Generator: Cursor's built-in image generation tool, December 2026.
 | `summit_reality.jpg` | `summit_karen.jpg` | generated at 1280x720 → `assets/art/summit_reality.jpg` |
 | `narrator.jpg` | none | green-keyed (white cravat and quill), 420 px |
 | `grass_field.jpg` | none | generated at 1280x720 → `assets/art/grass_field.jpg` (Touch Grass ending) |
-| `burning_office.jpg` | `karen.jpg` | generated at 1280x720 → `assets/art/burning_office.jpg` (Utopia ending) |
+| `burning_office_v1.jpg` | `karen_v1.jpg` | not shipped since round 4 |
 | `dig_site.jpg` | none | generated at 1280x720 → `assets/art/dig_site.jpg` (epilogue) |
+| **Playtest round 4: Karen v2** | | |
+| `karen_v2_candidate.jpg` | `karen_v1.jpg` | not shipped; reference for `karen.jpg` |
+| `karen.jpg` | `karen_v2_candidate.jpg` | green-keyed, 420 px tall |
+| `karen_smug.jpg`, `karen_outraged.jpg`, `karen_filming.jpg` | `karen.jpg` | green-keyed, 420 px |
+| `karen_escorted.jpg` | `karen.jpg` | green-keyed, 230 px (horizontal plank), speck ratio 0.002 |
+| `title_art.jpg` | `karen.jpg` | resized to 1280x720 → `assets/art/title_art.jpg` |
+| `burning_office.jpg` | `karen.jpg` | generated at 1280x720 → `assets/art/burning_office.jpg` (Utopia ending) |
+| `ladder_bg.jpg` | none | generated at 1280x720 → `assets/art/ladder_bg.jpg` |
+| `karens_museum.jpg` | `karen.jpg` | generated at 1280x720 → `assets/art/karens_museum.jpg` (epilogue reveal) |
 
 ## cafe_karen
 
@@ -251,3 +260,116 @@ The summit's flags are blank on purpose: no real countries, and no real leaders 
 ## dig_site (epilogue)
 
 > Video game background, flat vector illustration style, clean geometric shapes, no outlines, muted parchment, sepia and dusty teal palette, 16:9 wide. A far-future archaeological dig site in the year 3026: a wide excavation trench with string grid lines and little marker flags (blank), layers of soil, half-buried ruins of a pastel open-plan office and a fallen classical column. Two archaeologists in sleek futuristic white field suits with small hovering drone lights, one kneeling and brushing dirt off a buried object, one holding a glowing tablet. A plain wooden specimen table on the right with three empty spots. Dusty golden evening light, a ruined city skyline faint on the horizon. Contemplative, gently comic. No text, no letters, no logos.
+
+## Playtest round 4: Karen v2
+
+The round-4 critics found the original Karen too attractive and likeable to hate. Everything unflattering about v2 is something she chose (the hair, the tan, the phone, the pins, the stain), never her age, body or sex.
+
+### karen_v2_candidate (reference: karen_v1)
+
+> Full-body character for a 2D satirical comedy video game, flat Corporate Memphis vector illustration style, clean geometric shapes, no outlines, same character design and pose as the reference (index finger raised, 3/4 view facing right, lilac cardigan, lanyard, tote bag, beige capri pants, white sneakers, sunglasses pushed up on her head) but redesigned to be deliberately unflattering and insufferable: a pinched sour face with narrowed judgemental eyes, one eyebrow arched sky-high, lips pursed into a smug tight frown mid 'excuse me', deep frown lines, an aggressive spiky asymmetric 'speak to the manager' blonde inverted bob with overdone chunky stripes of highlights and dark roots, a patchy orange fake tan, too much blush, oversized hoop earrings, a slightly hunched entitled posture with her chin jutting forward, a phone clutched in the other hand already filming, a cardigan with a coffee stain, tote bag bulging with printed complaints. Cartoonishly annoying, not attractive, comedic caricature. Character centered and fully visible head to toe, on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters.
+
+### karen (shipped; reference: karen_v2_candidate)
+
+> Recreate the same character as the reference image, refined. Full-body character for a 2D video game, flat Corporate Memphis vector illustration style pushed into satirical caricature, clean geometric shapes, a thin dark plum outline around the whole figure. A suburban woman named Karen in 3/4 view facing right, chin raised, looking down her nose, hip cocked, weight on her back foot. One arm thrust forward holding up a smartphone in a hot-pink rhinestone case with a small clip-on ring light, its small red recording light glowing. The other hand has its index finger raised sharply as if saying 'excuse me'. Face: one eyebrow arched high, the other furrowed, lips pursed into a tight sour pout, cheeks flushed with indignation, glossy pink lipstick. Hair: an aggressively teased, stacked asymmetric bob with a lacquered spiky crown at the back and a long sharp front swoop on one side, chunky platinum zebra-stripe highlights over obvious dark brown roots. Oversized white sunglasses pushed up into the hair. A streaky orange spray tan that ends abruptly at the jawline and wrists. Gold hoop earrings. Pastel lilac cardigan with a brown latte stain, white top, a lanyard crammed with badges and pins, beige capri pants, chunky bright white sneakers. A cream tote bag with a lilac base, overstuffed with crumpled complaint forms. Fully visible head to toe, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### Mood variants (reference: karen)
+
+Each prompt below ends with: *"Same character, outfit, hair, outline and flat vector style as the reference. Fully visible head to toe, facing right, pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos."*
+
+- **karen_smug:** "Arms folded with the hot-pink phone tucked against her chest, head tilted back, eyes half-closed, a tight self-satisfied closed-mouth smirk, one eyebrow raised, weight on one hip, the toe of one sneaker tapping."
+- **karen_outraged:** "Leaning forward mid-shout, mouth wide open in a square bellow, eyes bulging, eyebrows slammed down, nostrils flared, a vein on her temple, the index finger stabbing forward, the hot-pink phone held up high in her other hand, her hair quivering upright, face red with outrage."
+- **karen_filming:** "Holding the hot-pink rhinestone phone out at arm's length toward the right with both hands, its ring light glowing and its red recording light on, filming someone. A fake sweet narrow-eyed smile for the camera, shoulders hunched in, creeping forward on tiptoe."
+- **karen_escorted** (4:3, ends "Whole body fully visible" instead of "head to toe, facing right"): "Body held rigid and perfectly horizontal like a plank, lying flat in mid-air as if being carried out by two people who are not shown, head on the right, arms clamped stiffly at her sides except one hand still filming with the hot-pink phone, mouth open mid-complaint, hair blown back, sunglasses askew, complaint forms flying out of the tote."
+
+### title_art (reference: karen)
+
+> Steam store key art for a satirical comedy video game, flat Corporate Memphis vector illustration pushed into bold caricature with thin dark plum outlines, 16:9. The same woman as the reference fills the left 45% of the frame from the waist up, very large, 3/4 view facing right. She holds her hot-pink rhinestone phone toward the camera, filming us, ring light glowing, with a sour indignant pout and one finger raised. Behind her on the left: a sickly-sweet pastel lilac and mint sky with hearts and confetti. On the right, at the same horizon: a classical city of marble columns, a courthouse and a church burning in orange flames and black smoke under a red sky, tiny cartoon raccoons in trench coats carrying off columns and tip jars. A hard diagonal seam splits the two halves through her phone. Clean empty band across the top third, right of centre, for a logo. Very high contrast, readable at thumbnail size. No text, no letters, no logos.
+
+### burning_office (Utopia ending; reference: karen. An original composition, deliberately not the "this is fine" dog)
+
+> Video game scene, 16:9 wide, flat Corporate Memphis vector illustration style pushed into caricature with thin dark plum outlines. The same woman as the reference image (spiky zebra-highlighted blonde bob, white sunglasses on her head, lilac cardigan with a coffee stain, lanyard full of pins, hot-pink rhinestone phone) sits calmly at a small office desk in the middle of a pastel open-plan office that is completely on fire: flames climbing the walls and desks, smoke curling across the ceiling, papers burning, a cracked window. She holds a takeaway latte in one hand and films a selfie with her phone in the other, eyes closed, with a serene, smug, deeply satisfied smile, totally unbothered. An original composition: no dog, no hat, no speech bubble. Warm orange firelight against the pastel office. No text, no letters, no logos.
+
+### ladder_bg
+
+> Video game background, flat Corporate Memphis vector style, 16:9. A gleaming pastel lilac skyscraper rising out of fluffy clouds on the left third of the frame, a glossy lilac ladder bolted up its side climbing into a golden heavenly office at the very top with a reception desk and a velvet rope, soft rays of light. The rest of the frame (centre and right) is a soft pastel gradient sky from navy at the bottom to peach and gold at the top, mostly empty for UI. No people, no text, no letters, no logos.
+
+### karens_museum (epilogue reveal; reference: karen)
+
+> Video game scene, flat vector illustration with thin dark outlines, muted parchment, sepia and dusty teal palette, 16:9. A far-future museum archaeology exhibit: a wooden specimen table under a single warm spotlight holding three glass display cases, each containing the reference woman (spiky blonde bob, lilac cardigan, hot-pink phone) frozen in golden amber mid-complaint: one with finger raised, one filming with her phone, one mouth open shouting. Two archaeologists in sleek white futuristic suits lean in, baffled, one taking notes. Dark museum background. Leave a clear empty area at the bottom centre for a placard. No text, no letters, no logos.
+
+
+## Playtest round 5: meaner Karen, chartreuse cardigan
+
+The art director asked for an uglier, louder Karen. The two posed variants were regenerated from the shipped
+`karen` reference (the v2 renders are kept in `source/` as `*_v2.jpg`), and three new images were added.
+
+### karen_smug (v2.1; reference: karen)
+
+> Recreate the same character as the reference image: full-body character for a 2D satirical comedy video game, flat Corporate Memphis vector illustration style pushed into caricature, clean geometric shapes, thin dark plum outline around the whole figure. Same spiky zebra-foiled blonde hair with dark roots, white sunglasses pushed up on her head, gold hoops, pastel lilac cardigan with a brown latte stain, white top, lanyard crammed with pins, beige capri pants, chunky white sneakers, cream tote with lilac base stuffed with complaint forms, streaky orange spray tan. Pose: standing square with her feet planted wide, arms folded high and tight across her chest, the hot-pink rhinestone phone held in one folded hand with its screen facing outward showing a selfie of her own smug face, chin raised, head tilted back, looking down her nose at the viewer through half-closed eyes, one corner of her mouth pulled up in a sour smirk, one thin drawn-on eyebrow arched to the hairline. Insufferable, not flirty, not attractive; comedic caricature. Fully visible head to toe, facing right, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karen_filming (v2.1; reference: karen)
+
+> Recreate the same character as the reference image: full-body character for a 2D satirical comedy video game, flat Corporate Memphis vector illustration style pushed into caricature, clean geometric shapes, thin dark plum outline around the whole figure. Same spiky zebra-foiled blonde hair with dark roots, white sunglasses pushed up on her head, gold hoops, pastel lilac cardigan with a brown latte stain, white top, lanyard crammed with pins, beige capri pants, chunky white sneakers, cream tote with lilac base stuffed with complaint forms, streaky orange spray tan. Pose: stomping forward toward the right with one foot planted heavily ahead, leaning in from the waist, the hot-pink rhinestone phone shoved out at full arm's length toward the right, its ring light blazing and its small red recording light on, her other hand pointing at the phone screen, mouth open narrating mid-sentence, eyebrows raised in theatrical fake concern, the lanyard swinging. Aggressive, invasive, gleeful, not cute. Fully visible head to toe, facing right, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karen_blue (chapters 3 and 5 outfit; reference: karen)
+
+> Recreate the same character, pose, outfit and flat Corporate Memphis caricature vector style as the reference image exactly (index finger raised, hot-pink rhinestone phone with ring light held up, spiky zebra-foiled blonde hair with dark roots, white sunglasses pushed up, gold hoops, pastel lilac cardigan with latte stain, white top, lanyard full of pins, beige capris, chunky white sneakers, cream tote stuffed with forms, streaky orange spray tan, thin dark plum outline). Additions for a costume she bought to look young and edgy at a university: one thick bright electric-blue clip-on hair extension streak hanging down the front of her blonde hair, with a white paper price tag still dangling from it on a little string, and a fake silver clip-on septum ring on her nose. Same smug sour expression. Fully visible head to toe, facing right, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karen_bust_outraged (debate shout cut-in; reference: karen_outraged)
+
+> Head-and-shoulders portrait of the same woman as the reference, for a 2D satirical comedy video game, flat Corporate Memphis vector illustration style pushed into caricature, clean geometric shapes, thin dark plum outline. Facing three-quarters toward the right, leaning into the camera, mouth wide open in a square bellow, eyes bulging, thin drawn-on eyebrows slammed down, a vein on her temple, nostrils flared, face flushed red under a streaky orange spray tan, the index finger of one hand stabbing toward the viewer in the foreground, large and slightly out of proportion, the hot-pink rhinestone phone held up beside her head with its ring light glowing. Spiky zebra-foiled blonde hair with dark roots quivering upright, white sunglasses on her head, gold hoops, lanyard pins visible at the collar, pastel lilac cardigan. Cropped at mid-chest, top of the hair touching the top edge. Pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karen_escorted_raccoons (escort freeze frame; references: karen_escorted, raccoon)
+
+> Video game character group, flat Corporate Memphis vector illustration style pushed into caricature, clean geometric shapes, thin dark plum outline, 4:3. Two cartoon raccoons in tan trench coats and small black security caps with a coiled earpiece wire, walking toward the right in step, carrying the same woman as the first reference image above their heads like a stiff plank: the front raccoon holds her shoulders, the back raccoon holds her ankles, both with arms fully raised, faces calm and professional like bored bouncers. The raccoons match the second reference image's raccoon design. She is rigid and perfectly horizontal, head on the right, arms clamped to her sides except one hand still filming with the hot-pink rhinestone phone, mouth open mid-complaint, spiky blonde hair blown back, white sunglasses askew, pastel lilac cardigan with latte stain, beige capris, white sneakers, complaint forms flying out of her tote. Whole group fully visible with space around it, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karens_museum (v2, epilogue reveal; references: karens_museum v1, hr_vp)
+
+> Recreate the first reference image exactly (same dark far-future museum room, spotlight from above, wooden table with three glass display cases glowing amber, two archaeologists in white field suits on the right peering in with a tablet, flat vector illustration style with thin dark outlines, 16:9), with one change: the MIDDLE case now holds a frozen young man from the second reference image (backwards baseball cap, smug face, lanyard and a chest covered in enamel slogan pins, hoodie), mid-rant with a phone, preserved in amber like the women either side. The left and right cases keep the same spiky-blonde woman with white sunglasses on her head, pink phone, lanyard and pins as the first reference, but her cardigan is acid chartreuse green instead of lilac. Pins carry only blank shapes or simple slogans, no flags, no pronouns. No text, no letters, no logos.
+
+### Chartreuse recolour (post-processing, not a generation)
+
+Every keyed `karen*.png` sprite is passed through `tools/recolor_cardigan.py`, which shifts the lilac hue band
+(240-295 degrees, saturation above 0.12, value above 0.4) to acid chartreuse (72 degrees) with boosted saturation,
+so the cardigan, tote base and lanyard read as a colour nobody would choose. The flat key art (`title_art`,
+`burning_office`) uses `tools/recolor_title.py`, which flood-fills the same hue band from seed points inside the
+cardigan so the lilac background stays lilac. The untouched renders are kept as `title_art_v2.jpg` and
+`burning_office_v2.jpg`.
+
+| Image | Seeds (x,y at 1280x720) |
+|---|---|
+| title_art | 171,469 484,469 427,597 150,560 |
+| burning_office | 700,400 800,380 640,420 760,460 590,410 560,360 600,470 575,440 610,330 |
+
+## Playtest round 5: Get Ready With Karen (chapter 3 opener)
+
+Shown inside a phone frame by `slides.gd` (`phone` slides). The generator baked a made-up word onto the raccoon's cereal box; the shipped copy paints it out with the box colour (the source keeps it).
+
+### grwm_1_tan (Get Ready With Karen, 9:16; reference: karen)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration pushed into caricature, thin dark plum outlines. The same woman as the reference (spiky zebra-foiled blonde hair with dark roots, white sunglasses on her head, gold hoops, acid chartreuse cardigan) filming herself in a cramped pastel pink bathroom at 5 a.m., a big ring light glowing behind the phone position. She is applying fake tan to her face with a full-size house-painting paint roller dripping orange, one half of her face already streaky bright orange, orange handprints on the mirror, eyes wide with grim determination, mouth pursed. Medium close-up, chest up, facing the viewer as if the viewer is her front camera. No text, no letters, no logos.
+
+### grwm_2_blue (9:16; reference: karen)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration pushed into caricature, thin dark plum outlines. The same woman as the reference (spiky zebra-foiled blonde hair with dark roots, white sunglasses on her head, gold hoops, acid chartreuse cardigan, streaky orange spray tan) in a cramped pastel pink bathroom lit by a ring light, clipping a thick electric-blue clip-on hair extension streak into the front of her blonde hair, the white paper price tag still dangling from it on a string, while a fake silver clip-on septum ring pinches her nose so hard her eyes water and she winces, forcing a 'cool' smile anyway. A crumpled shopping bag on the sink. Medium close-up, chest up, facing the viewer as if the viewer is her front camera. No text, no letters, no logos.
+
+### grwm_3_lanyards (9:16; reference: karen)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration pushed into caricature, thin dark plum outlines. The same woman as the reference (spiky zebra-foiled blonde hair with dark roots, a bright electric-blue clip-on streak with a price tag, white sunglasses on her head, gold hoops, acid chartreuse cardigan, streaky orange spray tan) in a pastel pink bathroom by a ring light, hanging a fourteenth lanyard around her neck on top of thirteen others crammed with slogan pins (blank shapes only, no flags, no pronouns), the weight bowing her shoulders, while she writes furiously in a pastel journal with a fluffy pen, a serene fake-spiritual smile, eyes closed, little sparkles around her. Medium close-up, chest up, facing the viewer as if the viewer is her front camera. No text, no letters, no logos.
+
+### grwm_4_raccoon (9:16; reference: raccoon)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration, thin dark plum outlines, matching the reference raccoon design. The camera has flipped to the back camera: in the doorway of a cramped pastel pink bathroom at dawn stands a cartoon raccoon in a tan trench coat, caught red-handed, holding up its own small phone with a tiny clip-on ring light, filming the viewer, one paw giving an awkward little wave, an open box of cereal tucked under its arm, a guilty but unbothered expression. Bathroom towels and a ring-light stand visible at the edge. No text, no letters, no logos.
+
+
+## Playtest round 5: The Apology Video (Ratio'd ending)
+
+### apology_1_car (Ratio'd ending, 9:16; reference: karen)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration pushed into caricature, thin dark plum outlines. The same woman as the reference (spiky zebra-foiled blonde hair with dark roots, gold hoops, streaky orange spray tan) filming a tearful apology video in the driver's seat of a parked car, the universal apology-video location: oversized plain grey hoodie, hair scraped back, 'no make-up' make-up, one single perfect tear on her cheek, a wad of tissues held to her chest, eyes cutting sideways to check her own reflection on the phone screen, chin angled for her good side, eyebrows tilted in rehearsed sorrow. Dull car interior, steering wheel, grey daylight through the windscreen. Medium close-up, facing the viewer as if the viewer is her front camera. No text, no letters, no logos.
+
+### apology_2_blooper (9:16; references: karen, raccoon)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration, thin dark plum outlines. Blooper shot from the back seat of a parked car: in the foreground a cartoon raccoon in a tan trench coat (matching the second reference image's raccoon) sits in the back seat holding up its own phone, filming; in the front seat the woman from the first reference (spiky zebra-foiled blonde hair, oversized grey hoodie, streaky orange spray tan) has turned around between the seats mid-take, cackling with laughter, mascara running, a tissue in one hand and a thumbs-up in the other, clearly asking 'was that good?'. Grey daylight through the car windows. No text, no letters, no logos.
+

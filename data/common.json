@@ -1,18 +1,18 @@
 {
   "speakers": {
-    "karen": {"name": "KAREN", "color": "#6d4fa8", "blip": "blip_karen", "pitch": 1.0},
+    "karen": {"name": "KAREN", "color": "#e8246b", "blip": "blip_karen", "pitch": 1.0},
     "raccoon": {"name": "DENNIS (RACCOON)", "color": "#555555", "blip": "blip_npc", "pitch": 1.7},
     "system": {"name": "", "color": "#7a6f99", "blip": "", "pitch": 1.0},
     "narrator": {"name": "THE CHRONICLE", "color": "#4a3620", "blip": "", "pitch": 1.0}
   },
   "verbs": {
-    "look": {"label": "Look", "default": [{"who": "karen", "text": "The {name}. I'm sure it's problematic somehow. I just haven't been offended by it yet."}]},
-    "manager": {"label": "Speak to the Manager", "default": [{"who": "karen", "text": "I'd like to speak to whoever manages the {name}. ...Nobody? Classic."}]},
-    "complaint": {"label": "File a Complaint", "default": [{"who": "karen", "text": "I could file a complaint about the {name}, but I don't want to look petty. Yet."}]},
+    "look": {"label": "Look", "default": [{"who": "karen", "text": "The {name}. I'm not offended yet. Give me a second. I'm loading."}]},
+    "manager": {"label": "Speak to the Manager", "default": [{"who": "karen", "text": "Who manages the {name}? ...Nobody? So it's LAWLESS. Noted. Escalated. Filed."}]},
+    "complaint": {"label": "File a Complaint", "default": [{"who": "karen", "text": "The {name} hasn't done anything wrong. Yet. I'm pre-filing."}]},
     "rename": {"label": "Rename It", "default": [{"who": "karen", "text": "The {name} is fine as a name. For now. I'm watching it."}]},
-    "committee": {"label": "Form a Committee", "default": [{"who": "karen", "text": "A committee on the {name}? Hm. First I'd need a committee to decide if it needs a committee."}]},
+    "committee": {"label": "Form a Committee", "default": [{"who": "karen", "text": "A committee on the {name}? First, a committee on whether it needs one."}]},
     "training": {"label": "Mandate a Training", "default": [{"who": "karen", "text": "I'd mandate a training for the {name}, but it doesn't have a calendar. Yet."}]},
-    "warning": {"label": "Add a Content Warning", "default": [{"who": "karen", "text": "CONTENT WARNING: {name}. ...Hm. Not dangerous enough to warn about. Disappointing."}]},
+    "warning": {"label": "Add a Content Warning", "default": [{"who": "karen", "text": "CONTENT WARNING: {name}. ...Not dangerous enough. Yet."}]},
     "post": {"label": "Post About It", "default": [{"who": "karen", "text": "Nobody would engage with a post about the {name}. The algorithm craves VILLAINS."}]},
     "statement": {"label": "Issue a Statement", "default": [{"who": "karen", "text": "'We are aware of the {name}.' ...Nobody asked? Then I'll issue it later, with more feeling."}]}
   },
@@ -24,10 +24,32 @@
     "tears": "Weaponised Tears",
     "research": "Do Your Own Research"
   },
+  "move_tells": {
+    "problematic": {"tag": "beats: tradition · 'since' · merit", "words": ["since", "years", "tradition", "best at", "ancient", "centuries"]},
+    "unsafe": {"tag": "beats: pleas · scary big words · threats", "words": ["please", "justice", "destroy", "barbarian", "danger"]},
+    "lived": {"tag": "beats: rules for everyone · ideas", "words": ["everyone", "equally", "idea", "logic", "fact"]},
+    "your_manager": {"tag": "beats: authority · who's in charge", "words": ["manager", "rules", "company", "father", "judge"]},
+    "research": {"tag": "beats: knowledge · learning", "words": ["learn", "know nothing", "study", "evidence"]},
+    "tears": {"tag": "beats: duty · 'it means YOU'", "words": ["do the work", "means you", "your job", "duty"]}
+  },
+  "strike_barks": ["That was a TEST.", "I'm not losing. I'm DOCUMENTING.", "That wasn't me. That was AI.", "Chat, stop typing 'L'. I can SEE it.", "Mods? MODS?", "I'm not crashing out. I'm crashing IN.", "Clip that. No, not THAT.", "I'm going to need that in writing."],
+  "idle_barks": [
+    [{"who": "karen", "text": "Are you reading this out loud? Do my voice."}, {"who": "karen", "text": "...Not like THAT."}],
+    [{"who": "karen", "text": "Respectfully? I've been standing here thirty seconds. That's a hostile environment. Filed."}],
+    [{"who": "karen", "text": "If you're streaming this, tell chat I said hi. Then tell chat I'd like to speak to THEIR manager."}],
+    [{"who": "karen", "text": "I can see {streamer} not clicking. That's a choice. I'm noting it."}],
+    [{"who": "karen", "text": "Fine. I'll narrate my own trauma until somebody clicks. Day one: I was born. It was problematic."}],
+    [{"who": "karen", "text": "Chat, type 1 if I'm right."}, {"who": "karen", "text": "...Why is it all 2s? Who is MODERATING this?"}],
+    [{"who": "karen", "text": "{Streamer}. Yes, YOU. Chat can hear me. Click something."}]
+  ],
+  "tabout_bark": [
+    {"who": "karen", "text": "{Streamer} tabbed out. While I was MID-CRUSADE."},
+    {"who": "karen", "text": "Another game? Does she have a CLIPBOARD? Does she have my AURA? She doesn't. Come back."}
+  ],
   "pause_manager": [
     "KAREN: I'd like to speak to the manager of this pause menu.",
-    "KAREN: Hello? I KNOW someone designed this. I can see the rounded corners.",
-    "KAREN: Fine. I'm leaving a one-star review of the concept of pausing.",
+    "KAREN: Pausing? Mid-SENTENCE? I want this menu's manager. And their home address. For a card.",
+    "KAREN: Fine. {Streamer} can expect a one-star review of the concept of pausing.",
     "THE CHRONICLE: The historian notes, with some alarm, that she has begun to suspect him.",
     "KAREN: Whoever is writing this: I can hear your quill. Put it down. We need to talk."
   ]

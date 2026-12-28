@@ -1,12 +1,20 @@
 {
   "id": "st_agora",
+  "karen_outfit": "blue",
   "title": "Chapter 3: St. Agora University",
-  "sequence": ["card", "room", "redact", "debate", "review"],
+  "sequence": ["card", "grwm", "room", "redact", "debate", "review", "stinger"],
+  "grwm": {"slides": [
+    {"phone": {"img": "res://assets/art/grwm_1_tan.jpg", "live": "GRWM: 5 A.M. UNI EDITION", "likes": 3, "comments": ["first", "is she painting a fence", "the roller is load-bearing"]}, "fade": 0.4, "lines": [{"who": "karen", "text": "Hey besties! Get ready with me for my first day at university. As a student. Of PEOPLE."}, {"who": "karen", "text": "Step one: bronze. I use a roller. Brushes are for people who have time to be gentle."}]},
+    {"phone": {"img": "res://assets/art/grwm_2_blue.jpg", "live": "GRWM: 5 A.M. UNI EDITION", "likes": 41, "comments": ["THE PRICE TAG", "her septum is a hair clip", "blink twice if you need help"]}, "fade": 0.25, "lines": [{"who": "karen", "text": "Step two: relatable. Electric Rebellion Blue, nine ninety-nine. Tag stays on in case the youth reject me."}, {"who": "karen", "text": "And a septum. It's a clip. It's fine. It's taking my sinuses hostage. Totally fine."}]},
+    {"phone": {"img": "res://assets/art/grwm_3_lanyards.jpg", "live": "GRWM: 5 A.M. UNI EDITION", "likes": 212, "comments": ["fourteen lanyards", "manifesting a restraining order", "wait who is holding the camera"]}, "fade": 0.25, "lines": [{"who": "karen", "text": "Lanyard fourteen. One per training. Some I did twice, because the first one didn't count, because I complained."}, {"who": "karen", "text": "Then I journal my grievances, for manifestation. If I write it down, the universe HAS to escalate it."}]},
+    {"phone": {"img": "res://assets/art/grwm_4_raccoon.jpg", "live": "CAMERA FLIPPED", "likes": 48200, "comments": ["THE RACCOON", "raccoon has 2M followers", "she's the B-roll", "subscribed (to the raccoon)"]}, "fade": 0.15, "sfx": "scratch", "lines": [{"who": "karen", "text": "Why did the camera... who is FILMING?"}, {"who": "raccoon", "text": "Morning. You're our most popular series, ma'am."}, {"who": "raccoon", "text": "'Nature Documentary.' Season four. We're here for the bins."}]}
+  ]},
+  "stinger": {"slides": [{"bg": "res://assets/art/quad_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [1000, 700], "scale": 1.0, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 4", "title": "The Entire Library", "text": "Easy job. It was one word long. Dennis is now a Visiting Scholar (Borrowed).", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "We left them 'the'. We're not monsters."}]}]},
   "impact_goal": 3,
   "card": {
     "number": "CHAPTER THREE",
     "title": "St. Agora University",
-    "tagline": "Socrates is still asking questions. Karen has heard that questions are a form of violence.",
+    "tagline": "Socrates is still asking questions. Karen has concerns.",
     "narrator": "Athens gave the West a habit more dangerous than any army: the habit of asking 'why?', and then waiting, patiently and infuriatingly, for an answer."
   },
   "speakers": {
@@ -48,11 +56,13 @@
     ]
   },
   "intro": [
-    {"who": "narrator", "text": "The fourth stone was St. Agora University, founded on the radical premise that a question deserves an answer."},
     {"who": "karen", "text": "A university! Where young minds come to be protected from ideas."},
+    {"who": "student", "text": "Is that... a blue streak? And a septum ring?"},
+    {"who": "karen", "text": "Clip-on. Twelve ninety-nine with the septum ring, and it came with a tote that says I'M ONE OF YOU. It comes out for the parish."},
     {"who": "system", "text": "New verb: ADD A CONTENT WARNING (key 6). Buries anything under warnings."}
   ],
   "hotspots": [
+    {"id": "receipt", "name": "raccoon with forty library books", "rect": [495, 392, 50, 78], "walk_x": 520, "show_flag": "library_warned", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon leaving the library with forty books. At least SOMEONE reads. Those books aren't even LABELLED."}]}, "manager": {"lines": [{"who": "raccoon", "text": "Diogenes, ma'am. He's in a skip now. Great guy."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "Complaints about books go ON the books, ma'am. As a sticker."}]}, "warning": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Those need a warning. 'Contains: forty overdue library books.'"}, {"who": "raccoon", "text": "Read every word, ma'am. That's why we're taking them. Here's your receipt."}, {"who": "karen", "text": "Due back WHEN?"}, {"who": "raccoon", "text": "Ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON BORROWS ENTIRE PHILOSOPHY SECTION; LIBRARIAN 'JUST GLAD SOMEONE ASKED'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer's been redacted to 'the'. He's appealing."}]}}},
     {
       "id": "diogenes", "name": "Diogenes", "rect": [82, 448, 176, 200], "walk_x": 300, "hidden_flag": "diogenes_gone",
       "verbs": {
@@ -63,10 +73,10 @@
         ]},
         "manager": {"lines": [
           {"who": "karen", "text": "Who manages this barrel?"},
-          {"who": "diogenes", "text": "Alexander the Great once asked what he could do for me. I told him to stand out of my sunlight. You're in it now."}
+          {"who": "diogenes", "text": "Nobody. That's the whole point of a barrel."}
         ]},
         "rename": {"lines": [
-          {"who": "karen", "text": "You're not homeless, Diogenes. You're 'barrel-forward.'"},
+          {"who": "karen", "text": "Diogenes, you're 'living rent-free in my head.' And I'm evicting you from there too."},
           {"who": "diogenes", "text": "I prefer 'free.'"}
         ]},
         "training": {"lines": [
@@ -81,9 +91,9 @@
             {"who": "diogenes", "text": "Lady, you are standing in my sunlight."},
             {"who": "karen", "text": "There it is. Sun-gatekeeping. Facilities! Remove him!"},
             {"who": "diogenes", "text": "Behold! A woman! ...Still no honest man, though."},
-            {"who": "narrator", "text": "The last Cynic in the West was evicted from his barrel for being an eyesore. The barrel was immediately occupied by a raccoon, who did not pay rent either, but was at least not rude about it."}
+            {"who": "narrator", "text": "The raccoon who moved in paid no rent either, but was politer."}
           ],
-          "effects": {"impact": 1, "belonging": 18, "complaint": 1, "count": {"evictions": 1}, "likes": 9, "crime": 15, "decline": 0.18, "productivity": -20, "pillar": "LOGOS", "headline": "DIOGENES EVICTED FROM BARREL FOR 'GATEKEEPING THE SUN'; RACCOON MOVES IN", "toast": "Space reclaimed! +18 Belonging"},
+          "effects": {"impact": 1, "belonging": 18, "complaint": 1, "count": {"evictions": 1}, "likes": 9, "crime": 15, "decline": 0.18, "productivity": -20, "pillar": "LOGOS", "headline": "DIOGENES EVICTED FOR 'GATEKEEPING THE SUN'; RACCOON MOVES IN", "toast": "Space reclaimed! +18 Belonging"},
           "done": [{"who": "karen", "text": "The sun is for EVERYONE now. Mostly me."}]
         }
       }
@@ -100,12 +110,12 @@
           "lines": [
             {"who": "karen", "text": "The Debate Club is now the AFFIRMATION CIRCLE."},
             {"who": "student", "text": "What do we do in an Affirmation Circle?"},
-            {"who": "karen", "text": "We sit in a circle. We affirm. If anyone disagrees, we affirm LOUDER."},
+            {"who": "karen", "text": "We sit in a circle. We affirm. Anyone who disagrees stands in the middle and apologises until we feel better."},
             {"who": "student", "text": "Ackchyually—"},
-            {"who": "karen", "text": "No. 'Ackchyually' is banned. It's a slur against being right."},
-            {"who": "narrator", "text": "The debating society, which had sharpened minds since the founding, was converted into a circle in which everyone agreed with everyone. Its trophies were melted down into a single large participation medal."}
+            {"who": "karen", "text": "No. 'Ackchyually' is banned. Being right is a microaggression."},
+            {"who": "narrator", "text": "Its trophies were melted into one large participation medal."}
           ],
-          "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 11, "decline": 0.18, "productivity": -25, "pillar": "LOGOS", "headline": "DEBATE CLUB BECOMES 'AFFIRMATION CIRCLE'; FIRST MOTION PASSES 40-0, NOBODY KNOWS WHAT IT WAS", "toast": "Discourse made safe! +20 Belonging"},
+          "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 11, "decline": 0.18, "productivity": -25, "pillar": "LOGOS", "headline": "AFFIRMATION CIRCLE PASSES MOTION 40-0; NOBODY KNOWS WHAT IT WAS", "toast": "Discourse made safe! +20 Belonging"},
           "done": [{"who": "karen", "text": "Listen. You can hear them affirming. It sounds like humming. Forever."}]
         }
       }
@@ -113,37 +123,39 @@
     {
       "id": "library", "name": "library", "rect": [269, 120, 475, 225], "walk_x": 560,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "The library. Eight hundred thousand books. Do you know how many of those have been sensitivity-read? NONE."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "There's a book in here called 'The Prince.' A PRINCE. In 2026. Complaint filed."}], "effects": {"complaint": 1, "belonging": 2}},
+        "look": {"lines": [{"who": "karen", "text": "Eight hundred thousand books. Sensitivity-read: NONE."}]},
+        "complaint": {"lines": [{"who": "karen", "text": "There's a book in here called 'The Prince.' A PRINCE. I haven't read it. I don't NEED to. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The library is now the 'Knowledge Wellness Hub.' The books are still in there, though. Menacingly."}]},
-        "training": {"lines": [{"who": "karen", "text": "Mandatory training for the books. They'll be ready... never. Books don't listen."}]},
+        "training": {"lines": [{"who": "karen", "text": "Mandatory training for the books? Books don't listen."}]},
         "warning": {
           "once": "library_warned",
           "lines": [
             {"who": "karen", "text": "Content warning on the library door: THIS BUILDING CONTAINS IDEAS."},
             {"who": "socrates", "text": "Isn't that the point of a library?"},
             {"who": "karen", "text": "Some of those ideas are OLD, Socrates. Some are by DEAD MEN. Some are by YOU."},
-            {"who": "narrator", "text": "The warning did its work. Students, informed that the building contained ideas, stopped entering it; the ideas, unvisited, did what ideas do when nobody visits them, and began quietly to die."}
+            {"who": "narrator", "text": "The ideas, unvisited, quietly died."}
           ],
-          "effects": {"impact": 1, "belonging": 22, "count": {"warnings": 1}, "likes": 10, "decline": 0.2, "productivity": -30, "pillar": "LOGOS", "headline": "LIBRARY ATTENDANCE DROPS 100% AFTER WARNING THAT IT 'CONTAINS IDEAS'", "toast": "Students protected! +22 Belonging"},
-          "done": [{"who": "karen", "text": "Nobody's been in for weeks. That's how you know it's working."}]
+          "effects": {"impact": 1, "belonging": 22, "count": {"warnings": 1}, "likes": 10, "decline": 0.2, "productivity": -30, "pillar": "LOGOS", "headline": "LIBRARY ATTENDANCE DROPS 100% AFTER 'CONTAINS IDEAS' WARNING", "toast": "Students protected! +22 Belonging"},
+          "done": [{"who": "karen", "text": "Nobody's been in for weeks. Except Greg. He says it's 'quiet.' Rude."}]
         }
       }
     },
     {
       "id": "trolley", "name": "trolley lever", "rect": [926, 420, 80, 115], "walk_x": 900,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "The trolley problem. Live demo at 2pm. Five people on one track, one on the other. Pull the lever or don't. CHOICE. Gross."}]},
+        "look": {"lines": [{"who": "karen", "text": "The trolley problem. Live demo, 2pm. Pull the lever or don't. CHOICE. Gross."}]},
         "complaint": {"lines": [{"who": "karen", "text": "A trolley? On a campus? Who approved this?! ...The philosophy department. Of course."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "It's not a 'problem.' It's a 'trolley opportunity.'"}]},
         "training": {"lines": [{"who": "karen", "text": "Training for the trolley driver: 'Multi-Track Drifting Is Not a Strategy.'"}]},
         "warning": {
           "once": "trolley_paused",
+          "requires": "circle_fixed",
+          "locked": [{"who": "student", "text": "The debate club will argue about the warning for weeks."}, {"who": "karen", "text": "Then the debate club needs to STOP debating. Lovingly. With a new sign."}],
           "lines": [
             {"who": "karen", "text": "Content warning: trolleys, choices, consequences. Demo PAUSED, pending stakeholder consultation."},
-            {"who": "student", "text": "But... there are people tied to the tracks right now. Six of them."},
+            {"who": "student", "text": "There are six people tied to the tracks. Right now."},
             {"who": "karen", "text": "And they'll ALL be consulted. Equally. In order."},
-            {"who": "narrator", "text": "The trolley was halted, the lever sealed, and every person on every track was asked to wait while a framework was drafted. They are waiting still. The framework is on its fourth consultation."}
+            {"who": "narrator", "text": "The framework is on its fourth consultation."}
           ],
           "effects": {"impact": 1, "belonging": 16, "count": {"warnings": 1}, "likes": 8, "crime": 10, "decline": 0.15, "productivity": -15, "pillar": "LOGOS", "headline": "TROLLEY PROBLEM PAUSED 'PENDING CONSULTATION'; SIX PEOPLE STILL ON TRACKS", "toast": "Ethics avoided! +16 Belonging"},
           "done": [{"who": "karen", "text": "Nobody pulled the lever. Nobody NOT-pulled the lever. Perfect neutrality."}]
@@ -154,7 +166,7 @@
       "id": "sisyphus", "name": "Sisyphus", "rect": [940, 275, 290, 145], "walk_x": 870, "hidden_flag": "sisyphus_rest",
       "verbs": {
         "look": {"lines": [
-          {"who": "karen", "text": "A man pushing a boulder up a hill. It rolls down. He does it again. Forever. Who SCHEDULED this?"},
+          {"who": "karen", "text": "A man pushes a boulder up a hill, forever. Who SCHEDULED this?"},
           {"who": "sisyphus", "text": "One must imagine me happy."},
           {"who": "karen", "text": "One must imagine you UNIONISED."}
         ]},
@@ -171,12 +183,12 @@
         "training": {
           "once": "sisyphus_rest",
           "lines": [
-            {"who": "karen", "text": "Sisyphus, HR has mandated a wellness day. You're to stop pushing immediately and practise self-care."},
+            {"who": "karen", "text": "Sisyphus, HR has mandated a wellness day. Stop pushing. Practise self-care."},
             {"who": "sisyphus", "text": "If I let go, the boulder—"},
-            {"who": "karen", "text": "The boulder is not your responsibility. Boundaries, Sisyphus."},
+            {"who": "karen", "text": "Sisyphus, that boulder is a toxic relationship. Three thousand years and it's never once rolled UP for you. Block it."},
             {"who": "sisyphus", "text": "...Okay. *lets go*"},
-            {"who": "system", "text": "(A rumble. The boulder rolls down the hill, across the quad, through the café, and into the town.)"},
-            {"who": "narrator", "text": "One must imagine Sisyphus happy; and he was, for an afternoon, on a deckchair. The boulder, liberated from its purpose, flattened the Common Grounds café, which had in any case closed on a Tuesday."}
+            {"who": "system", "text": "(A rumble. The boulder rolls down the hill, through the café, and into town.)"},
+            {"who": "narrator", "text": "One must imagine Sisyphus happy. For an afternoon, on a deckchair, he was."}
           ],
           "effects": {"impact": 1, "belonging": 19, "count": {"trainings": 1}, "likes": 12, "crime": 5, "decline": 0.18, "productivity": -20, "pillar": "CARITAS", "headline": "BOULDER ROLLS THROUGH TOWN AFTER MYTHOLOGICAL FIGURE GRANTED WELLNESS DAY", "toast": "Self-care mandated! +19 Belonging"},
           "done": [{"who": "sisyphus", "text": "Honestly? This is nice. I'll never get it back up there, but this is nice."}]
@@ -193,10 +205,10 @@
     {
       "id": "fountain", "name": "fountain", "rect": [756, 306, 168, 160], "walk_x": 840,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "The Fountain of Knowledge. Students drink from it. Unsupervised. Who knows what they're absorbing."}]},
+        "look": {"lines": [{"who": "karen", "text": "The Fountain of Knowledge. Unsupervised. Who KNOWS what they're absorbing."}]},
         "complaint": {"lines": [{"who": "karen", "text": "This fountain is spraying knowledge in all directions without consent. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The 'Hydration Equity Feature.' There. No knowledge implied."}]},
-        "warning": {"lines": [{"who": "karen", "text": "CW: water may be wet. Knowledge may be true. Ugh. I'll come back to it."}]}
+        "warning": {"lines": [{"who": "karen", "text": "CW: unfiltered. ...Like me. Respect. Leave it."}]}
       }
     },
     {
@@ -206,13 +218,13 @@
         "complaint": {"lines": [
           {"who": "karen", "text": "Sam, you're carrying index cards. Index cards are for ARGUMENTS."},
           {"who": "student", "text": "Yes?"}
-        ], "effects": {"complaint": 1, "purity": 1}},
+        ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not a 'student.' You're a 'learner experiencing curiosity.' We'll treat that."}]},
         "training": {"lines": [{"who": "student", "text": "I've done six trainings this term. I've done zero philosophy."}]},
-        "warning": {"lines": [{"who": "karen", "text": "Sam, I'm putting a content warning on your index cards."}, {"who": "student", "text": "They're just notes on Aristotle."}, {"who": "karen", "text": "Exactly."}]},
+        "warning": {"lines": [{"who": "karen", "text": "Content warning on your index cards, Sam."}, {"who": "student", "text": "They're just notes on Aristotle."}, {"who": "karen", "text": "Exactly."}]},
         "look": {
           "lines": [
-            {"who": "student", "text": "Excuse me— Karen? I've been working on an argument. About free speech. Can I run it past you? It's about two minutes."},
+            {"who": "student", "text": "Karen? I've got an argument about free speech. Can I run it past you? Two minutes."},
             {"who": "karen", "text": "Two MINUTES? Of somebody ELSE talking?"}
           ],
           "choice": [
@@ -229,10 +241,9 @@
               "label": "Listen to the whole thing. All of it.",
               "lines": [
                 {"who": "student", "text": "...and so if you only allow the speech you agree with, you'll never find out when you're wrong. That's it. That's the argument."},
-                {"who": "karen", "text": "Hm."},
-                {"who": "karen", "text": "(I listened to all of it. My mouth was open the whole time and nothing came out. Is this... thinking? It's like a workout, but for the face.)"},
+                {"who": "karen", "text": "(My mouth was open the whole time and nothing came out. Is this... thinking?)"},
                 {"who": "karen", "text": "That was... actually quite good, Sam."},
-                {"who": "narrator", "text": "In the margin, smaller: she heard an argument to its end without interrupting it. The historian notes that this is how the whole thing started, two thousand four hundred years ago."}
+                {"who": "narrator", "text": "In the margin, smaller: she heard an argument to its end. She told no one. That is how the whole thing started."}
               ],
               "effects": {"grass": 1, "flag": "grass_listen", "sfx": "grass"}
             }
@@ -247,7 +258,7 @@
           {"who": "socrates", "text": "Ah, a visitor! Tell me, friend: what is belonging?"},
           {"who": "karen", "text": "It's... when you... belong."},
           {"who": "socrates", "text": "And what is it to belong?"},
-          {"who": "karen", "text": "I'm not doing this."}
+          {"who": "karen", "text": "That's a HATE question."}
         ]},
         "complaint": {"lines": [
           {"who": "karen", "text": "Socrates, I've had complaints. You keep asking questions."},
@@ -262,13 +273,13 @@
           "locked": [
             {"who": "karen", "text": "Socrates, I'd like to speak to your manager."},
             {"who": "socrates", "text": "Who, do you think, manages a philosopher?"},
-            {"who": "karen", "text": "Stop it. I'll come back with more grievances."},
-            {"who": "system", "text": "Karen needs more grievances. Reach the Impact Goal ({impact}/{goal}) before escalating."}
+            {"who": "karen", "text": "Don't Socratic me. I'm DOCUMENTING."},
+            {"who": "system", "text": "Impact Goal: {impact}/{goal}."}
           ],
           "lines": [
             {"who": "karen", "text": "Socrates. Your manager. Now."},
             {"who": "socrates", "text": "I have no manager, friend. Only questions."},
-            {"who": "karen", "text": "Then I'm escalating to the people who manage QUESTIONS. The Faculty Committee for Safe Inquiry."},
+            {"who": "karen", "text": "Then I'm escalating. To the Faculty Committee for Safe Inquiry."},
             {"who": "socrates", "text": "Ah. I believe I have met this committee before. In 399 BC."}
           ],
           "event": "trial"
@@ -278,46 +289,50 @@
   ],
   "events": {
     "trial": {"sfx": "ring", "lines": [
-      {"who": "karen", "text": "But first, the evidence. Every book he's ever made anyone read. Bring me a red pen."},
-      {"who": "system", "text": "MINI-GAME: SENSITIVITY READ. Redact the classics before the clock runs out."}
+      {"who": "karen", "text": "First, the evidence. Every book he's ever made anyone read. Red pen. NOW."},
+      {"who": "system", "text": "MINI-GAME: SENSITIVITY READ."}
     ]}
   },
   "redact": {
     "title": "SENSITIVITY READ",
-    "hint": "Click words to redact them. Karen will finish whatever you miss.",
-    "time": 11.0,
+    "hint": "Follow the Guideline. Karen will finish whatever you miss.",
+    "time": 7.0,
     "intro": [
-      {"who": "karen", "text": "Homer. Plato. Shakespeare. Dead men with OPINIONS. Let's make them safe."},
-      {"who": "system", "text": "Click any word to black it out before time runs out. Karen will handle the rest."}
+      {"who": "karen", "text": "Homer. Plato. Shakespeare. Newton. Dead men with OPINIONS. Let's make them safe."},
+      {"who": "system", "text": "Click every word the Guideline covers. Anything else is a paperwork error."}
     ],
     "passages": [
-      {"source": "Homer, The Iliad, Book I (trans. Samuel Butler, 1898)", "text": "Sing, O goddess, the anger of Achilles son of Peleus, that brought countless ills upon the Achaeans.", "verdict": "'Goddess' is gendered. 'Anger' is unsafe. 'Achaeans' is under review."},
-      {"source": "Plato, Apology (trans. Benjamin Jowett, 1871; abridged)", "text": "Daily to discourse about virtue is the greatest good of man, and the unexamined life is not worth living.", "verdict": "'Unexamined' implies some lives need examining. Problematic. Also: 'of man'."},
-      {"source": "Shakespeare, Hamlet, Act III, Scene 1", "text": "To be, or not to be, that is the question: whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune.", "verdict": "'To be or not to be' is a binary. 'Slings and arrows' is weapons content."}
+      {"source": "Homer, The Iliad, Book I (trans. Samuel Butler, 1898)", "text": "Sing, O goddess, the anger of Achilles son of Peleus, that brought countless ills upon the Achaeans.", "rule": {"type": "caps", "label": "CAPITALISED words (hierarchical)"}, "verdict": "Capital letters are a hierarchy. Achilles was literally standing on a capital A."},
+      {"source": "Plato, Apology (trans. Benjamin Jowett, 1871; abridged)", "text": "Daily to discourse about virtue is the greatest good of man, and the unexamined life is not worth living.", "rule": {"type": "min_len", "n": 7, "label": "words longer than 6 letters (elitist)"}, "verdict": "Long words gatekeep. Plato was very tall, philosophically."},
+      {"source": "Shakespeare, Hamlet, Act III, Scene 1", "text": "To be, or not to be, that is the question: whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune.", "rule": {"type": "syllables", "label": "words with more than one syllable (overcomplicated)"}, "verdict": "'To be or not to be.' Simple. Clear. Still a CHOICE, though. We'll get to that."},
+      {"source": "Isaac Newton, letter to Robert Hooke, 1675", "text": "If I have seen further it is by standing on the shoulders of giants.", "rule": {"type": "all_but_the", "label": "EVERYTHING except 'the' (to be safe)"}, "time": 9.0, "verdict": "Giants are a height-based hierarchy. Shoulders are body content. 'The' stays. 'The' is fine."}
     ],
     "final_source": "What remains of the Western canon:",
     "done": "The canon is now completely safe. It is also just 'the'.",
-    "effects": {"flag": "canon_redacted", "pillar": "LOGOS", "decline": 0.08, "headline": "UNIVERSITY LIBRARY NOW CONTAINS ONE WORD; STUDENTS REPORT FEELING 'VERY SAFE'"},
+    "effects": {"flag": "canon_redacted", "pillar": "LOGOS", "decline": 0.08, "headline": "UNIVERSITY LIBRARY NOW ONE WORD LONG; STUDENTS 'VERY SAFE'"},
     "outro": [
       {"who": "socrates", "text": "So the case against me is a library that says 'the'?"},
-      {"who": "karen", "text": "The case against you, Socrates, is QUESTIONS. And we're going to settle it. With feelings."}
+      {"who": "student", "text": "This is literally 1984."},
+      {"who": "karen", "text": "1984 was redacted on Tuesday, Sam. It's just 'the' now too."},
+      {"who": "karen", "text": "The case, Socrates, is QUESTIONS. We'll settle it with feelings."}
     ]
   },
-  "debate": {
+  "debate": {"counter": "...BUT WHY?", "hits": ["SOCRATES HAS NO FOLLOW-UP QUESTIONS", "SOCRATES IS ASKING ABOUT THE HEMLOCK", ""], "answer_time": 6, "show_tags": false, 
     "title": "THE TRIAL OF SOCRATES (AGAIN)",
     "bg": "res://assets/art/quad_karen.jpg",
     "boss": {"speaker": "socrates", "label": "SOCRATES", "tex": "res://assets/art/socrates.png", "feet": [990, 770], "scale": 1.3},
+    "boss_fall": "SOCRATES HAS BEEN MUTED.",
     "moves": ["problematic", "unsafe", "lived", "your_manager", "research", "tears"],
     "effects": {"pillar_fall": "LOGOS", "decline": 0.12, "belonging": 40, "crime": 10, "productivity": -30, "headline": "SOCRATES CONVICTED OF 'ASKING QUESTIONS'; SENTENCED TO HERBAL TEA"},
     "wrong_default": [{"who": "socrates", "text": "Interesting! And what do you mean by that?"}],
     "intro": [
-      {"who": "socrates", "text": "So. I am charged, once again, with corrupting the youth. How, this time?"},
+      {"who": "socrates", "text": "I am charged, once again, with corrupting the youth. How, this time?"},
       {"who": "karen", "text": "You asked them QUESTIONS, Socrates. Without a content warning."},
       {"who": "system", "text": "Socrates makes good points. That has never once mattered."}
     ],
     "rounds": [
       {
-        "argument": "But what IS justice, Karen? You keep using the word. I only wish to know what it means.",
+        "argument": "But what IS justice, Karen? I only wish to know.",
         "answer": "unsafe",
         "win": [
           {"who": "karen", "text": "Your questions make me feel UNSAFE. Asking questions is a form of violence."},
@@ -329,11 +344,11 @@
           "lived": [{"who": "socrates", "text": "Your experience is real, friend. But is it justice? Let us examine it."}],
           "your_manager": [{"who": "socrates", "text": "My manager? The Oracle at Delphi once said I was the wisest man in Athens. She's on leave."}],
           "research": [{"who": "socrates", "text": "Wonderful! Then you can tell me what justice is. ...No?"}],
-          "tears": [{"who": "socrates", "text": "Why do you weep, friend? Is it because you do not know what justice is? Neither do I! Let us find out together!"}]
+          "tears": [{"who": "socrates", "text": "Why do you weep, friend? Because you do not know what justice is? Neither do I!"}]
         }
       },
       {
-        "argument": "If an idea cannot survive a single question, perhaps it is not a very good idea.",
+        "argument": "If an idea cannot survive a single question, perhaps it is not a very good idea. And please, Karen, do not tell me a question is a danger.", "preempt": "unsafe",
         "answer": "lived",
         "win": [
           {"who": "karen", "text": "My lived experience, Socrates, is that my ideas are GREAT."},
@@ -345,7 +360,7 @@
           "problematic": [{"who": "socrates", "text": "Which part? Ideas, questions, or surviving?"}],
           "unsafe": [{"who": "socrates", "text": "You used that one already, friend. Even I noticed, and I am very old."}],
           "your_manager": [{"who": "socrates", "text": "Ideas have no manager. That is what makes them dangerous, and fun."}],
-          "research": [{"who": "socrates", "text": "Your research is a video of a man shouting in a car. Did you ask the man any questions?"}],
+          "research": [{"who": "socrates", "text": "Your research is a podcast clip with subtitles. Did you ask the clip any questions?"}],
           "tears": [{"who": "socrates", "text": "Tears are not an argument, though they are often a conclusion."}]
         }
       },
@@ -353,7 +368,7 @@
         "argument": "I know that I know nothing. Tell me, Karen: what do you know?",
         "answer": "research",
         "win": [
-          {"who": "karen", "text": "EVERYTHING. I did my own research."},
+          {"who": "karen", "text": "EVERYTHING. I did my own research. Three podcasts, a livestream from a car park, and a PDF called WHAT THEY WON'T TELL YOU FINAL (2)."},
           {"who": "socrates", "text": "Then you must be the wisest person in Athens."},
           {"who": "karen", "text": "FINALLY, someone says it. We've voted, Socrates. Drink your herbal tea."},
           {"who": "socrates", "text": "Chamomile. How... merciful. *sip*"}
@@ -361,30 +376,25 @@
         "wrong": {
           "problematic": [{"who": "socrates", "text": "Knowing nothing is problematic? Then we are all in trouble, and I am in the most."}],
           "unsafe": [{"who": "socrates", "text": "Nothing is safer than knowing you know nothing. Ask any committee."}],
-          "lived": [{"who": "socrates", "text": "Living is not the same as knowing, friend. I have done a great deal of both. Mostly the first."}],
+          "lived": [{"who": "socrates", "text": "Living is not knowing, friend. I have done a great deal of the first."}],
           "your_manager": [{"who": "socrates", "text": "I have already been sentenced by my managers once. The citizens of Athens. It went poorly."}],
           "tears": [{"who": "socrates", "text": "You weep because you know nothing? Welcome! That is where philosophy begins."}]
         }
       }
     ],
     "outro": [
-      {"who": "narrator", "text": "So fell Greek Reason, as it had fallen once before: by a vote, in a public square, to people who found the questions tiresome. History, as is its custom, rhymed; this time it also used a content warning. Socrates drank his tea and asked whether it was any good. Nobody answered him. Nobody was allowed to."}
+      {"who": "narrator", "text": "So fell Greek Reason, as before: by a vote, to people who found the questions tiresome."}
     ]
   },
   "review": {
     "header": "CHAPTER 3 COMPLETE · PERFORMANCE REVIEW",
-    "chronicle_intro": "Of the Third Chapter, being the Fall of Greek Reason at St. Agora.",
+    "chronicle_intro": "Of the Fall of Greek Reason.",
     "chronicle_close": "And so the university was made safe from ideas, which it had been founded to contain.",
     "quote": "\"Thinking is just violence with extra steps.\"\n— Karen, Commencement Address",
     "award": "Awarded: HONORARY DOCTORATE IN FEELINGS (thesis redacted)",
     "rows": [["Content Warnings", "warnings"], ["Words Redacted", "redactions"], ["Philosophers Evicted", "evictions"], ["Things Renamed", "renames"], ["Likes", "likes"]],
     "facts": [
-      {"flag": "diogenes_gone", "text": "The last Cynic was evicted from his barrel for gatekeeping the sun."},
-      {"flag": "circle_fixed", "text": "The debating society became a circle in which everyone agreed, about nothing in particular, forever."},
-      {"flag": "library_warned", "text": "The library was warned to contain ideas; it was, thereafter, carefully avoided."},
-      {"flag": "trolley_paused", "text": "The trolley problem was paused pending consultation. Six people remain on the tracks."},
       {"flag": "sisyphus_rest", "text": "Sisyphus was granted a wellness day; the boulder took the rest of the week off as well, in town."},
-      {"flag": "canon_redacted", "text": "Homer, Plato and Shakespeare were red-penned until the canon consisted of the word 'the'."},
       {"flag": "st_agora_debate_won", "text": "Socrates was tried, again, for asking questions, and sentenced, again, by a show of hands."},
       {"flag": "grass_listen", "text": "A student's argument was heard to its end without interruption. The historian set down his quill for a moment."}
     ]
@@ -392,7 +402,7 @@
   "end_card": {
     "title": "TO BE CONTINUED",
     "subtitle": "Chapter 4: The Parish",
-    "teaser": "The little church on the hill has been forgiving people for a thousand years. Karen has some notes.",
-    "narrator": "Two pillars lie in the dust. The historian turns, with some reluctance, to the third."
+    "teaser": "Next: a church. Karen has notes.",
+    "narrator": "Two pillars lie in the dust. The historian turns to the third."
   }
 }
