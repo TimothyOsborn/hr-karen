@@ -306,6 +306,8 @@
     "title": "KAREN VS. THE CHRONICLE",
     "bg": "res://assets/art/summit_karen.jpg",
     "boss": {"speaker": "historian", "label": "THE HISTORIAN", "tex": "res://assets/art/narrator.png", "feet": [990, 770], "scale": 1.25},
+    "boss_fall": "HISTORY HAS LEFT THE CHAT.",
+    "consume_moves": true,
     "moves": ["problematic", "unsafe", "lived", "your_manager", "research", "tears"],
     "effects": {"pillar_fall": "LOGOS", "decline": 0.15, "belonging": 50, "crime": 10, "productivity": -30, "headline": "WOMAN WINS DEBATE AGAINST HISTORY ITSELF; HISTORY TAKES NOTES"},
     "wrong_default": [{"who": "historian", "text": "Noted, madam. In the margin. In very small writing."}],
@@ -317,7 +319,7 @@
     ],
     "rounds": [
       {
-        "argument": "Every pillar you touched has fallen, madam. Law, reason, grace. The record is quite clear.",
+        "argument": "Two thousand years of law, reason and grace, madam. Every pillar you touched has fallen. The record is quite clear.",
         "answer": "problematic",
         "win": [
           {"who": "karen", "text": "Your RECORD is problematic. Who wrote it? One man. With a FEATHER."},

@@ -105,6 +105,15 @@ func _test_chapter(c: Dictionary) -> void:
 			for m in r["wrong"]:
 				_check_lines(id + "/debate wrong " + m, r["wrong"][m], speakers)
 		check(answers.size() == d["rounds"].size(), "%s: each debate round should need a different move" % id)
+		for r in d["rounds"]:
+			var arg := String(r["argument"]).to_lower()
+			for m in d["moves"]:
+				var told: bool = m["words"].any(func(w): return arg.contains(w))
+				if m["id"] == r["answer"]:
+					check(told, "%s: the argument '%s' has no tell for its answer %s" % [id, r["argument"], m["id"]])
+				else:
+					check(not told, "%s: the argument '%s' also shows a tell for %s" % [id, r["argument"], m["id"]])
+			check(d.has("boss_fall"), "%s: the debate needs a boss_fall caption" % id)
 
 	if c.has("rename_game"):
 		var g: Dictionary = c["rename_game"]

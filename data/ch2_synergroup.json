@@ -311,6 +311,7 @@
     "title": "ALL-HANDS ON DECK",
     "bg": "res://assets/art/office_karen.jpg",
     "boss": {"speaker": "dale", "label": "DALE", "tex": "res://assets/art/dale.png", "feet": [990, 770], "scale": 1.3},
+    "boss_fall": "DALE IS NOW 'OUT OF OFFICE'.",
     "moves": ["problematic", "unsafe", "lived", "your_manager", "research", "tears"],
     "effects": {"decline": 0.15, "belonging": 40, "crime": 15, "productivity": -30, "headline": "SYNERGROUP POSTS RECORD BELONGING, ZERO REVENUE; FOUNDER 'STEPPING BACK'"},
     "wrong_default": [{"who": "dale", "text": "Karen, I've got forty orders in the warehouse. Is that a real point or a vibe?"}],

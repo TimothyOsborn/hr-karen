@@ -247,6 +247,7 @@
       {"who": "manager", "text": "Ma'am, with respect, everything was working fine until about four minutes ago."},
       {"who": "karen", "text": "'Fine' is a dog whistle for 'not fine,' Gary."}
     ],
+    "boss_fall": "GARY HAS LEFT THE CHAT.",
     "moves": ["problematic", "unsafe", "lived", "your_manager"],
     "rounds": [
       {

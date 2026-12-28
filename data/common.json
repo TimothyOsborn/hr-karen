@@ -24,6 +24,15 @@
     "tears": "Weaponised Tears",
     "research": "Do Your Own Research"
   },
+  "move_tells": {
+    "problematic": {"tag": "beats: tradition · 'since' · merit", "words": ["since", "years", "tradition", "best at", "ancient", "centuries"]},
+    "unsafe": {"tag": "beats: pleas · scary big words · threats", "words": ["please", "justice", "destroy", "barbarian", "danger"]},
+    "lived": {"tag": "beats: rules for everyone · ideas", "words": ["everyone", "equally", "idea", "logic", "fact"]},
+    "your_manager": {"tag": "beats: authority · who's in charge", "words": ["manager", "rules", "company", "father", "judge"]},
+    "research": {"tag": "beats: knowledge · learning", "words": ["learn", "know nothing", "study", "evidence"]},
+    "tears": {"tag": "beats: duty · 'it means YOU'", "words": ["do the work", "means you", "your job", "duty"]}
+  },
+  "strike_barks": ["That was a TEST.", "I meant to do that. Write it down.", "Chat, stop typing 'L'. I can SEE it.", "That one doesn't count. I wasn't READY.", "I'm going to need that in writing."],
   "idle_barks": [
     [{"who": "karen", "text": "Are you reading this out loud? Do my voice."}, {"who": "karen", "text": "...Not like THAT."}],
     [{"who": "karen", "text": "Hello? I'm on a CLOCK. Belonging doesn't scale itself."}],

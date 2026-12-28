@@ -96,7 +96,7 @@ static func button(text: String, size := 20, bg := LILAC, fg := Color.WHITE) -> 
 static func arm_buttons(container: Control, delay := 0.4) -> void:
 	await container.get_tree().create_timer(delay).timeout
 	for b in container.get_children():
-		if b is Button:
+		if b is Button and not b.has_meta("locked"):
 			b.disabled = false
 	GameState.trace("buttons")
 
