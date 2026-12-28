@@ -299,6 +299,7 @@ func _finish() -> void:
 	t.tween_property(_karen_icon, "position:y", TOP_Y - 70, 0.6).set_trans(Tween.TRANS_BACK)
 	_status.text = "HEAD OF ESCALATIONS REACHED"
 	_panel.hide()
+	_prompt_row.hide()
 	_status.position = Vector2(450, 200)
 	_status.size.x = 780
 	await t.finished
