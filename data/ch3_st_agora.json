@@ -51,7 +51,7 @@
   "intro": [
     {"who": "karen", "text": "A university! Where young minds come to be protected from ideas."},
     {"who": "student", "text": "Is that... a blue streak? And a septum ring?"},
-    {"who": "karen", "text": "Clip-on. For credibility with the youth. It comes out for the parish."},
+    {"who": "karen", "text": "Clip-on. Twelve ninety-nine with the septum ring, and it came with a tote that says I'M ONE OF YOU. It comes out for the parish."},
     {"who": "system", "text": "New verb: ADD A CONTENT WARNING (key 6). Buries anything under warnings."}
   ],
   "hotspots": [
@@ -69,7 +69,7 @@
           {"who": "diogenes", "text": "Nobody. That's the whole point of a barrel."}
         ]},
         "rename": {"lines": [
-          {"who": "karen", "text": "You're not homeless, Diogenes. You're 'barrel-forward.'"},
+          {"who": "karen", "text": "Diogenes, you're 'living rent-free in my head.' And I'm evicting you from there too."},
           {"who": "diogenes", "text": "I prefer 'free.'"}
         ]},
         "training": {"lines": [
@@ -178,7 +178,7 @@
           "lines": [
             {"who": "karen", "text": "Sisyphus, HR has mandated a wellness day. Stop pushing. Practise self-care."},
             {"who": "sisyphus", "text": "If I let go, the boulder—"},
-            {"who": "karen", "text": "The boulder is not your responsibility. Boundaries, Sisyphus."},
+            {"who": "karen", "text": "Sisyphus, that boulder is a toxic relationship. Three thousand years and it's never once rolled UP for you. Block it."},
             {"who": "sisyphus", "text": "...Okay. *lets go*"},
             {"who": "system", "text": "(A rumble. The boulder rolls down the hill, through the café, and into town.)"},
             {"who": "narrator", "text": "One must imagine Sisyphus happy. For an afternoon, on a deckchair, he was."}
@@ -361,7 +361,7 @@
         "argument": "I know that I know nothing. Tell me, Karen: what do you know?",
         "answer": "research",
         "win": [
-          {"who": "karen", "text": "EVERYTHING. I did my own research."},
+          {"who": "karen", "text": "EVERYTHING. I did my own research. Three podcasts, a livestream from a car park, and a PDF called WHAT THEY WON'T TELL YOU FINAL (2)."},
           {"who": "socrates", "text": "Then you must be the wisest person in Athens."},
           {"who": "karen", "text": "FINALLY, someone says it. We've voted, Socrates. Drink your herbal tea."},
           {"who": "socrates", "text": "Chamomile. How... merciful. *sip*"}

@@ -126,7 +126,7 @@
           "requires": "space_fixed",
           "locked": [{"who": "karen", "text": "Post it from 'St. Barnabas'? That's not a brand, that's a ghost. Nobody shares a ghost."}],
           "lines": [
-            {"who": "karen", "text": "Watch and learn. One tin, held at chin height. Natural light. And... posted. 'Gave back to my community today. Humbled.'"},
+            {"who": "karen", "text": "Watch and learn. One tin, held at chin height. Natural light. And... posted. 'Gave back today. Not for the likes. Link in bio for my giving journal.'"},
             {"who": "derek", "text": "You're... taking the tin back?"},
             {"who": "karen", "text": "Derek. The post IS the donation."},
             {"who": "narrator", "text": "Charity had been done in secret since the Sermon on the Mount. No longer."}
@@ -187,7 +187,7 @@
       "verbs": {
         "manager": {"lines": [{"who": "edith", "text": "My manager? That was Harold, for fifty-one years. Now it's just me and the Lord, dear, and He's very patient."}]},
         "complaint": {"lines": [{"who": "karen", "text": "Edith, that hat is a LOT."}, {"who": "edith", "text": "Thank you, dear!"}], "effects": {"complaint": 1, "belonging": 2}},
-        "rename": {"lines": [{"who": "karen", "text": "You're not 'elderly,' Edith. You're 'chronologically experienced.'"}, {"who": "edith", "text": "That's nice, dear. Is it catching?"}]},
+        "rename": {"lines": [{"who": "karen", "text": "Edith, you're not 'elderly.' You're 'pre-content.' Hold the hymn book higher. Now look lonelier. ...Lonelier."}, {"who": "edith", "text": "That's nice, dear. Is it catching?"}]},
         "committee": {"lines": [{"who": "edith", "text": "I've been on the flower committee since 1972. We have never once agreed about chrysanthemums."}]},
         "post": {"lines": [{"who": "karen", "text": "Respectfully? Edith is content. Lonely widow, natural light, a hat. I need to LOOK at her first. For the angle."}]},
         "look": {
@@ -278,12 +278,12 @@
       [8, 0, "pigs deserve better"], [9, 1, "L"], [10, 2, "the audacity"], [12, 1, "touch grass"],
       [14, 0, "explain the pigs"], [15, 2, "unfollowed"],
       [18, 1, "welcome home", "heart"],
-      [20, 1, "enabler"], [21, 0, "a PARTY??"], [22, 2, "the calf deserves better"], [23, 1, "no consequences?"],
+      [20, 1, "enabler"], [21, 0, "a PARTY??"], [22, 2, "fatted calf in THIS economy??"], [23, 1, "no consequences?"],
       [24, 0, "do better, dad"], [25, 2, "so glad you're safe", "heart"], [26, 1, "red flag"], [27, 2, "be so for real"], [28, 0, "main character"],
       [29, 1, "proud of you, son", "heart"],
       [30, 2, "inheritance is privilege"], [31, 1, "didn't read lol"], [32, 0, "he's cooked"], [33, 2, "skill issue"], [34, 1, "log off"],
       [35, 0, "praying for you x", "heart"],
-      [36, 1, "where are the receipts"], [37, 0, "blocked"], [37.5, 2, "aura: -1000"], [38, 1, "apology NOT accepted"], [39, 0, "fell off"],
+      [36, 1, "where's the accountability post"], [37, 0, "blocked"], [37.5, 2, "aura: -1000"], [38, 1, "apology NOT accepted"], [39, 0, "fell off"],
       [40, 2, "ratio + ratio"], [41, 1, "save me some calf", "heart"], [42, 0, "problematic"], [43, 2, "canon event"], [44, 1, "mid"],
       [45, 0, "bring a casserole?", "heart"], [46, 2, "cancelled"], [47, 1, "the PIGS though"], [48, 0, "cancelled AGAIN"],
       [49, 2, "ok boomer (AD 30)"], [50, 1, "ratio x3"], [50.5, 1, "glad he's home", "heart"], [51, 0, "the fatted WHAT"], [52, 2, "reported"], [52.5, 0, "ick"],

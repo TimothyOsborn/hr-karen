@@ -43,11 +43,11 @@
     {"who": "system", "text": "Pick a verb, click a thing. TAB (or the Lens button) shows what's really happening."}
   ],
   "lens_first_time": [
-    {"who": "karen", "text": "Ew. Negativity. Turn that off, it's giving first century."},
+    {"who": "karen", "text": "Ew. Turn that off. That filter adds forty years and a conscience."},
     {"who": "system", "text": "Some things only exist in the Lens. Each chapter hides one raccoon with a receipt. Each wants a different verb."}
   ],
   "hotspots": [
-    {"id": "receipt", "name": "raccoon in a trench coat", "rect": [858, 250, 94, 150], "walk_x": 870, "show_flag": "tipjar_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon in a trench coat. Emotional support animal, obviously. Mine's a clipboard."}]}, "manager": {"lines": [{"who": "raccoon", "text": "I AM management now, ma'am. Different franchise."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me. Are you STEALING that tip jar?"}, {"who": "raccoon", "text": "Redistributing, ma'am. Here's your receipt."}, {"who": "karen", "text": "...Itemised. Finally, someone in this café with standards."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON ISSUES ONLY RECEIPT IN CAFÉ'S FIFTY-YEAR HISTORY"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
+    {"id": "receipt", "name": "raccoon in a trench coat", "rect": [858, 250, 94, 150], "walk_x": 870, "show_flag": "tipjar_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon in a trench coat. Emotional support animal, obviously. Mine's a clipboard."}]}, "manager": {"lines": [{"who": "raccoon", "text": "I AM management now, ma'am. Of the bins."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me. Are you STEALING that tip jar?"}, {"who": "raccoon", "text": "Redistributing, ma'am. Here's your receipt."}, {"who": "karen", "text": "...Itemised. Finally, someone in this café with standards."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON ISSUES ONLY RECEIPT IN CAFÉ'S FIFTY-YEAR HISTORY"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
     {
       "id": "door", "name": "restroom door", "rect": [135, 175, 155, 330], "walk_x": 270,
       "verbs": {
@@ -101,7 +101,7 @@
             {"who": "narrator", "text": "The machine was placed on indefinite leave: the realm's last productive worker."}
           ],
           "effects": {"impact": 1, "belonging": 20, "complaint": 1, "likes": 7, "decline": 0.2, "productivity": -60, "pillar": "LOGOS", "headline": "CAFÉ OUTPUT FALLS TO ZERO; ESPRESSO MACHINE 'FINDING ITSELF'", "toast": "Complaint upheld! The machine is healing."},
-          "done": [{"who": "karen", "text": "Shh. It's resting. Some of us respect boundaries."}]
+          "done": [{"who": "karen", "text": "Shh. It's not broken. It's protecting its peace. Like me, when someone asks me to pay."}]
         }
       }
     },
@@ -158,7 +158,7 @@
           {"who": "herb", "text": "Eh?"}
         ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [
-          {"who": "karen", "text": "Herb, I'm renaming you 'Legacy Customer.' It's more dignified."},
+          {"who": "karen", "text": "Herb, you're a 'Legacy Customer' now. It's what we call people right before we phase them out."},
           {"who": "herb", "text": "I've been called worse. By you. Last Tuesday."}
         ]}
       }
@@ -205,7 +205,7 @@
           {"who": "karen", "text": "Your FACIAL EXPRESSION. It's narrating me. To four million people."}
         ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [
-          {"who": "karen", "text": "From now on, you're 'Coffee Ally.'"},
+          {"who": "karen", "text": "From now on you're 'Coffee Ally.' It's unpaid, but you get a lanyard, and the lanyard IS the pay."},
           {"who": "barista", "text": "My name's Jess."},
           {"who": "karen", "text": "Not anymore, Coffee Ally."}
         ]},

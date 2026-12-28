@@ -51,7 +51,7 @@
     {"who": "narrator", "text": "The last stone was the Summit of Concern, where the great and the good flew in to express concern about flying."},
     {"who": "karen", "text": "Four thousand delegates. Four hundred jets. One keynote. Mine."},
     {"who": "barista", "text": "Is that... blue? Again?"},
-    {"who": "karen", "text": "Concern Blue. It's temporary. Like the planet."},
+    {"who": "karen", "text": "Concern Blue. Washes out in three shampoos. Like my concern."},
     {"who": "system", "text": "New verb: ISSUE A STATEMENT (key 6). Says nothing, beautifully."}
   ],
   "hotspots": [
@@ -292,7 +292,7 @@
       {"text": "the streamer's mum, who is watching, and who is disappointed", "hold": 1.5, "leave": 150},
       {"text": "the chat's moderators, who are doing their best, which is not enough", "hold": 1.6, "leave": 150},
       {"text": "the guy in chat who said I'm cooked. I'm not cooked. I'm MARINATING.", "hold": 1.6, "leave": 200},
-      {"text": "my aura, which nobody has acknowledged, which is frankly a skill issue on your part", "hold": 1.7, "leave": 200}
+      {"text": "my aura, which nobody has acknowledged, which is frankly a skill issue on your part", "hold": 1.7, "leave": 200}, {"text": "my own bravery, for saying this from a stage I paid to be on, at a summit I nominated myself for", "hold": 1.8, "leave": 200}
     ],
     "effects": {"flag": "summit_unstarted", "pillar": "LOGOS", "decline": 0.08, "headline": "ACKNOWLEDGEMENTS RUN NINE HOURS; KEYNOTE CANCELLED"},
     "outro": [

@@ -108,7 +108,7 @@
             {"who": "hr_vp", "text": "On what?"},
             {"who": "karen", "text": "'Unpacking Your Lunch.' Four hours. Everyone stands in a circle, confesses what their sandwich has done, and thanks the group for the feedback."},
             {"who": "hr_vp", "text": "Four hours? Do we clap at the end?"},
-            {"who": "karen", "text": "You clap THROUGHOUT. Silence is violence. And wear more pins. Allyship is measured in enamel."},
+            {"who": "karen", "text": "You clap THROUGHOUT. Silence is violence. And wear more pins. Pins tell people you're good without the hassle of doing anything."},
             {"who": "narrator", "text": "Lunch, unrepentant, was eaten during the module."}
           ],
           "effects": {"impact": 1, "belonging": 20, "count": {"trainings": 1}, "likes": 7, "crime": 10, "decline": 0.22, "productivity": -35, "pillar": "CARITAS", "headline": "ENTIRE STAFF IN 'UNPACKING YOUR LUNCH'; NO ONE ANSWERS PHONES", "toast": "Training mandated! +20 Belonging"},
@@ -254,7 +254,7 @@
       "id": "kitchen", "name": "snack bar", "rect": [1040, 250, 200, 240], "walk_x": 1080,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "The Snacks part of HR. Kombucha. Seaweed crisps. A sad banana."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "The banana is giving 'microaggression.' Filed. The banana has been asked to reflect."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "Someone bruised the banana. Until they come forward, the whole floor is on a Performance Improvement Plan. Including the fruit bowl."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The sad banana is now 'Banana (Healing).' Still sad. But VALID."}]},
         "committee": {"lines": [{"who": "karen", "text": "Snack Equity Committee: every snack must be equally unappealing. We're nearly there."}]},
         "training": {"lines": [{"who": "karen", "text": "I've enrolled Greg in 'Loading the Dishwasher: An Accountability Journey.' Module nine. He's stalling."}]}
@@ -322,7 +322,7 @@
         "win": [
           {"who": "karen", "text": "*sniff* I can't believe you'd say... 'WORK'... to me. In front of everyone. *SOB*"},
           {"who": "dale", "text": "No— I— Karen, I'm sorry, I didn't mean—"},
-          {"who": "karen", "text": "*sob* It's fine. I'll just add it to the incident log. *sob* Which is a podcast now."}
+          {"who": "karen", "text": "*sob* It's fine. I'll process this. Publicly. Nine-part story, sad piano, and a discount code for my healing journal."}
         ],
         "wrong": {
           "problematic": [{"who": "dale", "text": "Invoices are problematic? They're how we pay your salary."}],
@@ -338,7 +338,7 @@
         "win": [
           {"who": "karen", "text": "'BEST'? Ranking people is violence, Dale. Problematic."},
           {"who": "dale", "text": "So how do we choose who to hire?"},
-          {"who": "karen", "text": "Vibes. And a lanyard. Mostly the lanyard."}
+          {"who": "karen", "text": "Vibes, a lanyard, and whether they've ever made me feel small in a meeting. Jo did. Every meeting. By being good at her job."}
         ],
         "wrong": {
           "unsafe": [{"who": "dale", "text": "Jo made everyone feel safe. Mostly because the company wasn't going bankrupt."}],

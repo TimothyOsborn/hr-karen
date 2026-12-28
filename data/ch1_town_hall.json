@@ -173,7 +173,7 @@
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Bake sale. Lost cat. Neighbourhood Watch. It's a WALL of unchecked privilege."}]},
         "complaint": {"lines": [{"who": "karen", "text": "'Neighbourhood WATCH'? Who watches the watchers? ME. I should be the only watcher. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
-        "rename": {"lines": [{"who": "karen", "text": "'Lost Cat' is now 'Cat Exploring Independence.' Empowering. You're welcome, cat."}]},
+        "rename": {"lines": [{"who": "karen", "text": "'Lost Cat' is now 'Cat Who Left A Toxic Household.' I've reported the owners. And liked my own post."}]},
         "committee": {
           "once": "board_fixed",
           "lines": [
@@ -287,7 +287,7 @@
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Councillor Bev Pruitt. Chairs every committee in town. My kind of woman. My kind of RIVAL."}]},
         "complaint": {"lines": [
-          {"who": "karen", "text": "Bev, your chain is giving 'feudal.'"},
+          {"who": "karen", "text": "Bev, that chain is giving 'feudal.' Take it off. I'll hold it. ...I'm keeping it. It goes with my lanyards."},
           {"who": "chair", "text": "It's the mayoral chain, dear. From 1802."},
           {"who": "karen", "text": "Exactly."}
         ], "effects": {"complaint": 1, "belonging": 2}},
@@ -366,7 +366,7 @@
         "argument": "That fence stood long before any of us, madam. Learn WHY a thing was built before you tear it down.",
         "answer": "research",
         "win": [
-          {"who": "karen", "text": "Oh, I researched it, Your Honour. Forty seconds. On a forum. The fence was a relic."},
+          {"who": "karen", "text": "I researched it, Your Honour. Forty seconds, one forum, and a voice note from a man who sells supplements. Big Fence put it there. Follow the posts."},
           {"who": "judge", "text": "A relic of what?"},
           {"who": "karen", "text": "Of SOMETHING, Ulpian. Do your own research."}
         ],
