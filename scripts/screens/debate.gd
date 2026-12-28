@@ -31,6 +31,7 @@ var _lines: Control
 var _cred := CREDIBILITY
 var _cred_bar: HBoxContainer
 var _timer_bar: ProgressBar
+var _teach_label: Label
 var _time_left := 0.0
 var _timing := false
 var _combo := 0
@@ -214,7 +215,7 @@ func _ready() -> void:
 	strip.border_width_bottom = 4
 	_slam.add_theme_stylebox_override("normal", strip)
 	_slam.size = Vector2(1280, 84)
-	_slam.position = Vector2(0, 180)
+	_slam.position = Vector2(0, 318)
 	_slam.pivot_offset = Vector2(640, 42)
 	_slam.hide()
 	add_child(_slam)
@@ -275,8 +276,12 @@ func _show_moves(on: bool) -> void:
 	_timer_bar.visible = on
 	_timing = on
 	_time_left = _answer_time()
+	_timer_bar.value = _time_left
+	(_timer_bar.get_theme_stylebox("fill") as StyleBoxFlat).bg_color = Style.MINT
 	_argument.get_parent().visible = on
 	if on:
+		if is_instance_valid(_teach_label):
+			_teach_label.queue_free()
 		for b in _moves.get_children():
 			b.disabled = true
 		Style.arm_buttons(_moves)
@@ -421,7 +426,7 @@ func _excuse_me(instant := false, round_index := 0) -> void:
 		tags.append("COMBO x%d" % _combo)
 	if instant:
 		tags.append("INSTANT TAKE +5")
-		_float_text("\"You're welcome, %s. That was ME.\"" % GameState.streamer_vars()["streamer"], Vector2(400, 300), Color.WHITE, 22)
+		_float_text("\"You're welcome, %s. That was ME.\"" % GameState.streamer_vars()["streamer"], Vector2(380, 430), Color.WHITE, 22)
 	_combo_label.text = "   ".join(tags)
 	if not tags.is_empty():
 		Audio.play("combo", 0.9 + 0.1 * power, -4.0)
@@ -779,6 +784,7 @@ func _teach(answer: String) -> void:
 	l.position = Vector2(0, 410)
 	l.z_index = 4
 	add_child(l)
+	_teach_label = l
 	GameState.trace("teach " + answer)
 	var t := create_tween()
 	t.tween_interval(1.4 if not Dialogue.skipping() else 0.3)

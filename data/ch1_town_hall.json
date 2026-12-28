@@ -54,7 +54,7 @@
     ]
   },
   "intro": [
-    {"who": "karen", "text": "Town Hall! Where democracy happens slowly, by vote, to people who didn't even pay for priority. I've brought a ring light. Democracy's about to become content."},
+    {"who": "karen", "text": "Town Hall! Where democracy happens slowly, by vote, to people who didn't even pay for priority. I've brought a ring light."},
     {"who": "system", "text": "New verb: FORM A COMMITTEE (key 5). Turns any decision into a meeting. Forever."}
   ],
   "hotspots": [
@@ -62,7 +62,7 @@
     {
       "id": "fence", "name": "fence", "rect": [322, 430, 366, 130], "walk_x": 505, "hidden_flag": "fence_down",
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "A fence. Fencing off... nothing. Or fencing IN something? Like my potential?"}]},
+        "look": {"lines": [{"who": "karen", "text": "A fence. Fencing off nothing. Which is EXACTLY what a fence with something to hide would do."}]},
         "complaint": {"lines": [{"who": "karen", "text": "Barriers are exclusionary. A gate is just a door with a superiority complex."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The 'Boundary of Unknown Purpose.' ...Honest. But it still STANDS there, judging me."}]},
         "manager": {"lines": [
@@ -131,7 +131,7 @@
           {"who": "responder", "text": "I hear that. I'm not going to DO anything. But I hear that."}
         ]},
         "rename": {"lines": [
-          {"who": "karen", "text": "Todd, you're 'Senior Vibe Holder'. When someone rings for help, you post a pastel infographic called 'Ten Ways To Hold Space For A Burglary'. Posting IS responding."},
+          {"who": "karen", "text": "Todd, you're 'Senior Vibe Holder'. Someone rings for help, you post a pastel infographic. Posting IS responding."},
           {"who": "responder", "text": "Honoured."}
         ]},
         "committee": {"lines": [{"who": "responder", "text": "Already on four committees. We drum the minutes."}]}
@@ -163,7 +163,7 @@
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Columns. Steps. A triangle. Greg thinks about the Roman Empire daily. I've filed a complaint. About him AND it."}]},
         "complaint": {"lines": [{"who": "karen", "text": "These columns are SO upright. Lean, you cowards."}], "effects": {"complaint": 1, "belonging": 2}},
-        "rename": {"lines": [{"who": "karen", "text": "The 'Building of Gathering.' ...No. It's still Roman. It's still giving 'law.'"}]},
+        "rename": {"lines": [{"who": "karen", "text": "The 'Building of Gathering.' ...Still Roman. Still giving 'law.' I'll have to rename the WHOLE town."}]},
         "committee": {"lines": [{"who": "karen", "text": "A committee on the town hall, in the town hall, about the town hall. Delicious."}]},
         "manager": {"lines": [{"who": "karen", "text": "Who manages this building? ...Bev. It's always Bev."}]}
       }
@@ -171,7 +171,7 @@
     {
       "id": "board", "name": "notice board", "rect": [140, 316, 185, 120], "walk_x": 250,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "Bake sale. Lost cat. Neighbourhood Watch. It's a WALL of unchecked privilege."}]},
+        "look": {"lines": [{"who": "karen", "text": "Bake sale. Lost cat. Neighbourhood Watch. Three community groups, and not ONE has asked me to chair."}]},
         "complaint": {"lines": [{"who": "karen", "text": "'Neighbourhood WATCH'? Who watches the watchers? ME. I should be the only watcher. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "'Lost Cat' is now 'Cat Who Left A Toxic Household.' I've reported the owners. And liked my own post."}]},
         "committee": {
@@ -288,7 +288,7 @@
         "look": {"lines": [{"who": "karen", "text": "Councillor Bev Pruitt. Chairs every committee in town. My kind of woman. My kind of RIVAL."}]},
         "complaint": {"lines": [
           {"who": "karen", "text": "Bev, that chain is FEUDAL. Take it off. I'll hold it. ...I'm keeping it. It goes with my lanyards."},
-          {"who": "chair", "text": "It's the mayoral chain. Minuted, 1802."},
+          {"who": "chair", "text": "It's the mayoral chain. Minuted, 1802. It binds every mayor to the office."},
           {"who": "karen", "text": "Exactly."}
         ], "effects": {"complaint": 1, "belonging": 2}},
         "committee": {"lines": [
@@ -344,8 +344,7 @@
     "effects": {"flag": "streets_renamed", "pillar": "LEX", "decline": 0.08, "headline": "EVERY STREET RENAMED OVERNIGHT; AMBULANCES FOUND IN RIVER"},
     "outro": [
       {"who": "dispatch", "text": "All units: where is 'Equal Street'?"},
-      {"who": "karen", "text": "EVERYWHERE, Brenda. Equality is everywhere. You're welcome."},
-      {"who": "narrator", "text": "The ambulances were renamed 'Lost', which was at least accurate."}
+      {"who": "karen", "text": "EVERYWHERE, Brenda. Equality is everywhere. You're welcome."}
     ]
   },
   "debate": {"counter": "OVERRULED.", "hits": ["THE GAVEL HAS LAWYERED UP", "JUDGE MARSH IS LOOKING UP 'VIBES' IN LATIN", ""], 

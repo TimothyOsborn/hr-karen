@@ -39,7 +39,7 @@
   },
   "intro": [
     {"who": "narrator", "text": "The first stone loosened from the arch was a café. The hand was Karen's."},
-    {"who": "karen", "text": "Common Grounds. Fifty years old. Zero audits. Zero land acknowledgements. Zero people asking how MY day is going. Respectfully? I'm here to help, and legally nobody can stop me."},
+    {"who": "karen", "text": "Common Grounds. Zero audits. Zero land acknowledgements. Zero people asking how MY day is going. Respectfully? I'm here to help, and legally nobody can stop me."},
     {"who": "system", "text": "Pick a verb, click a thing. TAB (or the Lens button) shows what's really happening."}
   ],
   "lens_first_time": [
@@ -131,7 +131,7 @@
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Glazed, frosted, filled, and getting more looks than me. I don't eat carbs. I report them."}]},
         "manager": {"lines": [{"who": "karen", "text": "Which one of you is the manager? ...The éclair. It's always the éclair."}]},
-        "rename": {"lines": [{"who": "karen", "text": "'Pastries (Problematic).' Accurate. Doesn't DO anything."}]},
+        "rename": {"lines": [{"who": "karen", "text": "'Pastries (Problematic).' Accurate. They're still glistening at me."}]},
         "complaint": {
           "once": "pastry_fixed",
           "lines": [
@@ -155,8 +155,7 @@
           {"who": "karen", "text": "Well, that explains SO much."}
         ]},
         "complaint": {"lines": [
-          {"who": "karen", "text": "Herb. You're a squatter with a loyalty card."},
-          {"who": "herb", "text": "Eh?"}
+          {"who": "karen", "text": "Herb. You're a squatter with a loyalty card."}
         ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [
           {"who": "karen", "text": "Herb, you're a 'Legacy Customer' now. It's what we call people right before we phase them out."},
@@ -236,7 +235,7 @@
   "events": {
     "manager_arrives": {"actor": "manager", "to_x": 1060, "lines": [
       {"who": "manager", "text": "Hi, hello, yes, Gary, Manager, how can I make your day amazing?"},
-      {"who": "karen", "text": "Gary. Sit down. We need to talk about this space."},
+      {"who": "karen", "text": "Gary. Sit down. This space has some feedback for you. I'm the space."},
       {"who": "system", "text": "A MANAGER APPROACHES."}
     ]}
   },

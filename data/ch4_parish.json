@@ -74,7 +74,7 @@
       "id": "banner", "name": "banner", "rect": [519, 300, 350, 135], "walk_x": 700,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "'All are welcome. All are forgiven.' ALL? With no PROCESS?"}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Forgiving everyone is a huge liability. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "Forgiving EVERYONE? Even people I'm not finished with?"}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "A new word won't fix forgiveness. Forgiveness needs OVERSIGHT. It needs a committee."}]},
         "post": {"lines": [{"who": "karen", "text": "Posting the banner: 'Forgiven by WHOM?' Four likes. Ugh, forgivers."}]},
         "committee": {
@@ -126,10 +126,9 @@
           "requires": "space_fixed",
           "locked": [{"who": "karen", "text": "Post it from 'St. Barnabas'? That's not a brand, that's a ghost. Nobody shares a ghost."}],
           "lines": [
-            {"who": "karen", "text": "Watch and learn. One tin, held at chin height. Natural light. And... posted. 'Gave back today. Not for the likes. Link in bio for my giving journal.'"},
+            {"who": "karen", "text": "One tin, held at chin height. Natural light. And... posted. 'Gave back today. Not for the likes. Link in bio for my giving journal.'"},
             {"who": "derek", "text": "You're... taking the tin back?"},
-            {"who": "karen", "text": "Derek. The post IS the donation."},
-            {"who": "narrator", "text": "Charity had been done in secret since the Sermon on the Mount. No longer."}
+            {"who": "karen", "text": "Derek. The post IS the donation."}
           ],
           "effects": {"impact": 1, "belonging": 24, "count": {"posts": 1}, "likes": 41, "crime": 15, "decline": 0.18, "productivity": -25, "pillar": "CARITAS", "headline": "WOMAN DONATES ONE TIN FOR PHOTO, TAKES IT BACK; RACCOONS TAKE REST", "toast": "Post went viral! +24 Belonging"},
           "done": [{"who": "karen", "text": "Four thousand likes. That's basically four thousand tins. Emotionally."}]
@@ -159,7 +158,7 @@
       "id": "pews", "name": "pews", "rect": [162, 552, 363, 105], "walk_x": 360,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Pews. All facing the front, like an audience. Finally, an audience. ...Facing the WRONG way."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Groupthink furniture. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "Groupthink furniture. Bolted down so nobody can storm out. I've TRIED."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "Not pews. 'Accountability Bleachers.'"}]},
         "committee": {"lines": [{"who": "karen", "text": "One committee to put the pews in a circle. Then another committee to argue about which circle."}]}
       }
@@ -189,7 +188,7 @@
         "complaint": {"lines": [{"who": "karen", "text": "Edith, that hat is a LOT."}, {"who": "edith", "text": "Thank you, dear!"}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "Edith, you're not 'elderly.' You're 'pre-content.' Hold the hymn book higher. Now look lonelier. ...Lonelier."}, {"who": "edith", "text": "That's nice, dear. Is it catching?"}]},
         "committee": {"lines": [{"who": "edith", "text": "I've been on the flower committee since 1972. We have never once agreed about chrysanthemums."}]},
-        "post": {"lines": [{"who": "karen", "text": "Respectfully? Edith is content. Lonely widow, natural light, a hat. I need to LOOK at her first. For the angle."}]},
+        "post": {"lines": [{"who": "karen", "text": "Edith is content. Lonely widow, natural light, a hat. I need to LOOK at her first. For the angle."}]},
         "look": {
           "lines": [
             {"who": "edith", "text": "Hello, dear. Are you new? I've sat in pew four since 1961. Harold used to sit next to me."},
@@ -244,7 +243,7 @@
             {"who": "system", "text": "Impact Goal: {impact}/{goal}."}
           ],
           "lines": [
-            {"who": "karen", "text": "Vicar. Your manager. NOW."},
+            {"who": "karen", "text": "Respectfully, Vicar? Your manager. NOW."},
             {"who": "system", "text": "(The vicar points, gently, upward.)"},
             {"who": "karen", "text": "Then I'm going above HIM. To the only authority that matters."},
             {"who": "vicar", "text": "...The bishop?"},
@@ -280,14 +279,14 @@
       [20, 1, "enabler"], [21, 0, "a PARTY??"], [22, 2, "fatted calf in THIS economy??"], [23, 1, "no consequences?"],
       [24, 0, "do better, dad"], [25, 2, "so glad you're safe", "heart"], [26, 1, "red flag"], [27, 2, "be so for real"], [28, 0, "main character"],
       [29, 1, "proud of you, son", "heart"],
-      [30, 2, "inheritance is privilege"], [31, 1, "didn't read lol"], [32, 0, "he's cooked"], [33, 2, "skill issue"], [34, 1, "log off"],
+      [30, 2, "inheritance is privilege"], [31, 1, "repented for clout"], [32, 0, "he's cooked"], [33, 2, "skill issue"], [34, 1, "log off"],
       [35, 0, "praying for you x", "heart"],
       [36, 1, "where's the accountability post"], [37, 0, "blocked"], [37.5, 2, "aura: -1000"], [38, 1, "apology NOT accepted"], [39, 0, "fell off"],
       [40, 2, "ratio + ratio"], [41, 1, "save me some calf", "heart"], [42, 0, "problematic"], [43, 2, "canon event"], [44, 1, "mid"],
       [45, 0, "bring a casserole?", "heart"], [46, 2, "cancelled"], [47, 1, "the PIGS though"], [48, 0, "cancelled AGAIN"],
       [49, 2, "ok boomer (AD 30)"], [50, 1, "ratio x3"], [50.5, 1, "glad he's home", "heart"], [51, 0, "the fatted WHAT"], [52, 2, "reported"], [52.5, 0, "ick"],
       [53, 1, "this aged badly"], [54, 2, "who's the brother tho"], [54.5, 2, "the brother can come too", "heart"], [55, 0, "unwell"], [56, 1, "cringe"], [56.5, 2, "ok but the robe?"],
-      [57, 0, "delulu"], [58, 1, "lost the plot"], [58.5, 1, "lost and found", "heart"], [59, 2, "parasocial"], [60, 0, "NPC behaviour"], [60.5, 1, "touch MORE grass"],
+      [57, 0, "delulu"], [58, 1, "lost the plot"], [58.5, 1, "lost and found", "heart"], [59, 2, "unfollowing dad too"], [60, 0, "NPC behaviour"], [60.5, 1, "touch MORE grass"],
       [61, 2, "who raised him"], [61.5, 2, "his dad did. Well.", "heart"], [62, 0, "not the pigs again"], [63, 1, "it's giving forgiveness"], [64, 2, "ratio'd by a parable"], [64.5, 0, "goodbye"],
       [65, 1, "rent free"], [66, 0, "mid parable"], [66.5, 0, "welcome back x", "heart"], [67, 2, "unsubscribed"], [68, 1, "final ratio"]
     ],
@@ -317,8 +316,7 @@
     "wrong_default": [{"who": "vicar", "text": "I'm not sure that's quite it. More tea?"}],
     "intro": [
       {"who": "vicar", "text": "Right. More tea, then we'll sort this out. What's the charge?"},
-      {"who": "karen", "text": "Unlicensed forgiveness, Vicar. For two thousand years. With biscuits."},
-      {"who": "system", "text": "The Vicar makes good points, kindly. That has never once mattered."}
+      {"who": "karen", "text": "Unlicensed forgiveness, Vicar. For two thousand years. With biscuits."}
     ],
     "rounds": [
       {

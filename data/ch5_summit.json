@@ -67,7 +67,6 @@
         "rename": {
           "once": "banner_fixed",
           "lines": [
-            {"who": "karen", "text": "New slogan. Something bold, something global. Something everyone will understand."},
             {"who": "karen", "text": "There. ALL YOUR BASE ARE BELONG TO INCLUSION."},
             {"who": "chair", "text": "...What does that mean, Karen?"},
             {"who": "karen", "text": "Respectfully, Bev? It means all your base. Are belong. To inclusion."}, {"who": "chair", "text": "Karen, that meme is older than the interns."}, {"who": "karen", "text": "It's VINTAGE, Bev. Like my grievances."},
@@ -112,8 +111,7 @@
             {"who": "karen", "text": "Committee of Concern, reviewing the world. Four billion years unsupervised. There have been INCIDENTS."},
             {"who": "karen", "text": "Pending review, the world is suspended."},
             {"who": "chair", "text": "Until when?"},
-            {"who": "karen", "text": "Until the world has done the work."},
-            {"who": "narrator", "text": "Its first finding: it needed a bigger committee."}
+            {"who": "karen", "text": "Until the world has done the work."}
           ],
           "effects": {"impact": 1, "belonging": 26, "count": {"committees": 1}, "likes": 14, "crime": 10, "decline": 0.18, "productivity": -30, "pillar": "CARITAS", "headline": "WORLD PLACED 'UNDER REVIEW'; ALL HUMAN ACTIVITY PAUSED PENDING FINDINGS", "toast": "World under review! +26 Belonging"},
           "done": [{"who": "karen", "text": "The committee meets daily. It reviewed itself. It passed."}]
@@ -123,7 +121,7 @@
     {
       "id": "window", "name": "runway full of jets", "rect": [906, 37, 374, 300], "walk_x": 900,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "My jet's the one with BE THE CHANGE on the tail. Hand-lettered. By an intern. Flown in specially."}]},
+        "look": {"lines": [{"who": "karen", "text": "My jet's the one with BE THE CHANGE on the tail. The one behind it is for my lanyards."}]},
         "rename": {"lines": [{"who": "karen", "text": "Not 'private jets.' 'Concern Delivery Vehicles.' ...But the NOISE. Somebody should complain."}]},
         "committee": {"lines": [{"who": "karen", "text": "A committee would want to look at MY jet too. No."}]},
         "statement": {"lines": [{"who": "karen", "text": "Statement: 'We hear the jets.' Everybody hears the jets. That's my complaint."}]},
@@ -133,8 +131,7 @@
           "locked": [{"who": "karen", "text": "Complain about jets while they're still LEGAL? That's just whining. Somebody has to press a button first."}],
           "lines": [
             {"who": "karen", "text": "Complaint: the noise from those jets. Not MY jet. Mine's carbon-neutral. I bought an offset. From myself."},
-            {"who": "karen", "text": "I planted a tree. In my heart."},
-            {"who": "narrator", "text": "The sky turned the colour of weak tea."}
+            {"who": "karen", "text": "I planted a tree. In my heart."}
           ],
           "effects": {"impact": 1, "belonging": 18, "complaint": 1, "likes": 11, "crime": 10, "decline": 0.16, "productivity": -20, "pillar": "LEX", "headline": "WOMAN OFFSETS JET WITH 'A TREE IN HER HEART'", "toast": "Offset purchased (from self)! +18 Belonging"},
           "done": [{"who": "karen", "text": "My heart is basically a rainforest now."}]
@@ -224,7 +221,7 @@
           {"who": "chair", "text": "Karen! I'm Secretary-General of Concern now. After the street names, I drifted upward."},
           {"who": "karen", "text": "Upward's mine, Bev. You're keeping it warm."}
         ]},
-        "complaint": {"lines": [{"who": "karen", "text": "Bev, that chain of office is VERY hierarchical."}, {"who": "chair", "text": "It's from the town council. It's minuted. I've grown attached."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "Bev, you got the chain BACK? I was keeping that. It went with my lanyards."}, {"who": "chair", "text": "It's from the town council. It's minuted. I've grown attached."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not Secretary-General. You're 'Concern Facilitator Supreme.'"}, {"who": "chair", "text": "That's... bigger, somehow."}]},
         "committee": {"lines": [{"who": "chair", "text": "Eleven hundred committees, Karen. And an NGO raising money to raise awareness. The money is on a jet."}]},
         "statement": {"lines": [{"who": "chair", "text": "Please don't. We already issue one statement a minute. It's mostly about the previous statement."}]},
@@ -407,7 +404,7 @@
         "props": [{"tex": "res://assets/art/karen.png", "feet": [330, 710], "scale": 1.05}],
         "posts": [
           {"handle": "@KarenSavesTheWorld", "text": "I saved the world. You're welcome. Victory speech in thread.", "stats": "41.2k likes", "color": "#6d4fa8"},
-          {"handle": "@NPC_4471", "text": "this you? (2012): \"reported my own surprise party to HR. nobody checked my availability #boundaries\"", "stats": "212k likes"},
+          {"handle": "@NPC_4471", "text": "this you? (2009): \"brunch on Main Street then shoes on King's Road. perfect day #blessed\"", "stats": "212k likes"},
           {"handle": "@NPC_9902", "text": "she's been problematic since 2009 and we're only finding out NOW??", "stats": "130k likes"}
         ],
         "lines": [
@@ -415,7 +412,7 @@
           {"who": "karen", "text": "I'd like to speak to the manager of—"},
           {"who": "system", "text": "(Karen has been removed from the Committee of Concern by the Committee of Concern.)"}
         ]},
-      {"phone": {"img": "res://assets/art/apology_1_car.jpg", "live": "a message to my community", "likes": 9, "comments": ["parked car, grey hoodie, we know the drill", "she checked her angles four times", "are those EYE DROPS", "greg liked this"]}, "fade": 0.4, "lines": [{"who": "karen", "text": "Hi guys. I almost took the blue out. Out of respect. Then I remembered who I am. I've been doing a lot of... reflecting."}, {"who": "karen", "text": "Not on what I did. On how it was RECEIVED."}, {"who": "karen", "text": "Is this my good side? Hang on. Start again. Crying from the top."}]},
+      {"phone": {"img": "res://assets/art/apology_1_car.jpg", "live": "a message to my community", "likes": 9, "comments": ["parked car, grey hoodie, we know the drill", "she checked her angles four times", "are those EYE DROPS", "greg liked this"]}, "fade": 0.4, "lines": [{"who": "karen", "text": "Hi guys. I kept the blue in. Out of respect. I've been doing a lot of... reflecting."}, {"who": "karen", "text": "Not on what I did. On how it was RECEIVED."}, {"who": "karen", "text": "Is this my good side? Hang on. Start again. Crying from the top."}]},
       {"phone": {"img": "res://assets/art/apology_2_blooper.jpg", "live": "BLOOPERS (uploaded by Dennis, Head of Content)", "likes": 4100000, "comments": ["THE THUMBS UP", "\"was that good?\"", "she said 'from the top' eleven times", "the raccoon is the real auteur"]}, "fade": 0.2, "sfx": "scratch", "lines": [{"who": "raccoon", "text": "Season five's doing numbers, ma'am. Bloopers: four million. The apology: nine."}, {"who": "karen", "text": "Nine hundred thousand?"}, {"who": "raccoon", "text": "Nine."}]},
       {"bg": "res://assets/art/summit_reality.jpg", "sfx": "sad_trombone",
         "lines": [
@@ -484,7 +481,7 @@
       "lines": [{"who": "narrator", "text": "Its wearer was the only one doing any work."}]},
     {"bg": "res://assets/art/dig_site.jpg", "tint": "#8f8474",
       "card": {"kicker": "Recovered from the same stratum", "title": "The Decline and Fall of the Western Empire", "text": "Volume VII: Karen", "size": 26, "width": 760, "y": 530, "dx": -200},
-      "lines": [{"who": "narrator", "text": "The historian's manuscript was found complete except for its last page, on which he had written only: 'She meant well. That was the trouble.'"}, {"who": "narrator", "text": "Scholars agree the West fell on a Tuesday. They disagree on which."}]},
+      "lines": [{"who": "narrator", "text": "The historian's manuscript was found complete except for its last page, on which he had written only: 'She meant well. She told everyone.'"}, {"who": "narrator", "text": "Scholars agree the West fell on a Tuesday. They disagree on which."}]},
     {"card": {"title": "Hard times create strong men.\nStrong men create good times.\nGood times create...", "title_size": 34, "width": 860, "y": 220}, "hold": 3.5},
     {"fade": 0.3, "freeze": {"target": [537, 262], "radius": 105, "zoom": false, "label": "THAT ONE'S A BRAYDEN", "label_at": [250, 455]}, "chronicle": "bottom", "bg": "res://assets/art/karens_museum.jpg", "card": {"kicker": "SPECIMENS, LATE LANYARD PERIOD", "kicker_size": 20, "title": "...Karens.", "title_size": 52, "width": 560, "y": 6}, "sfx": "sad_trombone", "pause": 2.2, "lines": [{"who": "narrator", "text": "It was a job title. Anyone could apply."}]},
     {"steam_review": {"verdict": "Not Recommended", "hours": "{hours} hrs on record ({complaint_hours} hrs at time of complaint)", "author": "KAREN  ·  1 product in account  ·  1 review  ·  reviewing {streamers} playthrough", "text": "I was promised a world to save. I SAVED it. Then some 'historian' said I ended Western civilisation. Unverified. No option to speak to the developer's manager. I checked. {escort_line} The game gave me a '{grade}'. 1/10.", "footer": "41,206 people found this review funny  ·  3 people found it helpful (all raccoons)  ·  {receipts} receipts kept for my lawyer (a raccoon)"}, "lines": [{"who": "karen", "text": "There. Now the GAME knows how I feel."}]}

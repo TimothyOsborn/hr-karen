@@ -65,8 +65,7 @@
           "once": "stonks_fixed",
           "lines": [
             {"who": "karen", "text": "Metrics & Feelings Committee. First motion: we stop measuring output and measure Belonging. It only goes up. I measure it."},
-            {"who": "hr_vp", "text": "We're so back."},
-            {"who": "narrator", "text": "The feelings rose. The output, unobserved, died."}
+            {"who": "hr_vp", "text": "We're so back."}
           ],
           "effects": {"impact": 1, "belonging": 24, "count": {"committees": 1}, "likes": 9, "decline": 0.18, "productivity": -20, "pillar": "LOGOS", "headline": "SYNERGROUP STOPS MEASURING OUTPUT; OUTPUT STOPS", "toast": "Metric decolonised! +24 Belonging"},
           "done": [{"who": "karen", "text": "Belonging is up 400 per cent. Source: me. Peer review: also me."}]
@@ -98,7 +97,7 @@
           {"who": "hr_vp", "text": "Already done. Next quarter we're adding '& Vibes.'"},
           {"who": "karen", "text": "...Stop. Being. Me."}
         ]},
-        "committee": {"lines": [{"who": "hr_vp", "text": "Thursdays. The Belonging budget's two million. One point nine went on lanyards. The rest went on a consultant to confirm the lanyards are working. The consultant is Karen."}]},
+        "committee": {"lines": [{"who": "hr_vp", "text": "Thursdays! The Belonging budget's two million. One point nine went on lanyards, the rest on a consultant who confirms the lanyards work. Hi, Karen! *finger guns*"}]},
         "training": {
           "once": "training_fixed",
           "lines": [
@@ -106,7 +105,7 @@
             {"who": "hr_vp", "text": "On what?"},
             {"who": "karen", "text": "'Unpacking Your Lunch.' Four hours. Everyone stands in a circle, confesses what their sandwich has done, and thanks the group for the feedback."},
             {"who": "hr_vp", "text": "Do we clap at the end?"},
-            {"who": "karen", "text": "You clap THROUGHOUT. If you stop clapping, that's a statement, and we'll be discussing your statement. Pins are compulsory. Allyship is measured in enamel, and frankly, you're light."},
+            {"who": "karen", "text": "You clap THROUGHOUT. Stopping is a statement, and we'll be discussing your statement. Allyship is measured in enamel, Brayden, and frankly, you're light."},
             {"who": "narrator", "text": "Lunch, unrepentant, was eaten during the module."}
           ],
           "effects": {"impact": 1, "belonging": 20, "count": {"trainings": 1}, "likes": 7, "crime": 10, "decline": 0.22, "productivity": -35, "pillar": "CARITAS", "headline": "ENTIRE STAFF IN 'UNPACKING YOUR LUNCH'; NO ONE ANSWERS PHONES", "toast": "Training mandated! +20 Belonging"},
@@ -197,7 +196,7 @@
     {
       "id": "coworker", "name": "Marcus", "rect": [800, 265, 180, 295], "walk_x": 770, "hidden_flag": "grass_shift",
       "verbs": {
-        "manager": {"lines": [{"who": "coworker", "text": "Jo was my manager. Now it's Stapley. I report to a clanker, Karen. A STATIONERY clanker."}]},
+        "manager": {"lines": [{"who": "coworker", "text": "Jo was my manager. Now it's Stapley. It's put me on a PIP, Karen. It's a STAPLER."}]},
         "complaint": {"lines": [
           {"who": "karen", "text": "Marcus, you're on a bean bag. During WORK."},
           {"who": "coworker", "text": "There's no work. You stopped measuring it."}
@@ -264,7 +263,7 @@
       {"who": "dale", "text": "Sorry. I was packing orders. Everyone's in a training about lunch."},
       {"who": "karen", "text": "Respectfully, Dale? Your calendar is EMPTY. That says a LOT about your commitment to belonging."},
       {"who": "dale", "text": "That I have time to do my job?"},
-      {"who": "karen", "text": "Exactly. Give me your calendar."},
+      {"who": "karen", "text": "Exactly. Time is a privilege, Dale. Hand over the calendar."},
       {"who": "system", "text": "MINI-GAME: BLOCK BOOKING."}
     ]}
   },
@@ -348,7 +347,7 @@
         }
       },
       {
-        "argument": "If nobody works, the company dies. Then nobody gets paid.",
+        "argument": "Company rules, Karen. Rule one: no work, no pay. That's not me. That's the rules.",
         "answer": "your_manager",
         "win": [
           {"who": "karen", "text": "I'd like to speak to YOUR manager, Dale."},

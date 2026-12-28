@@ -35,6 +35,7 @@ var _father: PanelContainer
 var _counter: Label
 var _pop: Label
 var _start_ms := 0
+var _paused_ms := 0
 var _running := false
 var _travel := 1.8
 var _next_tick := 0
@@ -280,6 +281,18 @@ static func _short(n: int) -> String:
 	if n >= 1000:
 		return "%.1fK" % (n / 1000.0)
 	return str(n)
+
+
+func _notification(what: int) -> void:
+	if not _running:
+		return
+	if what == NOTIFICATION_PAUSED:
+		_paused_ms = Time.get_ticks_msec()
+		Audio.pause_track(true)
+	elif what == NOTIFICATION_UNPAUSED and _paused_ms > 0:
+		_start_ms += Time.get_ticks_msec() - _paused_ms
+		_paused_ms = 0
+		Audio.pause_track(false)
 
 
 ## Notes follow the song as heard, shifted by the player's rhythm offset (Bluetooth audio lags).

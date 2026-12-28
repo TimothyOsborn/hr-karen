@@ -58,6 +58,10 @@ func stop_track() -> void:
 	_track.stop()
 
 
+func pause_track(on: bool) -> void:
+	_track.stream_paused = on
+
+
 func _make_music(path: String) -> AudioStreamPlayer:
 	var stream: AudioStreamWAV = load(path)
 	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD

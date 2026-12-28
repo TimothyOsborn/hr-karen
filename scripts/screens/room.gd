@@ -380,7 +380,7 @@ func _interact(h: Dictionary, verb: String) -> void:
 	var verbs: Dictionary = h["verbs"]
 	if verb != "look" and verbs.has(verb) and not _tried.has("%s:%s" % [h["name"], verb]):
 		_tried["%s:%s" % [h["name"], verb]] = true
-		GameState.gags[str(GameState.chapter)] = [_tried.size(), gag_count(data)]
+		GameState.gags[str(GameState.chapter)] = [_tried.size(), _gag_target()]
 		dashboard.grievance(_tried.size(), _gag_target(), true)
 	if not verbs.has(verb):
 		await dialogue.play(data["defaults"][verb], vars)

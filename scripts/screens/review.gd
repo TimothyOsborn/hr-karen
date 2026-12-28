@@ -229,7 +229,7 @@ static func _draw_clown(c: Control, w: float, stage: int) -> void:
 	if stage >= 5:
 		for i in 5:
 			var a := PI + i * PI / 4
-			c.draw_circle(face + Vector2(0, -2) + Vector2.from_angle(a) * 8, 3.2, [Color("3cb4e6"), Color("f6c14b"), Color("e64980"), Color("51cf66"), Color("845ef7")][i])
+			c.draw_circle(face + Vector2(0, -2) + Vector2.from_angle(a) * 8, 3.2, Color("f2711c"))
 	if stage >= 6:
 		var top := face + Vector2(0, -11)
 		c.draw_colored_polygon(PackedVector2Array([top + Vector2(-5, 2), top + Vector2(5, 2), top + Vector2(0, -10)]), Color("e03131"))
