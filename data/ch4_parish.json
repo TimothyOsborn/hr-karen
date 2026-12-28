@@ -7,7 +7,7 @@
   "card": {
     "number": "CHAPTER FOUR",
     "title": "The Parish",
-    "tagline": "St. Barnabas has been forgiving people for nine hundred years. Karen chairs the parish council now.",
+    "tagline": "St. Barnabas has forgiven everyone for nine hundred years. Karen has found a loophole.",
     "narrator": "Of the three pillars, the gentlest was grace: the strange idea that a man may be forgiven before he has finished apologising."
   },
   "speakers": {
@@ -45,30 +45,27 @@
     ]
   },
   "intro": [
-    {"who": "narrator", "text": "The fifth stone was the little church of St. Barnabas, which had stood on its hill for nine hundred years, mostly forgiving people."},
-    {"who": "karen", "text": "I've been elected chair of the parish council. Unopposed. I held the vote during the service."},
+    {"who": "karen", "text": "Parish council chair. Unopposed. I held the vote during the silent prayer."},
     {"who": "system", "text": "New verb: POST ABOUT IT (key 6). If it isn't posted, did it even help?"}
   ],
   "hotspots": [
-    {"id": "receipt", "name": "raccoon in the crate", "rect": [972, 578, 56, 66], "walk_x": 940, "show_flag": "charity_posted", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon in the food bank crate. Eating. Without POSTING. Somebody should post this."}]}, "manager": {"lines": [{"who": "raccoon", "text": "The vicar, ma'am. He forgave me in advance. Twice."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "The vicar's already forgiven me, ma'am. You'd need a bigger audience."}]}, "post": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Hold still. #Blessed. #FoodBankHero. #NotARaccoon."}, {"who": "raccoon", "text": "Taking it to the shelter, ma'am. The vicar asked. He gave me a tin for myself, too. Here's your receipt."}, {"who": "karen", "text": "Did you at least get a PHOTO?"}, {"who": "raccoon", "text": "You just took it, ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON DELIVERS FOOD BANK TO SHELTER, KEEPS 'A FEW TINS FOR ADMIN'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer has forgiven nobody. Not once. That's why I pay him."}]}}},
+    {"id": "receipt", "name": "raccoon in the crate", "rect": [972, 578, 56, 66], "walk_x": 940, "show_flag": "charity_posted", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon in the food bank crate. Eating. Without POSTING. Somebody should post this."}]}, "manager": {"lines": [{"who": "raccoon", "text": "The vicar, ma'am. He forgave me in advance. Twice."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "The vicar's already forgiven me, ma'am. You'd need a bigger audience."}]}, "post": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Hold still. #Blessed. #FoodBankHero. #NotARaccoon."}, {"who": "raccoon", "text": "Taking it to the shelter, ma'am. The vicar asked. He gave me a tin for myself, too. Here's your receipt."}, {"who": "karen", "text": "Did you at least get a PHOTO?"}, {"who": "raccoon", "text": "You just took it, ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON DELIVERS FOOD BANK, KEEPS 'A FEW TINS FOR ADMIN'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer has never forgiven anyone. Worth every penny."}]}}},
     {
       "id": "board", "name": "church sign", "rect": [228, 365, 116, 150], "walk_x": 400,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "'St. Barnabas. All welcome. Tea after.' ALL? That's a lot of liability."}]},
         "complaint": {"lines": [{"who": "karen", "text": "'Tea after.' After WHAT? Vague. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "committee": {"lines": [{"who": "karen", "text": "A committee for a sign? No. This place needs a whole new IDENTITY."}]},
-        "post": {"lines": [{"who": "karen", "text": "Posting the sign. 'Nine hundred years and STILL no rebrand. Embarrassing.' ...Nobody engaged. Because it needs a rebrand."}]},
+        "post": {"lines": [{"who": "karen", "text": "Posted: 'Nine hundred years and STILL no rebrand.' Zero engagement. It needs a rebrand."}]},
         "rename": {
           "once": "space_fixed",
           "lines": [
             {"who": "karen", "text": "St. Barnabas Parish Church is now... THE SPACE."},
             {"who": "derek", "text": "The space for what?"},
             {"who": "karen", "text": "Just 'The Space.' Kombucha. Sound baths. Absolutely no mention of sin."},
-            {"who": "vicar", "text": "We'll still have the services on Sunday?"},
-            {"who": "karen", "text": "We'll have 'Sunday Gatherings: Optional, Non-Judgemental, No Kneeling.'"},
-            {"who": "narrator", "text": "St. Barnabas survived the Danes, the Reformation and the Blitz. It did not survive the rebrand. The parishioners followed the old name out."}
+            {"who": "narrator", "text": "St. Barnabas survived the Danes, the Reformation and the Blitz. It did not survive the rebrand."}
           ],
-          "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 10, "crime": 10, "decline": 0.18, "productivity": -20, "pillar": "CARITAS", "headline": "900-YEAR-OLD CHURCH REBRANDED 'THE SPACE'; NOBODY SURE WHAT IT IS FOR NOW", "toast": "Rebrand launched! +20 Belonging"},
+          "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 10, "crime": 10, "decline": 0.18, "productivity": -20, "pillar": "CARITAS", "headline": "900-YEAR-OLD CHURCH REBRANDED 'THE SPACE'; NOBODY KNOWS WHAT FOR", "toast": "Rebrand launched! +20 Belonging"},
           "done": [{"who": "karen", "text": "Doesn't it feel more welcoming? Nobody's come in yet, but you can FEEL it."}]
         }
       }
@@ -83,17 +80,15 @@
         "committee": {
           "once": "forgive_fixed",
           "lines": [
-            {"who": "karen", "text": "I'm forming the Forgiveness Review Committee. Derek, you're on it."},
-            {"who": "derek", "text": "Oh, lovely. What do we review?"},
-            {"who": "karen", "text": "Forgiveness. It's been operating for two thousand years without any oversight."},
+            {"who": "karen", "text": "Forgiveness Review Committee. Derek, you're on it. Forgiveness has run two thousand years without oversight."},
             {"who": "karen", "text": "From today, forgiveness is an ACCOUNTABILITY JOURNEY. Non-terminating."},
-            {"who": "derek", "text": "So when does somebody actually get forgiven?"},
-            {"who": "karen", "text": "They don't. That's the journey. Derek, repeat after me: 'I was forgiven and I'm sorry about it.'"},
-            {"who": "derek", "text": "I was forgiven and... sorry, what? Yes, Karen. Again. With shame."},
-            {"who": "narrator", "text": "The doctrine that no one is beyond redemption went to committee. It meets monthly and has not yet forgiven anyone, including itself."}
+            {"who": "derek", "text": "So when does somebody get forgiven?"},
+            {"who": "karen", "text": "They don't. That's the journey. Repeat after me, Derek: 'I was forgiven, and I'm sorry.'"},
+            {"who": "derek", "text": "I was forgiven, and I'm sorry. ...Again? With shame. Right."},
+            {"who": "narrator", "text": "The committee meets monthly. It has not yet forgiven anyone, including itself."}
           ],
-          "effects": {"impact": 1, "belonging": 22, "count": {"committees": 1}, "likes": 12, "decline": 0.2, "productivity": -25, "pillar": "CARITAS", "headline": "CHURCH REPLACES FORGIVENESS WITH 'ACCOUNTABILITY JOURNEY (NON-TERMINATING)'; QUEUE FORMS, DOES NOT MOVE", "toast": "Forgiveness reviewed! +22 Belonging"},
-          "done": [{"who": "karen", "text": "Nobody's been forgiven all week. That's how you know it's rigorous."}]
+          "effects": {"impact": 1, "belonging": 22, "count": {"committees": 1}, "likes": 12, "decline": 0.2, "productivity": -25, "pillar": "CARITAS", "headline": "FORGIVENESS NOW 'ACCOUNTABILITY JOURNEY'; QUEUE FORMS, DOES NOT MOVE", "toast": "Forgiveness reviewed! +22 Belonging"},
+          "done": [{"who": "karen", "text": "Greg asked to be forgiven. It's in committee. He knows what he did."}]
         }
       }
     },
@@ -112,10 +107,10 @@
             {"who": "karen", "text": "I'm adding an asterisk. Love thy neighbour, asterisk: pending background check and vibes audit."},
             {"who": "vicar", "text": "Edith stitched that in 1974."},
             {"who": "karen", "text": "Then Edith can stitch the terms and conditions."},
-            {"who": "narrator", "text": "The second great commandment acquired a footnote. Neighbours were now loved provisionally, pending a vibes audit. Nobody ever passed."}
+            {"who": "narrator", "text": "The second great commandment acquired a footnote. Nobody ever passed."}
           ],
-          "effects": {"impact": 1, "belonging": 18, "complaint": 1, "likes": 9, "crime": 5, "decline": 0.16, "productivity": -15, "pillar": "CARITAS", "headline": "'LOVE THY NEIGHBOUR' NOW SUBJECT TO BACKGROUND CHECK; NEIGHBOURS STOP WAVING", "toast": "Love made safe! +18 Belonging"},
-          "done": [{"who": "karen", "text": "Nobody has passed the vibes audit yet. Not even me. That's how rigorous it is."}]
+          "effects": {"impact": 1, "belonging": 18, "complaint": 1, "likes": 9, "crime": 5, "decline": 0.16, "productivity": -15, "pillar": "CARITAS", "headline": "'LOVE THY NEIGHBOUR' NOW NEEDS BACKGROUND CHECK; NEIGHBOURS STOP WAVING", "toast": "Love made safe! +18 Belonging"},
+          "done": [{"who": "karen", "text": "I failed my own vibes audit. I've appealed. I'm on the panel."}]
         }
       }
     },
@@ -124,7 +119,7 @@
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "A food bank crate. People just... GIVE tins? Anonymously? With no PHOTO?"}]},
         "complaint": {"lines": [{"who": "karen", "text": "No receipts, no photos, no tagging. Who even gets the CREDIT for this?"}], "effects": {"complaint": 1, "belonging": 2}},
-        "rename": {"lines": [{"who": "karen", "text": "'Food bank' is so bleak. 'Nutrition Equity Experience.' ...Still no photo, though. That's the real problem."}]},
+        "rename": {"lines": [{"who": "karen", "text": "'Nutrition Equity Experience.' ...Still no PHOTO. That's the real problem."}]},
         "committee": {"lines": [{"who": "karen", "text": "A committee on tins? No. Charity doesn't need a committee. It needs an AUDIENCE."}]},
         "post": {
           "once": "charity_posted",
@@ -134,11 +129,9 @@
             {"who": "karen", "text": "Watch and learn. One tin, held at chin height. Natural light. And... posted. 'Gave back to my community today. Humbled.'"},
             {"who": "derek", "text": "You're... taking the tin back?"},
             {"who": "karen", "text": "Derek. The post IS the donation."},
-            {"who": "vicar", "text": "It's only that somebody was going to eat that."},
-            {"who": "karen", "text": "And now four thousand people have SEEN it. Which is more impactful?"},
-            {"who": "narrator", "text": "Charity had been done in secret since the Sermon on the Mount. Now it was done for an audience. The raccoons emptied the crate quietly."}
+            {"who": "narrator", "text": "Charity had been done in secret since the Sermon on the Mount. No longer."}
           ],
-          "effects": {"impact": 1, "belonging": 24, "count": {"posts": 1}, "likes": 41, "crime": 15, "decline": 0.18, "productivity": -25, "pillar": "CARITAS", "headline": "WOMAN DONATES ONE TIN TO FOOD BANK FOR PHOTO, TAKES IT BACK; RACCOONS TAKE THE REST", "toast": "Post went viral! +24 Belonging"},
+          "effects": {"impact": 1, "belonging": 24, "count": {"posts": 1}, "likes": 41, "crime": 15, "decline": 0.18, "productivity": -25, "pillar": "CARITAS", "headline": "WOMAN DONATES ONE TIN FOR PHOTO, TAKES IT BACK; RACCOONS TAKE REST", "toast": "Post went viral! +24 Belonging"},
           "done": [{"who": "karen", "text": "Four thousand likes. That's basically four thousand tins. Emotionally."}]
         }
       }
@@ -166,7 +159,7 @@
       "id": "pews", "name": "pews", "rect": [162, 552, 363, 105], "walk_x": 360,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Pews. All facing the front, like an audience. Finally, an audience. ...Facing the WRONG way."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Pews make everyone face the same direction. That's groupthink furniture."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "Groupthink furniture. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "Not pews. 'Accountability Bleachers.'"}]},
         "committee": {"lines": [{"who": "karen", "text": "One committee to put the pews in a circle. Then another committee to argue about which circle."}]}
       }
@@ -185,7 +178,7 @@
           {"who": "derek", "text": "They're for the gate, yes."}
         ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not a churchwarden. You're our 'Space Holder.'"}, {"who": "derek", "text": "Oh. I quite like that, actually."}]},
-        "committee": {"lines": [{"who": "karen", "text": "Derek, you're on every committee now."}, {"who": "derek", "text": "I was already on every committee. Is there cake?"}]},
+        "committee": {"lines": [{"who": "karen", "text": "Derek, you're on every committee now."}, {"who": "derek", "text": "Is there cake? There's usually cake."}]},
         "post": {"lines": [{"who": "karen", "text": "Selfie with the churchwarden! ...Derek, stop doing a thumbs up."}, {"who": "derek", "text": "Sorry. Reflex."}]}
       }
     },
@@ -194,12 +187,12 @@
       "verbs": {
         "manager": {"lines": [{"who": "edith", "text": "My manager? That was Harold, for fifty-one years. Now it's just me and the Lord, dear, and He's very patient."}]},
         "complaint": {"lines": [{"who": "karen", "text": "Edith, that hat is a LOT."}, {"who": "edith", "text": "Thank you, dear!"}], "effects": {"complaint": 1, "belonging": 2}},
-        "rename": {"lines": [{"who": "karen", "text": "You're not 'elderly,' Edith. You're 'chronologically experienced.'"}, {"who": "edith", "text": "I'm eighty-seven, dear."}]},
+        "rename": {"lines": [{"who": "karen", "text": "You're not 'elderly,' Edith. You're 'chronologically experienced.'"}, {"who": "edith", "text": "That's nice, dear. Is it catching?"}]},
         "committee": {"lines": [{"who": "edith", "text": "I've been on the flower committee since 1972. We have never once agreed about chrysanthemums."}]},
         "post": {"lines": [{"who": "karen", "text": "Respectfully? Edith is content. Lonely widow, natural light, a hat. I need to LOOK at her first. For the angle."}]},
         "look": {
           "lines": [
-            {"who": "edith", "text": "Hello, dear. Are you new? I sit in pew four. Have done since 1961. My Harold used to sit next to me."},
+            {"who": "edith", "text": "Hello, dear. Are you new? I've sat in pew four since 1961. Harold used to sit next to me."},
             {"who": "karen", "text": "(She's lonely. This is EXTREMELY good content.)"}
           ],
           "choice": [
@@ -217,8 +210,8 @@
               "lines": [
                 {"who": "karen", "text": "...Mind if I sit here?"},
                 {"who": "edith", "text": "Oh! Not at all. That's Harold's spot. He'd have liked you. He liked people who talked too much."},
-                {"who": "karen", "text": "(We sat for a while. She told me about Harold and the 1976 harvest festival marrow. I didn't film it. I didn't even want to. Is that... allowed?)"},
-                {"who": "narrator", "text": "In the margin, smaller: she sat with a widow for twenty minutes and told no one. The historian has checked his sources twice."}
+                {"who": "karen", "text": "(She told me about Harold's 1976 marrow. I didn't film it. I didn't WANT to.)"},
+                {"who": "narrator", "text": "In the margin, smaller: she sat with a widow for twenty minutes. She told no one."}
               ],
               "effects": {"grass": 1, "flag": "grass_sit", "sfx": "grass"}
             }
@@ -230,8 +223,8 @@
       "id": "vicar", "name": "the Vicar", "rect": [70, 250, 170, 400], "walk_x": 330,
       "verbs": {
         "look": {"lines": [
-          {"who": "vicar", "text": "Hello! You must be Karen. Tea? We've got the good biscuits out. Custard creams."},
-          {"who": "karen", "text": "Do you know how much SUGAR is in—"},
+          {"who": "vicar", "text": "Hello! You must be Karen. Edith said you'd be blue. Tea? Custard creams."},
+          {"who": "karen", "text": "It's OUT. Out of RESPECT. Do you know how much SUGAR is in—"},
           {"who": "vicar", "text": "Every week, yes. Edith brings them. Take two."}
         ]},
         "complaint": {"lines": [
@@ -239,7 +232,7 @@
           {"who": "vicar", "text": "It just means don't hit back."},
           {"who": "karen", "text": "Exactly. Complicit."}
         ], "effects": {"complaint": 1, "belonging": 2}},
-        "rename": {"lines": [{"who": "karen", "text": "You're not a vicar. You're our 'Spiritual Vibes Lead.'"}, {"who": "vicar", "text": "I've been called worse. Mostly by the choir."}]},
+        "rename": {"lines": [{"who": "karen", "text": "You're not a vicar. You're our 'Spiritual Vibes Lead.'"}, {"who": "vicar", "text": "Oh, that's fun. Can I still do weddings?"}]},
         "committee": {"lines": [{"who": "karen", "text": "I've formed a committee to review your sermons."}, {"who": "vicar", "text": "Wonderful. Nobody else reads them."}]},
         "post": {"lines": [{"who": "karen", "text": "Posting your sermon with my notes. 'Too long. Not enough about me.'"}, {"who": "vicar", "text": "That's fair, actually."}]},
         "manager": {
@@ -247,8 +240,8 @@
           "locked": [
             {"who": "karen", "text": "Vicar, I'd like to speak to your manager."},
             {"who": "system", "text": "(The vicar points, gently, upward.)"},
-            {"who": "karen", "text": "The BELL TOWER? Fine. I'll come back with more grievances."},
-            {"who": "system", "text": "Karen needs more grievances. Reach the Impact Goal ({impact}/{goal}) before escalating."}
+            {"who": "karen", "text": "The BELL TOWER? Fine. I'll go over its head later."},
+            {"who": "system", "text": "Impact Goal: {impact}/{goal}."}
           ],
           "lines": [
             {"who": "karen", "text": "Vicar. Your manager. NOW."},
@@ -264,9 +257,8 @@
   ],
   "events": {
     "pile_on": {"sfx": "ring", "lines": [
-      {"who": "karen", "text": "Look at this. Some boy posted an apology two thousand years ago, and NOBODY has held him accountable."},
-      {"who": "karen", "text": "Two thousand years of forgiveness. Not on my watch."},
-      {"who": "system", "text": "MINI-GAME: PILE-ON. Quote-post each dunk as it reaches the line."}
+      {"who": "karen", "text": "Some boy posted an apology two thousand years ago, and NOBODY held him accountable."},
+      {"who": "system", "text": "MINI-GAME: PILE-ON."}
     ]}
   },
   "pileon": {
@@ -279,8 +271,7 @@
     "father": {"handle": "@the_father", "age": "2,000y", "initial": "F", "beat": 16, "text": "For this my son was dead, and is alive again; he was lost, and is found. Party at mine. (Luke 15:24)", "pop": "His FATHER forgave him. Publicly. With a party. Pile on him too!"},
     "me": {"handle": "@KarenSavesTheWorld", "initial": "K"},
     "intro": [
-      {"who": "karen", "text": "He blew his inheritance, ate with PIGS, and then posted a notes-app apology. Unbelievable."},
-      {"who": "system", "text": "Hit each dunk on its pad as it reaches the line. Let the <3 replies pass."}
+      {"who": "karen", "text": "He blew his inheritance, ate with PIGS, and then posted a notes-app apology. Unbelievable."}
     ],
     "notes": [
       [0, 0, "ratio"], [2, 1, "who asked"], [4, 2, "this you?"], [6, 1, "notes-app apology"],
@@ -309,10 +300,10 @@
     "per_miss": {"count": {"ratios": 1}, "likes": 1},
     "miss": "Karen posted it anyway.",
     "done": "RATIO'D, two thousand years late: {posts} quote-posts. The son went home anyway.",
-    "effects": {"flag": "son_ratioed", "pillar": "CARITAS", "decline": 0.08, "headline": "PRODIGAL SON RATIO'D 2,000 YEARS LATE; FATHER 'FORGIVES HIM ANYWAY', FACES BACKLASH"},
+    "effects": {"flag": "son_ratioed", "pillar": "CARITAS", "decline": 0.08, "headline": "PRODIGAL SON RATIO'D 2,000 YEARS LATE; FATHER FACES BACKLASH"},
     "outro": [
-      {"who": "vicar", "text": "You know how the story ends, don't you? His father runs out to meet him. Before he's even finished saying sorry."},
-      {"who": "karen", "text": "Which is exactly why I'm here, Vicar. To finish the conversation the father was too WEAK to have."}
+      {"who": "vicar", "text": "He went home anyway, you know. They always do."},
+      {"who": "karen", "text": "Then I'll be waiting. With a FORM."}
     ]
   },
   "debate": {"counter": "BISCUIT?", "answer_time": 6, "show_tags": false, 
@@ -322,7 +313,7 @@
     "boss_fall": "THE VICAR HAS GONE TO PUT THE KETTLE ON.",
     "boss_topple": false,
     "moves": ["problematic", "unsafe", "lived", "your_manager", "research", "tears"],
-    "effects": {"pillar_fall": "CARITAS", "decline": 0.12, "belonging": 40, "crime": 10, "productivity": -30, "headline": "VICAR LOSES TRIBUNAL TO PARISH COUNCIL CHAIR; PUTS KETTLE ON ANYWAY"},
+    "effects": {"pillar_fall": "CARITAS", "decline": 0.12, "belonging": 40, "crime": 10, "productivity": -30, "headline": "VICAR LOSES TRIBUNAL; PUTS KETTLE ON ANYWAY"},
     "wrong_default": [{"who": "vicar", "text": "I'm not sure that's quite it. More tea?"}],
     "intro": [
       {"who": "vicar", "text": "Right. More tea, then we'll sort this out. What's the charge?"},
@@ -347,7 +338,7 @@
         }
       },
       {
-        "argument": "The father runs to his son before the boy has even finished apologising. That's grace. You don't earn it. And no, love, there isn't a study on it. I checked.", "preempt": "research",
+        "argument": "The father runs to his son before the boy has finished apologising. That's grace. And no, love, there isn't a study on it.", "preempt": "research",
         "answer": "your_manager",
         "win": [
           {"who": "karen", "text": "Forgiveness with no HR process? I'd like to speak to YOUR manager."},
@@ -381,22 +372,17 @@
       }
     ],
     "outro": [
-      {"who": "narrator", "text": "So fell Christian Grace: not by persecution, which it survived, but by rebranding. The vicar put the kettle on anyway."}
+      {"who": "narrator", "text": "So fell Christian Grace: not by persecution, which it survived, but by rebranding."}
     ]
   },
   "review": {
     "header": "CHAPTER 4 COMPLETE · PERFORMANCE REVIEW",
-    "chronicle_intro": "Of the Fourth Chapter, being the Fall of Christian Grace at St. Barnabas.",
+    "chronicle_intro": "Of the Fall of Christian Grace.",
     "chronicle_close": "And so the parish was made accountable, and nobody ever came home again.",
     "quote": "\"Forgiveness is just accountability that gave up.\"\n— Karen, The Space (formerly a church)",
-    "award": "Awarded: PARISH COUNCIL CHAIR FOR LIFE (unopposed; vote held during the service)",
+    "award": "Awarded: PARISH COUNCIL CHAIR FOR LIFE (unopposed; vote held during the silent prayer)",
     "rows": [["Posts", "posts"], ["Quote-Posts", "ratios"], ["Committees", "committees"], ["Things Renamed", "renames"], ["Likes", "likes"]],
     "facts": [
-      {"flag": "space_fixed", "text": "A nine-hundred-year-old church was rebranded 'The Space', and its congregation mislaid."},
-      {"flag": "forgive_fixed", "text": "Forgiveness was referred to a committee and became an Accountability Journey, with no destination."},
-      {"flag": "neighbour_fixed", "text": "'Love thy neighbour' acquired an asterisk, and neighbours stopped waving."},
-      {"flag": "charity_posted", "text": "One tin was donated for a photograph and taken back; the raccoons took the rest."},
-      {"flag": "son_ratioed", "text": "The Prodigal Son was ratio'd two thousand years late. He went home anyway."},
       {"flag": "parish_debate_won", "text": "The Vicar lost his tribunal, and put the kettle on."},
       {"flag": "grass_sit", "text": "A widow in pew four had company for twenty minutes, and nobody filmed it. The historian checked twice."}
     ]
@@ -404,7 +390,7 @@
   "end_card": {
     "title": "TO BE CONTINUED",
     "subtitle": "Chapter 5: The Summit of Concern",
-    "teaser": "Four hundred private jets. One keynote. Everyone else's carbon footprint.",
+    "teaser": "Next: a summit. Pack a jet.",
     "narrator": "Three pillars lie in the dust. The historian, having run out of pillars, turns to the summit."
   }
 }

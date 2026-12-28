@@ -10,9 +10,9 @@
     "manager": {"label": "Speak to the Manager", "default": [{"who": "karen", "text": "Who manages the {name}? ...Nobody? So it's LAWLESS. Noted. Escalated. Filed."}]},
     "complaint": {"label": "File a Complaint", "default": [{"who": "karen", "text": "The {name} hasn't done anything wrong. Yet. I'm pre-filing."}]},
     "rename": {"label": "Rename It", "default": [{"who": "karen", "text": "The {name} is fine as a name. For now. I'm watching it."}]},
-    "committee": {"label": "Form a Committee", "default": [{"who": "karen", "text": "A committee on the {name}? Hm. First I'd need a committee to decide if it needs a committee."}]},
+    "committee": {"label": "Form a Committee", "default": [{"who": "karen", "text": "A committee on the {name}? First, a committee on whether it needs one."}]},
     "training": {"label": "Mandate a Training", "default": [{"who": "karen", "text": "I'd mandate a training for the {name}, but it doesn't have a calendar. Yet."}]},
-    "warning": {"label": "Add a Content Warning", "default": [{"who": "karen", "text": "CONTENT WARNING: {name}. ...Hm. Not dangerous enough to warn about. Disappointing."}]},
+    "warning": {"label": "Add a Content Warning", "default": [{"who": "karen", "text": "CONTENT WARNING: {name}. ...Not dangerous enough. Yet."}]},
     "post": {"label": "Post About It", "default": [{"who": "karen", "text": "Nobody would engage with a post about the {name}. The algorithm craves VILLAINS."}]},
     "statement": {"label": "Issue a Statement", "default": [{"who": "karen", "text": "'We are aware of the {name}.' ...Nobody asked? Then I'll issue it later, with more feeling."}]}
   },
