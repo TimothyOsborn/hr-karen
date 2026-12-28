@@ -15,20 +15,26 @@ started.
 
 ### How a chapter plays (and scores)
 
-- **Room.** Every fix is a verb on a hotspot, but each room has one **two-step fix**: the hotspot
-  refuses (with a joke) until another fix has gone in first, e.g. the tip jar can't be abolished
-  while the espresso machine is still judging you. The Impact Dashboard counts *Fixes found*.
-  Each room also hides a **raccoon receipt** that only exists in the Reality Lens (`Tab`) once
-  its heist has started. Collect it with the right verb (each chapter wants a different one;
-  looking at the raccoon hints which). The room score rewards fixes
-  found, few wasted actions and the receipt. After 75 seconds without a new fix, Karen points at
-  the next one that's ready (once per fix).
+- **Room.** Each room is one problem, shown as the **GOAL** on the Impact Dashboard (postpone the
+  bake sale, get the whole floor into a training, earn the keynote). The goal fix refuses, with a
+  joke that says what's missing, until the steps before it are done: the bake sale committee
+  isn't quorate until Herb has been renamed a *Community Stakeholder*. Escalating needs the goal
+  plus 3 impact. Every fix is a verb on a hotspot; the chapter's new verb opens exactly one of
+  them, and each room has one **red herring** that looks important and isn't. Each room also
+  hides a **raccoon receipt** that only exists in the Reality Lens (`Tab`) once its heist has
+  started. Collect it with one of the older verbs; looking at the raccoon hints which, without
+  naming it. The room score rewards fixes found, few wasted actions and the receipt. After 75
+  seconds without a new fix, Karen points at the next step towards the goal (once per fix).
 - **Debate.** Each boss argument has a *tell*: a word or phrase that the right move answers, shown
   as a small tag under each move button (*since / tradition* → *That's Problematic*). You have 8
   seconds per argument and 3 **Credibility**. A wrong move or a timeout costs one; losing all three
   gets Karen **escorted out** by raccoon security (a freeze frame, a running tally, more raccoons
   each time) and the debate starts again. A right answer within 3 seconds on the first try is an
-  **INSTANT TAKE** bonus and builds a streak; the boss gets knocked back and topples at the end.
+  **INSTANT TAKE** bonus and builds a streak; the boss gets knocked back, and each one goes down
+  with its own **K.O.**: Gary's MANAGER badge flips to FORMER MANAGER and he scurries off, the judge drops through the floor
+  and leaves his wig in the air, Dale greys out behind bouncing out-of-office replies, Socrates
+  tips over and spills his chamomile, the vicar pops off to put the kettle on, and the
+  historian's quill snaps.
   From chapter 2 one argument per debate also *pre-empts* a move ("and don't cry about it,
   Karen"): that button is shut down for the round, so read for the point, not the keyword. In
   the finale every move can only be used once. Lost composure and strikes stay visible: the boss
@@ -64,16 +70,20 @@ started.
 ### Chapter 1: Town Hall (the fall of Roman Law)
 
 1. A chapter card, then the civic square. New verb: **Form a Committee** (key `5`).
-2. Fix the town: dismantle a fence nobody remembers the purpose of (Chesterton's fence; the
-   raccoons remember), rename the police to *Community Vibes Responders*, change the courthouse
-   motto to *Believe All Vibes*, and refer the bake sale to committee.
+2. Goal: postpone the bake sale. It has had ZERO oversight. The committee isn't quorate without
+   a stakeholder, so first rename Herb a *Community Stakeholder* (it pays in exposure). On the
+   way: complain a fence nobody remembers the purpose of out of existence (Chesterton's fence;
+   the raccoons remember) and rename the police *Community Vibes Responders*.
 3. Moral choice: Herb's lost wallet. Post about it, or quietly give it back.
 4. With 3 impact goals, ask Councillor Pruitt for her manager (the voters) to start **Rename
    Everything**, a typing mini-game: type Karen's new name for every street before the sign
    resets. The names get longer. The last one cannot be typed in time, which is the joke.
 5. The **Court of Public Opinion** debate against Judge Ulpian Marsh, with the new move *Do Your
    Own Research*. Roman Law falls.
-6. The Performance Review, then a *To Be Continued* card for Chapter 2.
+6. The Performance Review, then the **Doorbell Cam**: Karen films a complaint at her own front
+   door through a fisheye lens. Pick two escalations (lean into the lens, demand the doorbell's
+   manager, film the doorbell filming her) while two raccoons take her parcel behind her. Dennis
+   posts the clip; it outruns everything Karen has ever posted.
 
 ### Chapter 2: SynerGroup Ltd (the death of work)
 
@@ -122,8 +132,11 @@ started.
 
 ### Chapter 5: The Summit of Concern (the end of the matter)
 
-1. Four hundred private jets land for a global summit on everyone else's carbon footprint. New
-   verb: **Issue a Statement** (key `6`).
+1. **Excess Baggage** at summit security: Karen's Virtue Signal reads 940 dB against a limit of
+   100. Put her lanyards, pins, clip-on septum, $199 blue streak and loyalty cards on the belt,
+   then peel the spray tan, until a woman in beige with one follower (Greg) is left. She runs to
+   duty free and comes back louder. Then four hundred private jets land for a global summit on
+   everyone else's carbon footprint. New verb: **Issue a Statement** (key `6`).
 2. Fix the world: give the summit the motto *All Your Base Are Belong to Inclusion*, press both
    buttons on the two-button console (*ban private jets*, effective after the delegates fly home),
    put the world under review by committee, and offset Karen's jet with a tree she planted in her
