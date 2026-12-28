@@ -61,6 +61,9 @@ func _stamps() -> void:
 	for k in [["room", "Room"], ["minigame", "Mini-game"], ["debate", "Debate"]]:
 		if s.has(k[0]):
 			parts.append("%s %d" % [k[1], roundi(s[k[0]])])
+	var g: Array = GameState.gags.get(str(data["index"]), [])
+	if not g.is_empty():
+		parts.append("Grievances logged %d/%d" % g)
 	var missed := preload("res://scripts/screens/room.gd").fix_count(data) - _count_fixed()
 	var lines := ["DAMAGE GRADE", GameState.grade(score), "  ·  ".join(parts)]
 	var sizes := [18, 84, 13]

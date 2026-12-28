@@ -10,6 +10,7 @@ const SCREENS := {
 	"title": preload("res://scripts/screens/title.gd"),
 	"cold_open": preload("res://scripts/screens/cold_open.gd"),
 	"stinger": preload("res://scripts/screens/stinger.gd"),
+	"grwm": preload("res://scripts/screens/grwm.gd"),
 	"card": preload("res://scripts/screens/card.gd"),
 	"room": preload("res://scripts/screens/room.gd"),
 	"debate": preload("res://scripts/screens/debate.gd"),

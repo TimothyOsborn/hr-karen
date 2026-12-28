@@ -28,7 +28,7 @@ var _found := -1
 var _hinted := {}
 var _barks_played := 0
 var _tabbed_out := false
-var _actions := 0
+var _tried := {}
 
 var world: Node2D
 var bg_reality: Sprite2D
@@ -375,8 +375,9 @@ func _interact(h: Dictionary, verb: String) -> void:
 	karen.flip_h = (r[0] + r[2] / 2.0) < karen.position.x
 	var vars := {"name": h["name"], "impact": GameState.impact, "goal": GameState.impact_goal}
 	var verbs: Dictionary = h["verbs"]
-	if verb != "look":
-		_actions += 1
+	if verb != "look" and verbs.has(verb):
+		_tried["%s:%s" % [h["name"], verb]] = true
+		GameState.gags[str(GameState.chapter)] = [_tried.size(), gag_count(data)]
 	if not verbs.has(verb):
 		await dialogue.play(data["defaults"][verb], vars)
 	else:
@@ -456,7 +457,7 @@ static func fixes(content: Dictionary) -> Array:
 	for h in content.get("hotspots", []):
 		for e in h["verbs"].values():
 			if e.has("once") and e.get("effects", {}).get("impact", 0) > 0:
-				out.append({"name": h["name"], "flag": e["once"], "requires": e.get("requires", ""), "show_flag": h.get("show_flag", ""), "hint": e.get("hint", "")})
+				out.append({"name": h["name"], "flag": e["once"], "requires": e.get("requires", ""), "show_flag": h.get("show_flag", ""), "hint": e.get("hint", ""), "requires_hint": e.get("requires_hint", "")})
 	return out
 
 
@@ -478,12 +479,20 @@ static func receipt_flag(content: Dictionary) -> String:
 	return ""
 
 
-## Fixes found are worth 50, efficiency 30 (non-Look actions against a par; looking is free) and
-## the receipt 20. Rooms without a receipt are scaled up to 100.
+## Every bespoke (non-Look) verb gag in a room: the "Grievances logged" collection.
+static func gag_count(content: Dictionary) -> int:
+	var n := 0
+	for h in content.get("hotspots", []):
+		n += h["verbs"].keys().filter(func(v): return v != "look").size()
+	return n
+
+
+## Fixes found are worth 50, grievances logged 30 (half the room's verb gags earns it all; trying
+## things is the point of a comedy room) and the receipt 20. Rooms without a receipt scale to 100.
 func room_score() -> float:
 	var n := fix_count(data)
 	var score := 50.0 * fixes_found() / maxf(1.0, n)
-	score += clampf(30.0 - 3.0 * maxf(0.0, _actions - (n * 2 + 6)), 0.0, 30.0)
+	score += 30.0 * minf(1.0, _tried.size() / maxf(1.0, gag_count(data) * 0.5))
 	var receipt := receipt_flag(data)
 	if receipt == "":
 		return score * 100.0 / 80.0
@@ -504,7 +513,15 @@ func _check_stuck(delta: float) -> void:
 	for f in fixes(data):
 		if GameState.has_flag(f["flag"]) or _hinted.has(f["flag"]):
 			continue
-		if (f["requires"] != "" and not GameState.has_flag(f["requires"])) or (f["show_flag"] != "" and not GameState.has_flag(f["show_flag"])):
+		if f["requires"] != "" and not GameState.has_flag(f["requires"]):
+			# A gate that isn't itself a fix (a conversation) carries its own nudge.
+			if f["requires_hint"] != "" and not _hinted.has(f["requires"]):
+				_hinted[f["requires"]] = true
+				GameState.trace("hint " + f["requires"])
+				_bark([{"who": "karen", "text": f["requires_hint"]}])
+				return
+			continue
+		if f["show_flag"] != "" and not GameState.has_flag(f["show_flag"]):
 			continue
 		_hinted[f["flag"]] = true
 		var text: String = f["hint"] if f["hint"] != "" else HINTS[(_hinted.size() - 1) % HINTS.size()] % f["name"]

@@ -45,6 +45,8 @@ var lens_on := false
 
 # Per-chapter scores (0-100) for the room, the mini-game and the debate, keyed by chapter index.
 var scores := {}
+## Per chapter, [bespoke verb gags tried, total] in the room ("Grievances logged"). Session only.
+var gags := {}
 # Kept across runs: endings seen, the best score per chapter, and raccoon receipts found.
 var records := {"endings": [], "best": {}, "receipts": [], "moves": {}}
 # A run started from chapter select: scores count, endings don't.

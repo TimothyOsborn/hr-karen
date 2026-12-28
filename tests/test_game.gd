@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless checks for every chapter's content and the shared state logic.
 ## Run: godot --headless --path . --script res://tests/test_game.gd
 
-const SCREENS := ["cold_open", "stinger", "card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
+const SCREENS := ["cold_open", "stinger", "grwm", "card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
 const ENDINGS := ["utopia", "ratiod", "touch_grass", "manager_of_reality"]
 ## Screens whose data lives under a differently named section.
 const SECTIONS := {"ending": "endings"}
@@ -192,8 +192,11 @@ func _test_chapter(c: Dictionary) -> void:
 func _test_room_puzzles(c: Dictionary) -> void:
 	var id: String = c["id"]
 	var fix_flags := {}
+	var once_flags := {}
 	for h in c["hotspots"]:
 		for e in h["verbs"].values():
+			if e.has("once"):
+				once_flags[e["once"]] = true
 			if e.has("once") and e.get("effects", {}).get("impact", 0) > 0:
 				fix_flags[e["once"]] = true
 	var gated := 0
@@ -202,7 +205,8 @@ func _test_room_puzzles(c: Dictionary) -> void:
 		for e in h["verbs"].values():
 			if e.has("requires"):
 				gated += 1
-				check(fix_flags.has(e["requires"]) and e["requires"] != e.get("once", ""), "%s/%s requires %s, which no other fix sets" % [id, h["id"], e["requires"]])
+				var nudged: bool = e.has("requires_hint") and once_flags.has(e["requires"])
+				check((fix_flags.has(e["requires"]) or nudged) and e["requires"] != e.get("once", ""), "%s/%s requires %s, which no other fix sets (or no requires_hint)" % [id, h["id"], e["requires"]])
 				check(e.has("locked"), "%s/%s needs 'locked' lines to hint at what is missing" % [id, h["id"]])
 		if h.get("lens_only", false):
 			receipts += 1

@@ -113,8 +113,9 @@
         "rename": {"lines": [{"who": "karen", "text": "The 'Equity Jar.' No. Equity implies someone has more than me."}]},
         "complaint": {
           "once": "tipjar_fixed",
-          "requires": "espresso_fixed",
-          "locked": [{"who": "karen", "text": "I can't hear myself complain over that machine. It's SCREAMING. One problem at a time."}],
+          "requires": "jess_complained",
+          "requires_hint": "Jess keeps guarding that tip jar with her eyes. Her FACE deserves a complaint.",
+          "locked": [{"who": "karen", "text": "Whose jar IS this? I don't destroy anything until I know who it belongs to. Someone behind that counter."}],
           "lines": [
             {"who": "karen", "text": "A jar at EYE LEVEL, mouth open, asking for money. That's not a tip jar. That's a mugging with a lid."},
             {"who": "barista", "text": "That's literally how I pay rent."},
@@ -202,8 +203,11 @@
         "complaint": {"lines": [
           {"who": "karen", "text": "I'd like to file a complaint about your face."},
           {"who": "barista", "text": "My face?"},
-          {"who": "karen", "text": "Your FACIAL EXPRESSION. It's narrating me. To four million people."}
-        ], "effects": {"complaint": 1, "belonging": 2}},
+          {"who": "karen", "text": "Your FACIAL EXPRESSION. It's narrating me. To four million people."},
+          {"who": "barista", "text": "Ma'am, you've been glaring at my tip jar for six minutes."},
+          {"who": "karen", "text": "YOUR tip jar. Interesting. Very interesting."}
+        ], "once": "jess_complained", "effects": {"complaint": 1, "belonging": 2},
+        "done": [{"who": "karen", "text": "Your face is on file. It's a thick file. Now, about that JAR."}]},
         "rename": {"lines": [
           {"who": "karen", "text": "From now on you're 'Coffee Ally.' It's unpaid, but you get a lanyard, and the lanyard IS the pay."},
           {"who": "barista", "text": "My name's Jess."},

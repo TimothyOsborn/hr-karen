@@ -71,7 +71,7 @@ func _ready() -> void:
 	again.grab_focus.call_deferred()
 	if share:
 		add_child(_share_card(overall))
-	var credits := Style.label("Version 0.7 (Prologue + Chapters 1-5, four endings)  ·  All art AI-generated  ·  Audio synthesised in code  ·  Fonts: Nunito, EB Garamond (SIL OFL)  ·  Made with Godot Engine", 13, Color(0.85, 0.8, 0.95), Style.ui_font(600))
+	var credits := Style.label("Version 0.8  ·  All art AI-generated  ·  Audio synthesised in code  ·  Fonts: Nunito, EB Garamond (SIL OFL)  ·  Made with Godot Engine", 13, Color(0.85, 0.8, 0.95), Style.ui_font(600))
 	credits.position = Vector2(0, 690)
 	credits.size = Vector2(1280, 20)
 	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -169,7 +169,13 @@ func _save_card() -> void:
 	var k := Vector2(img.get_size()) / get_viewport_rect().size
 	var r := _card.get_global_rect()
 	var region := Rect2i(Vector2i(r.position * k), Vector2i(r.size * k)).intersection(Rect2i(Vector2i.ZERO, img.get_size()))
-	var path := "user://karen-run-%s.png" % Time.get_datetime_string_from_system().replace(":", "").replace("T", "-")
+	var file := "karen-run-%s.png" % Time.get_datetime_string_from_system().replace(":", "").replace("T", "-")
+	var pictures := OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
+	var where := "your Pictures folder"
+	var path := pictures.path_join(file)
+	if pictures == "" or not DirAccess.dir_exists_absolute(pictures):
+		path = "user://" + file
+		where = "the game's save folder"
 	var err := img.get_region(region).save_png(path)
-	_card_status.text = ("Saved to %s" % ProjectSettings.globalize_path(path)) if err == OK else "Couldn't save the card. Karen blames the developer."
+	_card_status.text = ("Saved to %s as %s" % [where, file]) if err == OK else "Couldn't save the card. Karen blames the developer."
 	GameState.trace("card_saved")

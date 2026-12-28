@@ -10,6 +10,8 @@ const CHAR_DELAY := 0.016
 const NARRATOR_CHAR_DELAY := 0.012
 
 var speakers := {}
+## Right-click is also Look: a press that started the line doesn't count as skipping it.
+static var _rmb_stale := false
 var active := false
 var _typing := false
 var _choosing := false
@@ -105,6 +107,7 @@ func play(lines: Array, vars := {}) -> void:
 	if lines.is_empty():
 		return
 	active = true
+	_rmb_stale = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 	for line in lines:
 		await _show_line(line, vars)
 	_hide_all()
@@ -157,7 +160,10 @@ func _show_line(line: Dictionary, vars: Dictionary) -> void:
 
 ## Fast-forward: Ctrl, the right mouse button or the pad's X button skips typing and lines.
 static func skipping() -> bool:
-	return Input.is_action_pressed("skip") or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	var rmb := Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	if not rmb:
+		_rmb_stale = false
+	return Input.is_action_pressed("skip") or (rmb and not _rmb_stale)
 
 
 func _wait_advance() -> void:

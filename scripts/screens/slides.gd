@@ -3,7 +3,8 @@ extends Control
 ## endings and the epilogue). Each slide can have a background, character props, a big title, a
 ## centred card, a social feed, a form or a store review, plus dialogue lines; slides without lines
 ## hold for `hold` seconds. A `freeze` slide zooms in on a point and circles it in red, like the
-## meme. Subclasses pick the slides.
+## meme. A `phone` slide shows a vertical video with a like counter and comments popping in.
+## Subclasses pick the slides.
 
 signal finished(next: String)
 
@@ -11,6 +12,7 @@ var data: Dictionary
 var dialogue: Dialogue
 var _layer: Control
 var _bg_layer: Control
+var _likes := 0
 
 
 func _init(content: Dictionary) -> void:
@@ -109,6 +111,8 @@ func _show(s: Dictionary) -> void:
 		layer.add_child(_form(s["form"]))
 	if s.has("steam_review"):
 		layer.add_child(_steam_review(s["steam_review"]))
+	if s.has("phone"):
+		_phone(layer, s["phone"])
 	var old: Array = _bg_layer.get_children().slice(0, -1)
 	var tw := create_tween()
 	tw.tween_property(layer, "modulate:a", 1.0, float(s.get("fade", 0.7)))
@@ -253,6 +257,77 @@ func _form(f: Dictionary) -> Control:
 		st.rotation_degrees = -6
 		v.add_child(st)
 	return panel
+
+
+func _phone(layer: Control, p: Dictionary) -> void:
+	var tex: Texture2D = load(p["img"])
+	var blur := TextureRect.new()
+	blur.texture = tex
+	Style.full_rect(blur)
+	blur.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	blur.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	blur.modulate = Color(0.35, 0.3, 0.4)
+	blur.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(blur)
+	var frame := Panel.new()
+	frame.add_theme_stylebox_override("panel", Style.panel(Style.INK, 26, Color("111111"), 10))
+	frame.position = Vector2(482, 14)
+	frame.size = Vector2(316, 540)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(frame)
+	var video := TextureRect.new()
+	video.texture = tex
+	video.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	video.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	video.position = Vector2(12, 12)
+	video.size = Vector2(292, 516)
+	video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(video)
+	var top := Style.label("REC  " + String(p.get("live", "LIVE")), 15, Color.WHITE, Style.ui_font(900))
+	top.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	top.add_theme_constant_override("outline_size", 6)
+	top.position = Vector2(26, 22)
+	frame.add_child(top)
+	var likes := Style.label("", 20, Color.WHITE, Style.ui_font(900))
+	likes.add_theme_color_override("font_outline_color", Style.BLOOD)
+	likes.add_theme_constant_override("outline_size", 8)
+	likes.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	likes.position = Vector2(90, 488)
+	likes.size = Vector2(200, 30)
+	frame.add_child(likes)
+	var target: int = p.get("likes", 0)
+	var from := _likes
+	_likes = target
+	create_tween().tween_method(func(n: float): likes.text = _short(int(n)) + " LIKES", float(from), float(target), 1.6)
+	for i in p.get("comments", []).size():
+		var c := PanelContainer.new()
+		var sb := Style.panel(Color(1, 1, 1, 0.94), 12, Color("e3dbf0"), 2, false)
+		sb.content_margin_left = 12
+		sb.content_margin_right = 12
+		sb.content_margin_top = 6
+		sb.content_margin_bottom = 6
+		c.add_theme_stylebox_override("panel", sb)
+		var l := Style.label(p["comments"][i], 17, Style.INK, Style.ui_font(800))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(330, 0)
+		c.add_child(l)
+		c.position = Vector2(830, 110 + i * 92)
+		c.rotation_degrees = [-3.0, 2.0, -1.5, 3.0][i % 4]
+		c.modulate.a = 0.0
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(c)
+		var t := create_tween()
+		t.tween_interval(0.9 + 1.1 * i)
+		t.tween_callback(func(): Audio.play("blip_npc", 1.6, -10.0))
+		t.tween_property(c, "modulate:a", 1.0, 0.15)
+
+
+static func _short(n: int) -> String:
+	if n >= 1000000:
+		return "%.1fM" % (n / 1000000.0)
+	if n >= 1000:
+		return "%.1fK" % (n / 1000.0)
+	return str(n)
 
 
 ## A store-page user review, in the dark style every PC gamer will recognise.

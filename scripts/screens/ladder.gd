@@ -113,7 +113,7 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_status)
-	_skip = Style.button("Skip (max grade: D. Karen will claim credit anyway)", 16, Color("6b6b80"))
+	_skip = Style.button("Skip (max grade: C. Karen will claim credit anyway)", 16, Color("6b6b80"))
 	_skip.position = Vector2(560, 600)
 	_skip.hide()
 	_skip.pressed.connect(func():

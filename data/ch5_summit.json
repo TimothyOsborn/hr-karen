@@ -481,13 +481,13 @@
       "card": {"kicker": "EXHIBIT C", "title": "A Code of Conduct", "text": "Four hundred pages. Unread.", "width": 620, "y": 200},
       "lines": [{"who": "narrator", "text": "The archaeologists have not tried."}]},
     {"bg": "res://assets/art/dig_site.jpg", "tint": "#b8aa98",
-      "card": {"kicker": "EXHIBIT D", "title": "A Very Small Trench Coat", "text": "Name badge: DENNIS · MANAGER OF THE WORLD", "width": 620, "y": 200},
+      "card": {"kicker": "EXHIBIT D", "title": "A Very Small Trench Coat", "text": "Name badge: DENNIS · BINS (NIGHTS)", "width": 620, "y": 200},
       "lines": [{"who": "narrator", "text": "Its wearer, scholars agree, was the only one doing any work."}]},
     {"bg": "res://assets/art/dig_site.jpg", "tint": "#8f8474",
       "card": {"kicker": "Recovered from the same stratum", "title": "The Decline and Fall of the Western Empire", "text": "Volume VII: Karen", "size": 30, "width": 820, "y": 200},
       "lines": [{"who": "narrator", "text": "The historian's manuscript was found complete except for its last page, on which he had written only: 'She meant well. That was the trouble.'"}, {"who": "narrator", "text": "Scholars agree the West fell on a Tuesday. They disagree on which."}]},
     {"card": {"title": "Hard times create strong men.\nStrong men create good times.\nGood times create...", "title_size": 34, "width": 860, "y": 220}, "hold": 3.5},
-    {"bg": "res://assets/art/karens_museum.jpg", "card": {"kicker": "SPECIMENS, LATE PASTEL PERIOD  ·  ONE IS A BRAYDEN", "title": "...Karens.", "title_size": 52, "width": 460, "y": 560}, "sfx": "sad_trombone", "hold": 4.0},
+    {"bg": "res://assets/art/karens_museum.jpg", "card": {"kicker": "SPECIMENS, LATE LANYARD PERIOD  ·  THE MIDDLE ONE IS A BRAYDEN", "title": "...Karens.", "title_size": 52, "width": 560, "y": 24}, "sfx": "sad_trombone", "pause": 2.2, "lines": [{"who": "narrator", "text": "'Karen', scholars note, was never a name. It was a job title. Anyone could apply."}]},
     {"steam_review": {"verdict": "Not Recommended", "hours": "{hours} hrs on record ({complaint_hours} hrs at time of complaint)", "author": "KAREN  ·  1 product in account  ·  1 review  ·  reviewing {streamers} playthrough", "text": "I was promised a world to save. I SAVED it. Then some 'historian' said I ended Western civilisation. Unverified. The raccoons were the only competent staff. No option to speak to the developer's manager. I checked. Twice. {escort_line} The game gave me a '{grade}'. 1/10.", "footer": "41,206 people found this review funny  ·  3 people found it helpful (all raccoons)  ·  {receipts} receipts kept for my lawyer (a raccoon)"}, "lines": [{"who": "karen", "text": "There. Now the GAME knows how I feel."}]}
   ]},
   "end_card": {
@@ -497,7 +497,7 @@
     "narrator": "Here ends the Chronicle. The historian has gone to sit in a field.",
     "credits": [
       "A [Pseudonymous Studio TBD] production, built with AI agents",
-      "All visual art AI-generated (every prompt logged in art/PROMPTS.md)",
+      "All visual art AI-generated. A human picked which ones.",
       "Narration after Edward Gibbon (1737-1794), who is not responsible",
       "No raccoons were harmed. Several were promoted."
     ],
