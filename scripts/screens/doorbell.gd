@@ -313,7 +313,7 @@ func _post() -> void:
 	count.tween_method(func(x: float): views.text = "%s views" % _commas(int(x)), 0.0, total, 2.4 if not Dialogue.skipping() else 0.3).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
 	count.tween_callback(func(): Audio.play("combo"))
 	await count.finished
-	await get_tree().create_timer(0.6 if not Dialogue.skipping() else 0.1).timeout
+	await get_tree().create_timer(float(p.get("hold", 3.0)) if not Dialogue.skipping() else 0.1).timeout
 
 
 static func _commas(n: int) -> String:
