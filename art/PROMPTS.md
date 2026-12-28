@@ -341,3 +341,24 @@ cardigan so the lilac background stays lilac. The untouched renders are kept as 
 |---|---|
 | title_art | 171,469 484,469 427,597 150,560 |
 | burning_office | 700,400 800,380 640,420 760,460 590,410 560,360 600,470 575,440 610,330 |
+
+## Playtest round 5: Get Ready With Karen (chapter 3 opener)
+
+Shown inside a phone frame by `slides.gd` (`phone` slides). The generator baked a made-up word onto the raccoon's cereal box; the shipped copy paints it out with the box colour (the source keeps it).
+
+### grwm_1_tan (Get Ready With Karen, 9:16; reference: karen)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration pushed into caricature, thin dark plum outlines. The same woman as the reference (spiky zebra-foiled blonde hair with dark roots, white sunglasses on her head, gold hoops, acid chartreuse cardigan) filming herself in a cramped pastel pink bathroom at 5 a.m., a big ring light glowing behind the phone position. She is applying fake tan to her face with a full-size house-painting paint roller dripping orange, one half of her face already streaky bright orange, orange handprints on the mirror, eyes wide with grim determination, mouth pursed. Medium close-up, chest up, facing the viewer as if the viewer is her front camera. No text, no letters, no logos.
+
+### grwm_2_blue (9:16; reference: karen)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration pushed into caricature, thin dark plum outlines. The same woman as the reference (spiky zebra-foiled blonde hair with dark roots, white sunglasses on her head, gold hoops, acid chartreuse cardigan, streaky orange spray tan) in a cramped pastel pink bathroom lit by a ring light, clipping a thick electric-blue clip-on hair extension streak into the front of her blonde hair, the white paper price tag still dangling from it on a string, while a fake silver clip-on septum ring pinches her nose so hard her eyes water and she winces, forcing a 'cool' smile anyway. A crumpled shopping bag on the sink. Medium close-up, chest up, facing the viewer as if the viewer is her front camera. No text, no letters, no logos.
+
+### grwm_3_lanyards (9:16; reference: karen)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration pushed into caricature, thin dark plum outlines. The same woman as the reference (spiky zebra-foiled blonde hair with dark roots, a bright electric-blue clip-on streak with a price tag, white sunglasses on her head, gold hoops, acid chartreuse cardigan, streaky orange spray tan) in a pastel pink bathroom by a ring light, hanging a fourteenth lanyard around her neck on top of thirteen others crammed with slogan pins (blank shapes only, no flags, no pronouns), the weight bowing her shoulders, while she writes furiously in a pastel journal with a fluffy pen, a serene fake-spiritual smile, eyes closed, little sparkles around her. Medium close-up, chest up, facing the viewer as if the viewer is her front camera. No text, no letters, no logos.
+
+### grwm_4_raccoon (9:16; reference: raccoon)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration, thin dark plum outlines, matching the reference raccoon design. The camera has flipped to the back camera: in the doorway of a cramped pastel pink bathroom at dawn stands a cartoon raccoon in a tan trench coat, caught red-handed, holding up its own small phone with a tiny clip-on ring light, filming the viewer, one paw giving an awkward little wave, an open box of cereal tucked under its arm, a guilty but unbothered expression. Bathroom towels and a ring-light stand visible at the edge. No text, no letters, no logos.
+
