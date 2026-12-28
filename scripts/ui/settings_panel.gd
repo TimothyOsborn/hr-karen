@@ -43,7 +43,7 @@ func _ready() -> void:
 	v.add_child(_slider_row("Sound effects", "sfx"))
 	_full = Style.button("", 18, Style.LILAC)
 	_full.pressed.connect(func():
-		GameState.set_setting("fullscreen", not GameState.settings["fullscreen"])
+		GameState.set_setting("fullscreen", not _is_fullscreen())
 		_refresh())
 	v.add_child(_full)
 	_speed = Style.button("", 18, Style.LILAC)
@@ -127,13 +127,18 @@ func _cycle_speed() -> void:
 	_refresh()
 
 
+## The window can be fullscreen from the command line or the OS without the setting knowing.
+func _is_fullscreen() -> bool:
+	return DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+
+
 func _refresh() -> void:
 	var label := "Normal"
 	for s in SPEEDS:
 		if is_equal_approx(s[0], GameState.settings["text_speed"]):
 			label = s[1]
 	_speed.text = "Text speed: %s" % label
-	_full.text = "Fullscreen: %s" % ("On" if GameState.settings["fullscreen"] else "Off")
+	_full.text = "Fullscreen: %s" % ("On" if _is_fullscreen() else "Off")
 	_relaxed.text = "Relaxed Timers: %s" % ("On" if GameState.settings["relaxed"] else "Off")
 
 
