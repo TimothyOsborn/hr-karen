@@ -54,6 +54,7 @@
     {"who": "system", "text": "New verb: MANDATE A TRAINING (key 6). Removes workers from work, for their own good."}
   ],
   "hotspots": [
+    {"id": "receipt", "name": "raccoon at the printer", "rect": [1050, 550, 60, 90], "walk_x": 1000, "show_flag": "training_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon at the printer. Nobody's touched that printer since 2019. Initiative!"}]}, "manager": {"lines": [{"who": "raccoon", "text": "Everyone's manager is in the training, ma'am. I report to the printer."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me, who authorised that print job?"}, {"who": "raccoon", "text": "Everyone's in the training, ma'am. I'm printing the payroll. Here's your receipt."}, {"who": "karen", "text": "Double-sided. Finally, someone here who cares about the planet."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "ONLY EMPLOYEE NOT IN TRAINING IS A RACCOON; PAYROLL 'ROBUST'"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
     {
       "id": "screen", "name": "lobby screen", "rect": [410, 186, 270, 130], "walk_x": 545,
       "verbs": {
@@ -152,6 +153,8 @@
         "training": {"lines": [{"who": "performer", "text": "I did all the trainings already. At double speed. While closing three accounts."}]},
         "complaint": {
           "once": "performer_gone",
+          "requires": "stonks_fixed",
+          "locked": [{"who": "performer", "text": "My numbers are on the wall, Karen. Hard to argue with a chart."}, {"who": "karen", "text": "...Unless the chart stops measuring numbers. Hmm."}],
           "lines": [
             {"who": "karen", "text": "Jo, I've had a complaint. From me. Your output is 300 per cent of target."},
             {"who": "performer", "text": "...Thank you?"},

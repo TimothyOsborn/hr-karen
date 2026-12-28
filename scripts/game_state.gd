@@ -12,7 +12,8 @@ const PILLAR_MAX := 5
 const PRODUCTIVITY_BASE := 120.0
 const SAVE_PATH := "user://save.json"
 const RECORDS_PATH := "user://records.json"
-const GRADES := [[90.0, "S"], [75.0, "A"], [55.0, "B"], [35.0, "C"], [0.0, "D"]]
+const GRADES := [[92.0, "S"], [78.0, "A"], [58.0, "B"], [38.0, "C"], [0.0, "D"]]
+const SCORE_WEIGHTS := {"room": 0.30, "minigame": 0.35, "debate": 0.35}
 
 # Karen's view. `impact` and `impact_goal` are per chapter; the rest accumulate over the game.
 var impact := 0
@@ -43,8 +44,10 @@ var lens_on := false
 
 # Per-chapter scores (0-100) for the room, the mini-game and the debate, keyed by chapter index.
 var scores := {}
-# Kept across runs: endings seen and the best score per chapter.
-var records := {"endings": [], "best": {}}
+# Kept across runs: endings seen, the best score per chapter, and raccoon receipts found.
+var records := {"endings": [], "best": {}, "receipts": []}
+# A run started from chapter select: scores count, endings don't.
+var practice := false
 
 var _trace: FileAccess
 
@@ -88,6 +91,7 @@ func reset() -> void:
 	flags = {}
 	lens_on = false
 	scores = {}
+	practice = false
 	changed.emit()
 
 
@@ -238,15 +242,18 @@ func record_score(kind: String, value: float) -> void:
 	scores[key][kind] = clampf(value, 0.0, 100.0)
 
 
-## The average of whatever the chapter recorded, or -1 when it recorded nothing.
+## The weighted average of whatever the chapter recorded, or -1 when it recorded nothing.
 func chapter_score(index: int) -> float:
 	var s: Dictionary = scores.get(str(index), {})
 	if s.is_empty():
 		return -1.0
 	var total := 0.0
-	for v in s.values():
-		total += float(v)
-	return total / s.size()
+	var weight := 0.0
+	for k in s:
+		var w: float = SCORE_WEIGHTS.get(k, 0.3)
+		total += float(s[k]) * w
+		weight += w
+	return total / weight
 
 
 func overall_score() -> float:
@@ -278,6 +285,8 @@ func record_best(chapter_id: String, score: float) -> bool:
 
 
 func record_ending(id: String) -> void:
+	if practice:
+		return
 	if not id in records["endings"]:
 		records["endings"].append(id)
 		_save_records()
@@ -290,6 +299,18 @@ func _load_records() -> void:
 	if d is Dictionary:
 		records["endings"] = d.get("endings", [])
 		records["best"] = d.get("best", {})
+		records["receipts"] = d.get("receipts", [])
+
+
+func record_receipt(chapter_id: String) -> void:
+	if not chapter_id in records["receipts"]:
+		records["receipts"].append(chapter_id)
+		_save_records()
+
+
+## Keeps the highest value seen for a run statistic (best combo and so on).
+func count_max(key: String, value: int) -> void:
+	counts[key] = maxi(int(counts.get(key, 0)), value)
 
 
 func _save_records() -> void:

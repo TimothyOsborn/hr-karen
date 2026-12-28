@@ -13,12 +13,16 @@ var _goal_label: Label
 var _card: PanelContainer
 var _toasts: VBoxContainer
 var _confetti: CPUParticles2D
+var _fix_flags: Array
+var _fixes_label: Label
 
 
-## `rows` lists [label, GameState.stat key] pairs shown under the Belonging Score.
-func _init(subtitle := "", rows := []) -> void:
+## `rows` lists [label, GameState.stat key] pairs shown under the Belonging Score. `fix_flags` are
+## the room's fixes, counted on a "Fixes found" line so completionists know to keep looking.
+func _init(subtitle := "", rows := [], fix_flags := []) -> void:
 	_subtitle = subtitle
 	_row_specs = rows if not rows.is_empty() else DEFAULT_ROWS
+	_fix_flags = fix_flags
 
 
 func _ready() -> void:
@@ -50,6 +54,9 @@ func _ready() -> void:
 	_goal_bar.add_theme_stylebox_override("background", bg)
 	_goal_bar.add_theme_stylebox_override("fill", fill)
 	v.add_child(_goal_bar)
+	_fixes_label = Style.label("", 12, Color(0.5, 0.45, 0.65), Style.ui_font(800))
+	_fixes_label.visible = not _fix_flags.is_empty()
+	v.add_child(_fixes_label)
 	for key in ["Belonging Score"] + _row_specs.map(func(r): return r[0]):
 		var h := HBoxContainer.new()
 		var name_label := Style.label(key, 15, Style.INK, Style.ui_font(650))
@@ -108,6 +115,8 @@ func _refresh() -> void:
 	create_tween().tween_property(_goal_bar, "value", float(mini(GameState.impact, GameState.impact_goal)), 0.5)
 	for r in _row_specs:
 		_rows[r[0]].text = str(GameState.stat(r[1]))
+	var found := _fix_flags.filter(func(f): return GameState.has_flag(f)).size()
+	_fixes_label.text = "Fixes found: %d / %d%s" % [found, _fix_flags.size(), "  (more to find)" if found < _fix_flags.size() and GameState.impact_goal_met() else ""]
 
 
 func _on_toast(text: String) -> void:

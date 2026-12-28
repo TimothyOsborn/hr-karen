@@ -50,6 +50,7 @@
     {"who": "system", "text": "New verb: POST ABOUT IT (key 6). If it isn't posted, did it even help?"}
   ],
   "hotspots": [
+    {"id": "receipt", "name": "raccoon in the crate", "rect": [972, 578, 56, 66], "walk_x": 940, "show_flag": "charity_posted", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon in the food bank crate. Eating. Without POSTING. Psychopath."}]}, "manager": {"lines": [{"who": "raccoon", "text": "The vicar, ma'am. He forgave me in advance. Twice."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me. That food is for people who NEED it."}, {"who": "raccoon", "text": "Taking it to the shelter, ma'am. The vicar asked. ...Most of it. Here's your receipt."}, {"who": "karen", "text": "Did you at least get a PHOTO?"}, {"who": "raccoon", "text": "No, ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON DELIVERS FOOD BANK TO SHELTER, KEEPS 'A FEW TINS FOR ADMIN'"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
     {
       "id": "board", "name": "church sign", "rect": [228, 365, 116, 150], "walk_x": 400,
       "verbs": {
@@ -127,6 +128,8 @@
         "committee": {"lines": [{"who": "karen", "text": "A committee on tins? No. Charity doesn't need a committee. It needs an AUDIENCE."}]},
         "post": {
           "once": "charity_posted",
+          "requires": "space_fixed",
+          "locked": [{"who": "karen", "text": "Post it from 'St. Barnabas'? That's not a brand, that's a ghost. Rebrand the church first."}],
           "lines": [
             {"who": "karen", "text": "Watch and learn. One tin, held at chin height. Natural light. And... posted. 'Gave back to my community today. Humbled.'"},
             {"who": "derek", "text": "You're... taking the tin back?"},

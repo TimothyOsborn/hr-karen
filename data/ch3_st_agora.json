@@ -54,6 +54,7 @@
     {"who": "system", "text": "New verb: ADD A CONTENT WARNING (key 6). Buries anything under warnings."}
   ],
   "hotspots": [
+    {"id": "receipt", "name": "raccoon with forty library books", "rect": [495, 392, 50, 78], "walk_x": 520, "show_flag": "library_warned", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon leaving the library with forty books. At least SOMEONE reads the content warnings."}]}, "manager": {"lines": [{"who": "raccoon", "text": "Diogenes, ma'am. He's in a skip now. Great guy."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Did you read the content warning on those?"}, {"who": "raccoon", "text": "Every word, ma'am. That's why we're taking them. Here's your receipt."}, {"who": "karen", "text": "Due back WHEN?"}, {"who": "raccoon", "text": "Ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON BORROWS ENTIRE PHILOSOPHY SECTION; LIBRARIAN 'JUST GLAD SOMEONE ASKED'"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
     {
       "id": "diogenes", "name": "Diogenes", "rect": [82, 448, 176, 200], "walk_x": 300, "hidden_flag": "diogenes_gone",
       "verbs": {
@@ -140,6 +141,8 @@
         "training": {"lines": [{"who": "karen", "text": "Training for the trolley driver: 'Multi-Track Drifting Is Not a Strategy.'"}]},
         "warning": {
           "once": "trolley_paused",
+          "requires": "circle_fixed",
+          "locked": [{"who": "student", "text": "The debate club will argue about the warning for weeks."}, {"who": "karen", "text": "Then the debate club needs to STOP debating. Lovingly. With a new sign."}],
           "lines": [
             {"who": "karen", "text": "Content warning: trolleys, choices, consequences. Demo PAUSED, pending stakeholder consultation."},
             {"who": "student", "text": "But... there are people tied to the tracks right now. Six of them."},

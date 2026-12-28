@@ -85,6 +85,7 @@ func _test_chapter(c: Dictionary) -> void:
 				check(e.get("gate", "") == "impact", "%s: the escalation event should be impact-gated" % id)
 	check(fixes >= int(c.get("impact_goal", 3)), "%s: need at least impact_goal fixable problems, found %d" % [id, fixes])
 	check(events_used == 1, "%s: exactly one hotspot should end the room, found %d" % [id, events_used])
+	_test_room_puzzles(c)
 
 	if c.has("debate"):
 		var d: Dictionary = c["debate"]
@@ -167,6 +168,31 @@ func _test_chapter(c: Dictionary) -> void:
 	var review: Dictionary = c["review"]
 	for f in review.get("facts", []):
 		check(f.has("flag") and f.has("text"), "%s: review facts need flag and text" % id)
+
+
+## Gated fixes must unlock from another fix in the same room, and every room hides exactly one
+## Reality-Lens-only receipt that appears once one of the room's fixes is done.
+func _test_room_puzzles(c: Dictionary) -> void:
+	var id: String = c["id"]
+	var fix_flags := {}
+	for h in c["hotspots"]:
+		for e in h["verbs"].values():
+			if e.has("once") and e.get("effects", {}).get("impact", 0) > 0:
+				fix_flags[e["once"]] = true
+	var gated := 0
+	var receipts := 0
+	for h in c["hotspots"]:
+		for e in h["verbs"].values():
+			if e.has("requires"):
+				gated += 1
+				check(fix_flags.has(e["requires"]) and e["requires"] != e.get("once", ""), "%s/%s requires %s, which no other fix sets" % [id, h["id"], e["requires"]])
+				check(e.has("locked"), "%s/%s needs 'locked' lines to hint at what is missing" % [id, h["id"]])
+		if h.get("lens_only", false):
+			receipts += 1
+			check(not h.has("show_flag") or fix_flags.has(h["show_flag"]), "%s: the receipt should appear after a fix" % id)
+			check(h["verbs"].values().any(func(e): return e.has("once") and e.get("effects", {}).get("impact", 0) == 0), "%s: the receipt should be collectable and not count as a fix" % id)
+	check(gated >= 1, "%s: the room needs at least one two-step fix" % id)
+	check(receipts == 1, "%s: the room should hide exactly one receipt, found %d" % [id, receipts])
 
 
 func _check_lines(where: String, lines: Array, speakers: Dictionary) -> void:
@@ -274,7 +300,8 @@ func _test_scores(s: Node) -> void:
 	s.record_score("room", 100.0)
 	s.record_score("debate", 40.0)
 	s.record_score("minigame", 250.0)
-	check(is_equal_approx(s.chapter_score(0), 80.0), "chapter score should average the clamped parts")
+	check(is_equal_approx(s.chapter_score(0), 79.0), "chapter score should weight the clamped parts 30/35/35")
 	check(s.grade(95.0) == "S" and s.grade(80.0) == "A" and s.grade(60.0) == "B" and s.grade(40.0) == "C" and s.grade(5.0) == "D", "grade thresholds")
+	check(s.grade(91.0) == "A", "S should need 92")
 	s.reset()
 	check(s.scores.is_empty(), "reset should clear scores")

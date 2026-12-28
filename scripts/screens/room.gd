@@ -22,6 +22,7 @@ var _walk_max := 1010.0
 var _idle_time := 0.0
 var _barks_played := 0
 var _tabbed_out := false
+var _actions := 0
 
 var world: Node2D
 var bg_reality: Sprite2D
@@ -82,7 +83,7 @@ func _ready() -> void:
 	reality_hud.modulate.a = 0.0
 	reality_hud.hide()
 	add_child(reality_hud)
-	dashboard = Dashboard.new(room.get("dashboard_subtitle", ""), room.get("dashboard_rows", []))
+	dashboard = Dashboard.new(room.get("dashboard_subtitle", ""), room.get("dashboard_rows", []), fixes(data).map(func(f): return f["flag"]))
 	add_child(dashboard)
 	verb_bar = VerbBar.new(data["verbs"])
 	verb_bar.lens_pressed.connect(toggle_lens)
@@ -293,6 +294,8 @@ func _hotspot_at(pos: Vector2) -> Dictionary:
 			continue
 		if h.has("show_flag") and not GameState.has_flag(h["show_flag"]):
 			continue
+		if h.get("lens_only", false) and not GameState.lens_on:
+			continue
 		var r: Array = h["rect"]
 		if Rect2(r[0], r[1], r[2], r[3]).has_point(pos):
 			return h
@@ -342,12 +345,17 @@ func _interact(h: Dictionary, verb: String) -> void:
 	karen.flip_h = (r[0] + r[2] / 2.0) < karen.position.x
 	var vars := {"name": h["name"], "impact": GameState.impact, "goal": GameState.impact_goal}
 	var verbs: Dictionary = h["verbs"]
+	if verb != "look":
+		_actions += 1
 	if not verbs.has(verb):
 		await dialogue.play(data["defaults"][verb], vars)
 	else:
 		var entry: Dictionary = verbs[verb]
 		if entry.has("once") and GameState.has_flag(entry["once"]):
 			await dialogue.play(entry.get("done", entry["lines"]), vars)
+		elif entry.has("requires") and not GameState.has_flag(entry["requires"]):
+			GameState.trace("locked %s" % h["id"])
+			await dialogue.play(entry["locked"], vars)
 		elif entry.get("gate", "") == "impact" and not GameState.impact_goal_met():
 			await dialogue.play(entry["locked"], vars)
 		elif entry.has("choice"):
@@ -358,6 +366,9 @@ func _interact(h: Dictionary, verb: String) -> void:
 			await _play_with_effects(option["lines"], option.get("effects", {}), vars)
 		else:
 			await _play_with_effects(entry["lines"], entry.get("effects", {}), vars, entry.get("once", ""))
+			if h.get("lens_only", false) and entry.has("once"):
+				GameState.record_receipt(data["id"])
+				GameState.trace("receipt")
 			if entry.has("event"):
 				await _run_event(data["events"][entry["event"]])
 				return
@@ -393,7 +404,7 @@ func _play_with_effects(lines: Array, effects: Dictionary, vars: Dictionary, onc
 
 ## The room's closing beat: the boss walks in, says their piece, and the chapter moves on.
 func _run_event(ev: Dictionary) -> void:
-	GameState.record_score("room", fixes_found() * 100.0 / maxf(1.0, fix_count(data)))
+	GameState.record_score("room", room_score())
 	if ev.has("actor"):
 		var s: Sprite2D = actors[ev["actor"]]
 		s.show()
@@ -423,6 +434,28 @@ static func fix_count(content: Dictionary) -> int:
 
 func fixes_found() -> int:
 	return fixes(data).filter(func(f): return GameState.has_flag(f["flag"])).size()
+
+
+## The flag set by the room's Reality-Lens-only receipt, or "" when the room has none.
+static func receipt_flag(content: Dictionary) -> String:
+	for h in content.get("hotspots", []):
+		if h.get("lens_only", false):
+			for e in h["verbs"].values():
+				if e.has("once"):
+					return e["once"]
+	return ""
+
+
+## Fixes found are worth 50, efficiency 30 (non-Look actions against a par; looking is free) and
+## the receipt 20. Rooms without a receipt are scaled up to 100.
+func room_score() -> float:
+	var n := fix_count(data)
+	var score := 50.0 * fixes_found() / maxf(1.0, n)
+	score += clampf(30.0 - 3.0 * maxf(0.0, _actions - (n * 2 + 6)), 0.0, 30.0)
+	var receipt := receipt_flag(data)
+	if receipt == "":
+		return score * 100.0 / 80.0
+	return score + (20.0 if GameState.has_flag(receipt) else 0.0)
 
 
 ## Karen gets bored when the player does: barks after a long idle, and once on tabbing back in.

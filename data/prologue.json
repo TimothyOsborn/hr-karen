@@ -43,9 +43,11 @@
     {"who": "system", "text": "Pick a Karen verb at the bottom, then click something. Press TAB (or the Reality Lens button) to see what is actually happening."}
   ],
   "lens_first_time": [
-    {"who": "karen", "text": "Ew. Negativity. Turn that off, it's giving first century."}
+    {"who": "karen", "text": "Ew. Negativity. Turn that off, it's giving first century."},
+    {"who": "system", "text": "Some things only exist in the Reality Lens. Karen can still file a complaint about them. Each chapter hides one raccoon receipt."}
   ],
   "hotspots": [
+    {"id": "receipt", "name": "raccoon in a trench coat", "rect": [858, 250, 94, 150], "walk_x": 870, "show_flag": "tipjar_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon in a trench coat. Nobody's reacting. ...Emotional support raccoon. Not my business."}]}, "manager": {"lines": [{"who": "raccoon", "text": "I AM management now, ma'am. Different franchise."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me. Are you STEALING that tip jar?"}, {"who": "raccoon", "text": "Redistributing, ma'am. Here's your receipt."}, {"who": "karen", "text": "...Itemised. Finally, someone in this café with standards."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON ISSUES ONLY RECEIPT IN CAFÉ'S FIFTY-YEAR HISTORY"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
     {
       "id": "door", "name": "restroom door", "rect": [135, 175, 155, 330], "walk_x": 270,
       "verbs": {
@@ -111,6 +113,8 @@
         "rename": {"lines": [{"who": "karen", "text": "The 'Equity Jar.' Hm. No. Still implies money, and money implies someone has more of it than me."}]},
         "complaint": {
           "once": "tipjar_fixed",
+          "requires": "espresso_fixed",
+          "locked": [{"who": "karen", "text": "I can't hear myself complain over that machine. It's SCREAMING. Deal with the espresso machine first."}],
           "lines": [
             {"who": "karen", "text": "Tipping is coercion with extra steps. And it is at EYE LEVEL."},
             {"who": "barista", "text": "That's literally how I pay rent."},
