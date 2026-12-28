@@ -13,6 +13,8 @@ var speakers := {}
 ## Right-click is also Look: a press that started the line doesn't count as skipping it.
 static var _rmb_stale := false
 var active := false
+## Narrator parchment sits at the bottom instead of the top (slides whose top is taken).
+var narrator_bottom := false
 var _typing := false
 var _choosing := false
 
@@ -127,6 +129,11 @@ func _show_line(line: Dictionary, vars: Dictionary) -> void:
 		_hint.hide()
 		_narr_box.show()
 		_narr_text.text = "[i]%s[/i]" % text
+		_narr_box.position.y = 40.0
+		if narrator_bottom:
+			_narr_box.reset_size()
+			_narr_box.position.y = 706.0 - maxf(_narr_box.size.y, 96.0)
+			(func(): _narr_box.position.y = 706.0 - _narr_box.size.y).call_deferred()
 		label = _narr_text
 		delay = NARRATOR_CHAR_DELAY
 	else:

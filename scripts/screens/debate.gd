@@ -25,6 +25,7 @@ var _composure := 3
 var _d: Dictionary
 var _composure_bar: HBoxContainer
 var _flash: ColorRect
+var _hud: Array[CanvasItem] = []
 var _slam: Label
 var _lines: Control
 var _cred := CREDIBILITY
@@ -77,8 +78,13 @@ func _ready() -> void:
 	var bg := Sprite2D.new()
 	bg.texture = load(_d["bg"])
 	bg.centered = false
-	bg.modulate = Color(0.55, 0.45, 0.7)
+	bg.material = _desaturate(0.6)
 	_stage.add_child(bg)
+	var wash := ColorRect.new()
+	wash.size = Vector2(1280, 720)
+	wash.color = Color(_d.get("wash", "#2D2446"), 0.45 if not _d.has("wash") else 0.3)
+	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(wash)
 	_lines = Control.new()
 	_lines.size = Vector2(1280, 720)
 	_lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -187,13 +193,16 @@ func _ready() -> void:
 		b.pressed.connect(func(): _move_chosen.emit(m["id"]))
 		_moves.add_child(b)
 	_show_moves(false)
+	for c in get_children():
+		if c != _stage:
+			_hud.append(c)
 
 	_flash = ColorRect.new()
 	Style.full_rect(_flash)
 	_flash.color = Color(1, 1, 1, 0)
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_flash)
-	_slam = Style.label("", 40, Color("fff176"), Style.ui_font(900))
+	_slam = Style.label("", 54, Color("fff176"), Style.ui_font(900))
 	_slam.add_theme_color_override("font_outline_color", Style.INK)
 	_slam.add_theme_constant_override("outline_size", 12)
 	_slam.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -204,15 +213,37 @@ func _ready() -> void:
 	strip.border_width_top = 4
 	strip.border_width_bottom = 4
 	_slam.add_theme_stylebox_override("normal", strip)
-	_slam.size = Vector2(1280, 70)
-	_slam.position = Vector2(0, 112)
-	_slam.pivot_offset = Vector2(640, 35)
+	_slam.size = Vector2(1280, 84)
+	_slam.position = Vector2(0, 180)
+	_slam.pivot_offset = Vector2(640, 42)
 	_slam.hide()
 	add_child(_slam)
 
 	dialogue = Dialogue.new(data["speakers"])
 	add_child(dialogue)
 	_run.call_deferred()
+
+
+static func _desaturate(amount: float) -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """shader_type canvas_item;
+uniform float amount;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV) * COLOR;
+	float g = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+	COLOR = vec4(mix(c.rgb, vec3(g), amount), c.a);
+}"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("amount", amount)
+	return m
+
+
+## Fades the bars, prompt and move buttons out of the way of a freeze frame (or back in).
+func _set_hud(on: bool) -> void:
+	var t := create_tween().set_parallel(true)
+	for c in _hud:
+		t.tween_property(c, "modulate:a", 1.0 if on else 0.0, 0.12)
 
 
 func _portrait(path: String, feet: Vector2, k: float) -> Sprite2D:
@@ -373,6 +404,10 @@ func _excuse_me(instant := false, round_index := 0) -> void:
 	var hits: Array = _d.get("hits", [])
 	_slam.text = hits[round_index] if round_index < hits.size() else SLAMS[power - 1]
 	_slam.visible = _slam.text != ""
+	var fs := 54
+	while fs > 28 and _slam.get_theme_font("font").get_string_size(_slam.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 1080.0:
+		fs -= 2
+	_slam.add_theme_font_size_override("font_size", fs)
 	_slam.scale = Vector2(1.0, 2.2)
 	_flash.color.a = 0.85
 	var t := create_tween().set_parallel(true)
@@ -386,7 +421,7 @@ func _excuse_me(instant := false, round_index := 0) -> void:
 		tags.append("COMBO x%d" % _combo)
 	if instant:
 		tags.append("INSTANT TAKE +5")
-		_float_text("\"You're welcome, %s. That was ME.\"" % GameState.streamer_vars()["streamer"], Vector2(70, 330), Color.WHITE, 22)
+		_float_text("\"You're welcome, %s. That was ME.\"" % GameState.streamer_vars()["streamer"], Vector2(400, 300), Color.WHITE, 22)
 	_combo_label.text = "   ".join(tags)
 	if not tags.is_empty():
 		Audio.play("combo", 0.9 + 0.1 * power, -4.0)
@@ -460,18 +495,20 @@ func _knockout() -> void:
 	Audio.play("impact", 0.6, -2.0)
 	var z := create_tween().set_parallel(true)
 	z.tween_property(_flash, "color:a", 0.0, 0.25)
-	z.tween_property(_stage, "scale", Vector2(1.3, 1.3), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	var focus := (Vector2(640, 330) - Vector2(_boss_x, 330) * 1.3).clamp(Vector2(1280, 720) * -0.3, Vector2.ZERO)
+	z.tween_property(_stage, "scale", Vector2(1.2, 1.2), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var mid := (_karen.position.x + _boss_x) / 2.0
+	var focus := (Vector2(640, 330) - Vector2(mid, 330) * 1.2).clamp(Vector2(1280, 720) * -0.2, Vector2.ZERO)
+	_set_hud(false)
 	z.tween_property(_stage, "position", focus, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	z.tween_property(_stage, "modulate", Color(0.8, 0.78, 0.85), 0.25)
 	await z.finished
-	var ko := Style.label("K.O.", 190, Style.HAZARD, Style.ui_font(900))
+	var ko := Style.label("K.O.", 260, Style.HAZARD, Style.ui_font(900))
 	ko.add_theme_color_override("font_outline_color", Color.WHITE)
 	ko.add_theme_constant_override("outline_size", 22)
 	ko.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ko.size = Vector2(1280, 240)
-	ko.position = Vector2(0, 250)
-	ko.pivot_offset = Vector2(640, 120)
+	ko.size = Vector2(1280, 320)
+	ko.position = Vector2(0, 190)
+	ko.pivot_offset = Vector2(640, 160)
 	ko.rotation_degrees = -10
 	ko.scale = Vector2(3, 3)
 	add_child(ko)
@@ -487,6 +524,7 @@ func _knockout() -> void:
 	back.tween_property(_stage, "position", Vector2.ZERO, 0.25)
 	back.tween_property(_stage, "modulate", Color.WHITE, 0.25)
 	await back.finished
+	_set_hud(true)
 
 
 ## After a miss, shows which move would have landed, so a failure teaches the tell.
@@ -615,7 +653,7 @@ func _escorted_out() -> void:
 	for i in count:
 		var left := i % 2 == 0
 		var row := i / 2
-		var r := _portrait("res://assets/art/raccoon.png", Vector2(-120.0 - 80.0 * row if left else 1400.0 + 80.0 * row, 760.0 - 14.0 * row), 1.5 - 0.15 * row)
+		var r := _portrait("res://assets/art/raccoon.png", Vector2(-120.0 - 80.0 * row if left else 1400.0 + 80.0 * row, 690.0 - 14.0 * row), 1.35 - 0.12 * row)
 		r.flip_h = not left
 		r.z_index = -row
 		guards.append(r)
@@ -635,18 +673,21 @@ func _escorted_out() -> void:
 	if _escorts == 1:
 		await dialogue.play(lines.slice(1))
 	# The front pair of guards hoists her: one combined sprite of two raccoons carrying the plank.
-	var carried := _portrait("res://assets/art/karen_escorted_raccoons.png", Vector2(480, 790), 1.15)
+	var carried := _portrait("res://assets/art/karen_escorted_raccoons.png", Vector2(480, 720), 1.15)
 	carried.z_index = 2
 	_karen.visible = false
 	for g in guards.slice(0, 2):
 		g.visible = false
 	var lift := create_tween()
-	lift.tween_property(carried, "position:y", 750.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	lift.tween_property(carried, "position:y", 655.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await lift.finished
 	badge.queue_free()
 	# Freeze frame on the plank, then the stamp lands on her.
 	Audio.play("scratch")
+	_set_hud(false)
+	_flash.color.a = 0.9
 	var zoom := create_tween().set_parallel(true)
+	zoom.tween_property(_flash, "color:a", 0.0, 0.3)
 	zoom.tween_property(_stage, "modulate", Color(0.62, 0.6, 0.66), 0.12)
 	zoom.tween_property(_stage, "scale", Vector2(1.12, 1.12), 0.12)
 	zoom.tween_property(_stage, "position", Vector2(-70, -55), 0.12)
@@ -688,6 +729,7 @@ func _escorted_out() -> void:
 	unfreeze.tween_property(_stage, "modulate", Color.WHITE, 0.15)
 	unfreeze.tween_property(_stage, "scale", Vector2.ONE, 0.15)
 	unfreeze.tween_property(_stage, "position", Vector2.ZERO, 0.15)
+	_set_hud(true)
 	var away := create_tween().set_parallel(true)
 	away.tween_property(carried, "position:x", carried.position.x + 1100.0, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	for n in guards:

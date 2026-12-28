@@ -93,8 +93,8 @@ func _ready() -> void:
 
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", Style.panel(Color(1, 1, 1, 0.95), 18, Style.LILAC, 3))
-	panel.position = Vector2(190, 300)
-	panel.custom_minimum_size = Vector2(900, 0)
+	panel.position = Vector2(330, 300)
+	panel.custom_minimum_size = Vector2(880, 0)
 	add_child(panel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -105,7 +105,7 @@ func _ready() -> void:
 	_target.fit_content = true
 	_target.scroll_active = false
 	_target.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_target.custom_minimum_size = Vector2(860, 0)
+	_target.custom_minimum_size = Vector2(840, 0)
 	_target.add_theme_font_override("normal_font", Style.ui_font(800))
 	_target.add_theme_font_size_override("normal_font_size", 32)
 	_target.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -137,7 +137,8 @@ func _ready() -> void:
 
 	var karen := TextureRect.new()
 	karen.texture = Style.karen_tex("filming")
-	karen.position = Vector2(60, 300)
+	karen.position = Vector2(20, 363)
+	karen.scale = Vector2(0.85, 0.85)
 	add_child(karen)
 
 	dialogue = Dialogue.new(data["speakers"])

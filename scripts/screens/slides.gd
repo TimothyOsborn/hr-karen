@@ -13,6 +13,7 @@ var dialogue: Dialogue
 var _layer: Control
 var _bg_layer: Control
 var _likes := 0
+var _mouse_idle := 9.0
 
 
 func _init(content: Dictionary) -> void:
@@ -36,7 +37,25 @@ func _ready() -> void:
 	add_child(_bg_layer)
 	dialogue = Dialogue.new(data["speakers"])
 	add_child(dialogue)
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_run.call_deferred()
+
+
+## Cutscenes hide the cursor so clips don't show it; moving the mouse brings it back briefly.
+func _process(delta: float) -> void:
+	_mouse_idle += delta
+	var want := Input.MOUSE_MODE_VISIBLE if _mouse_idle < 1.5 or dialogue._choosing else Input.MOUSE_MODE_HIDDEN
+	if Input.mouse_mode != want:
+		Input.mouse_mode = want
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and event.relative.length() > 2.0:
+		_mouse_idle = 0.0
+
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _run() -> void:
@@ -52,6 +71,7 @@ func _run() -> void:
 			await get_tree().create_timer(float(s.get("hold", 2.5))).timeout
 		else:
 			await get_tree().create_timer(float(s.get("pause", 0.6))).timeout
+			dialogue.narrator_bottom = s.get("chronicle", "") == "bottom"
 			await dialogue.play(s["lines"])
 	_done()
 

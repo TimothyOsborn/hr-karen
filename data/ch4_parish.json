@@ -305,7 +305,7 @@
       {"who": "karen", "text": "Then I'll be waiting. With a FORM."}
     ]
   },
-  "debate": {"counter": "BISCUIT?", "hits": ["THE VICAR IS PRAYING FOR YOU. OUT LOUD.", "THE VICAR HAS OFFERED YOU A SECOND BISCUIT", ""], "answer_time": 6, "show_tags": false, 
+  "debate": {"wash": "#F3C98B", "counter": "BISCUIT?", "hits": ["THE VICAR IS PRAYING FOR YOU. OUT LOUD.", "THE VICAR HAS OFFERED YOU A SECOND BISCUIT", ""], "answer_time": 6, "show_tags": false, 
     "title": "AFTER-SERVICE TEA (AND TRIBUNAL)",
     "bg": "res://assets/art/parish_karen.jpg",
     "boss": {"speaker": "vicar", "label": "THE VICAR", "tex": "res://assets/art/vicar.png", "feet": [990, 770], "scale": 1.3},
