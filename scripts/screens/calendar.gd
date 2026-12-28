@@ -146,7 +146,7 @@ func _ready() -> void:
 	_warning.add_theme_constant_override("outline_size", 6)
 	_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_warning.position = Vector2(44, 150)
-	_warning.size = Vector2(250, 80)
+	_warning.size = Vector2(215, 80)
 	add_child(_warning)
 
 	_pop = Style.label("", 24, Style.MINT, Style.ui_font(900))
