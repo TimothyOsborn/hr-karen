@@ -481,7 +481,7 @@ func _lose_credibility() -> void:
 ## Karen stays redder with every strike, so any frame of a debate shows who is losing.
 func _flush() -> Color:
 	var lost := float(CREDIBILITY - _cred)
-	return Color(1.0, 1.0 - 0.14 * lost, 1.0 - 0.16 * lost)
+	return Color(1.0, 1.0 - 0.22 * lost, 1.0 - 0.25 * lost)
 
 
 ## The fail state: raccoon security lifts Karen like a plank and the frame freezes on it. More
