@@ -82,7 +82,7 @@
             {"who": "diogenes", "text": "Lady, you are standing in my sunlight."},
             {"who": "karen", "text": "There it is. Sun-gatekeeping. Facilities! Remove him!"},
             {"who": "diogenes", "text": "Behold! A woman! ...Still no honest man, though."},
-            {"who": "narrator", "text": "The last Cynic in the West was evicted from his barrel for being an eyesore. The barrel was immediately occupied by a raccoon, who did not pay rent either, but was at least not rude about it."}
+            {"who": "narrator", "text": "The last Cynic was evicted from his barrel as an eyesore. A raccoon moved in. It didn't pay rent either, but was politer."}
           ],
           "effects": {"impact": 1, "belonging": 18, "complaint": 1, "count": {"evictions": 1}, "likes": 9, "crime": 15, "decline": 0.18, "productivity": -20, "pillar": "LOGOS", "headline": "DIOGENES EVICTED FROM BARREL FOR 'GATEKEEPING THE SUN'; RACCOON MOVES IN", "toast": "Space reclaimed! +18 Belonging"},
           "done": [{"who": "karen", "text": "The sun is for EVERYONE now. Mostly me."}]
@@ -104,7 +104,7 @@
             {"who": "karen", "text": "We sit in a circle. We affirm. If anyone disagrees, we affirm LOUDER."},
             {"who": "student", "text": "Ackchyually—"},
             {"who": "karen", "text": "No. 'Ackchyually' is banned. It's a slur against being right."},
-            {"who": "narrator", "text": "The debating society, which had sharpened minds since the founding, was converted into a circle in which everyone agreed with everyone. Its trophies were melted down into a single large participation medal."}
+            {"who": "narrator", "text": "The debating society became a circle where everyone agreed with everyone. Its trophies were melted into one large participation medal."}
           ],
           "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 11, "decline": 0.18, "productivity": -25, "pillar": "LOGOS", "headline": "DEBATE CLUB BECOMES 'AFFIRMATION CIRCLE'; FIRST MOTION PASSES 40-0, NOBODY KNOWS WHAT IT WAS", "toast": "Discourse made safe! +20 Belonging"},
           "done": [{"who": "karen", "text": "Listen. You can hear them affirming. It sounds like humming. Forever."}]
@@ -124,7 +124,7 @@
             {"who": "karen", "text": "Content warning on the library door: THIS BUILDING CONTAINS IDEAS."},
             {"who": "socrates", "text": "Isn't that the point of a library?"},
             {"who": "karen", "text": "Some of those ideas are OLD, Socrates. Some are by DEAD MEN. Some are by YOU."},
-            {"who": "narrator", "text": "The warning did its work. Students, informed that the building contained ideas, stopped entering it; the ideas, unvisited, did what ideas do when nobody visits them, and began quietly to die."}
+            {"who": "narrator", "text": "Warned the building contained ideas, students stopped entering it. The ideas, unvisited, did what unvisited ideas do, and quietly died."}
           ],
           "effects": {"impact": 1, "belonging": 22, "count": {"warnings": 1}, "likes": 10, "decline": 0.2, "productivity": -30, "pillar": "LOGOS", "headline": "LIBRARY ATTENDANCE DROPS 100% AFTER WARNING THAT IT 'CONTAINS IDEAS'", "toast": "Students protected! +22 Belonging"},
           "done": [{"who": "karen", "text": "Nobody's been in for weeks. That's how you know it's working."}]
@@ -144,7 +144,7 @@
             {"who": "karen", "text": "Content warning: trolleys, choices, consequences. Demo PAUSED, pending stakeholder consultation."},
             {"who": "student", "text": "But... there are people tied to the tracks right now. Six of them."},
             {"who": "karen", "text": "And they'll ALL be consulted. Equally. In order."},
-            {"who": "narrator", "text": "The trolley was halted, the lever sealed, and every person on every track was asked to wait while a framework was drafted. They are waiting still. The framework is on its fourth consultation."}
+            {"who": "narrator", "text": "The trolley was halted and everyone on every track asked to wait while a framework was drafted. It is on its fourth consultation."}
           ],
           "effects": {"impact": 1, "belonging": 16, "count": {"warnings": 1}, "likes": 8, "crime": 10, "decline": 0.15, "productivity": -15, "pillar": "LOGOS", "headline": "TROLLEY PROBLEM PAUSED 'PENDING CONSULTATION'; SIX PEOPLE STILL ON TRACKS", "toast": "Ethics avoided! +16 Belonging"},
           "done": [{"who": "karen", "text": "Nobody pulled the lever. Nobody NOT-pulled the lever. Perfect neutrality."}]
@@ -177,7 +177,7 @@
             {"who": "karen", "text": "The boulder is not your responsibility. Boundaries, Sisyphus."},
             {"who": "sisyphus", "text": "...Okay. *lets go*"},
             {"who": "system", "text": "(A rumble. The boulder rolls down the hill, across the quad, through the café, and into the town.)"},
-            {"who": "narrator", "text": "One must imagine Sisyphus happy; and he was, for an afternoon, on a deckchair. The boulder, liberated from its purpose, flattened the Common Grounds café, which had in any case closed on a Tuesday."}
+            {"who": "narrator", "text": "One must imagine Sisyphus happy, and for an afternoon, on a deckchair, he was. The boulder, unsupervised, flattened the Common Grounds café."}
           ],
           "effects": {"impact": 1, "belonging": 19, "count": {"trainings": 1}, "likes": 12, "crime": 5, "decline": 0.18, "productivity": -20, "pillar": "CARITAS", "headline": "BOULDER ROLLS THROUGH TOWN AFTER MYTHOLOGICAL FIGURE GRANTED WELLNESS DAY", "toast": "Self-care mandated! +19 Belonging"},
           "done": [{"who": "sisyphus", "text": "Honestly? This is nice. I'll never get it back up there, but this is nice."}]
@@ -233,7 +233,7 @@
                 {"who": "karen", "text": "Hm."},
                 {"who": "karen", "text": "(I listened to all of it. My mouth was open the whole time and nothing came out. Is this... thinking? It's like a workout, but for the face.)"},
                 {"who": "karen", "text": "That was... actually quite good, Sam."},
-                {"who": "narrator", "text": "In the margin, smaller: she heard an argument to its end without interrupting it. The historian notes that this is how the whole thing started, two thousand four hundred years ago."}
+                {"who": "narrator", "text": "In the margin, smaller: she heard an argument to its end without interrupting. That is how the whole thing started, 2,400 years ago."}
               ],
               "effects": {"grass": 1, "flag": "grass_listen", "sfx": "grass"}
             }
@@ -301,6 +301,8 @@
     "effects": {"flag": "canon_redacted", "pillar": "LOGOS", "decline": 0.08, "headline": "UNIVERSITY LIBRARY NOW CONTAINS ONE WORD; STUDENTS REPORT FEELING 'VERY SAFE'"},
     "outro": [
       {"who": "socrates", "text": "So the case against me is a library that says 'the'?"},
+      {"who": "diogenes", "text": "This is literally 1984."},
+      {"who": "karen", "text": "1984 was redacted on Tuesday, Diogenes. It's just 'the' now too."},
       {"who": "karen", "text": "The case against you, Socrates, is QUESTIONS. And we're going to settle it. With feelings."}
     ]
   },

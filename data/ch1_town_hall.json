@@ -54,7 +54,7 @@
     ]
   },
   "intro": [
-    {"who": "narrator", "text": "The second stone was the Town Hall, where the town kept its law, its bake sale, and a fence whose purpose no living soul could recall."},
+    {"who": "narrator", "text": "The second stone was the Town Hall: home of the law, the bake sale, and a fence nobody could explain."},
     {"who": "karen", "text": "Town Hall! Where democracy happens. Badly. Without me. Until NOW."},
     {"who": "system", "text": "New verb: FORM A COMMITTEE (key 5). A committee turns any decision into an endless meeting."}
   ],
@@ -79,7 +79,7 @@
             {"who": "chair", "text": "Well, nobody quite remembers—"},
             {"who": "karen", "text": "Then it's CLEARLY a relic of oppression. All in favour? Me. Motion carried. Down it comes!"},
             {"who": "system", "text": "(Raccoons enter, single file, in tiny hats.)"},
-            {"who": "narrator", "text": "Mr. Chesterton was not consulted, being dead. Had he been, he would have observed that a fence whose purpose you cannot see is a fence whose purpose you are about to discover."}
+            {"who": "narrator", "text": "Mr. Chesterton was not consulted, being dead. He would have warned that a fence whose purpose you can't see is about to explain itself."}
           ],
           "effects": {"impact": 1, "belonging": 22, "count": {"committees": 1, "fences": 1}, "likes": 8, "crime": 30, "decline": 0.22, "productivity": -20, "pillar": "LEX", "headline": "FENCE REMOVED BY COMMITTEE THAT DID NOT KNOW WHY IT WAS THERE; RACCOONS KNEW", "toast": "Barrier dismantled! +22 Belonging"},
           "done": [{"who": "karen", "text": "The square feels so much more OPEN now. Anyone can come in. Everyone has."}]
@@ -155,7 +155,7 @@
             {"who": "karen", "text": "'Proven.' Proven by WHOM? A JURY? Twelve randoms who couldn't get out of it?"},
             {"who": "chair", "text": "That's... the jury system, dear. It's rather important."},
             {"who": "karen", "text": "New motto: BELIEVE ALL VIBES. Short. Punchy. Unappealable."},
-            {"who": "narrator", "text": "The motto above the courthouse door, which had stood since the founding, was amended by Tuesday. Henceforth the accused would be judged by the vibe of the room; and the room, as rooms do, mostly vibed guilty."}
+            {"who": "narrator", "text": "The courthouse motto was amended by Tuesday. The accused would now be judged by the vibe of the room. The room mostly vibed guilty."}
           ],
           "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 9, "crime": 20, "decline": 0.2, "productivity": -15, "pillar": "LEX", "headline": "COURTHOUSE MOTTO NOW 'BELIEVE ALL VIBES'; ACQUITTALS DOWN 100%", "toast": "Justice modernised! +20 Belonging"},
           "done": [{"who": "karen", "text": "Believe All Vibes. I believe it. I believe it SO hard."}]
@@ -166,7 +166,7 @@
       "id": "townhall", "name": "town hall", "rect": [690, 268, 400, 182], "walk_x": 700,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Columns. Steps. A triangle on top. My husband thinks about the Roman Empire daily. I've filed a complaint. About him AND it."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "These columns are aggressively upright. Have they considered leaning? Leaning is relatable."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "These columns are SO upright. Very 'my husband watched one documentary.' Lean, you cowards."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The 'Building of Gathering.' ...No. It's still Roman. It's still giving 'law.'"}]},
         "committee": {"lines": [{"who": "karen", "text": "A committee on the town hall, in the town hall, about the town hall. That's three meetings minimum. Delicious."}]},
         "manager": {"lines": [{"who": "karen", "text": "Who manages this building? ...Bev. It's always Bev."}]}
@@ -176,7 +176,7 @@
       "id": "board", "name": "notice board", "rect": [140, 316, 185, 120], "walk_x": 250,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Bake sale. Lost cat. Neighbourhood Watch. It's a WALL of unchecked privilege."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "'Neighbourhood WATCH'? Surveillance. Vigilantism. Also it's run by Linda, and I don't like Linda."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "'Neighbourhood WATCH'? Who watches the watchers? ME. I should be the only watcher. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "'Lost Cat' is now 'Cat Exploring Independence.' Empowering. You're welcome, cat."}]},
         "committee": {
           "once": "board_fixed",
@@ -186,7 +186,7 @@
             {"who": "karen", "text": "Exactly. I'm forming the Bake Sale Oversight Committee. First meeting: whenever. Agenda: TBD. Bake sale: POSTPONED."},
             {"who": "chair", "text": "Until when?"},
             {"who": "karen", "text": "Until the committee is diverse enough. It currently has one member. Me."},
-            {"who": "narrator", "text": "The bake sale, which had paid for the cottage hospital's roof every spring for ninety years, was referred to committee. The committee met once, to agree on a font."}
+            {"who": "narrator", "text": "The bake sale had paid for the hospital roof for ninety years. It was referred to committee. The committee met once, to pick a font."}
           ],
           "effects": {"impact": 1, "belonging": 15, "count": {"committees": 1}, "likes": 6, "decline": 0.15, "productivity": -30, "pillar": "CARITAS", "headline": "BAKE SALE POSTPONED PENDING COMMITTEE; HOSPITAL ROOF POSTPONED PENDING BAKE SALE", "toast": "Oversight established! +15 Belonging"},
           "done": [{"who": "karen", "text": "The committee is in recess. Permanently. It's incredibly efficient."}]
@@ -253,7 +253,7 @@
                 {"who": "herb", "text": "Oh! Bless you, love. That's my whole pension in there."},
                 {"who": "karen", "text": "I didn't count it."},
                 {"who": "karen", "text": "(I didn't post about it either. My thumb is twitching. Is this... integrity? Gross. Weirdly not gross.)"},
-                {"who": "narrator", "text": "In the margin, smaller: she returned a wallet with every coin in it and told no one. The raccoons, who had been watching, found this deeply unsettling."}
+                {"who": "narrator", "text": "In the margin, smaller: she returned a wallet, every coin in it, and told no one. The watching raccoons found this deeply unsettling."}
               ],
               "effects": {"grass": 1, "flag": ["wallet_gone", "grass_wallet"], "sfx": "grass"}
             }
@@ -358,7 +358,7 @@
     "boss": {"speaker": "judge", "label": "JUDGE MARSH", "tex": "res://assets/art/judge.png", "feet": [990, 760], "scale": 1.3},
     "moves": ["problematic", "unsafe", "lived", "your_manager", "research"],
     "effects": {"pillar_fall": "LEX", "decline": 0.1, "belonging": 35, "crime": 20, "headline": "JUDGE OVERRULED BY VIBES; COURTHOUSE REOPENS AS 'LISTENING SPACE'"},
-    "wrong_default": [{"who": "judge", "text": "Madam, that is not an argument. That is a noise with a hashtag."}],
+    "wrong_default": [{"who": "judge", "text": "Madam, that is not an argument. That is a skill issue with a hashtag."}],
     "intro": [
       {"who": "judge", "text": "Order. ORDER. Madam, you have renamed every street in this town. The ambulances are in the river."},
       {"who": "karen", "text": "The river's been renamed too, Ulpian. It's a 'Wet Pathway' now. Keep up."},

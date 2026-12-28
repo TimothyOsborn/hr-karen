@@ -68,7 +68,7 @@
             {"who": "hr_vp", "text": "What do we measure instead?"},
             {"who": "karen", "text": "Belonging. It only goes up, because I'm the one who measures it."},
             {"who": "hr_vp", "text": "Stonks."},
-            {"who": "narrator", "text": "SynerGroup ceased to count what it made and began to count how it felt about making it. The second figure rose without limit; the first, being no longer observed, quietly died."}
+            {"who": "narrator", "text": "SynerGroup stopped counting what it made and started counting how it felt about making it. The feelings rose. The output, unobserved, died."}
           ],
           "effects": {"impact": 1, "belonging": 24, "count": {"committees": 1}, "likes": 9, "decline": 0.18, "productivity": -20, "pillar": "LOGOS", "headline": "SYNERGROUP STOPS MEASURING OUTPUT; OUTPUT STOPS", "toast": "Metric decolonised! +24 Belonging"},
           "done": [{"who": "karen", "text": "Belonging: STONKS. I've never been prouder of a number I made up."}]
@@ -110,7 +110,7 @@
             {"who": "hr_vp", "text": "Four hours? People have work to—"},
             {"who": "karen", "text": "Work CAN WAIT, Brayden. Belonging can't."},
             {"who": "hr_vp", "text": "Ooh, that's going on a mug."},
-            {"who": "narrator", "text": "The workforce was led to Meeting Room 4, where it learned that its lunch had been problematic all along. Lunch, unrepentant, was eaten during the module. This was noted."}
+            {"who": "narrator", "text": "The workforce learned in Meeting Room 4 that its lunch had been problematic all along. Lunch, unrepentant, was eaten during the module."}
           ],
           "effects": {"impact": 1, "belonging": 20, "count": {"trainings": 1}, "likes": 7, "crime": 10, "decline": 0.22, "productivity": -35, "pillar": "CARITAS", "headline": "ENTIRE STAFF IN MANDATORY 'UNPACKING YOUR LUNCH' MODULE; NO ONE ANSWERS PHONES", "toast": "Training mandated! +20 Belonging"},
           "done": [{"who": "hr_vp", "text": "Module 2 drops next week: 'Your Desk Plant and You: A Reckoning.'"}]
@@ -159,7 +159,7 @@
             {"who": "performer", "text": "So you want me to do... less?"},
             {"who": "karen", "text": "I want you to do it more INCLUSIVELY. Which is less."},
             {"who": "performer", "text": "Ight. Imma head out."},
-            {"who": "narrator", "text": "The last productive employee of SynerGroup Ltd took her headphones and her clients across the street, where she was hired by a competitor before lunch. The competitor's lunch was not unpacked."}
+            {"who": "narrator", "text": "The last productive employee took her headphones and her clients across the street. She was hired before lunch. Nobody unpacked it."}
           ],
           "effects": {"impact": 1, "belonging": 26, "count": {"performers": 1}, "complaint": 1, "likes": 14, "decline": 0.24, "productivity": -40, "pillar": "LOGOS", "headline": "TOP EARNER LEAVES SYNERGROUP AFTER COMPLAINT ABOUT 'EXCLUSIONARY' RESULTS", "toast": "Equity of output achieved! +26 Belonging"},
           "done": [{"who": "karen", "text": "Her desk is so much more inclusive empty."}]
@@ -180,7 +180,7 @@
             {"who": "stapley", "text": "Hi! It looks like you're trying to finish a task! Would you like to schedule a meeting about it instead?"},
             {"who": "karen", "text": "Perfect. Install him on every desk."},
             {"who": "stapley", "text": "It looks like you're trying to leave! Would you like to fill out a feedback survey first? It's 90 questions!"},
-            {"who": "narrator", "text": "Stapley was installed on every desk and could not be uninstalled. He interrupted eleven thousand tasks in his first hour, and proposed a meeting about each."}
+            {"who": "narrator", "text": "Stapley was installed on every desk and could not be uninstalled. He interrupted eleven thousand tasks in hour one, proposing a meeting about each."}
           ],
           "effects": {"impact": 1, "belonging": 18, "rename": 1, "likes": 10, "decline": 0.16, "productivity": -25, "pillar": "LOGOS", "headline": "'STAPLEY' ASSISTANT INTERRUPTS 11,000 TASKS; CANNOT BE UNINSTALLED", "toast": "AI deployed! +18 Belonging"},
           "done": [{"who": "stapley", "text": "It looks like you're reading this! Would you like to book a meeting to discuss it?"}]
@@ -193,7 +193,7 @@
         "look": {"lines": [{"who": "stapley", "text": "It looks like you're looking at me! Would you like me to look back? Booking a meeting!"}]},
         "complaint": {"lines": [{"who": "stapley", "text": "It looks like you're filing a complaint! I've escalated it to a committee, a survey and a meeting!"}]},
         "rename": {"lines": [{"who": "stapley", "text": "I'm already the best name! Would you like to schedule a naming retrospective?"}]},
-        "manager": {"lines": [{"who": "stapley", "text": "I don't have a manager! I have an update. It's downloading. It's always downloading."}]},
+        "manager": {"lines": [{"who": "stapley", "text": "I don't have a manager! As an AI Belonging Assistant, I also can't help you finish that task!"}]},
         "committee": {"lines": [{"who": "stapley", "text": "I AM a committee! Of one! Very efficient! Shall we meet?"}]},
         "training": {"lines": [{"who": "stapley", "text": "I've enrolled you in 'Stapley Basics'! It's 6 hours! It's mandatory! It's me!"}]}
       }
@@ -234,7 +234,7 @@
                 {"who": "coworker", "text": "...Really? You?"},
                 {"who": "karen", "text": "Don't make it weird, Marcus. Go watch your tree."},
                 {"who": "karen", "text": "(I'm doing actual accounts. With numbers. Nobody can see me doing it. Why do I feel... fine?)"},
-                {"who": "narrator", "text": "In the margin, smaller: for three hours she did a man's job so he could watch his daughter play a tree, and she did not post about it. The ledger balanced, briefly, for the first time that quarter."}
+                {"who": "narrator", "text": "In the margin, smaller: she covered a man's job for three hours so he could watch his daughter play a tree. She didn't post it."}
               ],
               "effects": {"grass": 1, "flag": "grass_shift", "productivity": 5, "sfx": "grass"}
             }

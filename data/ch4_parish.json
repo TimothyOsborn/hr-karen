@@ -65,7 +65,7 @@
             {"who": "karen", "text": "Just 'The Space.' Kombucha. Sound baths. Absolutely no mention of sin."},
             {"who": "vicar", "text": "We'll still have the services on Sunday?"},
             {"who": "karen", "text": "We'll have 'Sunday Gatherings: Optional, Non-Judgemental, No Kneeling.'"},
-            {"who": "narrator", "text": "The parish of St. Barnabas had survived the Danes, the Reformation and the Blitz. It did not survive the rebrand. The name went first; the parishioners, who had come for the old one, followed it out."}
+            {"who": "narrator", "text": "St. Barnabas survived the Danes, the Reformation and the Blitz. It did not survive the rebrand. The parishioners followed the old name out."}
           ],
           "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 10, "crime": 10, "decline": 0.18, "productivity": -20, "pillar": "CARITAS", "headline": "900-YEAR-OLD CHURCH REBRANDED 'THE SPACE'; NOBODY SURE WHAT IT IS FOR NOW", "toast": "Rebrand launched! +20 Belonging"},
           "done": [{"who": "karen", "text": "Doesn't it feel more welcoming? Nobody's come in yet, but you can FEEL it."}]
@@ -89,7 +89,7 @@
             {"who": "derek", "text": "So when does somebody actually get forgiven?"},
             {"who": "karen", "text": "They don't. That's the journey. ...Derek. Wololo."},
             {"who": "derek", "text": "...Wololo? I mean: yes, Karen. Non-terminating."},
-            {"who": "narrator", "text": "The doctrine that no one is beyond redemption was referred to a committee, which ruled that no one should ever reach it. The committee meets monthly. It has not yet forgiven anyone, including itself."}
+            {"who": "narrator", "text": "The doctrine that no one is beyond redemption went to committee. It meets monthly and has not yet forgiven anyone, including itself."}
           ],
           "effects": {"impact": 1, "belonging": 22, "count": {"committees": 1}, "likes": 12, "decline": 0.2, "productivity": -25, "pillar": "CARITAS", "headline": "CHURCH REPLACES FORGIVENESS WITH 'ACCOUNTABILITY JOURNEY (NON-TERMINATING)'; QUEUE FORMS, DOES NOT MOVE", "toast": "Forgiveness reviewed! +22 Belonging"},
           "done": [{"who": "karen", "text": "Nobody's been forgiven all week. That's how you know it's rigorous."}]
@@ -111,7 +111,7 @@
             {"who": "karen", "text": "I'm adding an asterisk. Love thy neighbour, asterisk: pending background check and vibes audit."},
             {"who": "vicar", "text": "Edith stitched that in 1974."},
             {"who": "karen", "text": "Then Edith can stitch the terms and conditions."},
-            {"who": "narrator", "text": "The second great commandment had been issued without footnotes. It acquired one. Neighbours were loved thereafter on a provisional basis, subject to review; and since nobody ever passed the vibes audit, not at all."}
+            {"who": "narrator", "text": "The second great commandment acquired a footnote. Neighbours were now loved provisionally, pending a vibes audit. Nobody ever passed."}
           ],
           "effects": {"impact": 1, "belonging": 18, "complaint": 1, "likes": 9, "crime": 5, "decline": 0.16, "productivity": -15, "pillar": "CARITAS", "headline": "'LOVE THY NEIGHBOUR' NOW SUBJECT TO BACKGROUND CHECK; NEIGHBOURS STOP WAVING", "toast": "Love made safe! +18 Belonging"},
           "done": [{"who": "karen", "text": "Nobody has passed the vibes audit yet. Not even me. That's how rigorous it is."}]
@@ -133,7 +133,7 @@
             {"who": "karen", "text": "Derek. The post IS the donation."},
             {"who": "vicar", "text": "It's only that somebody was going to eat that."},
             {"who": "karen", "text": "And now four thousand people have SEEN it. Which is more impactful?"},
-            {"who": "narrator", "text": "Charity had been done in secret since the Sermon on the Mount advised it. It was now done for an audience; and the audience being the point, the tins became optional. The crate was emptied by Thursday, by raccoons, who did not post about it."}
+            {"who": "narrator", "text": "Charity had been done in secret since the Sermon on the Mount. Now it was done for an audience. The raccoons emptied the crate quietly."}
           ],
           "effects": {"impact": 1, "belonging": 24, "count": {"posts": 1}, "likes": 41, "crime": 15, "decline": 0.18, "productivity": -25, "pillar": "CARITAS", "headline": "WOMAN DONATES ONE TIN TO FOOD BANK FOR PHOTO, TAKES IT BACK; RACCOONS TAKE THE REST", "toast": "Post went viral! +24 Belonging"},
           "done": [{"who": "karen", "text": "Four thousand likes. That's basically four thousand tins. Emotionally."}]
