@@ -21,20 +21,29 @@ started.
   Each room also hides a **raccoon receipt** that only exists in the Reality Lens (`Tab`) once
   its heist has started. Collect it with the right verb (each chapter wants a different one;
   looking at the raccoon hints which). The room score rewards fixes
-  found, few wasted actions and the receipt.
+  found, few wasted actions and the receipt. After 75 seconds without a new fix, Karen points at
+  the next one that's ready (once per fix).
 - **Debate.** Each boss argument has a *tell*: a word or phrase that the right move answers, shown
   as a small tag under each move button (*since / tradition* → *That's Problematic*). You have 8
   seconds per argument and 3 **Credibility**. A wrong move or a timeout costs one; losing all three
   gets Karen **escorted out** by raccoon security (a freeze frame, a running tally, more raccoons
   each time) and the debate starts again. A right answer within 3 seconds on the first try is an
   **INSTANT TAKE** bonus and builds a streak; the boss gets knocked back and topples at the end.
-  In the finale every move can only be used once.
+  From chapter 2 one argument per debate also *pre-empts* a move ("and don't cry about it,
+  Karen"): that button is shut down for the round, so read for the point, not the keyword. In
+  the finale every move can only be used once. Lost composure and strikes stay visible: the boss
+  leans further back, Karen gets redder.
 - **Damage Grade.** Room 30 %, mini-game 35 %, debate 35 %, graded S / A / B / C / D at the
-  Performance Review. The end screen shows an overall *My Run* card (grade, ending, endings found,
-  times escorted out, best streak, receipts) meant to be screenshotted.
+  Performance Review. The end screen shows an overall *My Run* card (grade, Karen Rank, ending,
+  endings found, times escorted out, best streak, receipts) with **Save card** (a PNG in the
+  user folder) and **Copy** (a one-line summary) buttons.
 - **Chapter Select** appears on the title once any chapter has a best grade. A practice run keeps
   new bests but doesn't overwrite the save or unlock endings. The title's gallery lists endings
   found and raccoon receipts collected.
+- **Settings** (title screen and the `Esc` Wellness Break): music and sound volume, fullscreen,
+  text speed, **Relaxed Timers** (every timer 1.5x longer and a wider Pile-On window; grades are
+  marked RELAXED and don't count as personal bests) and a **streamer name** that Karen uses in a
+  few barks and her Steam review. Settings are saved to `user://settings.cfg`.
 - Hold `Ctrl` to fast-forward dialogue.
 
 ### Prologue: The Café
@@ -202,8 +211,9 @@ texture, event and debate move resolves; the sequence only names known screens),
 chapter's fixes meet its impact goal and crack pillars, and that exactly one impact-gated
 hotspot ends the room. It checks each room's two-step fix (the flag it needs is set by another
 fix, and it has a refusal line) and its single raccoon receipt; that every debate argument
-contains its answer's tell and no other move's tell; that every Sensitivity Read Guideline
-catches enough words; the Pile-On backing track; and the Damage Grade weighting. For the finale it checks that all four endings and the epilogue exist and
+contains its answer's tell and no other move's tell (except the one it pre-empts); that every Sensitivity Read Guideline
+catches enough words; the Pile-On backing track; the Damage Grade weighting; and that Relaxed
+Timers stretch timers and skip personal bests, and the streamer name falls back to "you". For the finale it checks that all four endings and the epilogue exist and
 that their slides only use known speakers and existing art. It also checks the ending priority
 rules and the save round trip. It
 prints `PASS: 0 failure(s) across N chapter(s)` and exits non-zero on failure.
@@ -219,7 +229,8 @@ The build is a single ~80 MB binary with the game data embedded. `build/` is git
 
 For scripted playthroughs, `-- --trace=/tmp/trace.log` makes the game log UI events (a line is
 ready, buttons are armed, the room is idle, a screen changed, a hotspot refused, a receipt was
-collected, a ladder prompt appeared or Heaven answered, a Rename Everything sign is ready or done,
+collected, Karen gave a stuck hint, a debate move was pre-empted, a ladder prompt appeared or
+Heaven answered, the My Run card's Save button is ready or the card was saved, a Rename Everything sign is ready or done,
 a calendar block or a word on the Sensitivity Read page is ready, Pile-On started (with its
 wall-clock start time) or a note was hit or missed, an acknowledgement started (with how long to
 hold) or finished, the debate boss fell or Karen was escorted out, an ending was chosen or a
@@ -236,7 +247,7 @@ slide shown) so a driver such as `xdotool` can wait on the game instead of guess
 | `scripts/audio.gd` | Autoload: two music loops crossfaded by the lens, a one-off track player (the Pile-On beat), pooled SFX. |
 | `scripts/main.gd` | Screen flow: walks each chapter's `sequence`, autosaves at chapter starts, handles `--start`. |
 | `scripts/screens/` | One script per screen: title, chapter card, room, debate, review, end card, one per mini-game (ladder, rename game, calendar, redact, pile-on, acknowledge), and the slide player (`slides.gd`) behind the ending and epilogue. |
-| `scripts/ui/` | Dialogue box and Chronicle, verb bar, Impact Dashboard, Reality HUD, shared style. |
+| `scripts/ui/` | Dialogue box and Chronicle, verb bar, Impact Dashboard, Reality HUD, settings panel, shared style. |
 | `shaders/reality_lens.gdshader` | Screen-space Reality Lens (desaturate, sepia, grain, vignette). |
 | `assets/` | Shipped art, audio and fonts. |
 | `art/` | AI source images, the generation log (`PROMPTS.md`) and style guide (`STYLE.md`). Not shipped. |
