@@ -190,6 +190,10 @@ def sfx():
     tt = np.arange(int(1.6 * SR)) / SR
     wail = 2 * np.pi * np.cumsum(700 + 250 * np.sin(2 * np.pi * 2.5 * tt)) / SR
     out["siren"] = np.sin(wail) * np.minimum(1, (1.6 - tt) / 0.3)
+    choir = np.zeros(int(2.6 * SR))
+    for n_ in (60, 64, 67, 72, 76):
+        mix_into(choir, tone(midi_hz(n_), 2.4, "saw", attack=0.25, release=0.9, vibrato=0.006), 0.0, 0.16)
+    out["choir"] = lowpass(choir, 0.18)
     return out
 
 

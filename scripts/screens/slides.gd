@@ -1,7 +1,9 @@
 extends Control
 ## A data-driven sequence of illustrated slides (the cold open, the "Meanwhile..." stingers, the
 ## endings and the epilogue). Each slide can have a background, character props, a big title, a
-## centred card, a social feed, a form or a store review, plus dialogue lines; slides without lines hold for `hold` seconds. Subclasses pick the slides.
+## centred card, a social feed, a form or a store review, plus dialogue lines; slides without lines
+## hold for `hold` seconds. A `freeze` slide zooms in on a point and circles it in red, like the
+## meme. Subclasses pick the slides.
 
 signal finished(next: String)
 
@@ -113,6 +115,34 @@ func _show(s: Dictionary) -> void:
 	await tw.finished
 	for o in old:
 		o.queue_free()
+	if s.has("freeze"):
+		_freeze(layer, s["freeze"])
+
+
+func _freeze(layer: Control, f: Dictionary) -> void:
+	var target := Vector2(f["target"][0], f["target"][1])
+	var radius: float = f.get("radius", 100.0)
+	layer.pivot_offset = target
+	create_tween().tween_property(layer, "scale", Vector2(1.3, 1.3), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var ring := Control.new()
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.position = target
+	ring.draw.connect(func():
+		ring.draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, Color("e53935"), 7.0, true)
+		ring.draw_arc(Vector2(3, -2), radius + 6, 0.4, TAU - 0.2, 64, Color("e53935", 0.6), 3.0, true))
+	ring.scale = Vector2(0.2, 0.2)
+	_bg_layer.add_child(ring)
+	var label := Style.label(f.get("label", ""), 44, Color("e53935"), Style.ui_font(900))
+	label.add_theme_color_override("font_outline_color", Color.WHITE)
+	label.add_theme_constant_override("outline_size", 10)
+	label.position = target + Vector2(radius * 1.3 + 10, -radius * 1.3 - 10)
+	label.rotation_degrees = -8
+	label.modulate.a = 0.0
+	_bg_layer.add_child(label)
+	var t := create_tween()
+	t.tween_interval(0.25)
+	t.tween_property(ring, "scale", Vector2(1.3, 1.3), 0.15).set_trans(Tween.TRANS_BACK)
+	t.tween_property(label, "modulate:a", 1.0, 0.1)
 
 
 func _card(c: Dictionary) -> Control:
@@ -255,9 +285,10 @@ func _steam_review(r: Dictionary) -> Control:
 	who.add_theme_constant_override("separation", 0)
 	head.add_child(who)
 	who.add_child(Style.label(r.get("verdict", "Not Recommended"), 26, Color("d6d7d8"), Style.ui_font(800)))
-	who.add_child(Style.label(r.get("hours", ""), 15, Color("8f98a0"), Style.ui_font(700)))
+	var stats := _review_stats()
+	who.add_child(Style.label(String(r.get("hours", "")).format(stats), 15, Color("8f98a0"), Style.ui_font(700)))
 	v.add_child(Style.label(r.get("author", ""), 14, Color("66c0f4"), Style.ui_font(800)))
-	var body := Style.label(r["text"], 20, Color("acb2b8"), Style.ui_font(600))
+	var body := Style.label(String(r["text"]).format(stats), 20, Color("acb2b8"), Style.ui_font(600))
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.custom_minimum_size = Vector2(790, 0)
 	v.add_child(body)
@@ -265,5 +296,18 @@ func _steam_review(r: Dictionary) -> Control:
 	rule.color = Color("2a475e")
 	rule.custom_minimum_size = Vector2(790, 1)
 	v.add_child(rule)
-	v.add_child(Style.label(r.get("footer", ""), 14, Color("8f98a0"), Style.ui_font(700)))
+	v.add_child(Style.label(String(r.get("footer", "")).format(stats), 14, Color("8f98a0"), Style.ui_font(700)))
 	return panel
+
+
+## The player's own numbers, so no two screenshots of Karen's review are the same.
+func _review_stats() -> Dictionary:
+	var hours := Time.get_ticks_msec() / 3600000.0
+	var overall := GameState.overall_score()
+	return {
+		"hours": "%.1f" % hours,
+		"complaint_hours": "%.1f" % (hours * 6.0),
+		"escorts": GameState.stat("escorts"),
+		"grade": GameState.grade(overall) if overall >= 0.0 else "C",
+		"receipts": GameState.records.get("receipts", []).size(),
+	}

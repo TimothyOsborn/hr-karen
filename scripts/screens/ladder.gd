@@ -47,9 +47,16 @@ func _init(content: Dictionary) -> void:
 
 
 func _ready() -> void:
-	var bg := ColorRect.new()
+	var sky := Gradient.new()
+	sky.colors = PackedColorArray([Color("9cc4ee"), Color("5a5a9c"), Color("2a2140")])
+	sky.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	var tex := GradientTexture2D.new()
+	tex.gradient = sky
+	tex.fill_from = Vector2(0, 0)
+	tex.fill_to = Vector2(0, 1)
+	var bg := TextureRect.new()
+	bg.texture = tex
 	Style.full_rect(bg)
-	bg.color = Color("2a2140")
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	_canvas = Control.new()
@@ -295,7 +302,42 @@ func _finish() -> void:
 	_status.position = Vector2(450, 200)
 	_status.size.x = 780
 	await t.finished
+	await _heaven()
 	GameState.set_flag("ladder_done")
 	GameState.apply({"pillar": "LEX", "decline": 0.1, "belonging": 40, "headline": "WOMAN REACHES 'HEAD OF ESCALATIONS'; HEAVEN ISSUES STATEMENT"})
 	await dialogue.play(data["ladder"]["outro"])
 	finished.emit("next")
+
+
+## The payoff: a white flash, a synthesised choir, and Heaven's certificate dropping from above.
+func _heaven() -> void:
+	var flash := ColorRect.new()
+	Style.full_rect(flash)
+	flash.color = Color(1, 1, 1, 0.95)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(flash)
+	Audio.play("choir", 1.0, -2.0)
+	create_tween().tween_property(flash, "color:a", 0.0, 0.9)
+	var cert := PanelContainer.new()
+	var sb := Style.panel(Color("fff4c2"), 12, Color("d4a017"), 6)
+	sb.content_margin_left = 28
+	sb.content_margin_right = 28
+	sb.content_margin_top = 16
+	sb.content_margin_bottom = 18
+	cert.add_theme_stylebox_override("panel", sb)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	cert.add_child(v)
+	for line in [["CERTIFICATE OF ESCALATION", 30], ["awarded to KAREN", 20], ["for reaching the Head of Escalations in one phone call", 16], ["(please stop calling)", 14]]:
+		var l := Style.label(line[0], line[1], Color("7a5a00"), Style.serif_font(700))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(l)
+	add_child(cert)
+	cert.reset_size()
+	cert.position = Vector2(860 - cert.size.x / 2.0, -260)
+	cert.rotation_degrees = -4
+	GameState.trace("heaven")
+	var drop := create_tween()
+	drop.tween_property(cert, "position:y", 300.0, 0.7).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	await drop.finished
+	await get_tree().create_timer(0.8 if not Dialogue.skipping() else 0.2).timeout
