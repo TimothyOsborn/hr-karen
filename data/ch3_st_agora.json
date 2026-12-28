@@ -4,9 +4,9 @@
   "title": "Chapter 3: St. Agora University",
   "sequence": ["card", "grwm", "room", "redact", "debate", "review", "stinger"],
   "grwm": {"slides": [
-    {"phone": {"img": "res://assets/art/grwm_1_tan.jpg", "live": "GRWM: 5 A.M. UNI EDITION", "likes": 3, "comments": ["first", "is she painting a fence", "is that exterior gloss"]}, "fade": 0.4, "lines": [{"who": "karen", "text": "Hey besties! Get ready with me: first day at uni. As a student. Of PEOPLE."}, {"who": "karen", "text": "Step one: bronze. I use a roller. Brushes are for people who have time to be gentle."}]},
+    {"phone": {"img": "res://assets/art/grwm_1_tan.jpg", "live": "GRWM: 5 A.M. UNI EDITION", "likes": 3, "comments": ["first", "is she painting a fence", "is that exterior gloss"]}, "fade": 0.4, "lines": [{"who": "karen", "text": "Hey besties! Get ready with me for my first day at uni. Not studying. AUDITING. Smash like so the Vice-Chancellor knows I have numbers."}, {"who": "karen", "text": "Step one: bronze. I use a roller. Brushes are for people who have time to be gentle."}]},
     {"phone": {"img": "res://assets/art/grwm_2_blue.jpg", "live": "GRWM: 5 A.M. UNI EDITION", "likes": 41, "comments": ["THE PRICE TAG", "her septum is a hair clip", "her tote says I'M ONE OF YOU"]}, "fade": 0.25, "lines": [{"who": "karen", "text": "Step two: relatable. Electric Rebellion Blue, nine ninety-nine. Tag stays on in case the youth reject me."}, {"who": "karen", "text": "Septum: clip-on. It's taking my sinuses hostage. Totally fine."}]},
-    {"phone": {"img": "res://assets/art/grwm_3_lanyards.jpg", "live": "GRWM: 5 A.M. UNI EDITION", "likes": 212, "comments": ["fourteen lanyards", "manifesting a restraining order", "wait who is holding the camera"]}, "fade": 0.25, "lines": [{"who": "karen", "text": "Lanyard fourteen. One per training. Two for the one I complained about."}, {"who": "karen", "text": "Then I journal my grievances. If I write it down, the universe HAS to escalate it."}]},
+    {"phone": {"img": "res://assets/art/grwm_3_lanyards.jpg", "live": "GRWM: 5 A.M. UNI EDITION", "likes": 212, "comments": ["the pins are load-bearing", "manifesting a restraining order", "wait who is holding the camera"]}, "fade": 0.25, "lines": [{"who": "karen", "text": "Pins. One per training. Two for the one I complained about."}, {"who": "karen", "text": "Then I journal my grievances. Page one, the barista. Page two, the barista's mum. Page three, the universe, for allowing the barista."}]},
     {"phone": {"img": "res://assets/art/grwm_4_raccoon.jpg", "live": "CAMERA FLIPPED", "likes": 48200, "comments": ["THE RACCOON", "raccoon has 2M followers", "she's the B-roll", "subscribed (to the raccoon)"]}, "fade": 0.15, "sfx": "scratch", "lines": [{"who": "karen", "text": "Greg? Why did the camera... who is FILMING?"}, {"who": "raccoon", "text": "Morning, ma'am. 'Nature Documentary', season four. Also, your cereal."}, {"who": "karen", "text": "Is the light good? ...TAG ME."}]}
   ]},
   "stinger": {"slides": [{"bg": "res://assets/art/quad_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [1000, 700], "scale": 1.0, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 4", "title": "The Entire Library", "text": "Dennis is now a Visiting Scholar (Borrowed).", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "We left them 'the'. We're not monsters."}]}]},
@@ -56,7 +56,7 @@
     ]
   },
   "intro": [
-    {"who": "karen", "text": "A university! Where young minds come to be protected from ideas."},
+    {"who": "karen", "text": "A university! Where young minds pay forty thousand a year never to hear anything new. I'd like to speak to whoever's undercharging."},
     {"who": "system", "text": "New verb: ADD A CONTENT WARNING (key 6). Buries anything under warnings."}
   ],
   "hotspots": [
@@ -78,7 +78,7 @@
           {"who": "diogenes", "text": "I prefer 'free.'"}
         ]},
         "training": {"lines": [
-          {"who": "karen", "text": "Mandatory training: 'Hygiene and You.'"},
+          {"who": "karen", "text": "Mandatory training: 'Barrels and Boundaries: Why Your Lifestyle Makes ME Uncomfortable.'"},
           {"who": "diogenes", "text": "I attended once. I ate the handouts."}
         ]},
         "warning": {"lines": [{"who": "karen", "text": "Content warning on the barrel: 'May contain a man.' ...Not enough. That barrel needs to GO."}]},
@@ -258,7 +258,7 @@
           {"who": "karen", "text": "That's a HATE question."}
         ]},
         "complaint": {"lines": [
-          {"who": "karen", "text": "Socrates, I've had complaints. You keep asking questions."},
+          {"who": "karen", "text": "Socrates, I've had complaints. Your follow-up questions are emotional labour, and I'm not your therapist. Well, I am now. Invoice attached."},
           {"who": "socrates", "text": "Is asking questions wrong?"},
           {"who": "karen", "text": "SEE? You're doing it RIGHT NOW."}
         ], "effects": {"complaint": 1, "belonging": 2}},
@@ -332,7 +332,7 @@
         "argument": "Then let us follow the argument wherever it leads, Karen. Even into danger.",
         "answer": "unsafe",
         "win": [
-          {"who": "karen", "text": "Your questions make me feel UNSAFE. Asking questions is a form of violence."},
+          {"who": "karen", "text": "Your questions make me feel UNSAFE. You're trauma-dumping your curiosity on me. Please hold all questions until I've left the country."},
           {"who": "socrates", "text": "Is it violence to ask whether questions are violence?"},
           {"who": "karen", "text": "THAT one especially."}
         ],

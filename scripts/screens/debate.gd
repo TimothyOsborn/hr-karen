@@ -202,7 +202,7 @@ func _ready() -> void:
 	_flash.color = Color(1, 1, 1, 0)
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_flash)
-	_slam = Style.label("", 54, Color("fff176"), Style.ui_font(900))
+	_slam = Style.label("", 54, Color("fff176"), Style.impact_font())
 	_slam.add_theme_color_override("font_outline_color", Style.INK)
 	_slam.add_theme_constant_override("outline_size", 12)
 	_slam.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -463,10 +463,7 @@ func _lose_composure() -> void:
 	await _knockout()
 	Audio.play("sad_trombone", 1.0, -8.0)
 	if _d.get("boss_topple", true):
-		var fall := create_tween().set_parallel(true)
-		fall.tween_property(_boss, "rotation", deg_to_rad(84.0), 0.55).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-		fall.tween_property(_boss, "position:y", _boss.position.y + 20.0, 0.55)
-		Audio.play("impact", 0.7, -4.0)
+		_blast_off()
 	if _d.has("boss_fall"):
 		var cap := Style.label(_d["boss_fall"], 40, Color.WHITE, Style.ui_font(900))
 		cap.add_theme_color_override("font_outline_color", Style.BLOOD)
@@ -502,13 +499,16 @@ func _knockout() -> void:
 	z.tween_property(_stage, "position", focus, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	z.tween_property(_stage, "modulate", Color(0.8, 0.78, 0.85), 0.25)
 	await z.finished
-	var ko := Style.label("K.O.", 260, Style.HAZARD, Style.ui_font(900))
-	ko.add_theme_color_override("font_outline_color", Color.WHITE)
-	ko.add_theme_constant_override("outline_size", 22)
+	var ko := Style.label("K.O.", 280, Color("ffd23f"), Style.impact_font())
+	ko.add_theme_color_override("font_outline_color", Style.INK)
+	ko.add_theme_constant_override("outline_size", 30)
+	ko.add_theme_color_override("font_shadow_color", Style.BLOOD)
+	ko.add_theme_constant_override("shadow_offset_x", 12)
+	ko.add_theme_constant_override("shadow_offset_y", 12)
 	ko.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ko.size = Vector2(1280, 320)
-	ko.position = Vector2(0, 190)
-	ko.pivot_offset = Vector2(640, 160)
+	ko.size = Vector2(1280, 420)
+	ko.position = Vector2(0, 120)
+	ko.pivot_offset = Vector2(640, 210)
 	ko.rotation_degrees = -10
 	ko.scale = Vector2(3, 3)
 	add_child(ko)
@@ -525,6 +525,33 @@ func _knockout() -> void:
 	back.tween_property(_stage, "modulate", Color.WHITE, 0.25)
 	await back.finished
 	_set_hud(true)
+
+
+## Cartoon exit: the beaten boss spins up and out of frame and leaves a twinkle behind.
+func _blast_off() -> void:
+	Audio.play("impact", 0.7, -4.0)
+	var k := _boss.scale.x
+	var fly := create_tween().set_parallel(true)
+	fly.tween_property(_boss, "position", Vector2(1200, 150), 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	fly.tween_property(_boss, "rotation", TAU * 2.5, 0.7)
+	fly.tween_property(_boss, "scale", Vector2(k, k) * 0.08, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await fly.finished
+	_boss.hide()
+	var star := Polygon2D.new()
+	var pts := PackedVector2Array()
+	for i in 8:
+		pts.append(Vector2.from_angle(i * TAU / 8.0) * (34.0 if i % 2 == 0 else 8.0))
+	star.polygon = pts
+	star.color = Color("fff6a8")
+	star.position = Vector2(1200, 150)
+	star.scale = Vector2.ZERO
+	add_child(star)
+	Audio.play("combo", 2.0, -6.0)
+	var tw := create_tween()
+	tw.tween_property(star, "scale", Vector2.ONE * 1.4, 0.12)
+	tw.parallel().tween_property(star, "rotation", PI / 2.0, 0.5)
+	tw.tween_property(star, "scale", Vector2.ZERO, 0.3)
+	tw.tween_callback(star.queue_free)
 
 
 ## After a miss, shows which move would have landed, so a failure teaches the tell.
@@ -612,8 +639,9 @@ func _paint_cred() -> void:
 func _lose_credibility() -> void:
 	_cred -= 1
 	_paint_cred()
-	_karen.modulate = Color(1.0, 0.35, 0.35)
-	create_tween().tween_property(_karen, "modulate", _flush(), 0.5)
+	_karen.modulate = Color(1.0, 0.55, 0.55)
+	create_tween().tween_property(_karen, "modulate", Color.WHITE, 0.4)
+	_flush()
 	var barks: Array = data.get("strike_barks", [])
 	if _cred > 0 and not barks.is_empty():
 		_float_text("\"%s\"" % barks[(_wrong + _timeouts) % barks.size()], Vector2(70, 200), Color.WHITE, 22)
@@ -626,13 +654,30 @@ func _lose_credibility() -> void:
 	await _escorted_out()
 	_cred = CREDIBILITY
 	_paint_cred()
-	_karen.modulate = _flush()
+	_flush()
 
 
-## Karen stays redder with every strike, so any frame of a debate shows who is losing.
-func _flush() -> Color:
-	var lost := float(CREDIBILITY - _cred)
-	return Color(1.0, 1.0 - 0.22 * lost, 1.0 - 0.25 * lost)
+## Karen's skin goes blotchier with every strike (jacket and hair keep their colour), so any
+## frame of a debate shows who is losing.
+func _flush() -> void:
+	if _karen.material == null:
+		var sh := Shader.new()
+		sh.code = """shader_type canvas_item;
+uniform float amount = 0.0;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV) * COLOR;
+	float ratio = c.g / max(c.r, 0.001);
+	float skin = (1.0 - smoothstep(0.66, 0.74, ratio)) * smoothstep(0.4, 0.5, ratio) * step(0.45, c.r);
+	float blotch = 0.5 + 0.5 * sin(UV.x * 61.0 + sin(UV.y * 37.0) * 3.0) * sin(UV.y * 53.0 + UV.x * 11.0);
+	vec3 hot = c.rgb * vec3(1.12, 0.72, 0.7);
+	COLOR = vec4(mix(c.rgb, hot, clamp(amount * skin * blotch, 0.0, 0.85)), c.a);
+}"""
+		_karen.material = ShaderMaterial.new()
+		(_karen.material as ShaderMaterial).shader = sh
+		(_karen.material as ShaderMaterial).set_shader_parameter("amount", 0.0)
+	var lost := float(CREDIBILITY - _cred) / CREDIBILITY
+	create_tween().tween_method(func(v: float): (_karen.material as ShaderMaterial).set_shader_parameter("amount", v),
+			float((_karen.material as ShaderMaterial).get_shader_parameter("amount")), lost, 0.4)
 
 
 ## The fail state: raccoon security lifts Karen like a plank and the frame freezes on it. More
@@ -694,7 +739,7 @@ func _escorted_out() -> void:
 	await zoom.finished
 	var rec := _camcorder()
 	var stamp_text: String = STAMPS[mini(_escorts - 1, STAMPS.size() - 1)]
-	var stamp := Style.label(stamp_text, 110 if stamp_text.length() <= 20 else 64, Style.HAZARD, Style.ui_font(900))
+	var stamp := Style.label(stamp_text, 120 if stamp_text.length() <= 20 else 72, Style.HAZARD, Style.impact_font())
 	stamp.add_theme_color_override("font_outline_color", Color.WHITE)
 	stamp.add_theme_constant_override("outline_size", 18)
 	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

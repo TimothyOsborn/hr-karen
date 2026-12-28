@@ -54,7 +54,7 @@
     ]
   },
   "intro": [
-    {"who": "karen", "text": "Town Hall! Where democracy happens. Badly. Without me. Until NOW."},
+    {"who": "karen", "text": "Town Hall! Where democracy happens slowly, by vote, to people who didn't even pay for priority. I've brought a ring light. Democracy's about to become content."},
     {"who": "system", "text": "New verb: FORM A COMMITTEE (key 5). Turns any decision into a meeting. Forever."}
   ],
   "hotspots": [
@@ -131,7 +131,7 @@
           {"who": "responder", "text": "I hear that. I'm not going to DO anything. But I hear that."}
         ]},
         "rename": {"lines": [
-          {"who": "karen", "text": "Todd, you're 'Senior Vibe Holder' now. It comes with a lanyard. And a smaller drum."},
+          {"who": "karen", "text": "Todd, you're 'Senior Vibe Holder'. When someone rings for help, you post a pastel infographic called 'Ten Ways To Hold Space For A Burglary'. Posting IS responding."},
           {"who": "responder", "text": "Honoured."}
         ]},
         "committee": {"lines": [{"who": "responder", "text": "Already on four committees. We drum the minutes."}]}
@@ -181,7 +181,7 @@
             {"who": "chair", "text": "It's run by the Guild. Since 1931. It's minuted."},
             {"who": "karen", "text": "Exactly. Bake Sale Oversight Committee. Bake sale: POSTPONED."},
             {"who": "chair", "text": "Until when?"},
-            {"who": "karen", "text": "Until the committee is diverse enough. It currently has one member. Me."},
+            {"who": "karen", "text": "Until the committee reflects the whole community. I've done a survey. The community is me, and I'm furious."},
             {"who": "narrator", "text": "The committee met once, to pick a font."}
           ],
           "effects": {"impact": 1, "belonging": 15, "count": {"committees": 1}, "likes": 6, "decline": 0.15, "productivity": -30, "pillar": "CARITAS", "headline": "BAKE SALE POSTPONED PENDING COMMITTEE; HOSPITAL ROOF POSTPONED PENDING BAKE SALE", "toast": "Oversight established! +15 Belonging"},

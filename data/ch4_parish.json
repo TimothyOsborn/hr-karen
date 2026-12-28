@@ -150,7 +150,7 @@
       "id": "urn", "name": "tea urn", "rect": [900, 344, 100, 110], "walk_x": 880,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "The tea urn. Switched on in 1987. Never once switched off."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Communal tea is a choking hazard of togetherness. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "Free tea, for anyone, with no sign-up form. I can't tell who's been VETTED. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "It's not tea. It's 'Warm Leaf Water.' The biscuits are 'Shame Discs.'"}]},
         "post": {"lines": [{"who": "karen", "text": "Posting the custard creams. 'Imagine eating SUGAR in 2026.' ...Okay, I ate one. Don't post that."}]}
       }
@@ -179,7 +179,7 @@
         ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not a churchwarden. You're our 'Space Holder.'"}, {"who": "derek", "text": "Oh. I quite like that, actually."}]},
         "committee": {"lines": [{"who": "karen", "text": "Derek, you're on every committee now."}, {"who": "derek", "text": "Is there cake? There's usually cake."}]},
-        "post": {"lines": [{"who": "karen", "text": "Selfie with the churchwarden! ...Derek, stop doing a thumbs up."}, {"who": "derek", "text": "Sorry. Reflex."}]}
+        "post": {"lines": [{"who": "karen", "text": "Selfie with the churchwarden! Caption: 'Teaching the older generation about inclusion.' ...Derek, stop doing a thumbs up. Look GRATEFUL."}, {"who": "derek", "text": "Sorry. Reflex."}]}
       }
     },
     {

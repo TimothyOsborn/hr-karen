@@ -39,7 +39,7 @@
   },
   "intro": [
     {"who": "narrator", "text": "The first stone loosened from the arch was a café. The hand was Karen's."},
-    {"who": "karen", "text": "Common Grounds. Fifty years old. Zero audits. Zero land acknowledgements. Respectfully? Not on my watch."},
+    {"who": "karen", "text": "Common Grounds. Fifty years old. Zero audits. Zero land acknowledgements. Zero people asking how MY day is going. Respectfully? I'm here to help, and legally nobody can stop me."},
     {"who": "system", "text": "Pick a verb, click a thing. TAB (or the Lens button) shows what's really happening."}
   ],
   "lens_first_time": [
@@ -129,7 +129,7 @@
     {
       "id": "pastry", "name": "pastry case", "rect": [1031, 281, 92, 107], "walk_x": 940,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "Glazed. Frosted. Filled. These pastries are dressed more provocatively than I am."}]},
+        "look": {"lines": [{"who": "karen", "text": "Glazed, frosted, filled, and getting more looks than me. I don't eat carbs. I report them."}]},
         "manager": {"lines": [{"who": "karen", "text": "Which one of you is the manager? ...The éclair. It's always the éclair."}]},
         "rename": {"lines": [{"who": "karen", "text": "'Pastries (Problematic).' Accurate. Doesn't DO anything."}]},
         "complaint": {

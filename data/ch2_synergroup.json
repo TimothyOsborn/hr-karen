@@ -49,7 +49,7 @@
     ]
   },
   "intro": [
-    {"who": "karen", "text": "Chief Belonging Officer. Day one. Karen's door is always open. Karen's door is glass."},
+    {"who": "karen", "text": "Chief Belonging Officer. Day one. My door is always open, so I can hear exactly who's talking about me."},
     {"who": "system", "text": "New verb: MANDATE A TRAINING (key 6). Removes workers from work, for their own good."}
   ],
   "hotspots": [
@@ -98,7 +98,7 @@
           {"who": "hr_vp", "text": "Already done. Next quarter we're adding '& Vibes.'"},
           {"who": "karen", "text": "...Stop. Being. Me."}
         ]},
-        "committee": {"lines": [{"who": "hr_vp", "text": "Thursdays. Snacks provided. That's the Snacks part."}]},
+        "committee": {"lines": [{"who": "hr_vp", "text": "Thursdays. The Belonging budget's two million. One point nine went on lanyards. The rest went on a consultant to confirm the lanyards are working. The consultant is Karen."}]},
         "training": {
           "once": "training_fixed",
           "lines": [
@@ -106,7 +106,7 @@
             {"who": "hr_vp", "text": "On what?"},
             {"who": "karen", "text": "'Unpacking Your Lunch.' Four hours. Everyone stands in a circle, confesses what their sandwich has done, and thanks the group for the feedback."},
             {"who": "hr_vp", "text": "Do we clap at the end?"},
-            {"who": "karen", "text": "You clap THROUGHOUT. Silence is violence. And more pins. Allyship is measured in enamel."},
+            {"who": "karen", "text": "You clap THROUGHOUT. If you stop clapping, that's a statement, and we'll be discussing your statement. Pins are compulsory. Allyship is measured in enamel, and frankly, you're light."},
             {"who": "narrator", "text": "Lunch, unrepentant, was eaten during the module."}
           ],
           "effects": {"impact": 1, "belonging": 20, "count": {"trainings": 1}, "likes": 7, "crime": 10, "decline": 0.22, "productivity": -35, "pillar": "CARITAS", "headline": "ENTIRE STAFF IN 'UNPACKING YOUR LUNCH'; NO ONE ANSWERS PHONES", "toast": "Training mandated! +20 Belonging"},
@@ -310,7 +310,7 @@
     "wrong_default": [{"who": "dale", "text": "Karen, I've got forty orders in the warehouse. Is that a real point or a vibe?"}],
     "intro": [
       {"who": "dale", "text": "Karen. I built this company in my garage. What have you done to it?"},
-      {"who": "karen", "text": "I've made it a FAMILY, Dale. And families don't have KPIs."},
+      {"who": "karen", "text": "I've made it a FAMILY, Dale. Nobody gets paid, everyone's scared of Mum, and at Christmas you all get a card that says 'Do Better'."},
       {"who": "system", "text": "New rhetorical move unlocked: WEAPONISED TEARS."}
     ],
     "rounds": [
@@ -351,7 +351,7 @@
         "answer": "your_manager",
         "win": [
           {"who": "karen", "text": "I'd like to speak to YOUR manager, Dale."},
-          {"who": "shareholders", "text": "Dale. The Belonging chart is going UP. Why is yours going DOWN?"},
+          {"who": "shareholders", "text": "My chart's going UP, Dale. Yours is going DOWN. Funny how the chart I drew agrees with me. Who pays your accountant, Dale? YOU do. Follow the money."},
           {"who": "dale", "text": "Because mine is MONEY."},
           {"who": "shareholders", "text": "Sounds problematic, Dale."}
         ],

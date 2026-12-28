@@ -373,3 +373,24 @@ Shown inside a phone frame by `slides.gd` (`phone` slides). The generator baked 
 
 > Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration, thin dark plum outlines. Blooper shot from the back seat of a parked car: in the foreground a cartoon raccoon in a tan trench coat (matching the second reference image's raccoon) sits in the back seat holding up its own phone, filming; in the front seat the woman from the first reference (spiky zebra-foiled blonde hair, oversized grey hoodie, streaky orange spray tan) has turned around between the seats mid-take, cackling with laughter, mascara running, a tissue in one hand and a thumbs-up in the other, clearly asking 'was that good?'. Grey daylight through the car windows. No text, no letters, no logos.
 
+
+## Playtest round 6: guardrail regeneration
+
+From round 6, every Karen prompt also carries this line: "Strictly no rainbow colours, no flag
+colour sequences, no pink-and-blue gradients anywhere on her, her lanyards, pins or props." Pins
+carry readable slogan text only. Her tan must read as fake: orange, streaky, tide-marked, with a
+pale sunglasses stripe and white palms.
+
+### grwm_3_lanyards_v2 (9:16; references: grwm_3_lanyards, karen_bust_outraged)
+
+Replaces `grwm_3_lanyards`, whose multicoloured lanyard dots and pink-to-blue quill could read as
+flag colours at thumbnail size. Resized to 540x960 → `assets/art/grwm_3_lanyards.jpg`.
+
+> Vertical phone-video still, cartoon illustration in the exact style and character design of the reference images: a satirical middle-aged woman with spiky platinum blonde hair with dark roots, one bright blue streak with a dangling white price tag, white sunglasses pushed up on her head, gold hoop earrings, chartreuse cardigan with brown coffee stains, white top. Her skin is an obviously FAKE streaky orange spray tan: orange tide-marks at the jaw line, a pale untanned stripe across the nose where sunglasses sat, white palms, orange handprint smears. She is NOT pretty or serene: she is smug and sweaty, one eyebrow cocked, lips pursed in a sneer, eyes narrowed, beads of sweat on her forehead, furiously scribbling into an open notebook titled 'GRIEVANCES' in big hand-lettered text with a plain chartreuse green feather quill. She wears a plain solid chartreuse lanyard with three large white round pin badges with black text only: 'I DID THE MODULE', 'ASK ME ABOUT MY JOURNEY', 'DO BETTER'. Background: pink bathroom with a big round ring light behind her. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients anywhere on her, the lanyard or the quill.
+
+### apology_1_car_v2 (9:16; references: apology_1_car, karen_bust_outraged)
+
+Replaces `apology_1_car`, which read as a sympathetic thumbnail. Resized to the original size →
+`assets/art/apology_1_car.jpg`.
+
+> Vertical 9:16 phone-video frame, cartoon illustration in the exact style and character design of the reference images. The same satirical woman (spiky platinum blonde hair with dark roots, one bright blue streak, gold hoops, obviously fake streaky orange spray tan with orange tide-marks at the jaw and a pale stripe across the nose) sits in the driver's seat of a parked car filming a fake apology video, clearly mid-retake and calculating, NOT sympathetic: oversized plain grey hoodie, hair scraped back, she is squeezing an eye-drop bottle into one eye to fake a tear while her other eye glances sideways at her own phone screen to check the angle, mouth in a practised pout, one eyebrow raised critically at herself. A small ring light is clipped to the dashboard glowing on her face, a second phone propped on the steering wheel shows a big sad-piano music app with a play button, a sticky note on the dashboard reads 'TAKE 14 - SAD BUT BRAVE' in hand-lettered text. Dull grey car interior, grey daylight through the windscreen. Unflattering, smug, obviously performative. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients.
