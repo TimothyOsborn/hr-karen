@@ -431,13 +431,14 @@ replaces the burning church (the church stays warm). Resized to the original siz
 ## Content round: bespoke knockouts, set pieces and the last v2 faces
 
 Round 7 found a small pink triangle in the judge's sash, so from this round every prompt's
-guardrail line also carries "no pink triangles", and any shipped art is checked for one by eye.
+guardrail line also carries "no pink triangles, no badges or patches in pink", and any shipped art
+is checked for them by eye.
 `judge.png` had it painted out in flat navy.
 
 Ugliness has to come from Karen's choices, never her age, body or sex. The three v3 regenerations
-below were made before that rule was tightened and their prompts still say "bags under the eyes"
-and "double chin"; they are logged exactly as used. From now on, every Karen prompt replaces those
-phrases with:
+below were made before that rule was tightened and their prompts still say "bags under the eyes",
+"frown lines" and "double chin"; they are logged exactly as used. From now on, every Karen prompt
+replaces those three phrases with:
 
 - "narrowed judgemental eyes under a thick slab of frosted blue eyeshadow"
 - "eyebrows pencilled far too high and too round"
