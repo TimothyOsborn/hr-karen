@@ -194,6 +194,33 @@ def sfx():
     for n_ in (60, 64, 67, 72, 76):
         mix_into(choir, tone(midi_hz(n_), 2.4, "saw", attack=0.25, release=0.9, vibrato=0.006), 0.0, 0.16)
     out["choir"] = lowpass(choir, 0.18)
+    out["mmhmm"] = mmhmm()
+    return out
+
+
+def mmhmm():
+    """Karen's signature closed-mouth, nasal 'mm-HMM' and a pen click."""
+    local = np.random.default_rng(11)
+    first = int(0.09 * SR)
+    second = int(0.25 * SR)
+    gap = int(0.04 * SR)
+    f = np.concatenate([np.full(first, 220.0), np.full(gap, 220.0), 220.0 * 2 ** (5 / 12 * np.minimum(1, np.arange(second) / (0.12 * SR)))])
+    t = np.arange(len(f)) / SR
+    f = f * (1 + 0.015 * np.sin(2 * np.pi * 6 * t) * (t > (first + gap) / SR))
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    saw = 2 * ((phase / (2 * np.pi)) % 1.0) - 1
+    env = np.ones(len(f))
+    env[first:first + gap] = 0.0
+    env[:first] *= np.minimum(1, np.arange(first) / (0.01 * SR)) * 0.7
+    env[first + gap:] *= np.minimum(1, np.arange(second) / (0.015 * SR)) * np.minimum(1, (second - np.arange(second)) / (0.06 * SR))
+    hum = lowpass(lowpass(saw * env, 0.35), 0.5)
+    hum = hum - lowpass(hum, 0.05)
+    out = np.zeros(len(hum) + int(0.16 * SR))
+    mix_into(out, hum, 0.0, 1.0)
+    burst = local.uniform(-1, 1, int(0.002 * SR) + 1)
+    click = burst - lowpass(burst, 0.2)
+    mix_into(out, click, len(hum) / SR + 0.02, 0.8)
+    mix_into(out, click, len(hum) / SR + 0.08, 0.6)
     return out
 
 

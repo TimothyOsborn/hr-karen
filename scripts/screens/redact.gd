@@ -101,7 +101,7 @@ func _ready() -> void:
 	add_child(_pop)
 
 	var karen := TextureRect.new()
-	karen.texture = load("res://assets/art/karen.png")
+	karen.texture = Style.karen_tex("filming")
 	karen.position = Vector2(40, 300)
 	karen.scale = Vector2(0.9, 0.9)
 	karen.mouse_filter = Control.MOUSE_FILTER_IGNORE

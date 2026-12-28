@@ -114,18 +114,24 @@ func goto(target: String) -> void:
 			_switch("title", _title_content())
 		_:
 			if target.begins_with("chapter:"):
-				_practice(int(target.trim_prefix("chapter:")))
+				var parts := target.split(":")
+				_practice(int(parts[1]), parts[2] if parts.size() > 2 else "")
 			else:
 				_switch(target, chapters[chapter])
 
 
 ## Chapter select: earlier chapters are fast-forwarded and the run is a practice run, so it keeps
-## scores and bests but never touches the save or the endings gallery.
-func _practice(index: int) -> void:
+## scores and bests but never touches the save. Endings reached in practice still count; `path`
+## ("posting" or "offline") replays the finale as if the earlier choices had gone that way.
+func _practice(index: int, path := "") -> void:
 	GameState.reset()
 	GameState.practice = true
 	for i in index:
 		_fast_forward(chapters[i], true)
+	if path == "posting":
+		GameState.purity = 4
+	elif path == "offline":
+		GameState.grass = 5
 	_enter(index, 0)
 
 

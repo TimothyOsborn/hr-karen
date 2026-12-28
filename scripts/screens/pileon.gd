@@ -16,9 +16,11 @@ const LANE_PADS := [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_
 const LANE_GLYPHS := ["<\nA", "v\nS", ">\nD"]
 const LANE_COLORS := ["f7b89a", "8fd6c1", "b79ce0"]
 const PAD := 76.0
-const WINDOW := 0.13
+const WINDOW := 0.10
 const RELAXED_WINDOW := 0.18
-const PERFECT := 0.06
+const PERFECT := 0.045
+## Misses and stray presses in a row before Karen is shadowbanned (a score penalty and a flash).
+const SHADOWBAN_AFTER := 8
 const FEED := Rect2(40, 96, 560, 500)
 const FEED_MAX := 4
 
@@ -46,6 +48,10 @@ var _father_shown := false
 var _hearts_hit := 0
 var _hearts_spared := 0
 var _travel_fast := 1.35
+var _perfects := 0
+var _strays := 0
+var _cold := 0
+var _shadowbans := 0
 
 
 func _init(content: Dictionary) -> void:
@@ -211,7 +217,7 @@ func _run() -> void:
 	_pop.text = String(g.get("done", "RATIO'D. {posts} quote-posts. The son went home anyway.")).format({"posts": _posts, "hits": _hits})
 	Audio.play("objection")
 	var dunks := _notes.filter(func(n): return not n["heart"]).size()
-	GameState.record_score("minigame", _hits * 100.0 / maxf(1.0, dunks) - _hearts_hit * 15.0)
+	GameState.record_score("minigame", (_hits + 0.5 * _perfects) * 100.0 / maxf(1.0, dunks) - _hearts_hit * 15.0 - _strays * 2.0 - _shadowbans * 10.0)
 	GameState.trace("pileon_done %d %d" % [_hits, _notes.size()])
 	await get_tree().create_timer(2.4).timeout
 	await dialogue.play(g["outro"])
@@ -313,9 +319,12 @@ func _judge(n: Dictionary, hit: bool, err: float) -> void:
 	if hit:
 		_hits += 1
 		_combo += 1
+		_cold = 0
+		if err <= PERFECT:
+			_perfects += 1
 		_best_combo = maxi(_best_combo, _combo)
 		GameState.apply(g.get("per_hit", {}))
-		_flash(("PERFECT RATIO!" if err <= PERFECT else "QUOTE-POSTED!") + ("  x%d" % _combo if _combo >= 3 else ""), Style.MINT)
+		_flash(("PERFECT RATIO! x1.5" if err <= PERFECT else "QUOTE-POSTED!") + ("  x%d" % _combo if _combo >= 3 else ""), Style.MINT)
 		Audio.play("impact", randf_range(0.95, 1.15), -6.0)
 		var pad := _pads[n["lane"]]
 		pad.scale = Vector2(1.18, 1.18)
@@ -326,6 +335,7 @@ func _judge(n: Dictionary, hit: bool, err: float) -> void:
 		GameState.apply(g.get("per_miss", {}))
 		_flash(String(g.get("miss", "Karen posted it anyway.")), Style.PEACH)
 		GameState.trace("miss %d" % n["i"])
+		_go_cold()
 	if node:
 		var t := create_tween()
 		t.tween_property(node, "modulate:a", 0.0, 0.18)
@@ -372,7 +382,24 @@ func _press(lane: int) -> void:
 		else:
 			_judge(best, true, best_err)
 	else:
+		_strays += 1
+		_combo = 0
 		Audio.play("click", 0.8, -14.0)
+		_flash("Posted into the void. Streak lost.", Style.PEACH)
+		GameState.trace("stray")
+		_go_cold()
+
+
+## Too many misses or stray presses in a row: the algorithm buries Karen.
+func _go_cold() -> void:
+	_cold += 1
+	if _cold < SHADOWBAN_AFTER:
+		return
+	_cold = 0
+	_shadowbans += 1
+	_flash("SHADOWBANNED. -10. The algorithm has seen enough.", Style.BLOOD)
+	Audio.play("buzzer", 0.8, -4.0)
+	GameState.trace("shadowban")
 
 
 func _input(event: InputEvent) -> void:

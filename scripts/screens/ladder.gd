@@ -10,9 +10,10 @@ const DIRS := ["left", "down", "up", "right"]
 const DIR_KEYS := [[KEY_LEFT, KEY_A], [KEY_DOWN, KEY_S], [KEY_UP, KEY_W], [KEY_RIGHT, KEY_D]]
 const DIR_PADS := [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT]
 const SHOUTS := ["MANAGER!", "UNACCEPTABLE!", "I KNOW PEOPLE!", "REFUND!", "LAWYER!", "LISTEN!", "SUPERVISOR!", "NOT OKAY!"]
-const LADDER_X := 210.0
-const BOTTOM_Y := 600.0
-const TOP_Y := 140.0
+## Rungs sit on the ladder painted up the tower in ladder_bg.jpg; Heaven's desk is on its cloud.
+const LADDER_X := 337.0
+const BOTTOM_Y := 640.0
+const TOP_Y := 300.0
 
 var data: Dictionary
 var rungs: Array
@@ -36,6 +37,9 @@ var _prompts: Array = []
 var _prompt_row: HBoxContainer
 var _need := 6
 var _wrong := 0
+var _skipped := false
+## A wrong arrow also burns this many seconds of the current person's patience.
+const WRONG_COST := 0.4
 var _rng := RandomNumberGenerator.new()
 
 
@@ -47,15 +51,8 @@ func _init(content: Dictionary) -> void:
 
 
 func _ready() -> void:
-	var sky := Gradient.new()
-	sky.colors = PackedColorArray([Color("9cc4ee"), Color("5a5a9c"), Color("2a2140")])
-	sky.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
-	var tex := GradientTexture2D.new()
-	tex.gradient = sky
-	tex.fill_from = Vector2(0, 0)
-	tex.fill_to = Vector2(0, 1)
 	var bg := TextureRect.new()
-	bg.texture = tex
+	bg.texture = load("res://assets/art/ladder_bg.jpg")
 	Style.full_rect(bg)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
@@ -65,7 +62,7 @@ func _ready() -> void:
 	_canvas.draw.connect(_draw_ladder)
 	add_child(_canvas)
 	_karen_icon = Sprite2D.new()
-	_karen_icon.texture = load("res://assets/art/karen.png")
+	_karen_icon.texture = Style.karen_tex("filming")
 	_karen_icon.scale = Vector2(0.3, 0.3)
 	_karen_icon.position = Vector2(LADDER_X, _rung_y(0) - 60)
 	add_child(_karen_icon)
@@ -116,10 +113,12 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_status)
-	_skip = Style.button("Skip (Karen will claim credit anyway)", 16, Color("6b6b80"))
+	_skip = Style.button("Skip (max grade: D. Karen will claim credit anyway)", 16, Color("6b6b80"))
 	_skip.position = Vector2(560, 600)
 	_skip.hide()
-	_skip.pressed.connect(_finish)
+	_skip.pressed.connect(func():
+		_skipped = true
+		_finish())
 	add_child(_skip)
 
 	dialogue = Dialogue.new(data["speakers"])
@@ -148,16 +147,13 @@ func _rung_y(i: int) -> float:
 
 
 func _draw_ladder() -> void:
-	for cx in [Vector2(120, 92), Vector2(180, 70), Vector2(250, 82), Vector2(160, 104), Vector2(220, 106)]:
-		_canvas.draw_circle(cx, 34, Color(1, 1, 1, 0.9))
-	_canvas.draw_line(Vector2(LADDER_X - 50, BOTTOM_Y + 60), Vector2(LADDER_X - 50, TOP_Y - 20), Color("c9a46c"), 10)
-	_canvas.draw_line(Vector2(LADDER_X + 50, BOTTOM_Y + 60), Vector2(LADDER_X + 50, TOP_Y - 20), Color("c9a46c"), 10)
-	var font := Style.ui_font(800)
+	var font := Style.ui_font(900)
 	for i in rungs.size():
 		var y := _rung_y(i)
-		var col := Style.MINT if i < _index else (Color("fff176") if i == _index else Color("c9a46c"))
-		_canvas.draw_line(Vector2(LADDER_X - 50, y), Vector2(LADDER_X + 50, y), col, 8)
-		_canvas.draw_string(font, Vector2(LADDER_X + 70, y + 6), rungs[i]["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, col)
+		var col := Style.MINT if i < _index else (Color("fff176") if i == _index else Color(1, 1, 1, 0.8))
+		_canvas.draw_line(Vector2(LADDER_X - 34, y), Vector2(LADDER_X + 34, y), col, 6 if i == _index else 4)
+		_canvas.draw_string_outline(font, Vector2(LADDER_X + 52, y + 6), rungs[i]["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 6, Style.INK)
+		_canvas.draw_string(font, Vector2(LADDER_X + 52, y + 6), rungs[i]["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, col)
 
 
 func _begin_rung() -> void:
@@ -225,6 +221,7 @@ func _press(dir: int) -> void:
 	else:
 		_wrong += 1
 		_outrage = maxf(0.0, _outrage - 1.0 / _need)
+		_patience -= WRONG_COST / (float(rungs[_index]["patience"]) * GameState.timer_scale())
 		_prompts.push_front(_rng.randi_range(0, 3))
 		_status.text = "WRONG BUTTON. Karen calls back."
 		Audio.play("buzzer", 1.4, -10.0)
@@ -294,7 +291,8 @@ func _finish() -> void:
 	if _state == "done":
 		return
 	_state = "done"
-	GameState.record_score("minigame", 100.0 - _holds * 20.0 - _wrong * 8.0)
+	var score := 100.0 - _holds * 20.0 - _wrong * 8.0
+	GameState.record_score("minigame", minf(score, 40.0) if _skipped else score)
 	GameState.trace("ladder_done")
 	_skip.hide()
 	_index = rungs.size()

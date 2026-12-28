@@ -292,8 +292,6 @@ func record_best(chapter_id: String, score: float) -> bool:
 
 
 func record_ending(id: String) -> void:
-	if practice:
-		return
 	if not id in records["endings"]:
 		records["endings"].append(id)
 		_save_records()

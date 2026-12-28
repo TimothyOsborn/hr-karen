@@ -38,6 +38,10 @@ var _actor_shown := {}
 var _boards: Array = []
 var signs := {}
 var lens_overlay: ColorRect
+## Karen ignores reality: under the lens a copy of her is drawn above the grime, with a glow.
+var _karen_above: Node2D
+var _karen_copy: Sprite2D
+var _karen_glow: Sprite2D
 var sparkles: CPUParticles2D
 var dashboard: Dashboard
 var reality_hud: RealityHud
@@ -84,6 +88,25 @@ func _ready() -> void:
 	mat.shader = load("res://shaders/reality_lens.gdshader")
 	lens_overlay.material = mat
 	add_child(lens_overlay)
+	_karen_above = Node2D.new()
+	_karen_above.visible = false
+	add_child(_karen_above)
+	var glow := GradientTexture2D.new()
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(0.5, 0.5)
+	glow.fill_to = Vector2(0.5, 0.0)
+	glow.width = 320
+	glow.height = 520
+	var g := Gradient.new()
+	g.set_color(0, Color(0.85, 0.7, 1.0, 0.55))
+	g.set_color(1, Color(0.85, 0.7, 1.0, 0.0))
+	glow.gradient = g
+	_karen_glow = Sprite2D.new()
+	_karen_glow.texture = glow
+	_karen_above.add_child(_karen_glow)
+	_karen_copy = Sprite2D.new()
+	_karen_copy.centered = false
+	_karen_above.add_child(_karen_copy)
 
 	reality_hud = RealityHud.new()
 	reality_hud.modulate.a = 0.0
@@ -398,6 +421,8 @@ func _play_with_effects(lines: Array, effects: Dictionary, vars: Dictionary, onc
 		GameState.changed.emit()
 	if not effects.is_empty():
 		GameState.apply(effects)
+		if effects.get("impact", 0) > 0:
+			Audio.play("mmhmm", 1.0 + 0.06 * GameState.chapter, -2.0)
 		if effects.has("sfx"):
 			Audio.play(effects["sfx"])
 		if effects.has("pillar") and not GameState.lens_on:
@@ -556,6 +581,18 @@ func _process(delta: float) -> void:
 	sparkles.modulate.a = 1.0 - lens_amount
 	dashboard.modulate.a = 1.0 - lens_amount
 	reality_hud.modulate.a = lens_amount
+	_karen_above.visible = lens_amount > 0.001 and karen.visible
+	if _karen_above.visible:
+		_karen_above.transform = world.transform
+		_karen_above.modulate.a = lens_amount
+		_karen_copy.texture = karen.texture
+		_karen_copy.position = karen.position
+		_karen_copy.offset = karen.offset
+		_karen_copy.rotation = karen.rotation
+		_karen_copy.scale = karen.scale
+		_karen_copy.flip_h = karen.flip_h
+		_karen_copy.modulate = karen.modulate
+		_karen_glow.position = karen.position + Vector2(0, -karen.texture.get_height() * karen.scale.y * 0.5)
 	if _walking:
 		_walk_time += delta
 		karen.offset.y = -karen.texture.get_height() - absf(sin(_walk_time * 11.0)) * 7.0

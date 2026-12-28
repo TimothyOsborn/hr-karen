@@ -3,8 +3,11 @@ extends Control
 ## Karen's rhetorical move against the clock. The right move lands an "EXCUSE ME?!" (bigger on a
 ## combo); a wrong move or a timeout costs Credibility, and losing all of it gets Karen escorted
 ## out by raccoon security, then back in for the same round. Each move lists its "tells" (the kind
-## of argument it beats) under its button. The boss, backdrop, moves and rounds come from the
-## chapter's `debate` data; `consume_moves` retires each move once it has been used.
+## of argument it beats) under its button in the first two chapters (and always with Relaxed
+## Timers); after that the player has to read the argument. Every pick is shouted in a comic
+## cut-in, and a wrong one gets the boss's counter-shout. A pre-empted move stays clickable as a
+## trap that costs two Credibility. The boss, backdrop, moves and rounds come from the chapter's
+## `debate` data; `consume_moves` retires each move once it has been used.
 
 signal finished(next: String)
 signal _move_chosen(id: String)
@@ -40,7 +43,20 @@ var _consume_noted := false
 const CREDIBILITY := 3
 const ANSWER_TIME := 8.0
 const SLAMS := ["EXCUSE ME?!", "EXCUSE ME?!?!", "I'M SORRY, WHAT?!", "MANAGER. NOW."]
-const INSTANT_TIME := 3.0
+const INSTANT_TIME := 2.0
+const SHOUTS := {
+	"problematic": "PROBLEMATIC!",
+	"unsafe": "I FEEL UNSAFE!",
+	"lived": "LIVED EXPERIENCE!",
+	"your_manager": "YOUR MANAGER. NOW.",
+	"research": "DO YOUR OWN RESEARCH!",
+	"tears": "*SOB* *SOB* *CHECKS PHONE*",
+}
+const STAMPS := ["ESCORTED OUT", "ESCORTED OUT (AGAIN)", "BANNED FROM THE BUILDING", "RACCOON SECURITY KNOWS HER BY NAME"]
+const RETURNS := ["Return, Angrier", "Return, Even Angrier", "Return in a Wig", "Return in a Different Wig"]
+const PREEMPT_LINES := [
+	{"who": "system", "text": "It was pre-empted. Karen used it anyway. Two Credibility, gone. The crowd is filming vertically."},
+]
 
 
 func _init(content: Dictionary) -> void:
@@ -65,6 +81,7 @@ func _ready() -> void:
 	_lines.draw.connect(_draw_speed_lines)
 	_stage.add_child(_lines)
 	_karen = _portrait("res://assets/art/karen.png", Vector2(300, 760), 1.35)
+	_karen.texture = Style.karen_tex()
 	var boss: Dictionary = _d["boss"]
 	_boss = _portrait(boss["tex"], Vector2(boss["feet"][0], boss["feet"][1]), boss.get("scale", 1.35))
 	_boss.flip_h = boss.get("flip", false)
@@ -151,7 +168,7 @@ func _ready() -> void:
 		b.clip_text = true
 		b.add_theme_stylebox_override("disabled", Style.panel(Color(0.32, 0.28, 0.42), 14))
 		b.set_meta("label", m["label"])
-		var tag: String = m.get("tag", "")
+		var tag: String = m.get("tag", "") if _show_tags() else ""
 		if tag != "":
 			b.custom_minimum_size.y = 66
 			for st in ["normal", "hover", "pressed", "focus", "disabled"]:
@@ -245,13 +262,17 @@ func _run() -> void:
 			await dialogue.play([{"who": boss["speaker"], "text": round["argument"]}])
 			_argument.text = "%s: \"%s\"" % [boss["label"], round["argument"]]
 			_preempt(round.get("preempt", ""))
+			_set_karen("")
 			_show_moves(true)
 			GameState.trace("debate_moves")
 			var move: String = await _move_chosen
 			var took := _answer_time() - _time_left
 			_show_moves(false)
+			var trapped: bool = move != "" and move == round.get("preempt", "")
 			_preempt("")
 			Audio.play("click")
+			if move != "":
+				await _cut_in(SHOUTS.get(move, "EXCUSE ME?!"), Style.karen_tex("outraged"), true)
 			if d.get("consume_moves", false) and move != "" and not move in later:
 				_retire(move)
 			if move == round["answer"]:
@@ -260,6 +281,7 @@ func _run() -> void:
 				var instant := first_try and took <= INSTANT_TIME
 				if instant:
 					_instant += 1
+				_set_karen("smug")
 				await _excuse_me(instant)
 				await dialogue.play(round["win"])
 				await _lose_composure()
@@ -275,8 +297,15 @@ func _run() -> void:
 				await dialogue.play(d.get("timeout", COMMON_TIMEOUT))
 			else:
 				_wrong += 1
+				_set_karen("outraged")
+				await _cut_in(_d.get("counter", "NO, MA'AM."), _boss.texture, false)
 				Audio.play("buzzer", 1.2, -8.0)
 				await dialogue.play(round["wrong"].get(move, d["wrong_default"]))
+				if trapped:
+					GameState.trace("preempt_trap")
+					await dialogue.play(PREEMPT_LINES)
+					if _cred > 1:
+						await _lose_credibility()
 			await _lose_credibility()
 			await _note_retired()
 	await get_tree().create_timer(0.4).timeout
@@ -297,19 +326,19 @@ func _retire(move: String) -> void:
 
 
 ## The boss shuts one move down before Karen can use it, so the player has to read past the
-## obvious keyword. An empty move restores every pre-empted button.
+## obvious keyword. The button stays live as a trap. An empty move restores every pre-empted button.
 func _preempt(move: String) -> void:
 	for b in _moves.get_children():
 		if not (b is Button and b.has_meta("label")):
 			continue
 		if b.has_meta("preempted"):
 			b.remove_meta("preempted")
-			b.remove_meta("locked")
 			b.text = b.get_meta("label")
+			b.modulate = Color.WHITE
 		if move != "" and _move_id(b) == move and not b.has_meta("locked"):
 			b.set_meta("preempted", true)
-			b.set_meta("locked", true)
-			b.text = "PRE-EMPTED"
+			b.text = "PRE-EMPTED (-2)"
+			b.modulate = Color(1, 0.75, 0.75, 0.8)
 			GameState.trace("preempt " + move)
 
 
@@ -342,6 +371,7 @@ func _excuse_me(instant := false) -> void:
 		tags.append("COMBO x%d" % _combo)
 	if instant:
 		tags.append("INSTANT TAKE +5")
+		_float_text("\"You're welcome, %s. That was ME.\"" % GameState.streamer_vars()["streamer"], Vector2(70, 200), Color.WHITE, 22)
 	_combo_label.text = "   ".join(tags)
 	if not tags.is_empty():
 		Audio.play("combo", 0.9 + 0.1 * power, -4.0)
@@ -454,7 +484,7 @@ func _paint_cred() -> void:
 	for i in CREDIBILITY:
 		var on := i < _cred
 		var seg: Panel = _cred_bar.get_child(i)
-		seg.add_theme_stylebox_override("panel", Style.panel(Color("ff8fb1") if on else Color(0.3, 0.3, 0.3, 0.6), 6, Color.WHITE, 2, false))
+		seg.add_theme_stylebox_override("panel", Style.panel(Style.HAZARD if on else Color(0.3, 0.3, 0.3, 0.6), 6, Color.WHITE, 2, false))
 
 
 func _lose_credibility() -> void:
@@ -519,9 +549,9 @@ func _escorted_out() -> void:
 		sign = _wet_floor()
 	await dialogue.play(lines.slice(1))
 	_karen.z_index = 2
+	_set_karen("escorted")
 	var lift := create_tween().set_parallel(true)
-	lift.tween_property(_karen, "rotation", deg_to_rad(84.0), 0.35)
-	lift.tween_property(_karen, "position", Vector2(250, 520), 0.35)
+	lift.tween_property(_karen, "position", Vector2(480, 470), 0.35).set_trans(Tween.TRANS_BACK)
 	await lift.finished
 	badge.queue_free()
 	# Freeze frame on the plank, then the stamp lands on her.
@@ -531,7 +561,9 @@ func _escorted_out() -> void:
 	zoom.tween_property(_stage, "scale", Vector2(1.12, 1.12), 0.12)
 	zoom.tween_property(_stage, "position", Vector2(-70, -55), 0.12)
 	await zoom.finished
-	var stamp := Style.label("ESCORTED OUT", 110, Color("ff5252"), Style.ui_font(900))
+	var rec := _camcorder()
+	var stamp_text: String = STAMPS[mini(_escorts - 1, STAMPS.size() - 1)]
+	var stamp := Style.label(stamp_text, 110 if stamp_text.length() <= 20 else 64, Style.HAZARD, Style.ui_font(900))
 	stamp.add_theme_color_override("font_outline_color", Color.WHITE)
 	stamp.add_theme_constant_override("outline_size", 18)
 	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -548,7 +580,7 @@ func _escorted_out() -> void:
 	tally.add_theme_constant_override("outline_size", 8)
 	tally.position = Vector2(500, 300)
 	add_child(tally)
-	var retry := Style.button("Return, Angrier", 26, Style.BLOOD)
+	var retry := Style.button(RETURNS[mini(_escorts - 1, RETURNS.size() - 1)], 26, Style.BLOOD)
 	retry.position = Vector2(500, 620)
 	retry.custom_minimum_size = Vector2(280, 64)
 	add_child(retry)
@@ -558,6 +590,7 @@ func _escorted_out() -> void:
 	retry.queue_free()
 	stamp.queue_free()
 	tally.queue_free()
+	rec.queue_free()
 	var unfreeze := create_tween().set_parallel(true)
 	unfreeze.tween_property(_stage, "modulate", Color.WHITE, 0.15)
 	unfreeze.tween_property(_stage, "scale", Vector2.ONE, 0.15)
@@ -572,6 +605,7 @@ func _escorted_out() -> void:
 		sign.queue_free()
 	_karen.rotation = 0.0
 	_karen.z_index = 0
+	_set_karen("")
 	_karen.position = Vector2(-200, 760)
 	Audio.play("whoosh")
 	var back := create_tween()
@@ -593,4 +627,86 @@ func _wet_floor() -> Control:
 
 
 func _answer_time() -> float:
-	return ANSWER_TIME * GameState.timer_scale()
+	return float(_d.get("answer_time", ANSWER_TIME)) * GameState.timer_scale()
+
+
+func _show_tags() -> bool:
+	return _d.get("show_tags", true) or GameState.settings["relaxed"]
+
+
+func _set_karen(mood: String) -> void:
+	_karen.texture = Style.karen_tex(mood)
+	_karen.offset = Vector2(-_karen.texture.get_width() / 2.0, -_karen.texture.get_height())
+
+
+## A 0.7 s comic panel slammed across the screen: Karen's shout from the left, or the boss's
+## counter-shout from the right.
+func _cut_in(text: String, tex: Texture2D, from_left: bool) -> void:
+	GameState.trace("shout " + text)
+	var band := Control.new()
+	band.size = Vector2(1280, 720)
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(band)
+	var col := Style.HAZARD if from_left else Color("2f5f9c")
+	var strip := Panel.new()
+	strip.add_theme_stylebox_override("panel", Style.panel(col, 0, Color.WHITE, 8, false))
+	strip.size = Vector2(1700, 230)
+	strip.pivot_offset = strip.size / 2.0
+	strip.position = Vector2(640, 300) - strip.size / 2.0
+	strip.rotation_degrees = -5 if from_left else 5
+	band.add_child(strip)
+	var face := TextureRect.new()
+	face.texture = tex
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.size = Vector2(300, 520)
+	face.flip_h = not from_left and _boss.flip_h
+	face.position = Vector2(60 if from_left else 920, 150)
+	band.add_child(face)
+	var l := Style.label(text, 76 if text.length() < 18 else 54, Color.WHITE, Style.ui_font(900))
+	l.add_theme_color_override("font_outline_color", Style.INK)
+	l.add_theme_constant_override("outline_size", 16)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.size = Vector2(820, 200)
+	l.position = Vector2(380 if from_left else 80, 200)
+	l.pivot_offset = l.size / 2.0
+	l.rotation_degrees = -5 if from_left else 5
+	band.add_child(l)
+	band.position.x = -1400 if from_left else 1400
+	Audio.play("scratch" if from_left else "stamp", 1.0, -4.0)
+	var t := create_tween()
+	t.tween_property(band, "position:x", 0.0, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_interval(0.45 if not Dialogue.skipping() else 0.1)
+	t.tween_property(band, "modulate:a", 0.0, 0.15)
+	var base := _stage.position
+	for i in 6:
+		_stage.position = base + Vector2(randf_range(-10, 10), randf_range(-8, 8))
+		await get_tree().create_timer(0.03).timeout
+	_stage.position = base
+	await t.finished
+	band.queue_free()
+
+
+## The escort freeze frame as a bystander's phone video: corner brackets, REC and a timecode.
+func _camcorder() -> Control:
+	var c := Control.new()
+	c.size = Vector2(1280, 720)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var stamp := Time.get_ticks_msec() / 1000
+	c.draw.connect(func():
+		var w := Color(1, 1, 1, 0.9)
+		for corner in [Vector2(40, 40), Vector2(1240, 40), Vector2(40, 680), Vector2(1240, 680)]:
+			var sx := 1.0 if corner.x < 640 else -1.0
+			var sy := 1.0 if corner.y < 360 else -1.0
+			c.draw_line(corner, corner + Vector2(70 * sx, 0), w, 5)
+			c.draw_line(corner, corner + Vector2(0, 70 * sy), w, 5)
+		c.draw_circle(Vector2(1100, 84), 11, Style.HAZARD))
+	var rec := Style.label("REC", 30, Color.WHITE, Style.ui_font(900))
+	rec.position = Vector2(1120, 64)
+	c.add_child(rec)
+	var tc := Style.label("00:%02d:%02d:%02d  ·  1 viewer (Dennis)" % [stamp / 60 % 60, stamp % 60, randi() % 30], 20, Color.WHITE, Style.ui_font(800))
+	tc.position = Vector2(70, 650)
+	c.add_child(tc)
+	add_child(c)
+	return c

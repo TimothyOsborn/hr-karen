@@ -2,7 +2,7 @@
   "id": "synergroup",
   "title": "Chapter 2: SynerGroup Ltd",
   "sequence": ["card", "room", "calendar", "debate", "review", "stinger"],
-  "stinger": {"slides": [{"bg": "res://assets/art/office_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [960, 700], "scale": 1.0, "flip": false}, {"tex": "res://assets/art/raccoon.png", "feet": [1120, 700], "scale": 0.85, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 3", "title": "The Servers", "text": "Nobody noticed. Everybody was in a Sync About the Sync.", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "Ctrl-C. Ctrl-V. Belonging."}]}]},
+  "stinger": {"slides": [{"bg": "res://assets/art/office_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [960, 700], "scale": 1.0, "flip": false}, {"tex": "res://assets/art/raccoon.png", "feet": [1120, 700], "scale": 0.85, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 3", "title": "The Servers", "text": "Everybody was in a Sync About the Sync. Dennis is now a Certified Belonging Trainee (Printer Division).", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "Ctrl-C. Ctrl-V. Belonging."}]}]},
   "impact_goal": 3,
   "card": {
     "number": "CHAPTER TWO",
@@ -54,7 +54,7 @@
     {"who": "system", "text": "New verb: MANDATE A TRAINING (key 6). Removes workers from work, for their own good."}
   ],
   "hotspots": [
-    {"id": "receipt", "name": "raccoon at the printer", "rect": [1050, 550, 60, 90], "walk_x": 1000, "show_flag": "training_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon at the printer. Nobody's touched that printer since 2019. Initiative! Has it done its TRAINING, though?"}]}, "manager": {"lines": [{"who": "raccoon", "text": "Everyone's manager is in the training, ma'am. I report to the printer."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "HR is in the training, ma'am. Everyone is. Except me."}]}, "training": {"once": "receipt_found", "lines": [{"who": "karen", "text": "You. Raccoon. You're overdue for Unpacking Your Lunch."}, {"who": "raccoon", "text": "Completed it, ma'am. Certified, promoted, and taking the printer. Here's your receipt."}, {"who": "karen", "text": "Double-sided. Finally, someone here who cares about the planet."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "ONLY EMPLOYEE NOT IN TRAINING IS A RACCOON; PAYROLL 'ROBUST'"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
+    {"id": "receipt", "name": "raccoon at the printer", "rect": [1050, 550, 60, 90], "walk_x": 1000, "show_flag": "training_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon at the printer. Nobody's touched that printer since 2019. Initiative! Has it done its TRAINING, though?"}]}, "manager": {"lines": [{"who": "raccoon", "text": "Everyone's manager is in the training, ma'am. I report to the printer."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "HR is in the training, ma'am. Everyone is. Except me."}]}, "training": {"once": "receipt_found", "lines": [{"who": "karen", "text": "You. Raccoon. You're overdue for Unpacking Your Lunch."}, {"who": "raccoon", "text": "Completed it, ma'am. Certified, promoted, and taking the printer. Here's your receipt."}, {"who": "karen", "text": "Double-sided. Finally, someone here who cares about the planet."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "ONLY EMPLOYEE NOT IN TRAINING IS A RACCOON; PAYROLL 'ROBUST'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer would look at it, but he's in a training."}]}}},
     {
       "id": "screen", "name": "lobby screen", "rect": [410, 186, 270, 130], "walk_x": 545,
       "verbs": {
@@ -81,7 +81,7 @@
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "'SHIP IT.' Ship it WHERE? Has anyone considered the ship's feelings? Very colonial."}]},
         "complaint": {"lines": [{"who": "karen", "text": "Motivational posters are a microaggression against the unmotivated. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
-        "rename": {"lines": [{"who": "karen", "text": "I have a better poster at home. It says 'Gaslight, Gatekeep, Girlboss.' It's my mission statement."}]},
+        "rename": {"lines": [{"who": "karen", "text": "My poster at home says 'Live, Laugh, Lodge a Complaint.' Hand-lettered. By an unpaid intern. For exposure."}]},
         "training": {"lines": [{"who": "karen", "text": "Once everyone's in training, this poster will say something softer. Posters follow the vibe."}]}
       }
     },
@@ -90,11 +90,11 @@
       "verbs": {
         "look": {"lines": [
           {"who": "hr_vp", "text": "Hello, fellow employees! *finger guns*"},
-          {"who": "karen", "text": "Brayden. VP of People & Belonging & Culture & Snacks. He renamed HR. I'm SO jealous."}
+          {"who": "karen", "text": "Brayden. Nine enamel pins, one opinion, and the opinion is the pins. He renamed HR. I'm SO jealous."}
         ]},
         "complaint": {"lines": [
           {"who": "karen", "text": "Brayden, your cap is backwards."},
-          {"who": "hr_vp", "text": "It's relatable! The youth love it! No cap! ...Is that how you use it?"}
+          {"who": "hr_vp", "text": "It's relatable! The youth love it! I'm aura farming! ...Is the farm doing well? Be honest."}
         ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [
           {"who": "karen", "text": "Let's rename HR."},
@@ -107,10 +107,11 @@
           "lines": [
             {"who": "karen", "text": "Brayden. I need a mandatory training. For everyone. Starting now."},
             {"who": "hr_vp", "text": "On what?"},
-            {"who": "karen", "text": "'Unpacking Your Lunch.' A four-hour module on the hidden politics of the sandwich."},
-            {"who": "hr_vp", "text": "Four hours? People have work to—"},
-            {"who": "karen", "text": "Work CAN WAIT, Brayden. Belonging can't."},
-            {"who": "hr_vp", "text": "Ooh, that's going on a mug."},
+            {"who": "karen", "text": "'Unpacking Your Lunch.' Four hours. Everyone stands in a circle, confesses what their sandwich has done, and thanks the group for the feedback."},
+            {"who": "hr_vp", "text": "Four hours? Do we clap at the end?"},
+            {"who": "karen", "text": "You clap THROUGHOUT, Brayden. Silence is violence. Also, where are your pins?"},
+            {"who": "hr_vp", "text": "Which ones?"},
+            {"who": "karen", "text": "ALL of them. Allyship is measured in enamel."},
             {"who": "narrator", "text": "The workforce learned in Meeting Room 4 that its lunch had been problematic all along. Lunch, unrepentant, was eaten during the module."}
           ],
           "effects": {"impact": 1, "belonging": 20, "count": {"trainings": 1}, "likes": 7, "crime": 10, "decline": 0.22, "productivity": -35, "pillar": "CARITAS", "headline": "ENTIRE STAFF IN MANDATORY 'UNPACKING YOUR LUNCH' MODULE; NO ONE ANSWERS PHONES", "toast": "Training mandated! +20 Belonging"},
@@ -204,7 +205,7 @@
     {
       "id": "coworker", "name": "Marcus", "rect": [800, 265, 180, 295], "walk_x": 770, "hidden_flag": "grass_shift",
       "verbs": {
-        "manager": {"lines": [{"who": "coworker", "text": "Jo was my manager. Then she left. Now I think it's Stapley."}]},
+        "manager": {"lines": [{"who": "coworker", "text": "Jo was my manager. Now it's Stapley. I report to a clanker, Karen. A STATIONERY clanker."}]},
         "complaint": {"lines": [
           {"who": "karen", "text": "Marcus, you're on a bean bag. During WORK."},
           {"who": "coworker", "text": "There's no work. You stopped measuring it."}
@@ -278,8 +279,8 @@
   "calendar": {
     "owner": "Dale's week",
     "focus_label": "Dale's focus time",
-    "time": 5.0,
-    "time_end": 3.0,
+    "time": 4.0,
+    "time_end": 2.5,
     "intro": [
       {"who": "karen", "text": "Every empty hour in a calendar is an hour somebody could be WORKING. Unsupervised. Unbelonging."},
       {"who": "system", "text": "Drop each meeting into a day. Plan ahead: the week fits exactly."}
@@ -307,7 +308,7 @@
       {"who": "stapley", "text": "It looks like you're calling an all-hands! I've moved it to 2031!"}
     ]
   },
-  "debate": {
+  "debate": {"counter": "PER MY LAST EMAIL.", "answer_time": 7, "show_tags": false, 
     "title": "ALL-HANDS ON DECK",
     "bg": "res://assets/art/office_karen.jpg",
     "boss": {"speaker": "dale", "label": "DALE", "tex": "res://assets/art/dale.png", "feet": [990, 770], "scale": 1.3},
@@ -369,7 +370,7 @@
           "problematic": [{"who": "dale", "text": "Going bankrupt is the most problematic thing a company can do, Karen."}],
           "unsafe": [{"who": "dale", "text": "Nothing is less safe than a company with no money. Ask anyone who's had one."}],
           "lived": [{"who": "dale", "text": "My lived experience is twenty years of payroll. It requires money. Every time."}],
-          "research": [{"who": "dale", "text": "Karen, that 'research' is a TED talk you watched at 1.5x speed."}],
+          "research": [{"who": "dale", "text": "Karen, that 'research' is a motivational talk you watched at double speed. In the bath."}],
           "tears": [{"who": "dale", "text": "I've cried more than you this week, Karen. I did the books."}]
         }
       }

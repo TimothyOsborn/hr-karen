@@ -2,7 +2,7 @@
   "id": "st_agora",
   "title": "Chapter 3: St. Agora University",
   "sequence": ["card", "room", "redact", "debate", "review", "stinger"],
-  "stinger": {"slides": [{"bg": "res://assets/art/quad_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [1000, 700], "scale": 1.0, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 4", "title": "The Entire Library", "text": "Easy job. It was one word long.", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "We left them 'the'. We're not monsters."}]}]},
+  "stinger": {"slides": [{"bg": "res://assets/art/quad_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [1000, 700], "scale": 1.0, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 4", "title": "The Entire Library", "text": "Easy job. It was one word long. Dennis is now a Visiting Scholar (Borrowed).", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "We left them 'the'. We're not monsters."}]}]},
   "impact_goal": 3,
   "card": {
     "number": "CHAPTER THREE",
@@ -51,10 +51,12 @@
   "intro": [
     {"who": "narrator", "text": "The fourth stone was St. Agora University, founded on the radical premise that a question deserves an answer."},
     {"who": "karen", "text": "A university! Where young minds come to be protected from ideas."},
+    {"who": "student", "text": "Is that... a blue streak? And a septum ring?"},
+    {"who": "karen", "text": "Clip-on. For credibility with the youth. It comes out for the parish."},
     {"who": "system", "text": "New verb: ADD A CONTENT WARNING (key 6). Buries anything under warnings."}
   ],
   "hotspots": [
-    {"id": "receipt", "name": "raccoon with forty library books", "rect": [495, 392, 50, 78], "walk_x": 520, "show_flag": "library_warned", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon leaving the library with forty books. At least SOMEONE reads. Those books aren't even LABELLED."}]}, "manager": {"lines": [{"who": "raccoon", "text": "Diogenes, ma'am. He's in a skip now. Great guy."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "Complaints about books go ON the books, ma'am. As a sticker."}]}, "warning": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Those need a warning. 'Contains: forty overdue library books.'"}, {"who": "raccoon", "text": "Read every word, ma'am. That's why we're taking them. Here's your receipt."}, {"who": "karen", "text": "Due back WHEN?"}, {"who": "raccoon", "text": "Ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON BORROWS ENTIRE PHILOSOPHY SECTION; LIBRARIAN 'JUST GLAD SOMEONE ASKED'"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
+    {"id": "receipt", "name": "raccoon with forty library books", "rect": [495, 392, 50, 78], "walk_x": 520, "show_flag": "library_warned", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon leaving the library with forty books. At least SOMEONE reads. Those books aren't even LABELLED."}]}, "manager": {"lines": [{"who": "raccoon", "text": "Diogenes, ma'am. He's in a skip now. Great guy."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "Complaints about books go ON the books, ma'am. As a sticker."}]}, "warning": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Those need a warning. 'Contains: forty overdue library books.'"}, {"who": "raccoon", "text": "Read every word, ma'am. That's why we're taking them. Here's your receipt."}, {"who": "karen", "text": "Due back WHEN?"}, {"who": "raccoon", "text": "Ma'am."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON BORROWS ENTIRE PHILOSOPHY SECTION; LIBRARIAN 'JUST GLAD SOMEONE ASKED'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer's been redacted to 'the'. He's appealing."}]}}},
     {
       "id": "diogenes", "name": "Diogenes", "rect": [82, 448, 176, 200], "walk_x": 300, "hidden_flag": "diogenes_gone",
       "verbs": {
@@ -102,7 +104,7 @@
           "lines": [
             {"who": "karen", "text": "The Debate Club is now the AFFIRMATION CIRCLE."},
             {"who": "student", "text": "What do we do in an Affirmation Circle?"},
-            {"who": "karen", "text": "We sit in a circle. We affirm. If anyone disagrees, we affirm LOUDER."},
+            {"who": "karen", "text": "We sit in a circle. We affirm. Anyone who disagrees stands in the middle and apologises until we feel better."},
             {"who": "student", "text": "Ackchyually—"},
             {"who": "karen", "text": "No. 'Ackchyually' is banned. It's a slur against being right."},
             {"who": "narrator", "text": "The debating society became a circle where everyone agreed with everyone. Its trophies were melted into one large participation medal."}
@@ -116,7 +118,7 @@
       "id": "library", "name": "library", "rect": [269, 120, 475, 225], "walk_x": 560,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "The library. Eight hundred thousand books. Do you know how many of those have been sensitivity-read? NONE."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "There's a book in here called 'The Prince.' A PRINCE. In 2026. Complaint filed."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "There's a book in here called 'The Prince.' A PRINCE. I haven't read it. I don't NEED to. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The library is now the 'Knowledge Wellness Hub.' The books are still in there, though. Menacingly."}]},
         "training": {"lines": [{"who": "karen", "text": "Mandatory training for the books. They'll be ready... never. Books don't listen."}]},
         "warning": {
@@ -200,7 +202,7 @@
         "look": {"lines": [{"who": "karen", "text": "The Fountain of Knowledge. Students drink from it. Unsupervised. Who knows what they're absorbing."}]},
         "complaint": {"lines": [{"who": "karen", "text": "This fountain is spraying knowledge in all directions without consent. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The 'Hydration Equity Feature.' There. No knowledge implied."}]},
-        "warning": {"lines": [{"who": "karen", "text": "CW: water may be wet. Knowledge may be true. Ugh. I'll come back to it."}]}
+        "warning": {"lines": [{"who": "karen", "text": "CW: unfiltered. ...Like me. Respect. Leave it."}]}
       }
     },
     {
@@ -311,7 +313,7 @@
       {"who": "karen", "text": "The case against you, Socrates, is QUESTIONS. And we're going to settle it. With feelings."}
     ]
   },
-  "debate": {
+  "debate": {"counter": "...BUT WHY?", "answer_time": 6, "show_tags": false, 
     "title": "THE TRIAL OF SOCRATES (AGAIN)",
     "bg": "res://assets/art/quad_karen.jpg",
     "boss": {"speaker": "socrates", "label": "SOCRATES", "tex": "res://assets/art/socrates.png", "feet": [990, 770], "scale": 1.3},

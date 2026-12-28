@@ -1,14 +1,14 @@
 {
   "speakers": {
-    "karen": {"name": "KAREN", "color": "#6d4fa8", "blip": "blip_karen", "pitch": 1.0},
+    "karen": {"name": "KAREN", "color": "#e8246b", "blip": "blip_karen", "pitch": 1.0},
     "raccoon": {"name": "DENNIS (RACCOON)", "color": "#555555", "blip": "blip_npc", "pitch": 1.7},
     "system": {"name": "", "color": "#7a6f99", "blip": "", "pitch": 1.0},
     "narrator": {"name": "THE CHRONICLE", "color": "#4a3620", "blip": "", "pitch": 1.0}
   },
   "verbs": {
-    "look": {"label": "Look", "default": [{"who": "karen", "text": "The {name}. I'm sure it's problematic somehow. I just haven't been offended by it yet."}]},
-    "manager": {"label": "Speak to the Manager", "default": [{"who": "karen", "text": "I'd like to speak to whoever manages the {name}. ...Nobody? Classic."}]},
-    "complaint": {"label": "File a Complaint", "default": [{"who": "karen", "text": "I could file a complaint about the {name}, but I don't want to look petty. Yet."}]},
+    "look": {"label": "Look", "default": [{"who": "karen", "text": "The {name}. I'm not offended yet. Give me a second. I'm loading."}]},
+    "manager": {"label": "Speak to the Manager", "default": [{"who": "karen", "text": "Who manages the {name}? ...Nobody? So it's LAWLESS. Noted. Escalated. Filed."}]},
+    "complaint": {"label": "File a Complaint", "default": [{"who": "karen", "text": "The {name} hasn't done anything wrong. Yet. I'm pre-filing."}]},
     "rename": {"label": "Rename It", "default": [{"who": "karen", "text": "The {name} is fine as a name. For now. I'm watching it."}]},
     "committee": {"label": "Form a Committee", "default": [{"who": "karen", "text": "A committee on the {name}? Hm. First I'd need a committee to decide if it needs a committee."}]},
     "training": {"label": "Mandate a Training", "default": [{"who": "karen", "text": "I'd mandate a training for the {name}, but it doesn't have a calendar. Yet."}]},
@@ -32,22 +32,23 @@
     "research": {"tag": "beats: knowledge · learning", "words": ["learn", "know nothing", "study", "evidence"]},
     "tears": {"tag": "beats: duty · 'it means YOU'", "words": ["do the work", "means you", "your job", "duty"]}
   },
-  "strike_barks": ["That was a TEST.", "I meant to do that. Write it down.", "Chat, stop typing 'L'. I can SEE it.", "That one doesn't count. I wasn't READY.", "I'm going to need that in writing."],
+  "strike_barks": ["That was a TEST.", "I'm not losing. I'm DOCUMENTING.", "That wasn't me. That was AI.", "Chat, stop typing 'L'. I can SEE it.", "Mods? MODS?", "I'm not crashing out. I'm crashing IN.", "Clip that. No, not THAT.", "I'm going to need that in writing."],
   "idle_barks": [
     [{"who": "karen", "text": "Are you reading this out loud? Do my voice."}, {"who": "karen", "text": "...Not like THAT."}],
-    [{"who": "karen", "text": "Hello? I'm on a CLOCK. Belonging doesn't scale itself."}],
+    [{"who": "karen", "text": "Respectfully? I've been standing here thirty seconds. That's a hostile environment. Filed."}],
     [{"who": "karen", "text": "If you're streaming this, tell chat I said hi. Then tell chat I'd like to speak to THEIR manager."}],
     [{"who": "karen", "text": "I can see {streamer} not clicking. That's a choice. I'm noting it."}],
     [{"who": "karen", "text": "Fine. I'll just stand here. Being right. Unacknowledged."}],
+    [{"who": "karen", "text": "Chat, type 1 if I'm right."}, {"who": "karen", "text": "...Why is it all 2s? Who is MODERATING this?"}],
     [{"who": "karen", "text": "{Streamer}. Yes, YOU. Chat can hear me. Click something."}]
   ],
   "tabout_bark": [
     {"who": "karen", "text": "{Streamer} tabbed out. While I was MID-CRUSADE."},
-    {"who": "karen", "text": "What was it? Another game? Is she prettier than me? Does she have a CLIPBOARD?"}
+    {"who": "karen", "text": "Another game? Does she have a CLIPBOARD? Does she have my AURA? She doesn't. Come back."}
   ],
   "pause_manager": [
     "KAREN: I'd like to speak to the manager of this pause menu.",
-    "KAREN: Hello? I KNOW someone designed this. I can see the rounded corners.",
+    "KAREN: Pausing? Mid-SENTENCE? I want this menu's manager. And their home address. For a card.",
     "KAREN: Fine. {Streamer} can expect a one-star review of the concept of pausing.",
     "THE CHRONICLE: The historian notes, with some alarm, that she has begun to suspect him.",
     "KAREN: Whoever is writing this: I can hear your quill. Put it down. We need to talk."

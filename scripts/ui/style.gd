@@ -13,8 +13,18 @@ const PARCHMENT := Color("efe3c6")
 const SEPIA := Color("4a3620")
 const BLOOD := Color("9c2f2f")
 const STONE := Color("cfc8bb")
+## Reserved for Karen (her name, her credibility, her stamps) so she is the loudest thing on screen.
+const HAZARD := Color("ff3d7f")
 
 static var _cache := {}
+
+
+## Karen's sprite for a mood ("smug", "outraged", "filming", "escorted"); "" is her default pose.
+static func karen_tex(mood := "") -> Texture2D:
+	var path := "res://assets/art/karen_%s.png" % mood
+	if mood == "" or not ResourceLoader.exists(path):
+		path = "res://assets/art/karen.png"
+	return load(path)
 
 
 static func clear_cache() -> void:

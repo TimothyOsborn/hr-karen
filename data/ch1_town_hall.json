@@ -2,7 +2,7 @@
   "id": "town_hall",
   "title": "Chapter 1: Town Hall",
   "sequence": ["card", "room", "rename_game", "debate", "review", "stinger"],
-  "stinger": {"slides": [{"bg": "res://assets/art/townhall_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon_boss.png", "feet": [960, 700], "scale": 1.0}, {"tex": "res://assets/art/raccoon.png", "feet": [1130, 700], "scale": 0.85, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 2", "title": "The Courthouse", "text": "No break-in required. The doors had been renamed 'Welcome Gaps'.", "width": 640, "y": 150}, "lines": [{"who": "raccoon_boss", "text": "We didn't break in. We were INCLUDED."}]}]},
+  "stinger": {"slides": [{"bg": "res://assets/art/townhall_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon_boss.png", "feet": [960, 700], "scale": 1.0}, {"tex": "res://assets/art/raccoon.png", "feet": [1130, 700], "scale": 0.85, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 2", "title": "The Courthouse", "text": "No break-in required. The doors were renamed 'Welcome Gaps'. Dennis now chairs the Safety Committee.", "width": 640, "y": 150}, "lines": [{"who": "raccoon_boss", "text": "We didn't break in. We were INCLUDED."}]}]},
   "impact_goal": 3,
   "card": {
     "number": "CHAPTER ONE",
@@ -59,7 +59,7 @@
     {"who": "system", "text": "New verb: FORM A COMMITTEE (key 5). A committee turns any decision into an endless meeting."}
   ],
   "hotspots": [
-    {"id": "receipt", "name": "raccoon with a crowbar", "rect": [712, 430, 60, 90], "walk_x": 700, "show_flag": "police_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon with a crowbar outside the courthouse. It's giving community engagement. That crowbar needs a nicer NAME."}]}, "manager": {"lines": [{"who": "raccoon", "text": "My manager's Reginald. He's on a committee now. Yours, I think."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "Complaints go to the committee, ma'am. The one you made."}]}, "rename": {"once": "receipt_found", "lines": [{"who": "karen", "text": "That is not a crowbar. From today it's a 'Community Access Tool'."}, {"who": "raccoon", "text": "Love that for us, ma'am. Filed it with the Responders. Here's your receipt."}, {"who": "karen", "text": "A receipt. In THIS economy."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON FILES PERMIT FOR CROWBAR; RESPONDERS 'LOVED THE ENERGY'"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
+    {"id": "receipt", "name": "raccoon with a crowbar", "rect": [712, 430, 60, 90], "walk_x": 700, "show_flag": "police_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon with a crowbar outside the courthouse. It's giving community engagement. That crowbar needs a nicer NAME."}]}, "manager": {"lines": [{"who": "raccoon", "text": "My manager's Reginald. He's on a committee now. Yours, I think."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "Complaints go to the committee, ma'am. The one you made."}]}, "rename": {"once": "receipt_found", "lines": [{"who": "karen", "text": "That is not a crowbar. From today it's a 'Community Access Tool'."}, {"who": "raccoon", "text": "Love that for us, ma'am. Filed it with the Responders. Here's your receipt."}, {"who": "karen", "text": "A receipt. In THIS economy."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON FILES PERMIT FOR CROWBAR; RESPONDERS 'LOVED THE ENERGY'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer says it's admissible. My lawyer is also me."}]}}},
     {
       "id": "fence", "name": "fence", "rect": [322, 430, 366, 130], "walk_x": 505, "hidden_flag": "fence_down",
       "verbs": {
@@ -90,7 +90,7 @@
     {
       "id": "officer", "name": "Officer Dan", "rect": [803, 268, 130, 377], "walk_x": 730, "hidden_flag": "police_fixed",
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "Officer Dan. Badge, hat, coffee. A walking hierarchy with a pastry habit."}]},
+        "look": {"lines": [{"who": "karen", "text": "Officer Dan. The posture of a man who has never once apologised in a group chat. Problematic."}]},
         "manager": {"lines": [
           {"who": "karen", "text": "Officer. Who is your manager?"},
           {"who": "officer", "text": "The Chief."},
@@ -138,7 +138,7 @@
           {"who": "responder", "text": "I hear that. I'm not going to DO anything. But I hear that."}
         ]},
         "rename": {"lines": [
-          {"who": "karen", "text": "Todd, you're now 'Todd (he/vibes).'"},
+          {"who": "karen", "text": "Todd, you're 'Senior Vibe Holder' now. It comes with a lanyard. And a smaller drum."},
           {"who": "responder", "text": "Honoured."}
         ]},
         "committee": {"lines": [{"who": "responder", "text": "Already on four committees. We drum the minutes."}]}
@@ -201,7 +201,7 @@
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "Main Street. 'MAIN.' As if every other street is a side character."}]},
         "rename": {"lines": [{"who": "karen", "text": "One street? Amateur hour. I need ALL the streets. And a bigger keyboard. I'll take it up with Bev."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "The sign is green. Green is the colour of envy. And of 'go.' Bit pushy."}]}
+        "complaint": {"lines": [{"who": "karen", "text": "Green means GO. I don't take orders from a pole, Bev."}]}
       }
     },
     {
@@ -269,7 +269,7 @@
       "verbs": {
         "look": {"lines": [
           {"who": "karen", "text": "A new community member! Look at his little suit. Very entrepreneurial."},
-          {"who": "raccoon_boss", "text": "We live in a society, toots. Thanks to you, a society without fences."}
+          {"who": "raccoon_boss", "text": "We live in a society, toots. Thanks to you, it's open-plan."}
         ]},
         "manager": {"lines": [
           {"who": "karen", "text": "Excuse me, who is your manager?"},
@@ -355,11 +355,11 @@
       {"who": "narrator", "text": "By nightfall every street had a new name and no map had any of them. The ambulances, unable to find a single address, were themselves renamed 'Lost', which was at least accurate."}
     ]
   },
-  "debate": {
+  "debate": {"counter": "OVERRULED.", 
     "title": "COURT OF PUBLIC OPINION",
     "bg": "res://assets/art/townhall_karen.jpg",
     "boss": {"speaker": "judge", "label": "JUDGE MARSH", "tex": "res://assets/art/judge.png", "feet": [990, 760], "scale": 1.3},
-    "boss_fall": "JUDGE MARSH HAS LEFT THE CHAT.",
+    "boss_fall": "JUDGE MARSH: OVERRULED BY VIBES.",
     "moves": ["problematic", "unsafe", "lived", "your_manager", "research"],
     "effects": {"pillar_fall": "LEX", "decline": 0.1, "belonging": 35, "crime": 20, "headline": "JUDGE OVERRULED BY VIBES; COURTHOUSE REOPENS AS 'LISTENING SPACE'"},
     "wrong_default": [{"who": "judge", "text": "Madam, that is not an argument. That is a skill issue with a hashtag."}],

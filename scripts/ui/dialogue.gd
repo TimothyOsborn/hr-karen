@@ -174,19 +174,40 @@ func _wait_advance() -> void:
 		_advanced.disconnect(on_advance)
 
 
+## Streamer mode: a ten-second "CHAT DECIDES" countdown above the choices. The streamer still clicks.
+func _poll_countdown(banner: Label) -> void:
+	for left in range(10, 0, -1):
+		if not is_instance_valid(banner) or not _choosing:
+			return
+		banner.text = "CHAT DECIDES: type 1 or 2  ·  %d" % left
+		await get_tree().create_timer(1.0).timeout
+	if is_instance_valid(banner) and _choosing:
+		banner.text = "CHAT HAS SPOKEN. (Probably.) Click it, {0}.".format([GameState.streamer_vars()["streamer"]])
+
+
 ## Shows choice buttons and returns the chosen index.
 func choose(labels: Array) -> int:
 	active = true
 	_choosing = true
 	for c in _choices.get_children():
 		c.queue_free()
+	var poll: bool = GameState.settings["streamer"] != ""
+	var banner: Label = null
+	if poll:
+		banner = Style.label("", 26, Color.WHITE, Style.ui_font(900))
+		banner.add_theme_color_override("font_outline_color", Style.HAZARD)
+		banner.add_theme_constant_override("outline_size", 10)
+		banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_choices.add_child(banner)
 	for i in labels.size():
-		var b := Style.button(labels[i], 20, Style.LILAC_DARK)
+		var b := Style.button(("%d. %s" % [i + 1, labels[i]]) if poll else labels[i], 20, Style.LILAC_DARK)
 		b.pressed.connect(func(): _chosen.emit(i))
 		b.disabled = true
 		_choices.add_child(b)
 	_choices.show()
 	Style.arm_buttons(_choices)
+	if poll:
+		_poll_countdown(banner)
 	var index: int = await _chosen
 	_choices.hide()
 	_choosing = false

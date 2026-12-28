@@ -133,7 +133,7 @@ func _karen_card() -> Control:
 	h.add_theme_constant_override("separation", 18)
 	v.add_child(h)
 	var portrait := TextureRect.new()
-	portrait.texture = load("res://assets/art/karen.png")
+	portrait.texture = Style.karen_tex("smug")
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
 	portrait.custom_minimum_size = Vector2(130, 360)
@@ -192,7 +192,7 @@ func _chronicle_card() -> Control:
 	v.add_child(h)
 	var portrait := Control.new()
 	portrait.custom_minimum_size = Vector2(90, 150)
-	var tex: Texture2D = load("res://assets/art/karen.png")
+	var tex: Texture2D = Style.karen_tex("smug")
 	var stage: int = data["index"] + 1
 	portrait.draw.connect(func():
 		var k := 150.0 / tex.get_height()
@@ -215,7 +215,7 @@ func _chronicle_card() -> Control:
 
 ## "Putting on clown makeup", one panel per chapter: nose, cheeks, face paint, grin, wig, hat.
 static func _draw_clown(c: Control, w: float, stage: int) -> void:
-	var face := Vector2(w * 0.56, 150 * 0.085)
+	var face := Vector2(w * 0.63, 150 * 0.16)
 	if stage >= 3:
 		c.draw_circle(face + Vector2(0, 1), 6.5, Color(1, 1, 1, 0.75))
 	if stage >= 2:

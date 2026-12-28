@@ -24,7 +24,7 @@ var _renamed := 0
 var _typos := 0
 var _sign_start := 0
 
-const TYPO_COST := 0.6
+const TYPO_COST := 1.0
 
 
 func _init(content: Dictionary) -> void:
@@ -116,7 +116,7 @@ func _ready() -> void:
 	add_child(_pop)
 
 	var karen := TextureRect.new()
-	karen.texture = load("res://assets/art/karen.png")
+	karen.texture = Style.karen_tex("filming")
 	karen.position = Vector2(60, 300)
 	add_child(karen)
 
