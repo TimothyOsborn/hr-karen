@@ -144,7 +144,7 @@
           {"who": "stapley", "text": "The keynote is now a meeting! Four hundred of them!"}
         ]},
         "manager": {"lines": [{"who": "stapley", "text": "My manager is Dale! Dale is always in a meeting now. Thanks to you!"}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Stapley, you're too helpful."}, {"who": "stapley", "text": "Would you like help filing that?"}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "Stapley, you're too helpful. Nobody helps unless they want a pin. What's your angle?"}, {"who": "stapley", "text": "Would you like help filing that?"}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not Stapley anymore. You're 'Stapley (Agentic).'"}, {"who": "stapley", "text": "Thank you! I've scheduled a meeting about my new name."}]},
         "committee": {"lines": [{"who": "stapley", "text": "Committee formed! Committee scheduled! Committee double-booked!"}]},
         "statement": {"lines": [{"who": "stapley", "text": "I've drafted your statement! It says 'We hear you.' It's also a meeting."}]}
@@ -155,7 +155,7 @@
       "verbs": {
         "look": {"lines": [
           {"who": "responder", "text": "Karen! Hey. I'm Summit Security now. Vibes Division."},
-          {"who": "karen", "text": "Great. I've made a list of bad vibes. You're on page one."}
+          {"who": "karen", "text": "Great. I've made a list of bad vibes. You're on page one, Todd. Page two is just a drawing of your drum."}
         ]},
         "manager": {"lines": [{"who": "responder", "text": "My facilitator ghosted me. Spiritually."}]},
         "complaint": {"lines": [{"who": "karen", "text": "Todd, the drum is a noise hazard."}, {"who": "responder", "text": "The drum is a vibe, Karen."}], "effects": {"complaint": 1, "belonging": 2}},
@@ -168,7 +168,7 @@
       "id": "barista", "name": "Jess", "rect": [925, 255, 131, 400], "walk_x": 860,
       "verbs": {
         "manager": {"lines": [{"who": "barista", "text": "Gary. He's Regional now. Nobody calls him."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Jess, your apron is off-message."}, {"who": "barista", "text": "My apron is wet, Karen."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "Jess, your apron is off-message. It says 'staff'. It should say 'grateful'."}, {"who": "barista", "text": "My apron is wet, Karen."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not catering staff. You're a 'Nourishment Ambassador.'"}, {"who": "barista", "text": "Still minimum wage."}]},
         "committee": {"lines": [{"who": "karen", "text": "Jess, how would you feel about a committee on oat milk?"}, {"who": "barista", "text": "Please don't."}]},
         "statement": {"lines": [{"who": "karen", "text": "I'd like to issue a statement acknowledging the catering staff."}, {"who": "barista", "text": "Could you acknowledge us with a pay rise?"}, {"who": "karen", "text": "...That's not what statements are FOR, Jess."}]},
@@ -376,7 +376,7 @@
         ],
         "card": {"parchment": false, "kicker": "THE COMMITTEE (ALSO KAREN) PRESENTS", "title": "A MEDAL FOR SERVICES TO BELONGING", "title_size": 24, "text": "Awarded to Karen, by Karen, on behalf of Karen", "size": 17, "width": 420, "dx": 60, "y": 150},
         "lines": [
-          {"who": "karen", "text": "I'd like to thank the committee."},
+          {"who": "karen", "text": "I'd like to thank the committee. And the committee would like to thank me. We've rehearsed this."},
           {"who": "committee", "text": "You're welcome."},
           {"who": "karen", "text": "Belonging is at one hundred per cent. Nobody's anywhere, so nobody's excluded."}
         ]},

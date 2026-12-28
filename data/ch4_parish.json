@@ -176,7 +176,7 @@
       "id": "edith", "name": "Edith", "rect": [388, 296, 136, 290], "walk_x": 600,
       "verbs": {
         "manager": {"lines": [{"who": "edith", "text": "My manager? That was Harold, for fifty-one years. Now it's just me and the Lord, dear, and He's very patient."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Edith, that hat is a LOT."}, {"who": "edith", "text": "Thank you, dear!"}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "Edith, that hat is a LOT. It's giving 'look at me', and in this parish, that's MY job."}, {"who": "edith", "text": "Thank you, dear!"}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "Edith, you're not 'elderly.' You're 'pre-content.' Hold the hymn book higher. Now look lonelier. ...Lonelier."}, {"who": "edith", "text": "That's nice, dear. Is it catching?"}]},
         "committee": {"lines": [{"who": "edith", "text": "I've been on the flower committee since 1972. We have never once agreed about chrysanthemums."}]},
         "post": {"lines": [{"who": "karen", "text": "Edith is content. Lonely widow, natural light, a hat. I need to LOOK at her first. For the angle."}]},
@@ -264,8 +264,8 @@
     ],
     "notes": [
       [0, 0, "ratio"], [2, 1, "who asked"], [4, 2, "this you?"], [6, 1, "notes-app apology"],
-      [8, 0, "pigs deserve better"], [9, 1, "L"], [10, 2, "the audacity"], [12, 1, "touch grass"],
-      [14, 0, "explain the pigs"], [15, 2, "unfollowed"],
+      [8, 0, "pigs deserve better"], [9, 1, "L"], [10, 2, "the audacity"], [12, 1, "older brother ate tbh"],
+      [14, 0, "explain the pigs"], [15, 2, "unfollowing the dad too"],
       [18, 1, "welcome home", "heart"],
       [20, 1, "enabler"], [21, 0, "a PARTY??"], [22, 2, "fatted calf in THIS economy??"], [23, 1, "no consequences?"],
       [24, 0, "do better, dad"], [25, 2, "so glad you're safe", "heart"], [26, 1, "red flag"], [27, 2, "be so for real"], [28, 0, "main character"],

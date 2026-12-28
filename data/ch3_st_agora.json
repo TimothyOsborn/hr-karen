@@ -126,14 +126,14 @@
         "complaint": {"lines": [{"who": "karen", "text": "There's a book in here called 'The Prince.' A PRINCE. I haven't read it. I don't NEED to. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The library is now the 'Knowledge Wellness Hub.' The books are still in there, though. Menacingly."}]},
         "training": {"lines": [{"who": "karen", "text": "Mandatory training for the books? Books don't listen."}]},
-        "warning": {"once": "library_warned", "lines": [{"who": "karen", "text": "Content warning on the library door: THIS BUILDING CONTAINS IDEAS."}, {"who": "socrates", "text": "Isn't that the point of a library?"}, {"who": "karen", "text": "Some of those ideas are OLD, Socrates. Some are by DEAD MEN. Some are by YOU."}], "effects": {"impact": 1, "belonging": 22, "count": {"warnings": 1}, "likes": 10, "decline": 0.2, "productivity": -30, "pillar": "LOGOS", "headline": "LIBRARY ATTENDANCE DROPS 100% AFTER 'CONTAINS IDEAS' WARNING", "toast": "Students protected! +22 Belonging"}, "done": [{"who": "karen", "text": "Nobody's been in for weeks. Except Greg. He says it's 'quiet.' Rude."}], "requires": "trolley_paused", "locked": [{"who": "socrates", "text": "A warning on ideas, friend? While a live moral choice is happening forty feet away?"}, {"who": "karen", "text": "...Fine. Choices first. THEN ideas."}]}
+        "warning": {"once": "library_warned", "lines": [{"who": "karen", "text": "Content warning on the library door: THIS BUILDING CONTAINS IDEAS."}, {"who": "socrates", "text": "Isn't that the point of a library?"}, {"who": "karen", "text": "Some of those ideas are OLD, Socrates. Some are by DEAD MEN. Some are by YOU."}], "effects": {"impact": 1, "belonging": 22, "count": {"warnings": 1}, "likes": 10, "decline": 0.2, "productivity": -30, "pillar": "LOGOS", "headline": "LIBRARY ATTENDANCE DROPS 100% AFTER 'CONTAINS IDEAS' WARNING", "toast": "Students protected! +22 Belonging"}, "done": [{"who": "karen", "text": "Nobody's been in for weeks. Except Greg. He says it's 'quiet.' I've reported him for reading unsupervised."}], "requires": "trolley_paused", "locked": [{"who": "socrates", "text": "A warning on ideas, friend? While a live moral choice is happening forty feet away?"}, {"who": "karen", "text": "...Fine. Choices first. THEN ideas."}]}
       }
     },
     {
       "id": "trolley", "name": "trolley lever", "rect": [926, 420, 80, 115], "walk_x": 900,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "The trolley problem. Live demo, 2pm. Pull the lever or don't. CHOICE. Gross."}]},
-        "complaint": {"once": "trolley_paused", "requires": "circle_fixed", "locked": [{"who": "student", "text": "The debate club will argue about your complaint for weeks."}, {"who": "karen", "text": "Then the debate club needs to STOP debating. Lovingly. With a new sign."}], "lines": [{"who": "karen", "text": "Complaint: this demo forces CHOICES on people. Live demo PAUSED, pending stakeholder consultation."}, {"who": "student", "text": "There are six people tied to the tracks. Right now."}, {"who": "karen", "text": "And they'll ALL be consulted. Equally. In order."}, {"who": "narrator", "text": "The framework is on its fourth consultation."}], "effects": {"impact": 1, "belonging": 16, "count": {"warnings": 1}, "likes": 8, "crime": 10, "decline": 0.15, "productivity": -15, "pillar": "LOGOS", "headline": "TROLLEY PROBLEM PAUSED 'PENDING CONSULTATION'; SIX PEOPLE STILL ON TRACKS", "toast": "Ethics avoided! +16 Belonging"}, "done": [{"who": "karen", "text": "Nobody pulled the lever. Nobody NOT-pulled the lever. Perfect neutrality."}]},
+        "complaint": {"once": "trolley_paused", "requires": "circle_fixed", "locked": [{"who": "student", "text": "The debate club will argue about your complaint for weeks."}, {"who": "karen", "text": "Then the debate club needs to STOP debating. Lovingly. With a new sign."}], "lines": [{"who": "karen", "text": "Complaint: this demo forces CHOICES on people. Live demo PAUSED, pending stakeholder consultation."}, {"who": "student", "text": "There are six people tied to the tracks. Right now."}, {"who": "karen", "text": "And they'll ALL be consulted. Equally. In order."}, {"who": "narrator", "text": "The framework is on its fourth consultation."}], "effects": {"impact": 1, "belonging": 16, "count": {"warnings": 1}, "likes": 8, "crime": 10, "decline": 0.15, "productivity": -15, "pillar": "LOGOS", "headline": "TROLLEY PROBLEM PAUSED 'PENDING CONSULTATION'; SIX PEOPLE STILL ON TRACKS", "toast": "Ethics avoided! +16 Belonging"}, "done": [{"who": "karen", "text": "Nobody pulled the lever. Nobody NOT-pulled the lever. Six people are still on the tracks, and every one of them has been sent a wellbeing survey."}]},
         "rename": {"lines": [{"who": "karen", "text": "It's not a 'problem.' It's a 'trolley opportunity.'"}]},
         "training": {"lines": [{"who": "karen", "text": "Training for the trolley driver: 'Multi-Track Drifting Is Not a Strategy.'"}]},
         "warning": {"lines": [{"who": "karen", "text": "CW: trolley. ...That's it. That's the warning. It's a trolley."}]}
@@ -185,7 +185,7 @@
         "look": {"lines": [{"who": "karen", "text": "The Fountain of Knowledge. If the questions are coming from ANYWHERE, it's here."}]},
         "complaint": {"lines": [{"who": "karen", "text": "This fountain is spraying knowledge in all directions without consent. Filed."}, {"who": "karen", "text": "...They're still asking questions. It's just a fountain. Apparently the ideas live in the LIBRARY."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The 'Hydration Equity Feature.' There. No knowledge implied."}]},
-        "warning": {"lines": [{"who": "karen", "text": "CW: unfiltered. ...Like me. Respect. Leave it."}]}
+        "warning": {"lines": [{"who": "karen", "text": "CW: unfiltered. ...Like me. There's room on this campus for one thing that says whatever comes into its head, and it isn't a fountain."}]}
       }
     },
     {
@@ -330,7 +330,7 @@
         "win": [
           {"who": "karen", "text": "My lived experience, Socrates, is that my ideas are GREAT."},
           {"who": "socrates", "text": "And how do you know they are great?"},
-          {"who": "karen", "text": "I feel it. Lived. Experience. Check. Mate."},
+          {"who": "karen", "text": "I feel it. Lived. Experience. Checkmate. I've never played chess, but I've FELT it."},
           {"who": "socrates", "text": "That is... not how chess works either."}
         ],
         "wrong": {

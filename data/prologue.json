@@ -123,7 +123,7 @@
             {"who": "karen", "text": "I hear that. I do. That's why it's now a Gratitude-Free Safe Space. You're welcome."}
           ],
           "effects": {"impact": 1, "belonging": 15, "complaint": 1, "likes": 5, "crime": 25, "decline": 0.18, "productivity": -10, "pillar": "CARITAS", "headline": "RACCOON ABSCONDS WITH TIP JAR; POLICE 'DON'T REALLY DO JARS ANYMORE'", "toast": "Coercion eliminated! +15 Belonging"},
-          "done": [{"who": "karen", "text": "The jar's gone? Liberated itself. Good for it."}]
+          "done": [{"who": "karen", "text": "The jar's gone? Good. Now I can report the jar AND the theft. Two complaints, one afternoon. I'm thriving."}]
         }
       }
     },

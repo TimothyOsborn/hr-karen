@@ -86,7 +86,7 @@
       "id": "hr_vp", "name": "Brayden", "rect": [270, 250, 220, 400], "walk_x": 520,
       "verbs": {
         "look": {"lines": [
-          {"who": "hr_vp", "text": "Hello, fellow employees! *finger guns*"},
+          {"who": "hr_vp", "text": "Hello, fellow employees! *finger guns* Six seven! ...Is that still a thing? Don't tell me. I've had it printed on the lanyards."},
           {"who": "karen", "text": "Brayden. Nine enamel pins, one opinion, and the opinion is the pins. He renamed HR. I'm SO jealous."}
         ]},
         "complaint": {"lines": [
