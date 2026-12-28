@@ -11,6 +11,8 @@ const PILLARS := ["LEX", "LOGOS", "CARITAS"]
 const PILLAR_MAX := 5
 const PRODUCTIVITY_BASE := 120.0
 const SAVE_PATH := "user://save.json"
+const RECORDS_PATH := "user://records.json"
+const GRADES := [[90.0, "S"], [75.0, "A"], [55.0, "B"], [35.0, "C"], [0.0, "D"]]
 
 # Karen's view. `impact` and `impact_goal` are per chapter; the rest accumulate over the game.
 var impact := 0
@@ -39,6 +41,11 @@ var meta := 0
 var flags := {}
 var lens_on := false
 
+# Per-chapter scores (0-100) for the room, the mini-game and the debate, keyed by chapter index.
+var scores := {}
+# Kept across runs: endings seen and the best score per chapter.
+var records := {"endings": [], "best": {}}
+
 var _trace: FileAccess
 
 
@@ -46,6 +53,7 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--trace="):
 			_trace = FileAccess.open(arg.trim_prefix("--trace="), FileAccess.WRITE)
+	_load_records()
 	reset()
 
 
@@ -79,6 +87,7 @@ func reset() -> void:
 	meta = 0
 	flags = {}
 	lens_on = false
+	scores = {}
 	changed.emit()
 
 
@@ -165,7 +174,7 @@ func productivity_change_percent() -> int:
 
 # --- Save / continue: one autosave at the start of each chapter -----------------------------
 
-const _SAVED := ["belonging", "complaints", "renames", "likes", "counts", "chapter", "pillars", "crime", "decline", "headlines", "purity", "grass", "meta", "flags"]
+const _SAVED := ["belonging", "complaints", "renames", "likes", "counts", "chapter", "pillars", "crime", "decline", "headlines", "purity", "grass", "meta", "flags", "scores"]
 
 
 func save_game() -> void:
@@ -199,8 +208,8 @@ func load_game() -> bool:
 			for k in d[key]:
 				ints[k] = int(d[key][k])
 			set(key, ints)
-		elif key == "flags":
-			flags = d[key]
+		elif key == "flags" or key == "scores":
+			set(key, d[key])
 		elif key == "decline":
 			decline = float(d[key])
 		else:
@@ -218,3 +227,72 @@ func ending_preview() -> String:
 	if grass >= 5:
 		return "touch_grass"
 	return "utopia"
+
+
+# --- Scores and the Damage Grade -------------------------------------------------------------
+
+func record_score(kind: String, value: float) -> void:
+	var key := str(chapter)
+	if not scores.has(key):
+		scores[key] = {}
+	scores[key][kind] = clampf(value, 0.0, 100.0)
+
+
+## The average of whatever the chapter recorded, or -1 when it recorded nothing.
+func chapter_score(index: int) -> float:
+	var s: Dictionary = scores.get(str(index), {})
+	if s.is_empty():
+		return -1.0
+	var total := 0.0
+	for v in s.values():
+		total += float(v)
+	return total / s.size()
+
+
+func overall_score() -> float:
+	var total := 0.0
+	var n := 0
+	for key in scores:
+		var v := chapter_score(int(key))
+		if v >= 0.0:
+			total += v
+			n += 1
+	return total / n if n > 0 else -1.0
+
+
+static func grade(score: float) -> String:
+	for g in GRADES:
+		if score >= g[0]:
+			return g[1]
+	return "D"
+
+
+## Stores a chapter's score if it beats the best so far; returns true for a new best.
+func record_best(chapter_id: String, score: float) -> bool:
+	var best: Dictionary = records["best"]
+	if score <= float(best.get(chapter_id, -1.0)):
+		return false
+	best[chapter_id] = score
+	_save_records()
+	return true
+
+
+func record_ending(id: String) -> void:
+	if not id in records["endings"]:
+		records["endings"].append(id)
+		_save_records()
+
+
+func _load_records() -> void:
+	if not FileAccess.file_exists(RECORDS_PATH):
+		return
+	var d = JSON.parse_string(FileAccess.get_file_as_string(RECORDS_PATH))
+	if d is Dictionary:
+		records["endings"] = d.get("endings", [])
+		records["best"] = d.get("best", {})
+
+
+func _save_records() -> void:
+	var f := FileAccess.open(RECORDS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(records))

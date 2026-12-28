@@ -1,11 +1,15 @@
 extends Control
-## Micro mini-game: the Escalation Ladder. Mash to fill Karen's Outrage before each person's
-## Patience runs out. Running out puts Karen on hold and retries the rung; it can't be failed.
+## Micro mini-game: the Escalation Ladder. Hit the arrow prompts (arrow keys, WASD, the d-pad or
+## the on-screen pads) to fill Karen's Outrage before each person's Patience runs out. A wrong
+## arrow costs Outrage. Running out puts Karen on hold and retries the rung; it can't be failed.
 
 signal finished(next: String)
 
-const OUTRAGE_PER_PRESS := 0.1
-const OUTRAGE_DECAY := 0.1
+const OUTRAGE_DECAY := 0.04
+const DIRS := ["left", "down", "up", "right"]
+const DIR_KEYS := [[KEY_LEFT, KEY_A], [KEY_DOWN, KEY_S], [KEY_UP, KEY_W], [KEY_RIGHT, KEY_D]]
+const DIR_PADS := [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT]
+const SHOUTS := ["MANAGER!", "UNACCEPTABLE!", "I KNOW PEOPLE!", "REFUND!", "LAWYER!", "LISTEN!", "SUPERVISOR!", "NOT OKAY!"]
 const LADDER_X := 210.0
 const BOTTOM_Y := 600.0
 const TOP_Y := 140.0
@@ -28,6 +32,11 @@ var _patience_bar: ProgressBar
 var _status: Label
 var _skip: Button
 var _panel: PanelContainer
+var _prompts: Array = []
+var _prompt_row: HBoxContainer
+var _need := 6
+var _wrong := 0
+var _rng := RandomNumberGenerator.new()
 
 
 func _init(content: Dictionary) -> void:
@@ -57,7 +66,7 @@ func _ready() -> void:
 	var title := Style.label("THE ESCALATION LADDER", 34, Color.WHITE, Style.ui_font(900))
 	title.position = Vector2(560, 40)
 	add_child(title)
-	var how := Style.label("MASH  [SPACE] / CLICK / (A)  to escalate before they hang up!", 18, Style.MINT, Style.ui_font(800))
+	var how := Style.label("Hit the ARROWS (or WASD / click the pads) to escalate before they hang up!", 18, Style.MINT, Style.ui_font(800))
 	how.position = Vector2(560, 88)
 	add_child(how)
 
@@ -84,12 +93,17 @@ func _ready() -> void:
 	v.add_child(Style.label("KAREN'S OUTRAGE", 14, Style.LILAC_DARK, Style.ui_font(900)))
 	_outrage_bar = _bar(Style.LILAC_DARK)
 	v.add_child(_outrage_bar)
+	_prompt_row = HBoxContainer.new()
+	_prompt_row.add_theme_constant_override("separation", 14)
+	_prompt_row.position = Vector2(560, 470)
+	add_child(_prompt_row)
+	_rng.seed = 7
 
 	_status = Style.label("", 28, Color("fff176"), Style.ui_font(900))
-	_status.position = Vector2(560, 492)
+	_status.position = Vector2(900, 480)
 	add_child(_status)
 	_skip = Style.button("Skip (Karen will claim credit anyway)", 16, Color("6b6b80"))
-	_skip.position = Vector2(560, 560)
+	_skip.position = Vector2(560, 600)
 	_skip.hide()
 	_skip.pressed.connect(_finish)
 	add_child(_skip)
@@ -139,23 +153,80 @@ func _begin_rung() -> void:
 	_bark.text = "\"%s\"" % r["bark"]
 	_outrage = 0.0
 	_patience = 1.0
+	_need = 5 + _index
+	_prompts = []
+	for i in _need:
+		_prompts.append(_rng.randi_range(0, 3))
+	_render_prompts()
 	_status.text = "RING RING..."
 	Audio.play("ring", 1.0 + _index * 0.05, -4.0)
 	_canvas.queue_redraw()
 	_state = "calling"
 
 
+## The next arrows to hit: the first one large and lit, the following ones smaller.
+func _render_prompts() -> void:
+	for c in _prompt_row.get_children():
+		c.queue_free()
+	for i in mini(4, _prompts.size()):
+		var dir: int = _prompts[i]
+		var size := 78.0 if i == 0 else 52.0
+		var tile := Panel.new()
+		tile.custom_minimum_size = Vector2(size, size)
+		tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		tile.add_theme_stylebox_override("panel", Style.panel(Color("fff176") if i == 0 else Color(1, 1, 1, 0.5), 14, Color.WHITE, 3))
+		tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.draw.connect(func(): _draw_arrow(tile, dir, size))
+		_prompt_row.add_child(tile)
+
+
+static func _draw_arrow(c: Control, dir: int, size: float) -> void:
+	var m := size / 2.0
+	var r := size * 0.3
+	var pts := PackedVector2Array([Vector2(-r, -r * 0.9), Vector2(r, 0), Vector2(-r, r * 0.9)])
+	var angle: float = [PI, PI / 2.0, -PI / 2.0, 0.0][dir]
+	var out := PackedVector2Array()
+	for p in pts:
+		out.append(Vector2(m, m) + p.rotated(angle))
+	c.draw_colored_polygon(out, Style.INK)
+
+
+func _press(dir: int) -> void:
+	get_viewport().set_input_as_handled()
+	if _prompts.is_empty():
+		return
+	if dir == _prompts[0]:
+		_prompts.pop_front()
+		_outrage = minf(1.0, _outrage + 1.0 / _need)
+		Audio.play("blip_karen", 1.0 + 0.08 * (_need - _prompts.size()), -8.0)
+		_karen_icon.scale = Vector2(0.34, 0.34)
+		_status.text = SHOUTS[_rng.randi_range(0, SHOUTS.size() - 1)]
+		if _prompts.is_empty():
+			_outrage = 1.0
+	else:
+		_wrong += 1
+		_outrage = maxf(0.0, _outrage - 1.0 / _need)
+		_prompts.push_front(_rng.randi_range(0, 3))
+		_status.text = "WRONG BUTTON. Karen calls back."
+		Audio.play("buzzer", 1.4, -10.0)
+	_render_prompts()
+
+
 func _input(event: InputEvent) -> void:
 	if _state != "calling":
 		return
-	var mash := event.is_action_pressed("advance")
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		mash = not _skip.get_global_rect().has_point(event.position)
-	if mash:
-		_outrage += OUTRAGE_PER_PRESS
-		Audio.play("blip_karen", randf_range(1.1, 1.5), -10.0)
-		_karen_icon.scale = Vector2(0.33, 0.33)
-		get_viewport().set_input_as_handled()
+	if event is InputEventKey and event.pressed and not event.echo:
+		for d in DIR_KEYS.size():
+			if event.keycode in DIR_KEYS[d] or event.physical_keycode in DIR_KEYS[d]:
+				_press(d)
+				return
+	elif event is InputEventJoypadButton and event.pressed:
+		var d := DIR_PADS.find(event.button_index)
+		if d >= 0:
+			_press(d)
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if _prompt_row.get_child_count() > 0 and _prompt_row.get_child(0).get_global_rect().has_point(event.position):
+			_press(_prompts[0])
 
 
 func _process(delta: float) -> void:
@@ -203,6 +274,7 @@ func _finish() -> void:
 	if _state == "done":
 		return
 	_state = "done"
+	GameState.record_score("minigame", 100.0 - _holds * 20.0 - _wrong * 4.0)
 	GameState.trace("ladder_done")
 	_skip.hide()
 	_index = rungs.size()

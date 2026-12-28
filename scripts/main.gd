@@ -62,6 +62,7 @@ func _setup_input() -> void:
 		"advance": [_key(KEY_SPACE), _key(KEY_ENTER), _key(KEY_KP_ENTER), _pad(JOY_BUTTON_A)],
 		"lens": [_key(KEY_TAB), _key(KEY_R), _pad(JOY_BUTTON_Y)],
 		"pause": [_key(KEY_ESCAPE), _pad(JOY_BUTTON_START)],
+		"skip": [_key(KEY_CTRL), _pad(JOY_BUTTON_X)],
 		"verb_next": [_pad(JOY_BUTTON_RIGHT_SHOULDER)],
 		"verb_prev": [_pad(JOY_BUTTON_LEFT_SHOULDER)],
 	}
@@ -154,10 +155,9 @@ func _switch(screen: String, content: Dictionary) -> void:
 
 
 func _title_content() -> Dictionary:
-	var last: String = chapters[-1]["title"]
 	var saved := GameState.saved_chapter()
 	return {
-		"subtitle": "Prologue – %s  ·  prototype" % last.get_slice(":", 0),
+		"subtitle": "%d chapters  ·  4 endings  ·  1 manager" % chapters.size(),
 		"continue": chapters[saved]["title"] if saved > 0 and saved < chapters.size() else "",
 	}
 
@@ -254,9 +254,10 @@ func _toggle_pause() -> void:
 
 func _speak_to_manager() -> void:
 	var lines: Array = chapters[chapter]["pause_manager"]
-	_pause_line.text = lines[mini(_manager_lines, lines.size() - 1)]
 	_manager_lines += 1
 	GameState.meta += 1
+	var count: Array = ["", " (That's ONE.)", " (That's TWO.)", " (That's THREE. Something has changed.)"]
+	_pause_line.text = lines[mini(_manager_lines - 1, lines.size() - 1)] + (count[_manager_lines] if _manager_lines < count.size() else "")
 	Audio.play("blip_karen")
 
 

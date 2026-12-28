@@ -274,28 +274,23 @@
   "calendar": {
     "owner": "Dale's week",
     "focus_label": "Dale's focus time",
-    "time": 6.0,
+    "time": 5.0,
+    "time_end": 3.0,
     "intro": [
       {"who": "karen", "text": "Every empty hour in a calendar is an hour somebody could be WORKING. Unsupervised. Unbelonging."},
-      {"who": "system", "text": "Click a day (or use the arrow keys and Space) to drop each meeting into it. Too slow, and Stapley schedules it for you."}
+      {"who": "system", "text": "Click a day (or use the arrow keys and Space) to drop each meeting into it. Plan ahead: the week fits perfectly, or it double-books. Too slow, and Stapley schedules it for you."}
     ],
     "blocks": [
       {"name": "Sync About the Sync", "hours": 3},
       {"name": "Pre-Meeting Prep Meeting", "hours": 2},
       {"name": "Belonging Stand-Up (Seated)", "hours": 4},
-      {"name": "Quick Chat", "hours": 1},
-      {"name": "Unpacking Your Lunch, Module 1", "hours": 2},
+      {"name": "Unpacking Your Lunch, Modules 1-5", "hours": 5},
       {"name": "Retro on the Retro", "hours": 3},
       {"name": "Lunch & Learn (No Lunch)", "hours": 2},
-      {"name": "Circle Back", "hours": 1},
-      {"name": "Alignment Offsite (Kitchen)", "hours": 3},
-      {"name": "Mandatory Fun", "hours": 2},
+      {"name": "Alignment Offsite (Kitchen)", "hours": 6},
       {"name": "All-Hands on Hands", "hours": 4},
-      {"name": "Calendar Hygiene Workshop", "hours": 2},
       {"name": "Feelings Stand-Up", "hours": 3},
-      {"name": "Touch Base", "hours": 1},
-      {"name": "Stapley Onboarding", "hours": 4},
-      {"name": "Strategic Pause", "hours": 3}
+      {"name": "Stapley Onboarding (Full Day, No Breaks, Stapley Is Lonely)", "hours": 8}
     ],
     "per_block": {"count": {"meetings": 1}, "belonging": 2, "productivity": -1},
     "double_effects": {"belonging": 3, "purity": 0},

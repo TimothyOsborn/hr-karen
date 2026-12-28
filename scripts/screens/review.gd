@@ -38,6 +38,68 @@ func _ready() -> void:
 	add_child(cont)
 	cont.grab_focus.call_deferred()
 	Audio.play("impact")
+	_stamps.call_deferred()
+
+
+## The Chronicle's verdict, stamped on after a beat: the chapter's Damage Grade and the pillar
+## that fell in the debate.
+func _stamps() -> void:
+	var score := GameState.chapter_score(data["index"])
+	await get_tree().create_timer(0.7).timeout
+	if not is_inside_tree():
+		return
+	var fallen: String = data.get("debate", {}).get("effects", {}).get("pillar_fall", "")
+	if fallen != "":
+		_stamp(["%s HAS FALLEN" % fallen], [30], Vector2(1000, 66), 9.0)
+		await get_tree().create_timer(0.45).timeout
+	if score < 0.0:
+		return
+	var best := GameState.record_best(data["id"], score)
+	var parts := []
+	var s: Dictionary = GameState.scores.get(str(data["index"]), {})
+	for k in [["room", "Room"], ["minigame", "Mini-game"], ["debate", "Debate"]]:
+		if s.has(k[0]):
+			parts.append("%s %d" % [k[1], roundi(s[k[0]])])
+	var missed := preload("res://scripts/screens/room.gd").fix_count(data) - _count_fixed()
+	var lines := ["DAMAGE GRADE", GameState.grade(score), "  ·  ".join(parts)]
+	var sizes := [18, 84, 13]
+	if missed > 0:
+		lines.append("%d fix%s left undone. Replay to finish the job." % [missed, "" if missed == 1 else "es"])
+		sizes.append(12)
+	if best:
+		lines.append("NEW PERSONAL BEST")
+		sizes.append(14)
+	_stamp(lines, sizes, Vector2(985, 392), -9.0)
+	GameState.trace("grade %s" % GameState.grade(score))
+
+
+func _stamp(lines: Array, sizes: Array, pos: Vector2, angle: float) -> void:
+	var p := PanelContainer.new()
+	var sb := Style.panel(Color(1, 0.96, 0.9, 0.82), 10, Style.BLOOD, 5)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 8
+	p.add_theme_stylebox_override("panel", sb)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", -4)
+	p.add_child(v)
+	for i in lines.size():
+		var l := Style.label(lines[i], sizes[i], Style.BLOOD, Style.ui_font(900))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(l)
+	add_child(p)
+	p.reset_size()
+	p.position = pos
+	p.pivot_offset = p.size / 2.0
+	p.rotation_degrees = angle
+	p.scale = Vector2(2.2, 2.2)
+	p.modulate.a = 0.0
+	var t := create_tween().set_parallel(true)
+	t.tween_property(p, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_property(p, "modulate:a", 1.0, 0.1)
+	await t.finished
+	Audio.play("stamp")
 
 
 func _stat_value(spec: String) -> String:

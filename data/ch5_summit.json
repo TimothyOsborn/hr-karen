@@ -255,15 +255,15 @@
   },
   "acknowledge": {
     "title": "THE ACKNOWLEDGEMENTS",
-    "hint": "Hold SPACE (or the mouse button) to acknowledge. Let go early and Karen loses her place.",
+    "hint": "Hold SPACE (or the mouse button), let go in the GREEN. Too early: from the top. Too late: she adds one.",
     "lead": "Before we begin, I'd like to acknowledge...",
     "audience": 4000,
     "minutes_to_start": 5,
     "minutes_per_second": 18,
-    "auto_after": 3.0,
+    "restart_leave": 120,
     "intro": [
       {"who": "karen", "text": "This will only take a second."},
-      {"who": "system", "text": "Hold SPACE or the mouse button until the bar fills. Each acknowledgement takes a little longer than the last."}
+      {"who": "system", "text": "Hold SPACE or the mouse button and let go inside the green zone. Let go early and Karen starts again from the top. Hold too long and she gets carried away."}
     ],
     "items": [
       {"text": "the land we're standing on", "hold": 0.8, "leave": 0},
@@ -273,7 +273,7 @@
       {"text": "the jet fuel's lived experience", "hold": 1.2, "leave": 250},
       {"text": "all four hundred private jets, individually, by tail number", "hold": 1.3, "leave": 350, "pop": "The first delegates leave for their jets."},
       {"text": "the pilots, and the pilots' feelings about being pilots", "hold": 1.4, "leave": 400},
-      {"text": "the catering, which is oat-based, and also the oats", "hold": 1.4, "leave": 450},
+      {"text": "the chat, who are typing 'L' right now. I see you. I acknowledge your L.", "hold": 1.4, "leave": 450},
       {"text": "the chairs, and the concept of chairs", "hold": 1.5, "leave": 500, "pop": "Someone has started stacking the chairs."},
       {"text": "everyone I acknowledged earlier, again, with feeling", "hold": 1.6, "leave": 550},
       {"text": "this acknowledgement", "hold": 1.7, "leave": 500},
@@ -282,7 +282,16 @@
     "per_item": {"count": {"acknowledgements": 1}, "belonging": 3, "likes": 2},
     "final": "...and that, everyone, concludes the summit.",
     "done": "The summit has ended. The keynote never started. Karen calls it her strongest keynote yet.",
-    "lost_place": "...sorry, where was I? From the top of that one.",
+    "lost_place": "...sorry, where was I? FROM THE TOP.",
+    "carried_away": "Karen got carried away. NEW ACKNOWLEDGEMENT ADDED.",
+    "empty_room": "Everyone has left. Karen acknowledges the empty room. It does not acknowledge her back.",
+    "extras": [
+      {"text": "whoever is clipping this right now. Get my good side.", "hold": 1.5, "leave": 150},
+      {"text": "the streamer's mum, who is watching, and who is disappointed", "hold": 1.5, "leave": 150},
+      {"text": "the chat's moderators, who are doing their best, which is not enough", "hold": 1.6, "leave": 150},
+      {"text": "the guy in chat who said I'm cooked. I'm not cooked. I'm MARINATING.", "hold": 1.6, "leave": 200},
+      {"text": "my aura, which nobody has acknowledged, which is frankly a skill issue on your part", "hold": 1.7, "leave": 200}
+    ],
     "effects": {"flag": "summit_unstarted", "pillar": "LOGOS", "decline": 0.08, "headline": "KEYNOTE CANCELLED AFTER ACKNOWLEDGEMENTS RUN NINE HOURS; SUMMIT ENDS WITHOUT STARTING"},
     "outro": [
       {"who": "narrator", "text": "And so the great Summit of Concern ended without beginning, its keynote consumed entirely by its preface; which the historian, who had written several long prefaces himself, could not altogether condemn."},

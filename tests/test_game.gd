@@ -24,6 +24,8 @@ func _initialize() -> void:
 	check(chapters[-1].has("endings") and chapters[-1].has("epilogue"), "the last chapter needs the endings and the epilogue")
 	_test_endings(state)
 	_test_save_round_trip(state)
+	_test_scores(state)
+	_test_scripts_compile("res://scripts")
 	state.free()
 	print("%s: %d failure(s) across %d chapter(s)" % ["FAIL" if failures else "PASS", failures, chapters.size()])
 	quit(1 if failures else 0)
@@ -249,3 +251,24 @@ func _test_save_round_trip(s: Node) -> void:
 		FileAccess.open(s.SAVE_PATH, FileAccess.WRITE).store_string(existing)
 	else:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(s.SAVE_PATH))
+
+
+func _test_scripts_compile(dir: String) -> void:
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".gd"):
+			var script: GDScript = load(dir + "/" + f)
+			check(script != null and script.can_instantiate(), "%s/%s does not compile" % [dir, f])
+	for d in DirAccess.get_directories_at(dir):
+		_test_scripts_compile(dir + "/" + d)
+
+
+func _test_scores(s: Node) -> void:
+	s.reset()
+	check(s.chapter_score(0) < 0.0, "a chapter with no scores should report none")
+	s.record_score("room", 100.0)
+	s.record_score("debate", 40.0)
+	s.record_score("minigame", 250.0)
+	check(is_equal_approx(s.chapter_score(0), 80.0), "chapter score should average the clamped parts")
+	check(s.grade(95.0) == "S" and s.grade(80.0) == "A" and s.grade(60.0) == "B" and s.grade(40.0) == "C" and s.grade(5.0) == "D", "grade thresholds")
+	s.reset()
+	check(s.scores.is_empty(), "reset should clear scores")

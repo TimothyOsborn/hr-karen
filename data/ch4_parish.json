@@ -267,7 +267,7 @@
   },
   "pileon": {
     "title": "PILE-ON",
-    "hint": "Press Left / Down / Right (or A / S / D) as each dunk hits its pad",
+    "hint": "Left / Down / Right (or A / S / D) as each dunk hits its pad. Let the <3 replies pass.",
     "beat": 0.5,
     "lead": 2.5,
     "travel": 1.8,
@@ -276,18 +276,25 @@
     "me": {"handle": "@KarenSavesTheWorld", "initial": "K"},
     "intro": [
       {"who": "karen", "text": "He blew his inheritance, ate with PIGS, and then posted a notes-app apology. Unbelievable."},
-      {"who": "system", "text": "Dunks slide along three lanes. Press the lane's key (Left/A, Down/S, Right/D) or click its pad as each one reaches the line."}
+      {"who": "system", "text": "Dunks slide along three lanes. Press the lane's key (Left/A, Down/S, Right/D) or click its pad as each one reaches the line. Do NOT hit the <3 replies."}
     ],
     "notes": [
       [0, 0, "ratio"], [2, 1, "who asked"], [4, 2, "this you?"], [6, 1, "notes-app apology"],
       [8, 0, "pigs deserve better"], [9, 1, "L"], [10, 2, "the audacity"], [12, 1, "touch grass"],
       [14, 0, "explain the pigs"], [15, 2, "unfollowed"],
+      [18, 1, "welcome home", "heart"],
       [20, 1, "enabler"], [21, 0, "a PARTY??"], [22, 2, "the calf deserves better"], [23, 1, "no consequences?"],
-      [24, 0, "do better, dad"], [26, 2, "red flag"], [27, 1, "be so for real"], [28, 0, "main character"],
-      [30, 2, "inheritance is privilege"], [31, 1, "didn't read lol"], [32, 0, "it's giving entitled"], [34, 2, "log off"],
-      [36, 1, "where are the receipts"], [37, 0, "blocked"], [38, 2, "apology NOT accepted"], [40, 1, "ratio + ratio"],
-      [42, 0, "problematic"], [44, 2, "cancelled"]
+      [24, 0, "do better, dad"], [25, 2, "so glad you're safe", "heart"], [26, 1, "red flag"], [27, 2, "be so for real"], [28, 0, "main character"],
+      [29, 1, "proud of you, son", "heart"],
+      [30, 2, "inheritance is privilege"], [31, 1, "didn't read lol"], [32, 0, "he's cooked"], [33, 2, "skill issue"], [34, 1, "log off"],
+      [35, 0, "praying for you x", "heart"],
+      [36, 1, "where are the receipts"], [37, 0, "blocked"], [37.5, 2, "aura: -1000"], [38, 1, "apology NOT accepted"], [39, 0, "fell off"],
+      [40, 2, "ratio + ratio"], [41, 1, "save me some calf", "heart"], [42, 0, "problematic"], [43, 2, "canon event"], [44, 1, "mid"],
+      [45, 0, "bring a casserole?", "heart"], [46, 2, "cancelled"], [47, 1, "the PIGS though"], [48, 0, "cancelled AGAIN"]
     ],
+    "travel_fast": 1.35,
+    "spared": "Restraint! You let a kind word through.",
+    "heart_hit": "You dunked on '{text}'. Even the chat thinks that's too far.",
     "per_hit": {"count": {"ratios": 1}, "likes": 3, "belonging": 2},
     "per_miss": {"count": {"ratios": 1}, "likes": 1},
     "miss": "Karen posted it anyway.",

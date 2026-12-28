@@ -284,16 +284,16 @@
   },
   "redact": {
     "title": "SENSITIVITY READ",
-    "hint": "Click words to redact them. Karen will finish whatever you miss.",
-    "time": 11.0,
+    "hint": "Follow the Guideline. Karen will finish whatever you miss.",
+    "time": 9.0,
     "intro": [
       {"who": "karen", "text": "Homer. Plato. Shakespeare. Dead men with OPINIONS. Let's make them safe."},
-      {"who": "system", "text": "Click any word to black it out before time runs out. Karen will handle the rest."}
+      {"who": "system", "text": "Each passage has a Guideline. Click the words it covers before time runs out. Redact anything else and it's a paperwork error. Karen will handle the rest."}
     ],
     "passages": [
-      {"source": "Homer, The Iliad, Book I (trans. Samuel Butler, 1898)", "text": "Sing, O goddess, the anger of Achilles son of Peleus, that brought countless ills upon the Achaeans.", "verdict": "'Goddess' is gendered. 'Anger' is unsafe. 'Achaeans' is under review."},
-      {"source": "Plato, Apology (trans. Benjamin Jowett, 1871; abridged)", "text": "Daily to discourse about virtue is the greatest good of man, and the unexamined life is not worth living.", "verdict": "'Unexamined' implies some lives need examining. Problematic. Also: 'of man'."},
-      {"source": "Shakespeare, Hamlet, Act III, Scene 1", "text": "To be, or not to be, that is the question: whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune.", "verdict": "'To be or not to be' is a binary. 'Slings and arrows' is weapons content."}
+      {"source": "Homer, The Iliad, Book I (trans. Samuel Butler, 1898)", "text": "Sing, O goddess, the anger of Achilles son of Peleus, that brought countless ills upon the Achaeans.", "rule": "anything GENDERED or ANGRY", "targets": ["goddess", "anger", "son"], "verdict": "'Goddess' is gendered. 'Anger' is unsafe. 'Achaeans' is under review."},
+      {"source": "Plato, Apology (trans. Benjamin Jowett, 1871; abridged)", "text": "Daily to discourse about virtue is the greatest good of man, and the unexamined life is not worth living.", "rule": "anything about MEN or that JUDGES a life", "targets": ["man", "virtue", "unexamined", "worth"], "verdict": "'Unexamined' implies some lives need examining. Problematic. Also: 'of man'."},
+      {"source": "Shakespeare, Hamlet, Act III, Scene 1", "text": "To be, or not to be, that is the question: whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune.", "rule": "anything BINARY, VIOLENT or NEGATIVE", "targets": ["or", "not", "suffer", "slings", "arrows", "outrageous"], "verdict": "'To be or not to be' is a binary. 'Slings and arrows' is weapons content."}
     ],
     "final_source": "What remains of the Western canon:",
     "done": "The canon is now completely safe. It is also just 'the'.",

@@ -1,8 +1,9 @@
 extends Control
 ## Chapter 2 mini-game, "Calendar Tetris": drop meetings into the founder's week until he has no
 ## time left to work. Click a day (or pick one with the arrow keys and press Space) to drop the
-## next meeting into it. A meeting that doesn't fit is double-booked, which Karen counts as extra
-## belonging; one left waiting too long is scheduled by Stapley. You can't lose.
+## next meeting into it. The next two meetings are previewed, and the week packs exactly if you plan.
+## A meeting that doesn't fit is double-booked, which Karen counts as extra belonging; one left
+## waiting too long is scheduled by Stapley. The clock gets shorter as the week fills.
 
 signal finished(next: String)
 
@@ -26,6 +27,8 @@ var _picked := -1
 var _active := false
 var _time_left := 0.0
 var _time_total := 1.0
+var _doubles := 0
+var _autos := 0
 
 
 func _init(content: Dictionary) -> void:
@@ -73,11 +76,11 @@ func _ready() -> void:
 	_next_label = Style.label("", 22, Color.WHITE, Style.ui_font(900))
 	_next_label.add_theme_color_override("font_outline_color", Style.INK)
 	_next_label.add_theme_constant_override("outline_size", 6)
-	_next_label.position = Vector2(GRID.position.x, 74)
+	_next_label.position = Vector2(GRID.position.x, 48)
 	add_child(_next_label)
 	_timer_bar = ProgressBar.new()
 	_timer_bar.show_percentage = false
-	_timer_bar.position = Vector2(GRID.position.x, 108)
+	_timer_bar.position = Vector2(GRID.position.x, 112)
 	_timer_bar.size = Vector2(GRID.size.x, 10)
 	_timer_bar.max_value = 1.0
 	_timer_bar.add_theme_stylebox_override("background", Style.panel(Color("ece4f7"), 6, Color.TRANSPARENT, 0, false))
@@ -151,6 +154,7 @@ func _run() -> void:
 	for i in blocks.size():
 		await _play_block(i)
 	_next_label.text = ""
+	GameState.record_score("minigame", 100.0 - _doubles * 15.0 - _autos * 10.0)
 	_timer_bar.hide()
 	_highlight.hide()
 	_pop.text = g.get("done", "Calendar Tetris!")
@@ -165,8 +169,11 @@ func _run() -> void:
 func _play_block(i: int) -> void:
 	var b: Dictionary = g["blocks"][i]
 	_picked = -1
-	_next_label.text = "Next: %s  ·  %d h" % [b["name"], int(b["hours"])]
-	_time_total = float(g.get("time", 6.0))
+	var blocks: Array = g["blocks"]
+	var then := blocks.slice(i + 1, i + 3).map(func(x): return "%s (%dh)" % [x["name"], int(x["hours"])])
+	_next_label.text = "Next: %s  ·  %d h" % [b["name"], int(b["hours"])] + ("\nThen: " + ",  ".join(then) if not then.is_empty() else "")
+	var t := float(i) / maxf(1.0, blocks.size() - 1.0)
+	_time_total = lerpf(float(g.get("time", 6.0)), float(g.get("time_end", g.get("time", 6.0))), t)
 	_time_left = _time_total
 	_active = true
 	GameState.trace("block %d" % i)
@@ -215,8 +222,10 @@ func _place(day: int, b: Dictionary, i: int, auto: bool) -> void:
 	create_tween().tween_property(block, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK)
 	_free[day] -= mini(hours, _free[day])
 	if auto:
+		_autos += 1
 		_pop.text = g.get("auto", "Stapley scheduled it for you!")
 	elif double:
+		_doubles += 1
 		_pop.text = g.get("double", "Double-booked! That's twice the belonging.")
 		GameState.apply(g.get("double_effects", {}))
 	else:

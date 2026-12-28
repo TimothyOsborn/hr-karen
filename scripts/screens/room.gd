@@ -7,6 +7,7 @@ signal finished(next: String)
 
 const FLOOR_Y := 700.0
 const WALK_SPEED := 300.0
+const IDLE_BARK_AFTER := 30.0
 
 var data: Dictionary
 var room: Dictionary
@@ -18,6 +19,9 @@ var _walk_time := 0.0
 var _hover := ""
 var _walk_min := 110.0
 var _walk_max := 1010.0
+var _idle_time := 0.0
+var _barks_played := 0
+var _tabbed_out := false
 
 var world: Node2D
 var bg_reality: Sprite2D
@@ -247,6 +251,8 @@ func _refresh_props(initial := false) -> void:
 # --- Input ------------------------------------------------------------------------------
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton or event is InputEventKey or event is InputEventJoypadButton:
+		_idle_time = 0.0
 	# Handled before GUI focus navigation so TAB always toggles the lens.
 	if event.is_action_pressed("lens"):
 		toggle_lens()
@@ -380,11 +386,14 @@ func _play_with_effects(lines: Array, effects: Dictionary, vars: Dictionary, onc
 		if effects.has("pillar") and not GameState.lens_on:
 			Audio.play("crack", 0.7, -16.0)
 		await get_tree().create_timer(0.5).timeout
+		if effects.has("headline"):
+			await HeadlineSpin.show_on(self, effects["headline"])
 	await dialogue.play(lines.slice(split), vars)
 
 
 ## The room's closing beat: the boss walks in, says their piece, and the chapter moves on.
 func _run_event(ev: Dictionary) -> void:
+	GameState.record_score("room", fixes_found() * 100.0 / maxf(1.0, fix_count(data)))
 	if ev.has("actor"):
 		var s: Sprite2D = actors[ev["actor"]]
 		s.show()
@@ -396,6 +405,45 @@ func _run_event(ev: Dictionary) -> void:
 	await dialogue.play(ev["lines"])
 	Audio.play(ev.get("sfx", "objection"))
 	finished.emit("next")
+
+
+## Every once-only fix that raises impact in a chapter's room.
+static func fixes(content: Dictionary) -> Array:
+	var out := []
+	for h in content.get("hotspots", []):
+		for e in h["verbs"].values():
+			if e.has("once") and e.get("effects", {}).get("impact", 0) > 0:
+				out.append({"name": h["name"], "flag": e["once"]})
+	return out
+
+
+static func fix_count(content: Dictionary) -> int:
+	return fixes(content).size()
+
+
+func fixes_found() -> int:
+	return fixes(data).filter(func(f): return GameState.has_flag(f["flag"])).size()
+
+
+## Karen gets bored when the player does: barks after a long idle, and once on tabbing back in.
+func _bark(lines: Array) -> void:
+	busy = true
+	verb_bar.set_enabled(false)
+	await dialogue.play(lines)
+	verb_bar.set_enabled(true)
+	busy = false
+	_idle_time = 0.0
+	GameState.trace("idle")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_tabbed_out = true
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and _tabbed_out:
+		_tabbed_out = false
+		if is_inside_tree() and not busy and not dialogue.active and not GameState.has_flag("tabout_bark"):
+			GameState.set_flag("tabout_bark")
+			_bark.call_deferred(data.get("tabout_bark", []))
 
 
 func toggle_lens() -> void:
@@ -428,6 +476,12 @@ func toggle_lens() -> void:
 
 
 func _process(delta: float) -> void:
+	if not busy and not dialogue.active and not get_tree().paused:
+		_idle_time += delta
+		var barks: Array = data.get("idle_barks", [])
+		if _idle_time > IDLE_BARK_AFTER and _barks_played < mini(2, barks.size()):
+			_barks_played += 1
+			_bark(barks[(_barks_played - 1 + GameState.chapter) % barks.size()])
 	var mat := lens_overlay.material as ShaderMaterial
 	mat.set_shader_parameter("amount", lens_amount)
 	mat.set_shader_parameter("decline", GameState.decline)

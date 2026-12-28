@@ -44,8 +44,8 @@ func _ready() -> void:
 	v.add_child(_name)
 	_text = _rich(Style.ui_font(650), 22, Style.INK, Style.ui_italic())
 	v.add_child(_text)
-	_hint = Style.label("click / space »", 13, Color(0.45, 0.4, 0.6))
-	_hint.position = Vector2(1010, 596)
+	_hint = Style.label("click / space »   hold ctrl to skip", 13, Color(0.45, 0.4, 0.6))
+	_hint.position = Vector2(905, 596)
 	add_child(_hint)
 
 	_narr_box = PanelContainer.new()
@@ -138,6 +138,8 @@ func _show_line(line: Dictionary, vars: Dictionary) -> void:
 	var shown := 0
 	var blip: String = spk.get("blip", "")
 	while _typing and shown < total:
+		if skipping():
+			break
 		shown += 1
 		label.visible_characters = shown
 		if blip != "" and shown % 4 == 1:
@@ -146,8 +148,27 @@ func _show_line(line: Dictionary, vars: Dictionary) -> void:
 	label.visible_characters = -1
 	_typing = false
 	GameState.trace("line " + who)
-	await _advanced
+	await _wait_advance()
 	Audio.play("click", 1.0, -10.0)
+
+
+## Fast-forward: Ctrl, the right mouse button or the pad's X button skips typing and lines.
+static func skipping() -> bool:
+	return Input.is_action_pressed("skip") or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+
+
+func _wait_advance() -> void:
+	var done := [false]
+	var on_advance := func(): done[0] = true
+	_advanced.connect(on_advance, CONNECT_ONE_SHOT)
+	var held := 0.0
+	while not done[0]:
+		await get_tree().process_frame
+		held = held + get_process_delta_time() if skipping() else 0.0
+		if held > 0.07:
+			break
+	if _advanced.is_connected(on_advance):
+		_advanced.disconnect(on_advance)
 
 
 ## Shows choice buttons and returns the chosen index.

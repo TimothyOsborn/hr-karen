@@ -1,7 +1,8 @@
 extends Control
-## Chapter 3 mini-game, "Sensitivity Read": red-pen the classics against the clock. Click words
-## to redact them; when time runs out Karen finishes the job herself, and redacts everything
-## except "the". You can't lose: the canon always ends up as "the".
+## Chapter 3 mini-game, "Sensitivity Read": red-pen the classics against the clock. Each passage
+## comes with a Guideline naming what's unsafe this time; click the words it covers. Redacting a
+## word the Guideline doesn't cover is a paperwork error. When time runs out (or the Guideline is
+## satisfied) Karen finishes the job herself and redacts everything except "the".
 
 signal finished(next: String)
 
@@ -21,6 +22,11 @@ var _total_redacted := 0
 var _active := false
 var _time_left := 0.0
 var _time_total := 1.0
+var _rule: Label
+var _targets: Array = []
+var _hits := 0
+var _errors := 0
+var _target_total := 0
 
 
 func _init(content: Dictionary) -> void:
@@ -78,9 +84,11 @@ func _ready() -> void:
 	_timer_bar.add_theme_stylebox_override("background", Style.panel(Color("ece4f7"), 6, Color.TRANSPARENT, 0, false))
 	_timer_bar.add_theme_stylebox_override("fill", Style.panel(Style.BLOOD, 6, Color.TRANSPARENT, 0, false))
 	add_child(_timer_bar)
-	var hint := Style.label(g.get("hint", "Click words to redact them"), 18, Color.WHITE, Style.ui_font(800))
-	hint.position = Vector2(PAGE.position.x, 78)
-	add_child(hint)
+	_rule = Style.label(g.get("hint", "Click words to redact them"), 20, Color("fff176"), Style.ui_font(900))
+	_rule.add_theme_color_override("font_outline_color", Style.INK)
+	_rule.add_theme_constant_override("outline_size", 6)
+	_rule.position = Vector2(PAGE.position.x, 76)
+	add_child(_rule)
 
 	_pop = Style.label("", 24, Style.MINT, Style.ui_font(900))
 	_pop.add_theme_color_override("font_outline_color", Style.INK)
@@ -104,8 +112,16 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+static func _bare(word: String) -> String:
+	return word.to_lower().strip_edges().rstrip(",.;:!?'\"").lstrip("'\"")
+
+
 static func _is_the(word: String) -> bool:
-	return word.to_lower().strip_edges().rstrip(",.;:!?'\"").lstrip("'\"") == "the"
+	return _bare(word) == "the"
+
+
+func _is_target(b: Button) -> bool:
+	return _bare(b.text) in _targets
 
 
 func _run() -> void:
@@ -115,6 +131,7 @@ func _run() -> void:
 	for i in passages.size():
 		await _play_passage(i)
 	_timer_bar.hide()
+	GameState.record_score("minigame", (_hits - _errors * 0.5) * 100.0 / maxf(1.0, _target_total))
 	_source.text = g.get("final_source", "What remains of the Western canon:")
 	for b in _words:
 		b.queue_free()
@@ -138,6 +155,8 @@ func _play_passage(i: int) -> void:
 	_redacted = 0
 	_pop.text = ""
 	_source.text = p["source"]
+	_targets = p.get("targets", [])
+	_rule.text = "GUIDELINE: " + p.get("rule", "redact anything unsafe")
 	for w in String(p["text"]).split(" ", false):
 		var b := Button.new()
 		b.text = w
@@ -152,6 +171,8 @@ func _play_passage(i: int) -> void:
 		b.pressed.connect(_redact.bind(b, true))
 		_flow.add_child(b)
 		_words.append(b)
+		if _is_target(b):
+			_target_total += 1
 	await get_tree().process_frame
 	await get_tree().process_frame
 	for j in _words.size():
@@ -168,6 +189,7 @@ func _play_passage(i: int) -> void:
 		if not b.has_meta("redacted") and not _is_the(b.text):
 			_redact(b, false)
 			await get_tree().create_timer(0.05).timeout
+	_pop.add_theme_color_override("font_color", Style.MINT)
 	_pop.text = p.get("verdict", "")
 	GameState.apply({"count": {"redactions": _redacted}, "belonging": _redacted})
 	GameState.trace("passage_done %d" % i)
@@ -191,8 +213,21 @@ func _redact(b: Button, by_player: bool) -> void:
 	_redacted += 1
 	_total_redacted += 1
 	_update_counter()
-	Audio.play("click", randf_range(0.8, 1.1), -8.0 if by_player else -14.0)
-	if by_player and _words.all(func(w): return w.has_meta("redacted") or _is_the(w.text)):
+	if not by_player:
+		Audio.play("click", randf_range(0.8, 1.1), -14.0)
+		return
+	if _is_target(b) or _targets.is_empty():
+		_hits += 1
+		Audio.play("click", randf_range(0.8, 1.1), -8.0)
+		_pop.add_theme_color_override("font_color", Style.MINT)
+		_pop.text = "Redacted per Guideline."
+	else:
+		_errors += 1
+		bar.bg_color = Style.BLOOD
+		Audio.play("buzzer", 1.5, -12.0)
+		_pop.add_theme_color_override("font_color", Style.PEACH)
+		_pop.text = "'%s' isn't in the Guideline. Karen has to fill in a form about that." % _bare(b.text)
+	if _words.all(func(w): return w.has_meta("redacted") or not _is_target(w)) and not _targets.is_empty():
 		_active = false
 
 

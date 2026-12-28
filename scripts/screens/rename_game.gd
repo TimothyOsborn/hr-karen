@@ -1,7 +1,7 @@
 extends Control
 ## Chapter 1 mini-game, "Rename Everything": type Karen's new name for each street sign before
-## the timer runs out. Names get longer; the last one cannot be typed in time, which is the joke.
-## You can't lose: a missed sign is left blank, and Karen counts that as a win too.
+## the timer runs out. Each typo costs time. Names get longer; the last one cannot be typed in
+## time, which is the joke. A missed sign is left blank, and Karen counts that as a win too.
 
 signal finished(next: String)
 
@@ -21,6 +21,10 @@ var _time_left := 0.0
 var _time_total := 1.0
 var _active := false
 var _renamed := 0
+var _typos := 0
+var _sign_start := 0
+
+const TYPO_COST := 0.6
 
 
 func _init(content: Dictionary) -> void:
@@ -132,6 +136,8 @@ func _run() -> void:
 		await get_tree().create_timer(0.9).timeout
 	_target.get_meta("panel").hide()
 	_pop.text = ""
+	var doable: int = g["signs"].filter(func(x): return not x.has("timeout")).size()
+	GameState.record_score("minigame", _renamed * 100.0 / maxf(1.0, doable) - _typos * 3.0)
 	await dialogue.play(g["outro"])
 	GameState.apply(g["effects"])
 	finished.emit("next")
@@ -150,6 +156,7 @@ func _play_sign(i: int) -> void:
 	_time_left = _time_total
 	_render()
 	Audio.play("ring", 1.4, -10.0)
+	_sign_start = Time.get_ticks_msec()
 	_active = true
 	GameState.trace("typing %d" % i)
 	while _active:
@@ -158,12 +165,15 @@ func _play_sign(i: int) -> void:
 	if done:
 		_renamed += 1
 		GameState.apply(g["per_sign"])
+		_pop.add_theme_color_override("font_color", Style.MINT)
 		_old.text = s["new"]
 		_old.add_theme_font_size_override("font_size", 46 if s["new"].length() < 26 else 32)
-		_pop.text = s.get("pop", "+ Renamed!")
+		var minutes := (Time.get_ticks_msec() - _sign_start) / 60000.0
+		_pop.text = "%s   (%d WPM)" % [s.get("pop", "+ Renamed!"), roundi(String(s["new"]).length() / 5.0 / maxf(minutes, 0.001))]
 		Audio.play("impact")
 	else:
 		_old.text = ""
+		_pop.add_theme_color_override("font_color", Style.PEACH)
 		_pop.text = s.get("timeout", "Time! The sign is now blank. Karen calls it 'a clean slate'.")
 		Audio.play("sad_trombone", 1.0, -10.0)
 		var t := create_tween()
@@ -209,7 +219,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			_active = false
 	else:
 		GameState.trace("typo %d %s %s" % [_index, want, String.chr(event.unicode)])
-		Audio.play("click", 0.6, -6.0)
+		_typos += 1
+		_time_left -= TYPO_COST
+		_pop.add_theme_color_override("font_color", Style.PEACH)
+		_pop.text = "TYPO! -%.1fs" % TYPO_COST
+		Audio.play("buzzer", 1.6, -14.0)
 		var t := create_tween()
 		t.tween_property(_target, "position:x", _target.position.x + 6, 0.04)
 		t.tween_property(_target, "position:x", _target.position.x, 0.04)

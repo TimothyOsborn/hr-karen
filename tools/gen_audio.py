@@ -175,6 +175,21 @@ def sfx():
     nn = int(0.5 * SR)
     out["whoosh"] = lowpass(rng.uniform(-1, 1, nn), 0.25) * np.sin(np.linspace(0, np.pi, nn))
     out["ring"] = np.concatenate([tone(1400, 0.08) + tone(1750, 0.08) for _ in range(6)])
+    nn = int(0.35 * SR)
+    tt = np.arange(nn) / SR
+    out["stamp"] = lowpass(rng.uniform(-1, 1, nn), 0.4) * np.exp(-tt * 30) + np.sin(2 * np.pi * 80 * tt) * np.exp(-tt * 14) * 1.6
+    nn = int(0.55 * SR)
+    tt = np.arange(nn) / SR
+    sweep = 2 * np.pi * np.cumsum(900 - 1500 * np.abs(np.sin(np.pi * tt / 0.55 * 1.5))) / SR
+    out["scratch"] = (np.sin(sweep) * 0.4 + lowpass(rng.uniform(-1, 1, nn), 0.5)) * np.sin(np.linspace(0, np.pi, nn))
+    out["buzzer"] = lowpass(tone(110, 0.45, "saw", attack=0.005, release=0.08) + tone(116, 0.45, "saw", attack=0.005, release=0.08), 0.35)
+    combo = np.zeros(int(0.45 * SR))
+    for k, n_ in enumerate([76, 81, 88]):
+        mix_into(combo, tone(midi_hz(n_), 0.25, "bell"), k * 0.06)
+    out["combo"] = combo
+    tt = np.arange(int(1.6 * SR)) / SR
+    wail = 2 * np.pi * np.cumsum(700 + 250 * np.sin(2 * np.pi * 2.5 * tt)) / SR
+    out["siren"] = np.sin(wail) * np.minimum(1, (1.6 - tt) / 0.3)
     return out
 
 
