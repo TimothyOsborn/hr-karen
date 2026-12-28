@@ -167,9 +167,13 @@ func _run() -> void:
 func _play_item(i: int) -> void:
 	var it: Dictionary = _queue[i]
 	_item.text = it["text"]
-	_need = float(it.get("hold", 1.4))
+	# The hold time wobbles a little (unannounced) so the bar has to be read, not memorised; the
+	# green window is set in seconds so it really does shrink as the holds get longer.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7919 + i
+	_need = float(it.get("hold", 1.4)) * rng.randf_range(0.75, 1.25)
 	var t := clampf(float(i) / maxf(1.0, g["items"].size() - 1.0), 0.0, 1.0)
-	_zone = float(it.get("zone", lerpf(0.34, 0.14, t)))
+	_zone = clampf(float(it.get("window", lerpf(0.40, 0.14, t))) / _need, 0.06, 0.5)
 	_held = 0.0
 	_idle = 0.0
 	_meter.value = 0.0

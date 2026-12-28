@@ -339,12 +339,12 @@
       {"who": "system", "text": "Type Karen's new name for each sign before the timer runs out. Capitals don't matter. Typos cost time."}
     ],
     "signs": [
-      {"old": "Main Street", "new": "Equal Street", "time": 5.5, "pop": "+ No street is the main street now!"},
-      {"old": "King's Road", "new": "Non-Hierarchical Road", "time": 7, "pop": "+ Monarchy abolished (locally)!"},
-      {"old": "Church Lane", "new": "Interfaith Wellness Lane", "time": 7.5, "pop": "+ The lane is now spiritual but not religious!"},
-      {"old": "Market Square", "new": "Post-Capitalist Gathering Space", "time": 9, "pop": "+ The market closed. Nobody could find it!"},
-      {"old": "Victory Avenue", "new": "Everyone Participated Avenue", "time": 8.5, "pop": "+ Nobody won. Everybody won!"},
-      {"old": "Liberty Bridge", "new": "Supervised Freedom Bridge", "time": 8, "pop": "+ Freedom, now with a lifeguard!"},
+      {"old": "Main Street", "new": "Equal Street", "time": 4.7, "pop": "+ No street is the main street now!"},
+      {"old": "King's Road", "new": "Non-Hierarchical Road", "time": 6.0, "pop": "+ Monarchy abolished (locally)!"},
+      {"old": "Church Lane", "new": "Interfaith Wellness Lane", "time": 6.4, "pop": "+ The lane is now spiritual but not religious!"},
+      {"old": "Market Square", "new": "Post-Capitalist Gathering Space", "time": 7.7, "pop": "+ The market closed. Nobody could find it!"},
+      {"old": "Victory Avenue", "new": "Everyone Participated Avenue", "time": 7.2, "pop": "+ Nobody won. Everybody won!"},
+      {"old": "Liberty Bridge", "new": "Supervised Freedom Bridge", "time": 6.8, "pop": "+ Freedom, now with a lifeguard!"},
       {"old": "Town", "new": "Inclusive Intersectional Community Thoroughfare Network of Shared Belonging, Lived Experience and Ongoing Accountability (Formerly Town)", "time": 7, "timeout": "Time! KAREN: 'I'll finish that one in committee.'"}
     ],
     "per_sign": {"belonging": 6, "rename": 1, "count": {"streets": 1}, "crime": 4, "productivity": -6},

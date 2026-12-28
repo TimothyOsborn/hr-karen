@@ -283,7 +283,7 @@ func _finish() -> void:
 	if _state == "done":
 		return
 	_state = "done"
-	GameState.record_score("minigame", 100.0 - _holds * 20.0 - _wrong * 4.0)
+	GameState.record_score("minigame", 100.0 - _holds * 20.0 - _wrong * 8.0)
 	GameState.trace("ladder_done")
 	_skip.hide()
 	_index = rungs.size()
