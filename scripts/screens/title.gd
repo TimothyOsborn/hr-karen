@@ -125,7 +125,7 @@ func _gallery() -> Control:
 	sb.content_margin_top = 10
 	sb.content_margin_bottom = 12
 	panel.add_theme_stylebox_override("panel", sb)
-	panel.position = Vector2(940, 300)
+	panel.position = Vector2(940, 380)
 	panel.custom_minimum_size = Vector2(320, 0)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
@@ -160,7 +160,7 @@ func _open_select() -> void:
 	sb.content_margin_top = 12
 	sb.content_margin_bottom = 14
 	_select.add_theme_stylebox_override("panel", sb)
-	_select.position = Vector2(700, 250)
+	_select.position = Vector2(700, 196)
 	_select.custom_minimum_size = Vector2(420, 0)
 	add_child(_select)
 	var v := VBoxContainer.new()

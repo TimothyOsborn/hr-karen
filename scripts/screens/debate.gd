@@ -647,6 +647,8 @@ func _cut_in(text: String, tex: Texture2D, from_left: bool) -> void:
 	band.size = Vector2(1280, 720)
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(band)
+	var speaker: Sprite2D = _karen if from_left else _boss
+	speaker.visible = false
 	var col := Style.HAZARD if from_left else Color("2f5f9c")
 	var strip := Panel.new()
 	strip.add_theme_stylebox_override("panel", Style.panel(col, 0, Color.WHITE, 8, false))
@@ -659,9 +661,9 @@ func _cut_in(text: String, tex: Texture2D, from_left: bool) -> void:
 	face.texture = tex
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	face.size = Vector2(300, 520)
+	face.size = Vector2(360, 600)
 	face.flip_h = not from_left and _boss.flip_h
-	face.position = Vector2(60 if from_left else 920, 150)
+	face.position = Vector2(30 if from_left else 890, 110)
 	band.add_child(face)
 	var l := Style.label(text, 76 if text.length() < 18 else 54, Color.WHITE, Style.ui_font(900))
 	l.add_theme_color_override("font_outline_color", Style.INK)
@@ -685,6 +687,7 @@ func _cut_in(text: String, tex: Texture2D, from_left: bool) -> void:
 		await get_tree().create_timer(0.03).timeout
 	_stage.position = base
 	await t.finished
+	speaker.visible = true
 	band.queue_free()
 
 
