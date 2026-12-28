@@ -165,8 +165,9 @@ The ending is chosen from hidden variables the whole game has been tracking:
 The priority is top to bottom. Every ending is followed by the same epilogue and credits; after
 the Manager of Reality ending the credits come back as a formal grievance.
 
-The prologue takes 5-6 minutes; each chapter about 6, and the ending, epilogue and credits about
-three more.
+A first playthrough takes about an hour: the prologue and each chapter run 7-10 minutes at a
+steady reading pace (chapter 3 is the longest), and the ending, epilogue and credits about two
+more. Measurements are in [`docs/playtest-report.md`](docs/playtest-report.md#playtime).
 
 ### Requirements
 

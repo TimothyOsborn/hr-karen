@@ -100,4 +100,11 @@ So the content round costs a typical first run about a minute and a half, 41 sec
 
 ## Remaining issues, ranked
 
-TODO_ISSUES
+1. **Playtime is about a minute and a half over round 6.** A typical first run models at about 61 minutes. Chapter 1's Doorbell Cam is most of it (+41 s after trims); chapter 5's Excess Baggage adds 25 s and chapter 4's new gate 11 s. The options to win it back are listed under [Playtime](#playtime); the cheap ones cost punchlines.
+2. **The typewriter slows down on a busy machine.** It schedules one timer per character, so a loaded PC or a slow Steam Deck frame makes every line take longer than its nominal speed. Driving it from elapsed time would make lines take the same time everywhere. It was left alone this round so the timings stay comparable with round 6.
+3. **Round 7 asks not yet in.** The Escalation Ladder still uses a fixed seed and has no ceiling, Sensitivity Read is still mouse-only, the Acknowledgements line can overrun the screen edge, debate retries don't shuffle the buttons, and Pile-On has no offset hint. Each is a small, separate fix.
+4. **Imogen's structural asks.** One of Karen's worst acts on the main path in every chapter, and the Apology Video for every ending. Both add content, so each would need its own offset.
+5. **No Steam capsule set and no trailer.** The clips for both now exist: the title scream, six knockouts, the plank escort, the GRWM flip, the Doorbell Cam parcel heist and the spray-tan peel.
+6. **Steam Deck gaps.** Sensitivity Read is mouse-only, and Manager Mode (the post-credits mode) is not built.
+7. **Rui's remaining art asks.** The flush shader, the title band and menu, and sell frames for the prologue.
+8. **GRWM has no in-phone captions.**
