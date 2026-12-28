@@ -312,6 +312,36 @@ func _finish() -> void:
 	finished.emit("next")
 
 
+## The door the outro promises, in the cloud office at the top: it swings open on pure light.
+func _escalations_door() -> void:
+	var at := Vector2(190, 128)
+	var light := ColorRect.new()
+	light.color = Color("fffbe6")
+	light.position = at
+	light.size = Vector2(70, 100)
+	light.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(light)
+	var door := Panel.new()
+	door.add_theme_stylebox_override("panel", Style.panel(Color("e0b13a"), 4, Color("7a5a00"), 3, false))
+	door.position = at
+	door.size = light.size
+	door.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(door)
+	var plaque := Style.label("ESCALATIONS", 13, Color("7a5a00"), Style.ui_font(900))
+	plaque.add_theme_stylebox_override("normal", Style.panel(Color("fff4c2"), 4, Color("d4a017"), 2, false))
+	plaque.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	plaque.position = at + Vector2(-20, -24)
+	plaque.size = Vector2(110, 20)
+	add_child(plaque)
+	var t := create_tween()
+	t.tween_interval(0.5)
+	t.tween_callback(func(): Audio.play("whoosh", 0.7))
+	t.tween_property(door, "scale:x", 0.08, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(light, "color", Color(1, 1, 0.85), 0.5)
+	t.tween_property(light, "scale", Vector2(1.06, 1.04), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(light, "scale", Vector2.ONE, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
 ## The payoff: a white flash, a synthesised choir, and Heaven's certificate dropping from above.
 func _heaven() -> void:
 	var flash := ColorRect.new()
@@ -319,6 +349,7 @@ func _heaven() -> void:
 	flash.color = Color(1, 1, 1, 0.95)
 	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(flash)
+	_escalations_door()
 	Audio.play("choir", 1.0, -2.0)
 	create_tween().tween_property(flash, "color:a", 0.0, 0.9)
 	var cert := PanelContainer.new()
