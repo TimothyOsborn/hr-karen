@@ -310,6 +310,7 @@
     "bg": "res://assets/art/parish_karen.jpg",
     "boss": {"speaker": "vicar", "label": "THE VICAR", "tex": "res://assets/art/vicar.png", "feet": [990, 770], "scale": 1.3},
     "boss_fall": "THE VICAR HAS GONE TO PUT THE KETTLE ON.",
+    "ko": "kettle",
     "boss_topple": false,
     "moves": ["problematic", "unsafe", "lived", "your_manager", "research", "tears"],
     "effects": {"pillar_fall": "CARITAS", "decline": 0.12, "belonging": 40, "crime": 10, "productivity": -30, "headline": "VICAR LOSES TRIBUNAL; FORGIVES TRIBUNAL"},

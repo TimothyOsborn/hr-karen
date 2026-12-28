@@ -353,6 +353,7 @@
     "bg": "res://assets/art/townhall_karen.jpg",
     "boss": {"speaker": "judge", "label": "JUDGE MARSH", "tex": "res://assets/art/judge.png", "feet": [990, 760], "scale": 1.3},
     "boss_fall": "JUDGE MARSH: OVERRULED BY VIBES.",
+    "ko": "wig",
     "moves": ["problematic", "unsafe", "lived", "your_manager", "research"],
     "effects": {"pillar_fall": "LEX", "decline": 0.1, "belonging": 35, "crime": 20, "headline": "COURTHOUSE REOPENS AS 'LISTENING SPACE'"},
     "wrong_default": [{"who": "judge", "text": "Madam, that is not an argument. That is a skill issue with a hashtag."}],

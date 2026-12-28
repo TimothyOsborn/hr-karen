@@ -306,6 +306,7 @@
     "bg": "res://assets/art/summit_karen.jpg",
     "boss": {"speaker": "historian", "label": "THE HISTORIAN", "tex": "res://assets/art/narrator.png", "feet": [990, 770], "scale": 1.25},
     "boss_fall": "HISTORY HAS BEEN SHADOWBANNED.",
+    "ko": "quill",
     "consume_moves": true,
     "moves": ["problematic", "unsafe", "lived", "your_manager", "research", "tears"],
     "effects": {"pillar_fall": "LOGOS", "decline": 0.15, "belonging": 50, "crime": 10, "productivity": -30, "headline": "WOMAN WINS DEBATE AGAINST HISTORY ITSELF; HISTORY TAKES NOTES"},

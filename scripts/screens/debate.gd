@@ -462,8 +462,7 @@ func _lose_composure() -> void:
 	await t.finished
 	await _knockout()
 	Audio.play("sad_trombone", 1.0, -8.0)
-	if _d.get("boss_topple", true):
-		_blast_off()
+	var exit_time := _boss_exit(_d.get("ko", "blast" if _d.get("boss_topple", true) else ""))
 	if _d.has("boss_fall"):
 		var cap := Style.label(_d["boss_fall"], 40, Color.WHITE, Style.ui_font(900))
 		cap.add_theme_color_override("font_outline_color", Style.BLOOD)
@@ -480,7 +479,7 @@ func _lose_composure() -> void:
 		ct.tween_interval(2.0 if not Dialogue.skipping() else 0.4)
 		ct.tween_property(cap, "modulate:a", 0.0, 0.4)
 		ct.tween_callback(cap.queue_free)
-		await get_tree().create_timer(1.2 if not Dialogue.skipping() else 0.3).timeout
+	await get_tree().create_timer(maxf(1.2, exit_time) if not Dialogue.skipping() else 0.3).timeout
 
 
 ## Fighting-game finish on the last hit: white flash, the frame freezes and pushes in on the boss,
@@ -525,6 +524,213 @@ func _knockout() -> void:
 	back.tween_property(_stage, "modulate", Color.WHITE, 0.25)
 	await back.finished
 	_set_hud(true)
+
+
+## Each boss leaves in character (data key `ko`). Starts the gag's tweens and returns how long
+## the caption should hold so the gag plays out before the review.
+func _boss_exit(kind: String) -> float:
+	var k := _boss.scale.x
+	var head := _boss.position + Vector2(0, -_boss.texture.get_height() * k)
+	match kind:
+		"badge":
+			_ko_badge(head, k)
+			return 1.9
+		"wig":
+			_ko_wig(head, k)
+			return 1.8
+		"autoreply":
+			_ko_autoreply()
+			return 2.1
+		"tip_over":
+			_ko_tip_over(head, k)
+			return 1.8
+		"kettle":
+			_ko_kettle(head, k)
+			return 2.0
+		"quill":
+			_ko_quill(head, k)
+			return 1.9
+		"blast":
+			_blast_off()
+	return 1.2
+
+
+func _ko_prop(path: String, pos: Vector2, k := 1.0) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load(path)
+	s.position = pos
+	s.scale = Vector2(k, k)
+	_stage.add_child(s)
+	return s
+
+
+func _ko_tag(text: String, size: int, fill: Color, fg: Color) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := Style.panel(fill, 8, Style.INK, 3)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	p.add_theme_stylebox_override("panel", sb)
+	var l := Style.label(text, size, fg, Style.ui_font(900))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	p.add_child(l)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(p)
+	p.reset_size()
+	p.pivot_offset = p.size / 2.0
+	return p
+
+
+## Gary: his MANAGER badge flips to FORMER, he shrinks and scurries off.
+func _ko_badge(head: Vector2, k: float) -> void:
+	var badge := _ko_tag("MANAGER", 26, Color("fff176"), Style.INK)
+	badge.position = Vector2(_boss_x - badge.size.x / 2.0, head.y + 150)
+	var label: Label = badge.get_child(0)
+	var t := create_tween()
+	t.tween_property(badge, "scale:x", 0.0, 0.14).set_delay(0.15)
+	t.tween_callback(func():
+		label.text = "FORMER MANAGER"
+		badge.reset_size()
+		badge.position.x = _boss_x - badge.size.x / 2.0
+		badge.pivot_offset = badge.size / 2.0
+		Audio.play("stamp", 1.4, -6.0))
+	t.tween_property(badge, "scale:x", 1.0, 0.14)
+	t.tween_property(_boss, "scale", Vector2(k, k) * 0.45, 0.25).set_trans(Tween.TRANS_BACK)
+	t.tween_property(badge, "position:y", 600.0, 0.35).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(badge, "rotation", 0.3, 0.35)
+	var x := _boss.position.x
+	for i in 4:
+		x += 120.0
+		t.tween_callback(func(): Audio.play("blip_npc", 2.2, -8.0))
+		t.tween_property(_boss, "position", Vector2(x - 60.0, _boss.position.y - 40.0), 0.09)
+		t.tween_property(_boss, "position", Vector2(x, _boss.position.y), 0.09)
+
+
+## Judge Marsh: drops through the floor and his wig hangs in the air for a beat before falling.
+func _ko_wig(head: Vector2, k: float) -> void:
+	var wig := _ko_prop("res://assets/art/ko_wig.png", head + Vector2(-6, 58), k * 0.85)
+	wig.modulate.a = 0.0
+	Audio.play("whoosh", 0.6, -4.0)
+	var t := create_tween()
+	t.tween_property(_boss, "position:y", _boss.position.y + 720.0, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(wig, "modulate:a", 1.0, 0.05)
+	t.tween_property(wig, "rotation", 0.12, 0.1)
+	t.tween_property(wig, "rotation", -0.12, 0.2)
+	t.tween_property(wig, "rotation", 0.0, 0.1)
+	t.tween_property(wig, "position:y", 760.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(wig, "rotation", 2.6, 0.35)
+	t.tween_callback(func(): Audio.play("crack", 0.6, -6.0))
+
+
+## Dale: greys out while out-of-office replies bounce around the screen.
+func _ko_autoreply() -> void:
+	var t0 := create_tween().set_parallel(true)
+	t0.tween_property(_boss, "modulate", Color(0.55, 0.55, 0.6, 0.35), 0.4)
+	var panels: Array = []
+	var starts := [Vector2(140, 120), Vector2(620, 360), Vector2(300, 470)]
+	var vels := [Vector2(520, 380), Vector2(-460, 420), Vector2(400, -500)]
+	for i in 3:
+		var p := _ko_tag("AUTOMATIC REPLY: Dale is OUT OF OFFICE.\nFor urgent matters, please contact Karen.", 20, Color.WHITE, Style.INK)
+		p.position = starts[i]
+		p.scale = Vector2.ZERO
+		panels.append(p)
+		var pop := create_tween()
+		pop.tween_interval(0.18 * i)
+		pop.tween_callback(func(): Audio.play("ring", 1.6 + 0.2 * i, -10.0))
+		pop.tween_property(p, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK)
+	var move := func(t: float) -> void:
+		for i in panels.size():
+			var p: PanelContainer = panels[i]
+			var span := Vector2(1280, 650) - p.size
+			var raw: Vector2 = starts[i] + vels[i] * t
+			p.position = Vector2(_bounce(raw.x, span.x), _bounce(raw.y, span.y))
+	var tw := create_tween()
+	tw.tween_method(move, 0.0, 1.9, 1.9)
+	for p in panels:
+		tw.parallel().tween_property(p, "modulate:a", 0.0, 0.3).set_delay(1.7)
+	tw.tween_callback(func():
+		for p in panels:
+			p.queue_free())
+
+
+static func _bounce(v: float, span: float) -> float:
+	var m := fposmod(v, span * 2.0)
+	return m if m <= span else span * 2.0 - m
+
+
+## Socrates: tips over backwards and his chamomile goes flying; then he is muted.
+func _ko_tip_over(head: Vector2, k: float) -> void:
+	var cup := _ko_prop("res://assets/art/ko_cup.png", Vector2(_boss_x - 70, head.y + 250), k * 0.8)
+	Audio.play("whoosh", 1.3, -6.0)
+	var t := create_tween().set_parallel(true)
+	# Feet sit below the frame, so he falls forward toward Karen to stay in shot.
+	t.tween_property(_boss, "rotation", -1.17, 0.6).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	t.tween_property(cup, "position:x", cup.position.x - 260.0, 0.8)
+	t.tween_property(cup, "rotation", -TAU * 1.5, 0.8)
+	var arc := create_tween()
+	arc.tween_property(cup, "position:y", cup.position.y - 180.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	arc.tween_property(cup, "position:y", 700.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	arc.tween_callback(func(): Audio.play("crack", 1.6, -4.0))
+	var muted := _ko_tag("MUTED", 40, Color("d8d4e2"), Style.INK)
+	muted.position = Vector2(_boss_x - 260, 400)
+	muted.scale = Vector2.ZERO
+	arc.tween_callback(func(): Audio.play("stamp", 1.2, -4.0))
+	arc.tween_property(muted, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK)
+
+
+## The vicar: no hard feelings. He picks up the kettle and pops off to make tea.
+func _ko_kettle(head: Vector2, k: float) -> void:
+	var kettle := Sprite2D.new()
+	kettle.texture = load("res://assets/art/ko_kettle.png")
+	kettle.scale = Vector2.ONE * (0.9 / k)
+	kettle.position = Vector2(0, -_boss.texture.get_height() * 0.4)
+	kettle.modulate.a = 0.0
+	_boss.add_child(kettle)
+	var bubble := _ko_tag("Back in a tick! Biscuit?", 22, Color.WHITE, Style.INK)
+	bubble.position = Vector2(_boss_x - bubble.size.x / 2.0, head.y + 80)
+	bubble.modulate.a = 0.0
+	var t := create_tween()
+	t.tween_property(_boss, "rotation", 0.0, 0.2)
+	t.parallel().tween_property(_boss, "modulate", Color.WHITE, 0.2)
+	t.tween_callback(func():
+		_boss.flip_h = not _boss.flip_h
+		Audio.play("grass", 1.0, -6.0))
+	t.tween_property(kettle, "modulate:a", 1.0, 0.15)
+	t.parallel().tween_property(bubble, "modulate:a", 1.0, 0.15)
+	t.tween_interval(0.35)
+	t.tween_property(_boss, "position:x", 1500.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(bubble, "position:x", 1500.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
+
+## The historian: his quill snaps in two and he is shadowbanned from his own chronicle.
+func _ko_quill(head: Vector2, k: float) -> void:
+	var tex: Texture2D = load("res://assets/art/ko_quill.png")
+	var halves: Array = []
+	for i in 2:
+		var a := AtlasTexture.new()
+		a.atlas = tex
+		a.region = Rect2(0, 0 if i == 0 else tex.get_height() / 2.0, tex.get_width(), tex.get_height() / 2.0)
+		var s := Sprite2D.new()
+		s.texture = a
+		s.scale = Vector2(k, k) * 0.9
+		s.position = Vector2(_boss_x - 90, head.y + 230 + (i * 2 - 1) * tex.get_height() * 0.22 * k)
+		_stage.add_child(s)
+		halves.append(s)
+	var t := create_tween()
+	t.tween_interval(0.25)
+	t.tween_callback(func(): Audio.play("crack", 1.0, -2.0))
+	t.tween_property(halves[0], "position", halves[0].position + Vector2(-90, -120), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(halves[0], "rotation", -1.4, 0.5)
+	t.parallel().tween_property(halves[1], "position", halves[1].position + Vector2(70, 160), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(halves[1], "rotation", 1.1, 0.5)
+	t.tween_property(_boss, "modulate", Color(1, 1, 1, 0.12), 0.45)
+	for h in halves:
+		t.parallel().tween_property(h, "modulate:a", 0.0, 0.45)
+	var hidden := _ko_tag("This account's history\nhas been hidden.", 22, Color("d8d4e2"), Color("4a3620"))
+	hidden.position = Vector2(_boss_x - hidden.size.x / 2.0, head.y + 140)
+	hidden.modulate.a = 0.0
+	t.tween_property(hidden, "modulate:a", 1.0, 0.2)
 
 
 ## Cartoon exit: the beaten boss spins up and out of frame and leaves a twinkle behind.

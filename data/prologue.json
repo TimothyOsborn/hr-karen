@@ -251,6 +251,7 @@
       {"who": "karen", "text": "'Fine' is a dog whistle for 'not fine,' Gary."}
     ],
     "boss_fall": "GARY HAS BEEN RATIO'D.",
+    "ko": "badge",
     "moves": ["problematic", "unsafe", "lived", "your_manager"],
     "rounds": [
       {

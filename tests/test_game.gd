@@ -93,6 +93,7 @@ func _test_chapter(c: Dictionary) -> void:
 		var moves: Array = d["moves"].map(func(m): return m["id"])
 		check(ResourceLoader.exists(d["boss"]["tex"]), "%s: missing debate boss texture" % id)
 		check(speakers.has(d["boss"]["speaker"]), "%s: unknown debate boss speaker" % id)
+		check(d.get("ko", "") in ["badge", "wig", "autoreply", "tip_over", "kettle", "quill", "blast"], "%s: the boss needs a known K.O. exit" % id)
 		_check_lines(id + "/debate intro", d["intro"], speakers)
 		_check_lines(id + "/debate outro", d["outro"], speakers)
 		_check_lines(id + "/debate wrong_default", d.get("wrong_default", []), speakers)
