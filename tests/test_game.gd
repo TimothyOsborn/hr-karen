@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless checks for every chapter's content and the shared state logic.
 ## Run: godot --headless --path . --script res://tests/test_game.gd
 
-const SCREENS := ["cold_open", "stinger", "grwm", "card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
+const SCREENS := ["cold_open", "stinger", "doorbell", "baggage", "grwm", "card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
 const ENDINGS := ["utopia", "ratiod", "touch_grass", "manager_of_reality"]
 ## Screens whose data lives under a differently named section.
 const SECTIONS := {"ending": "endings"}
@@ -182,6 +182,26 @@ func _test_chapter(c: Dictionary) -> void:
 	for section in ["cold_open", "stinger"]:
 		if c.has(section):
 			_check_slides("%s/%s" % [id, section], c[section]["slides"], speakers)
+	if c.has("doorbell"):
+		var db: Dictionary = c["doorbell"]
+		for key in ["intro", "heist", "payoff", "outro"]:
+			_check_lines("%s/doorbell %s" % [id, key], db.get(key, []), speakers)
+		check(db["choices"].size() > int(db.get("picks", 2)), "%s: the doorbell needs more escalations than picks, so one is left unseen" % id)
+		for ch in db["choices"]:
+			check(ch["id"] in ["lens", "manager", "film"], "%s: unknown doorbell escalation %s" % [id, ch["id"]])
+			_check_lines("%s/doorbell %s" % [id, ch["id"]], ch["lines"], speakers)
+		check(db["post"].has("kicker") and db["post"]["kicker"].begins_with("RACCOON HEIST"), "%s: the doorbell clip is this chapter's raccoon heist" % id)
+	if c.has("baggage"):
+		var bg: Dictionary = c["baggage"]
+		for key in ["intro", "before_tan", "stripped", "outro"]:
+			_check_lines("%s/baggage %s" % [id, key], bg.get(key, []), speakers)
+		var items: Array = bg["items"]
+		check(items[-1].get("last", false) and items.filter(func(it): return it.get("last", false)).size() == 1, "%s: the spray tan comes off last, and only it" % id)
+		var sig := int(bg["start"])
+		for it in items:
+			check(int(it["signal"]) < sig, "%s: each item off the scale should lower the signal" % id)
+			sig = int(it["signal"])
+		check(sig == 0 and int(bg["after"]) > int(bg["start"]), "%s: stripped Karen reads zero, and duty free puts her over where she started" % id)
 
 	var review: Dictionary = c["review"]
 	for f in review.get("facts", []):
