@@ -153,7 +153,7 @@
         "rename": {
           "once": "frieze_fixed",
           "requires": "police_fixed",
-          "locked": [{"who": "karen", "text": "Change the motto with Officer Dan standing RIGHT THERE enforcing the old one? Rename the uniform first."}],
+          "locked": [{"who": "karen", "text": "Change the motto with Officer Dan standing RIGHT THERE in that uniform, enforcing the old one? Not while he looks like THAT."}],
           "lines": [
             {"who": "karen", "text": "'Proven.' Proven by WHOM? A JURY? Twelve randoms who couldn't get out of it?"},
             {"who": "chair", "text": "That's... the jury system, dear. It's rather important."},

@@ -114,7 +114,7 @@
         "complaint": {
           "once": "tipjar_fixed",
           "requires": "espresso_fixed",
-          "locked": [{"who": "karen", "text": "I can't hear myself complain over that machine. It's SCREAMING. Deal with the espresso machine first."}],
+          "locked": [{"who": "karen", "text": "I can't hear myself complain over that machine. It's SCREAMING. One problem at a time."}],
           "lines": [
             {"who": "karen", "text": "Tipping is coercion with extra steps. And it is at EYE LEVEL."},
             {"who": "barista", "text": "That's literally how I pay rent."},

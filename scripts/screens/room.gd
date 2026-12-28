@@ -8,6 +8,9 @@ signal finished(next: String)
 const FLOOR_Y := 700.0
 const WALK_SPEED := 300.0
 const IDLE_BARK_AFTER := 30.0
+## Seconds without a new fix before Karen points at one that is ready to do.
+const HINT_AFTER := 75.0
+const HINTS := ["That %s has had ZERO oversight. Somebody should look into it.", "Is nobody going to do anything about the %s? Fine. Point me at it.", "The %s is looking at me. It knows what it did."]
 
 var data: Dictionary
 var room: Dictionary
@@ -20,6 +23,9 @@ var _hover := ""
 var _walk_min := 110.0
 var _walk_max := 1010.0
 var _idle_time := 0.0
+var _since_fix := 0.0
+var _found := -1
+var _hinted := {}
 var _barks_played := 0
 var _tabbed_out := false
 var _actions := 0
@@ -424,7 +430,7 @@ static func fixes(content: Dictionary) -> Array:
 	for h in content.get("hotspots", []):
 		for e in h["verbs"].values():
 			if e.has("once") and e.get("effects", {}).get("impact", 0) > 0:
-				out.append({"name": h["name"], "flag": e["once"]})
+				out.append({"name": h["name"], "flag": e["once"], "requires": e.get("requires", ""), "show_flag": h.get("show_flag", ""), "hint": e.get("hint", "")})
 	return out
 
 
@@ -456,6 +462,29 @@ func room_score() -> float:
 	if receipt == "":
 		return score * 100.0 / 80.0
 	return score + (20.0 if GameState.has_flag(receipt) else 0.0)
+
+
+## A free nudge for a player who has stopped finding fixes: once per fix, pointing at the thing,
+## not the verb.
+func _check_stuck(delta: float) -> void:
+	var found := fixes_found()
+	if found != _found:
+		_found = found
+		_since_fix = 0.0
+	_since_fix += delta
+	if _since_fix < HINT_AFTER or busy:
+		return
+	_since_fix = 0.0
+	for f in fixes(data):
+		if GameState.has_flag(f["flag"]) or _hinted.has(f["flag"]):
+			continue
+		if (f["requires"] != "" and not GameState.has_flag(f["requires"])) or (f["show_flag"] != "" and not GameState.has_flag(f["show_flag"])):
+			continue
+		_hinted[f["flag"]] = true
+		var text: String = f["hint"] if f["hint"] != "" else HINTS[(_hinted.size() - 1) % HINTS.size()] % f["name"]
+		GameState.trace("hint " + f["flag"])
+		_bark([{"who": "karen", "text": text}])
+		return
 
 
 ## Karen gets bored when the player does: barks after a long idle, and once on tabbing back in.
@@ -515,6 +544,7 @@ func _process(delta: float) -> void:
 		if _idle_time > IDLE_BARK_AFTER and _barks_played < mini(2, barks.size()):
 			_barks_played += 1
 			_bark(barks[(_barks_played - 1 + GameState.chapter) % barks.size()])
+		_check_stuck(delta)
 	var mat := lens_overlay.material as ShaderMaterial
 	mat.set_shader_parameter("amount", lens_amount)
 	mat.set_shader_parameter("decline", GameState.decline)

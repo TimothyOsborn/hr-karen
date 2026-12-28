@@ -130,7 +130,7 @@
         "complaint": {
           "once": "offsets_fixed",
           "requires": "jets_fixed",
-          "locked": [{"who": "karen", "text": "Complain about jets while they're still LEGAL? That's just whining. Ban them first. Then offset mine."}],
+          "locked": [{"who": "karen", "text": "Complain about jets while they're still LEGAL? That's just whining. Somebody has to press a button first."}],
           "lines": [
             {"who": "karen", "text": "Formal complaint about the noise from those jets. Not MY jet. Mine is carbon-neutral."},
             {"who": "responder", "text": "How is your jet carbon-neutral?"},

@@ -129,7 +129,7 @@
         "post": {
           "once": "charity_posted",
           "requires": "space_fixed",
-          "locked": [{"who": "karen", "text": "Post it from 'St. Barnabas'? That's not a brand, that's a ghost. Rebrand the church first."}],
+          "locked": [{"who": "karen", "text": "Post it from 'St. Barnabas'? That's not a brand, that's a ghost. Nobody shares a ghost."}],
           "lines": [
             {"who": "karen", "text": "Watch and learn. One tin, held at chin height. Natural light. And... posted. 'Gave back to my community today. Humbled.'"},
             {"who": "derek", "text": "You're... taking the tin back?"},
