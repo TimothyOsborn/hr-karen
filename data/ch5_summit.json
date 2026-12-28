@@ -266,7 +266,7 @@
     "restart_leave": 120,
     "intro": [
       {"who": "karen", "text": "This will only take a second."},
-      {"who": "system", "text": "Hold SPACE or the mouse button and let go inside the green zone. Let go early and Karen starts again from the top. Hold too long and she gets carried away."}
+      {"who": "system", "text": "Hold SPACE or the mouse button. Let go in the green zone."}
     ],
     "items": [
       {"text": "the land we're standing on", "hold": 0.8, "leave": 0},
@@ -370,7 +370,7 @@
     ],
     "outro": [
       {"who": "historian", "text": "Very well, madam. You have won the debate. I shall record that too."},
-      {"who": "narrator", "text": "So the last argument was lost: not to a better argument, but to a demand to see the manager of the argument. The historian, having no manager, wrote it down, and found that he had very little ink left."}
+      {"who": "narrator", "text": "So the last argument was lost: not to a better one, but to a demand to see its manager."}
     ]
   },
   "review": {

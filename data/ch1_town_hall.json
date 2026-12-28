@@ -336,7 +336,7 @@
   "rename_game": {
     "intro": [
       {"who": "karen", "text": "Every street in this town is named after a king, a church, a battle or a shop. That's four different oppressions."},
-      {"who": "system", "text": "Type Karen's new name for each sign before the timer runs out. Capitals don't matter. Typos cost time."}
+      {"who": "system", "text": "Type each new name before the sign resets. Capitals don't matter; typos cost time."}
     ],
     "signs": [
       {"old": "Main Street", "new": "Equal Street", "time": 4.7, "pop": "+ No street is the main street now!"},
@@ -417,7 +417,7 @@
       }
     ],
     "outro": [
-      {"who": "narrator", "text": "So fell Roman Law in the Town Hall: not to a barbarian at the gate, but to a committee that removed the gate, and a woman who explained to the gate why it had to go. Judge Marsh retired that evening to write a book. Nobody read it. It had no content warning."}
+      {"who": "narrator", "text": "So fell Roman Law: not to a barbarian at the gate, but to a committee that removed the gate."}
     ]
   },
   "review": {

@@ -280,7 +280,7 @@
     "me": {"handle": "@KarenSavesTheWorld", "initial": "K"},
     "intro": [
       {"who": "karen", "text": "He blew his inheritance, ate with PIGS, and then posted a notes-app apology. Unbelievable."},
-      {"who": "system", "text": "Dunks slide along three lanes. Press the lane's key (Left/A, Down/S, Right/D) or click its pad as each one reaches the line. Do NOT hit the <3 replies."}
+      {"who": "system", "text": "Hit each dunk on its pad as it reaches the line. Let the <3 replies pass."}
     ],
     "notes": [
       [0, 0, "ratio"], [2, 1, "who asked"], [4, 2, "this you?"], [6, 1, "notes-app apology"],
@@ -381,7 +381,7 @@
       }
     ],
     "outro": [
-      {"who": "narrator", "text": "So fell Christian Grace, the third and gentlest pillar: not by persecution, which it had survived for centuries, but by rebranding, which it had never met. Forgiveness was given a process, and the process was given no end. The vicar put the kettle on anyway, and made Karen a cup, and she did not drink it; and he made her another the following Sunday."}
+      {"who": "narrator", "text": "So fell Christian Grace: not by persecution, which it survived, but by rebranding. The vicar put the kettle on anyway."}
     ]
   },
   "review": {

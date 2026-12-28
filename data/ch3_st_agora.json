@@ -292,7 +292,7 @@
     "time": 7.0,
     "intro": [
       {"who": "karen", "text": "Homer. Plato. Shakespeare. Newton. Dead men with OPINIONS. Let's make them safe."},
-      {"who": "system", "text": "Each passage has a Guideline. Click every word it covers before time runs out. Redact anything else and it's a paperwork error. 'The' is always safe."}
+      {"who": "system", "text": "Click every word the Guideline covers. Anything else is a paperwork error."}
     ],
     "passages": [
       {"source": "Homer, The Iliad, Book I (trans. Samuel Butler, 1898)", "text": "Sing, O goddess, the anger of Achilles son of Peleus, that brought countless ills upon the Achaeans.", "rule": {"type": "caps", "label": "CAPITALISED words (hierarchical)"}, "verdict": "Capital letters are a hierarchy. Achilles was literally standing on a capital A."},
@@ -377,7 +377,7 @@
       }
     ],
     "outro": [
-      {"who": "narrator", "text": "So fell Greek Reason, as it had fallen once before: by a vote, in a public square, to people who found the questions tiresome. History, as is its custom, rhymed; this time it also used a content warning. Socrates drank his tea and asked whether it was any good. Nobody answered him. Nobody was allowed to."}
+      {"who": "narrator", "text": "So fell Greek Reason, as before: by a vote, to people who found the questions tiresome."}
     ]
   },
   "review": {

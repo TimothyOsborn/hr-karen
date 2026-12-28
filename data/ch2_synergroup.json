@@ -282,7 +282,7 @@
     "time_end": 3.0,
     "intro": [
       {"who": "karen", "text": "Every empty hour in a calendar is an hour somebody could be WORKING. Unsupervised. Unbelonging."},
-      {"who": "system", "text": "Click a day (or use the arrow keys and Space) to drop each meeting into it. Plan ahead: the week fits perfectly, or it double-books. Too slow, and Stapley schedules it for you."}
+      {"who": "system", "text": "Drop each meeting into a day. Plan ahead: the week fits exactly."}
     ],
     "blocks": [
       {"name": "Sync About the Sync", "hours": 3},
@@ -375,7 +375,7 @@
       }
     ],
     "outro": [
-      {"who": "narrator", "text": "So fell SynerGroup Ltd: not to a rival, nor to a recession, but to a Belonging Score. Consultants were brought in to replace the staff, then more consultants to replace the consultants. When the last original plank had been swapped for a slide deck, a philosopher might have asked whether it was still SynerGroup. Nobody asked. There was no one left who did that kind of thing."}
+      {"who": "narrator", "text": "So fell SynerGroup Ltd: not to a rival, nor a recession, but to a Belonging Score."}
     ]
   },
   "review": {
