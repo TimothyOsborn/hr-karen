@@ -81,8 +81,8 @@ started.
 5. The **Court of Public Opinion** debate against Judge Ulpian Marsh, with the new move *Do Your
    Own Research*. Roman Law falls.
 6. The Performance Review, then the **Doorbell Cam**: Karen films a complaint at her own front
-   door through a fisheye lens. Pick two escalations (lean into the lens, demand the doorbell's
-   manager, film the doorbell filming her) while two raccoons take her parcel behind her. Dennis
+   door through a fisheye lens. Pick one of three escalations (lean into the lens, demand the
+   doorbell's manager, film the doorbell filming her) while two raccoons take her parcel behind her. Dennis
    posts the clip; it outruns everything Karen has ever posted.
 
 ### Chapter 2: SynerGroup Ltd (the death of work)

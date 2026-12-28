@@ -172,9 +172,9 @@ func _run() -> void:
 		var c: Dictionary = options[await dialogue.choose(labels)]
 		options.erase(c)
 		GameState.trace("doorbell " + c["id"])
-		await _escalate(c)
-		if i == 0:
+		if i == picks - 1:
 			_sneak()
+		await _escalate(c)
 	await _steal()
 	await dialogue.play(g["payoff"])
 	await RenderingServer.frame_post_draw

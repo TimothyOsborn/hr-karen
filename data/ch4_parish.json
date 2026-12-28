@@ -75,8 +75,7 @@
             {"who": "karen", "text": "From today, forgiveness is an ACCOUNTABILITY JOURNEY. Non-terminating."},
             {"who": "derek", "text": "So when does somebody get forgiven?"},
             {"who": "karen", "text": "They don't. That's the journey. Repeat after me, Derek: 'I was forgiven, and I'm sorry.'"},
-            {"who": "derek", "text": "I was forgiven, and I'm sorry. ...Again? With shame. Right."},
-            {"who": "narrator", "text": "The committee meets monthly. It has not yet forgiven anyone, including itself."}
+            {"who": "derek", "text": "I was forgiven, and I'm sorry. ...Again? With shame. Right."}
           ],
           "effects": {"impact": 1, "belonging": 22, "count": {"committees": 1}, "likes": 12, "decline": 0.2, "productivity": -25, "pillar": "CARITAS", "headline": "FORGIVENESS NOW 'ACCOUNTABILITY JOURNEY'; QUEUE FORMS, DOES NOT MOVE", "toast": "Forgiveness reviewed! +22 Belonging"},
           "done": [{"who": "karen", "text": "Greg asked to be forgiven. It's in committee. He knows what he did."}]
@@ -94,7 +93,6 @@
           "once": "neighbour_fixed",
           "lines": [
             {"who": "karen", "text": "'Love thy neighbour.' UNCONDITIONALLY? Do you know who my neighbours ARE?"},
-            {"who": "vicar", "text": "I think that's rather the point of it."},
             {"who": "karen", "text": "I'm adding an asterisk. Love thy neighbour, asterisk: pending background check and vibes audit."},
             {"who": "vicar", "text": "Edith stitched that in 1974."},
             {"who": "karen", "text": "Then Edith can stitch the terms and conditions."},
@@ -117,7 +115,7 @@
           "requires": "space_fixed",
           "locked": [{"who": "karen", "text": "Post it from 'St. Barnabas'? That's not a brand, that's a ghost. Nobody shares a ghost."}],
           "lines": [
-            {"who": "karen", "text": "One tin, held at chin height. Natural light. And... posted. 'Gave back today. Not for the likes. Link in bio for my giving journal.'"},
+            {"who": "karen", "text": "One tin, held at chin height. Posted. 'Gave back today. Not for the likes. Link in bio for my giving journal.'"},
             {"who": "derek", "text": "You're... taking the tin back?"},
             {"who": "karen", "text": "Derek. The post IS the donation."}
           ],
@@ -168,7 +166,7 @@
           {"who": "derek", "text": "They're for the gate, yes."}
         ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not a churchwarden. You're our 'Space Holder.'"}, {"who": "derek", "text": "Oh. I quite like that, actually."}]},
-        "committee": {"once": "derek_keys", "lines": [{"who": "karen", "text": "Derek, you're on the Rebrand Committee. Secretary. First duty: unlock that sign."}, {"who": "derek", "text": "Is there cake? There's usually cake."}, {"who": "karen", "text": "There's a VISION, Derek."}, {"who": "derek", "text": "...Go on, then. *jangle*"}], "done": [{"who": "derek", "text": "Sign's unlocked, boss. The cake situation remains unclear."}]},
+        "committee": {"once": "derek_keys", "lines": [{"who": "karen", "text": "Derek, you're on the Rebrand Committee. First duty: unlock that sign."}, {"who": "derek", "text": "Is there cake? ...There's never cake. *jangle*"}], "done": [{"who": "derek", "text": "Sign's unlocked, boss. The cake situation remains unclear."}]},
         "post": {"lines": [{"who": "karen", "text": "Selfie with the churchwarden! Caption: 'Teaching the older generation about inclusion.' ...Derek, stop doing a thumbs up. Look GRATEFUL."}, {"who": "derek", "text": "Sorry. Reflex."}]}
       }
     },
@@ -332,7 +330,7 @@
         "win": [
           {"who": "karen", "text": "Forgiveness with no HR process? I'd like to speak to YOUR manager."},
           {"who": "vicar", "text": "...He wrote the story, Karen."},
-          {"who": "karen", "text": "Then he's getting a complaint too. And a one-star review. 'Too forgiving. Would not be forgiven again.'"}
+          {"who": "karen", "text": "Then he's getting a one-star review. 'Too forgiving. Would not be forgiven again.'"}
         ],
         "wrong": {
           "problematic": [{"who": "vicar", "text": "Grace is problematic? It's certainly inconvenient. That's partly how you can tell it's grace."}],
