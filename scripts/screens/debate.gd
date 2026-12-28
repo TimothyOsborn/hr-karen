@@ -309,9 +309,8 @@ func _preempt(move: String) -> void:
 		if move != "" and _move_id(b) == move and not b.has_meta("locked"):
 			b.set_meta("preempted", true)
 			b.set_meta("locked", true)
-			b.text = "PRE-EMPTED: %s" % b.get_meta("label")
+			b.text = "PRE-EMPTED"
 			GameState.trace("preempt " + move)
-			_float_text("PRE-EMPTED", b.global_position + Vector2(b.size.x / 2.0 - 60, -10), Style.BLOOD)
 
 
 func _move_id(b: Button) -> String:
