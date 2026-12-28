@@ -154,6 +154,7 @@ func _test_chapter(c: Dictionary) -> void:
 			check(float(n[0]) > last, "%s: pile-on notes must be in time order" % id)
 			last = float(n[0])
 		check(float(po["father"]["beat"]) < last, "%s: the father must post before the last note" % id)
+		check(not po.has("track") or FileAccess.file_exists("res://assets/audio/%s.wav" % po["track"]), "%s: missing pile-on track" % id)
 
 	if c.has("acknowledge"):
 		var ack: Dictionary = c["acknowledge"]

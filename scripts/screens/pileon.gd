@@ -195,12 +195,17 @@ func _run() -> void:
 		var heart: bool = n.size() > 3 and n[3] == "heart"
 		var travel := _travel_fast if float(n[0]) >= fast_from else _travel
 		_notes.append({"i": i, "t": _lead + float(n[0]) * _beat, "lane": int(n[1]), "text": String(n[2]), "node": null, "done": false, "heart": heart, "travel": travel})
+	if g.has("track"):
+		Audio.play_track(g["track"])
 	_start_ms = Time.get_ticks_msec()
 	_running = true
 	GameState.trace("pileon_start %.3f" % Time.get_unix_time_from_system())
 	while _running:
 		await get_tree().process_frame
 	await get_tree().create_timer(0.8).timeout
+	if g.has("track"):
+		Audio.stop_track()
+		Audio.start_music()
 	_pop.add_theme_color_override("font_color", Style.MINT)
 	_pop.text = String(g.get("done", "RATIO'D. {posts} quote-posts. The son went home anyway.")).format({"posts": _posts, "hits": _hits})
 	Audio.play("objection")
@@ -222,7 +227,7 @@ func _process(_delta: float) -> void:
 		return
 	var now := _now()
 	var last_t: float = _notes[-1]["t"]
-	while _next_tick * _beat <= minf(now, last_t):
+	while not g.has("track") and _next_tick * _beat <= minf(now, last_t):
 		Audio.play("click", 1.5 if _next_tick % 4 == 0 else 1.2, -18.0)
 		_next_tick += 1
 	if not _father_shown and now >= _lead + float(g["father"].get("beat", 16)) * _beat:

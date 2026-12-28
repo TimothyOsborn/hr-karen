@@ -9,6 +9,7 @@ var _reality: AudioStreamPlayer
 var _sfx: Array[AudioStreamPlayer] = []
 var _streams := {}
 var _fade: Tween
+var _track: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -19,6 +20,20 @@ func _ready() -> void:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
 		_sfx.append(p)
+	_track = AudioStreamPlayer.new()
+	_track.volume_db = MUSIC_DB + 2.0
+	add_child(_track)
+
+
+## A one-off track (the Pile-On beat) in place of the looping music.
+func play_track(name: String) -> void:
+	stop_music()
+	_track.stream = load("res://assets/audio/%s.wav" % name)
+	_track.play()
+
+
+func stop_track() -> void:
+	_track.stop()
 
 
 func _make_music(path: String) -> AudioStreamPlayer:
