@@ -85,7 +85,7 @@ func _ready() -> void:
 	snote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	snote.custom_minimum_size = Vector2(480, 0)
 	v.add_child(snote)
-	var keys := Style.label("Controls: left-click use · right-click look · Space or Enter to continue · Tab for the Reality Lens · Esc to pause", 13, Style.INK, Style.ui_font(800))
+	var keys := Style.label("Controls: left-click use · right-click look · Space or Enter to continue · Tab for the Reality Lens · Esc to pause · on a controller, Rename Everything deals letters to the face buttons", 13, Style.INK, Style.ui_font(800))
 	keys.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	keys.custom_minimum_size = Vector2(480, 0)
 	v.add_child(keys)

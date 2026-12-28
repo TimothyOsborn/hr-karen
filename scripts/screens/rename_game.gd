@@ -2,6 +2,8 @@ extends Control
 ## Chapter 1 mini-game, "Rename Everything": type Karen's new name for each street sign before
 ## the timer runs out. Each typo costs time. Names get longer; the last one cannot be typed in
 ## time, which is the joke. A missed sign is left blank, and Karen counts that as a win too.
+## On a controller (Steam Deck) the next letter is one of four on the face buttons, the rest decoys;
+## spaces and punctuation fill themselves in.
 
 signal finished(next: String)
 
@@ -25,6 +27,12 @@ var _typos := 0
 var _sign_start := 0
 
 const TYPO_COST := 1.0
+const PAD_BUTTONS := [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y]
+const PAD_NAMES := ["A", "B", "X", "Y"]
+
+var _pad := false
+var _choices: Array = []
+var _choice_row: HBoxContainer
 
 
 func _init(content: Dictionary) -> void:
@@ -104,6 +112,11 @@ func _ready() -> void:
 	_timer_bar.add_theme_stylebox_override("background", Style.panel(Color("ece4f7"), 8, Color.TRANSPARENT, 0, false))
 	_timer_bar.add_theme_stylebox_override("fill", Style.panel(Style.PEACH, 8, Color.TRANSPARENT, 0, false))
 	v.add_child(_timer_bar)
+	_choice_row = HBoxContainer.new()
+	_choice_row.add_theme_constant_override("separation", 14)
+	_choice_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_choice_row.hide()
+	v.add_child(_choice_row)
 	panel.hide()
 	_target.set_meta("panel", panel)
 
@@ -157,10 +170,14 @@ func _play_sign(i: int) -> void:
 	_render()
 	Audio.play("ring", 1.4, -10.0)
 	_sign_start = Time.get_ticks_msec()
+	_pad = _pad or not Input.get_connected_joypads().is_empty()
 	_active = true
+	if _pad:
+		_roll()
 	GameState.trace("typing %d" % i)
 	while _active:
 		await get_tree().process_frame
+	_choice_row.hide()
 	var done := _typed >= String(s["new"]).length()
 	if done:
 		_renamed += 1
@@ -204,21 +221,32 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _active or not event is InputEventKey or not event.pressed:
+	if not _active or not event.is_pressed():
 		return
-	if event.unicode == 0:
+	var got := ""
+	if event is InputEventJoypadButton and event.button_index in PAD_BUTTONS:
+		if not _pad:
+			_pad = true
+			_roll()
+			return
+		got = _choices[PAD_BUTTONS.find(event.button_index)]
+	elif event is InputEventKey and event.unicode != 0:
+		got = String.chr(event.unicode)
+	else:
 		return
 	get_viewport().set_input_as_handled()
 	var target: String = g["signs"][_index]["new"]
 	var want := target.substr(_typed, 1)
-	if String.chr(event.unicode).to_lower() == want.to_lower():
+	if got.to_lower() == want.to_lower():
 		_typed += 1
 		Audio.play("blip_karen", randf_range(1.2, 1.4), -12.0)
 		_render()
 		if _typed >= target.length():
 			_active = false
+		elif _pad:
+			_roll()
 	else:
-		GameState.trace("typo %d %s %s" % [_index, want, String.chr(event.unicode)])
+		GameState.trace("typo %d %s %s" % [_index, want, got])
 		_typos += 1
 		_time_left -= TYPO_COST
 		_pop.add_theme_color_override("font_color", Style.PEACH)
@@ -227,3 +255,33 @@ func _unhandled_input(event: InputEvent) -> void:
 		var t := create_tween()
 		t.tween_property(_target, "position:x", _target.position.x + 6, 0.04)
 		t.tween_property(_target, "position:x", _target.position.x, 0.04)
+
+
+## Controller mode: skip what isn't a letter, then deal the right letter and three decoys.
+func _roll() -> void:
+	var target: String = g["signs"][_index]["new"]
+	while _typed < target.length() and target.substr(_typed, 1).to_lower() == target.substr(_typed, 1).to_upper():
+		_typed += 1
+	_render()
+	if _typed >= target.length():
+		_active = false
+		_choice_row.hide()
+		return
+	var want := target.substr(_typed, 1).to_lower()
+	var pool := []
+	for c in "abcdefghijklmnopqrstuvwxyz":
+		if c != want:
+			pool.append(c)
+	pool.shuffle()
+	_choices = [want] + pool.slice(0, 3)
+	_choices.shuffle()
+	for c in _choice_row.get_children():
+		c.queue_free()
+	for i in 4:
+		var l := Style.label("%s  %s" % [PAD_NAMES[i], _choices[i].to_upper()], 26, Style.INK, Style.ui_font(900))
+		l.add_theme_stylebox_override("normal", Style.panel(Color("ece4f7"), 10, Style.LILAC, 2, false))
+		l.custom_minimum_size = Vector2(110, 44)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_choice_row.add_child(l)
+	_choice_row.show()
