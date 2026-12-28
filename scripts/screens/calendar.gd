@@ -159,8 +159,8 @@ func _ready() -> void:
 
 	var karen := TextureRect.new()
 	karen.texture = Style.karen_tex("filming")
-	karen.position = Vector2(6, 372)
-	karen.scale = Vector2(0.75, 0.75)
+	karen.position = Vector2(4, 400)
+	karen.scale = Vector2(0.68, 0.68)
 	karen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(karen)
 

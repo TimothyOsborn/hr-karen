@@ -137,8 +137,8 @@ func _ready() -> void:
 
 	var karen := TextureRect.new()
 	karen.texture = Style.karen_tex("filming")
-	karen.position = Vector2(20, 363)
-	karen.scale = Vector2(0.85, 0.85)
+	karen.position = Vector2(14, 384)
+	karen.scale = Vector2(0.8, 0.8)
 	add_child(karen)
 
 	dialogue = Dialogue.new(data["speakers"])

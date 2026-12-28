@@ -284,9 +284,11 @@ static func _short(n: int) -> String:
 
 ## Notes follow the song as heard, shifted by the player's rhythm offset (Bluetooth audio lags).
 func _now() -> float:
+	var wall := (Time.get_ticks_msec() - _start_ms) / 1000.0
 	var t := Audio.track_time() if g.has("track") else -1.0
-	if t < 0.0:
-		t = (Time.get_ticks_msec() - _start_ms) / 1000.0
+	# A silent audio driver never advances the track, and a looped track jumps back.
+	if t < 0.0 or absf(t - wall) > 0.3:
+		t = wall
 	return t - float(GameState.settings["audio_offset"]) / 1000.0
 
 
