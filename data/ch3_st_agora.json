@@ -25,7 +25,7 @@
   },
   "verbs": ["look", "manager", "complaint", "rename", "training", "warning"],
   "room": {
-    "goal": {"text": "Make the quad a Safe Space: no debate, no choices, no ideas.", "flag": "library_warned", "locked": [{"who": "socrates", "text": "You have quietened much, friend. Yet the library still stands, unlabelled."}, {"who": "karen", "text": "Not for long, Socrates. Not for LONG."}]},
+    "goal": {"text": "Make the quad a Safe Space: no debate, no choices, no ideas.", "flag": "library_warned", "locked": [{"who": "socrates", "text": "You have quietened much, friend. Yet the library still stands, unlabelled."}, {"who": "karen", "text": "Not after I label it, Socrates."}]},
     "bg": "res://assets/art/quad_karen.jpg",
     "bg_reality": "res://assets/art/quad_reality.jpg",
     "dashboard_subtitle": "Q3 · St. Agora University, Main Quad",
@@ -126,7 +126,7 @@
         "complaint": {"lines": [{"who": "karen", "text": "There's a book in here called 'The Prince.' A PRINCE. I haven't read it. I don't NEED to. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "The library is now the 'Knowledge Wellness Hub.' The books are still in there, though. Menacingly."}]},
         "training": {"lines": [{"who": "karen", "text": "Mandatory training for the books? Books don't listen."}]},
-        "warning": {"once": "library_warned", "lines": [{"who": "karen", "text": "Content warning on the library door: THIS BUILDING CONTAINS IDEAS."}, {"who": "socrates", "text": "Isn't that the point of a library?"}, {"who": "karen", "text": "Some of those ideas are OLD, Socrates. Some are by DEAD MEN. Some are by YOU."}], "effects": {"impact": 1, "belonging": 22, "count": {"warnings": 1}, "likes": 10, "decline": 0.2, "productivity": -30, "pillar": "LOGOS", "headline": "LIBRARY ATTENDANCE DROPS 100% AFTER 'CONTAINS IDEAS' WARNING", "toast": "Students protected! +22 Belonging"}, "done": [{"who": "karen", "text": "Nobody's been in for weeks. Except Greg. He says it's 'quiet.' I've reported him for reading unsupervised."}], "requires": "trolley_paused", "locked": [{"who": "socrates", "text": "A warning on ideas, friend? While a live moral choice is happening forty feet away?"}, {"who": "karen", "text": "...Fine. Choices first. THEN ideas."}]}
+        "warning": {"once": "library_warned", "lines": [{"who": "karen", "text": "Content warning on the library door: THIS BUILDING CONTAINS IDEAS."}, {"who": "socrates", "text": "Isn't that the point of a library?"}, {"who": "karen", "text": "Some of those ideas are OLD, Socrates. Some are by DEAD MEN. Some are by YOU."}], "effects": {"impact": 1, "belonging": 22, "count": {"warnings": 1}, "likes": 10, "decline": 0.2, "productivity": -30, "pillar": "LOGOS", "headline": "LIBRARY ATTENDANCE DROPS 100% AFTER 'CONTAINS IDEAS' WARNING", "toast": "Students protected! +22 Belonging"}, "done": [{"who": "karen", "text": "Nobody's been in for weeks. Except Greg. He says it's 'quiet.' I've reported him for reading unsupervised."}], "requires": "trolley_paused", "locked": [{"who": "socrates", "text": "A warning on ideas, friend? While a live moral choice is happening forty feet away?"}, {"who": "karen", "text": "Fine. I'll stop the CHOICE first."}]}
       }
     },
     {

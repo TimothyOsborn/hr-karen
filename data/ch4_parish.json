@@ -58,7 +58,7 @@
         "complaint": {"lines": [{"who": "karen", "text": "'Tea after.' After WHAT? Vague. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "committee": {"lines": [{"who": "karen", "text": "A committee for a sign? No. This place needs a whole new IDENTITY."}]},
         "post": {"lines": [{"who": "karen", "text": "Posted: 'Nine hundred years and STILL no rebrand.' Zero engagement. It needs a rebrand."}]},
-        "rename": {"once": "space_fixed", "lines": [{"who": "karen", "text": "St. Barnabas Parish Church is now... THE SPACE."}, {"who": "derek", "text": "The space for what?"}, {"who": "karen", "text": "Just 'The Space.' Kombucha. Sound baths. Absolutely no mention of sin."}, {"who": "narrator", "text": "St. Barnabas survived the Danes, the Reformation and the Blitz. It did not survive the rebrand."}], "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 10, "crime": 10, "decline": 0.18, "productivity": -20, "pillar": "CARITAS", "headline": "900-YEAR-OLD CHURCH REBRANDED 'THE SPACE'; NOBODY KNOWS WHAT FOR", "toast": "Rebrand launched! +20 Belonging"}, "done": [{"who": "karen", "text": "Doesn't it feel more welcoming? Nobody's come in yet, but you can FEEL it."}], "requires": "derek_keys", "locked": [{"who": "karen", "text": "It's behind GLASS. Locked. Who locks a SIGN?"}, {"who": "derek", "text": "That'd be me, I'm afraid."}], "requires_hint": "That sign's locked behind glass, and Derek has the keys to everything. Derek needs a reason to use them."}
+        "rename": {"once": "space_fixed", "lines": [{"who": "karen", "text": "St. Barnabas Parish Church is now... THE SPACE."}, {"who": "derek", "text": "The space for what?"}, {"who": "karen", "text": "Just 'The Space.' Kombucha. Sound baths. Absolutely no mention of sin."}, {"who": "narrator", "text": "St. Barnabas survived the Danes, the Reformation and the Blitz. It did not survive the rebrand."}], "effects": {"impact": 1, "belonging": 20, "rename": 1, "likes": 10, "crime": 10, "decline": 0.18, "productivity": -20, "pillar": "CARITAS", "headline": "900-YEAR-OLD CHURCH REBRANDED 'THE SPACE'; NOBODY KNOWS WHAT FOR", "toast": "Rebrand launched! +20 Belonging"}, "done": [{"who": "karen", "text": "Doesn't it feel more welcoming? Nobody's come in yet, but you can FEEL it."}], "requires": "derek_keys", "locked": [{"who": "karen", "text": "It's behind GLASS. Locked. Who locks a SIGN?"}, {"who": "derek", "text": "That'd be me, I'm afraid."}], "requires_hint": "Derek has the keys. He needs a reason to use them."}
       }
     },
     {
@@ -113,7 +113,7 @@
         "post": {
           "once": "charity_posted",
           "requires": "space_fixed",
-          "locked": [{"who": "karen", "text": "Post it from 'St. Barnabas'? That's not a brand, that's a ghost. Nobody shares a ghost."}],
+          "locked": [{"who": "karen", "text": "Post it from 'St. Barnabas'? Nobody shares a ghost."}],
           "lines": [
             {"who": "karen", "text": "One tin, held at chin height. Posted. 'Gave back today. Not for the likes. Link in bio for my giving journal.'"},
             {"who": "derek", "text": "You're... taking the tin back?"},
@@ -167,7 +167,7 @@
         ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not a churchwarden. You're our 'Space Holder.'"}, {"who": "derek", "text": "Oh. I quite like that, actually."}]},
         "committee": {"once": "derek_keys", "lines": [{"who": "karen", "text": "Derek, you're on the Rebrand Committee. First duty: unlock that sign."}, {"who": "derek", "text": "Is there cake? ...There's never cake. *jangle*"}], "done": [{"who": "derek", "text": "Sign's unlocked, boss. The cake situation remains unclear."}]},
-        "post": {"lines": [{"who": "karen", "text": "Selfie with the churchwarden! Caption: 'Teaching the older generation about inclusion.' ...Derek, stop doing a thumbs up. Look GRATEFUL."}, {"who": "derek", "text": "Sorry. Reflex."}]}
+        "post": {"lines": [{"who": "karen", "text": "Selfie with the churchwarden! Caption: 'Teaching the parish about inclusion.' ...Derek, stop doing a thumbs up. Look GRATEFUL."}, {"who": "derek", "text": "Sorry. Reflex."}]}
       }
     },
     {
@@ -275,7 +275,7 @@
       [45, 0, "bring a casserole?", "heart"], [46, 2, "cancelled"], [47, 1, "the PIGS though"], [48, 0, "cancelled AGAIN"],
       [49, 2, "ok boomer (AD 30)"], [50, 1, "ratio x3"], [50.5, 1, "glad he's home", "heart"], [51, 0, "the fatted WHAT"], [52, 2, "reported"], [52.5, 0, "ick"],
       [53, 1, "this aged badly"], [54, 2, "who's the brother tho"], [54.5, 2, "the brother can come too", "heart"], [55, 0, "unwell"], [56, 1, "cringe"], [56.5, 2, "ok but the robe?"],
-      [57, 0, "delulu"], [58, 1, "lost the plot"], [58.5, 1, "lost and found", "heart"], [59, 2, "unfollowing dad too"], [60, 0, "NPC behaviour"], [60.5, 1, "touch MORE grass"],
+      [57, 0, "delulu"], [58, 1, "lost the plot"], [58.5, 1, "lost and found", "heart"], [59, 2, "grace is a red flag"], [60, 0, "NPC behaviour"], [60.5, 1, "touch MORE grass"],
       [61, 2, "who raised him"], [61.5, 2, "his dad did. Well.", "heart"], [62, 0, "not the pigs again"], [63, 1, "it's giving forgiveness"], [64, 2, "ratio'd by a parable"], [64.5, 0, "goodbye"],
       [65, 1, "rent free"], [66, 0, "mid parable"], [66.5, 0, "welcome back x", "heart"], [67, 2, "unsubscribed"], [68, 1, "final ratio"]
     ],

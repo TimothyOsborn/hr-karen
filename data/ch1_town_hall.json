@@ -17,11 +17,11 @@
     "herb": {"name": "HERB (STILL HERE)", "color": "#b0603a", "blip": "blip_npc", "pitch": 0.65},
     "raccoon_boss": {"name": "REGINALD (RACCOON, KNOWN TO POLICE)", "color": "#555555", "blip": "blip_npc", "pitch": 1.45},
     "judge": {"name": "JUDGE ULPIAN MARSH", "color": "#3b2f2f", "blip": "blip_npc", "pitch": 0.7},
-    "doorbell": {"name": "DOORBELL (TWO-WAY AUDIO, SOUNDS LIKE A RACCOON)", "color": "#555555", "blip": "blip_npc", "pitch": 1.45}, "dispatch": {"name": "AMBULANCE DISPATCH", "color": "#b03030", "blip": "blip_npc", "pitch": 1.1}
+    "doorbell": {"name": "DOORBELL", "color": "#555555", "blip": "blip_npc", "pitch": 1.45}, "dispatch": {"name": "AMBULANCE DISPATCH", "color": "#b03030", "blip": "blip_npc", "pitch": 1.1}
   },
   "verbs": ["look", "manager", "complaint", "rename", "committee"],
   "room": {
-    "goal": {"text": "Postpone the bake sale. It's had ZERO oversight.", "flag": "board_fixed", "locked": [{"who": "chair", "text": "The bake sale's still on, Karen. The Guild's been icing since six."}, {"who": "karen", "text": "Not for LONG, Bev."}]},
+    "goal": {"text": "Postpone the bake sale. It's had ZERO oversight.", "flag": "board_fixed", "locked": [{"who": "chair", "text": "The bake sale's still on, Karen. The Guild's been icing since six."}, {"who": "karen", "text": "Not once I chair it, Bev."}]},
     "bg": "res://assets/art/townhall_karen.jpg",
     "bg_reality": "res://assets/art/townhall_reality.jpg",
     "dashboard_subtitle": "Q1 · Town Hall & Civic Square",
@@ -55,7 +55,7 @@
     ]
   },
   "intro": [
-    {"who": "karen", "text": "Town Hall! Where democracy happens slowly, to people who didn't even pay for priority. I brought a ring light."},
+    {"who": "karen", "text": "Town Hall! Where democracy happens slowly, by vote, to people who didn't even pay for priority. I brought a ring light."},
     {"who": "system", "text": "New verb: FORM A COMMITTEE (key 5). Turns any decision into a meeting. Forever."}
   ],
   "hotspots": [
@@ -163,7 +163,7 @@
         "look": {"lines": [{"who": "karen", "text": "Bake sale. Lost cat. Neighbourhood Watch. Three community groups, and not ONE has asked me to chair."}]},
         "complaint": {"lines": [{"who": "karen", "text": "'Neighbourhood WATCH'? Who watches the watchers? ME. I should be the only watcher. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "'Lost Cat' is now 'Cat Who Left A Toxic Household.' I've reported the owners. And liked my own post."}]},
-        "committee": {"once": "board_fixed", "lines": [{"who": "karen", "text": "This bake sale has had ZERO oversight."}, {"who": "chair", "text": "It's run by the Guild. Since 1931. It's minuted."}, {"who": "karen", "text": "Bake Sale Oversight Committee. Bake sale POSTPONED until it reflects the whole community. I did a survey: the community is me, and I'm furious."}], "effects": {"impact": 1, "belonging": 15, "count": {"committees": 1}, "likes": 6, "decline": 0.15, "productivity": -30, "pillar": "CARITAS", "headline": "BAKE SALE POSTPONED PENDING COMMITTEE; HOSPITAL ROOF POSTPONED PENDING BAKE SALE", "toast": "Oversight established! +15 Belonging"}, "done": [{"who": "karen", "text": "The committee is in recess. Permanently. It's incredibly efficient."}], "requires": "herb_stakeholder", "locked": [{"who": "chair", "text": "The committee isn't quorate without a stakeholder, dear."}, {"who": "karen", "text": "A STAKEHOLDER. Somebody who's been here forever and has opinions about benches."}], "requires_hint": "Bev wants a 'stakeholder'. Herb's been on that bench since 1974. All he's missing is a TITLE."}
+        "committee": {"once": "board_fixed", "lines": [{"who": "karen", "text": "This bake sale has had ZERO oversight."}, {"who": "chair", "text": "It's run by the Guild. Since 1931. It's minuted."}, {"who": "karen", "text": "Bake Sale Oversight Committee. Bake sale POSTPONED. I did a survey: the community is me, and I'm furious."}], "effects": {"impact": 1, "belonging": 15, "count": {"committees": 1}, "likes": 6, "decline": 0.15, "productivity": -30, "pillar": "CARITAS", "headline": "BAKE SALE POSTPONED PENDING COMMITTEE; HOSPITAL ROOF POSTPONED PENDING BAKE SALE", "toast": "Oversight established! +15 Belonging"}, "done": [{"who": "karen", "text": "The committee is in recess. Permanently. It's incredibly efficient."}], "requires": "herb_stakeholder", "locked": [{"who": "chair", "text": "The committee isn't quorate without a stakeholder, dear."}, {"who": "karen", "text": "A STAKEHOLDER. Herb. He's been furniture since 1974."}], "requires_hint": "Bev wants a stakeholder. Herb's missing a TITLE."}
       }
     },
     {

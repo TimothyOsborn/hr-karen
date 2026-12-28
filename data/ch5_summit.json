@@ -103,7 +103,7 @@
         "complaint": {"lines": [{"who": "karen", "text": "Too much ocean. Not enough me. Filed."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "'Earth' is so earthy. 'The Planet Formerly Known as Problematic.' ...It still needs supervision."}]},
         "statement": {"lines": [{"who": "karen", "text": "Statement: 'We stand with the world.' Pinned. Comments off. Standing with people is SO much easier when they can't reply."}]},
-        "committee": {"once": "world_fixed", "lines": [{"who": "karen", "text": "Committee of Concern, reviewing the world. Four billion years unsupervised. There have been INCIDENTS. Pending review, it's suspended."}, {"who": "chair", "text": "Until when?"}, {"who": "karen", "text": "Until the world has done the work."}], "effects": {"impact": 1, "belonging": 26, "count": {"committees": 1}, "likes": 14, "crime": 10, "decline": 0.18, "productivity": -30, "pillar": "CARITAS", "headline": "WORLD PLACED 'UNDER REVIEW'; ALL HUMAN ACTIVITY PAUSED PENDING FINDINGS", "toast": "World under review! +26 Belonging"}, "done": [{"who": "karen", "text": "The committee meets daily. It reviewed itself. It passed."}], "requires": "offsets_fixed", "locked": [{"who": "chair", "text": "The Committee of Concern only reviews the world once delegates have offset, Karen. Rules."}, {"who": "karen", "text": "Fine. I'll offset. LOUDLY."}]}
+        "committee": {"once": "world_fixed", "lines": [{"who": "karen", "text": "Committee of Concern, reviewing the world. Four billion years unsupervised. There have been INCIDENTS. Pending review, it's suspended."}, {"who": "chair", "text": "Until when?"}, {"who": "karen", "text": "Until the world has done the work."}], "effects": {"impact": 1, "belonging": 26, "count": {"committees": 1}, "likes": 14, "crime": 10, "decline": 0.18, "productivity": -30, "pillar": "CARITAS", "headline": "WORLD PLACED 'UNDER REVIEW'; ALL HUMAN ACTIVITY PAUSED PENDING FINDINGS", "toast": "World under review! +26 Belonging"}, "done": [{"who": "karen", "text": "The committee meets daily. It reviewed itself. It passed."}], "requires": "offsets_fixed", "locked": [{"who": "chair", "text": "No review until the delegates have offset, Karen. Rules."}, {"who": "karen", "text": "Fine. I'll offset myself. LOUDLY."}]}
       }
     },
     {
@@ -116,7 +116,7 @@
         "complaint": {
           "once": "offsets_fixed",
           "requires": "jets_fixed",
-          "locked": [{"who": "karen", "text": "Complain about jets while they're still LEGAL? That's just whining. Somebody has to press a button first."}],
+          "locked": [{"who": "karen", "text": "Jets are still LEGAL. Whining isn't a STATEMENT."}],
           "lines": [
             {"who": "karen", "text": "Complaint: the noise from those jets. Not MY jet. Mine's carbon-neutral. I bought an offset. From myself."},
             {"who": "karen", "text": "I planted a tree. In my heart."}
