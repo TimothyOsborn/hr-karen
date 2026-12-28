@@ -162,6 +162,7 @@ func _begin_rung() -> void:
 	Audio.play("ring", 1.0 + _index * 0.05, -4.0)
 	_canvas.queue_redraw()
 	_state = "calling"
+	GameState.trace("prompt %d" % _prompts[0])
 
 
 ## The next arrows to hit: the first one large and lit, the following ones smaller.
@@ -203,12 +204,17 @@ func _press(dir: int) -> void:
 		_status.text = SHOUTS[_rng.randi_range(0, SHOUTS.size() - 1)]
 		if _prompts.is_empty():
 			_outrage = 1.0
+			_outrage_bar.value = 1.0
+			_escalated()
+			return
+		GameState.trace("prompt %d" % _prompts[0])
 	else:
 		_wrong += 1
 		_outrage = maxf(0.0, _outrage - 1.0 / _need)
 		_prompts.push_front(_rng.randi_range(0, 3))
 		_status.text = "WRONG BUTTON. Karen calls back."
 		Audio.play("buzzer", 1.4, -10.0)
+		GameState.trace("prompt %d" % _prompts[0])
 	_render_prompts()
 
 

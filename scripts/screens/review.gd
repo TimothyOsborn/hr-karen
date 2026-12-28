@@ -5,6 +5,7 @@ extends Control
 
 signal finished(next: String)
 
+const MAX_FACTS := 4
 const PILLAR_STATES := ["intact", "cracked", "fractured", "crumbling", "tottering", "FALLEN"]
 const ENDING_NAMES := {"utopia": "Utopia Achieved", "ratiod": "Ratio'd", "touch_grass": "Touch Grass", "manager_of_reality": "Speak to the Manager of Reality"}
 
@@ -169,11 +170,16 @@ func _chronicle_card() -> Control:
 	card.add_child(v)
 	v.add_child(Style.label(r.get("chronicle_title", "THE CHRONICLE"), 22, Style.SEPIA, Style.serif_font(800)))
 	var body := [r["chronicle_intro"]]
-	for fact in r["facts"]:
-		if GameState.has_flag(fact["flag"]):
+	var facts: Array = r["facts"].filter(func(f): return GameState.has_flag(f["flag"]))
+	# At most MAX_FACTS: the debate and the genuine moment always make the cut.
+	var key := facts.filter(func(f): return f["flag"].ends_with("_debate_won") or f["flag"].begins_with("grass"))
+	var rest := facts.filter(func(f): return not f in key)
+	var shown := rest.slice(0, maxi(0, MAX_FACTS - key.size())) + key
+	for fact in facts:
+		if fact in shown:
 			body.append(fact["text"])
 	body.append(r["chronicle_close"])
-	var text := Style.label("\n".join(body), 16 if body.size() > 7 else 17, Style.SEPIA, Style.serif_font(500))
+	var text := Style.label("\n".join(body), 17, Style.SEPIA, Style.serif_font(500))
 	text.add_theme_constant_override("line_spacing", 2)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.custom_minimum_size = Vector2(530, 0)
