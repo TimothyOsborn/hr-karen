@@ -66,7 +66,7 @@ func _stamps() -> void:
 		parts.append("Grievances logged %d/%d" % g)
 	var missed := preload("res://scripts/screens/room.gd").fix_count(data) - _count_fixed()
 	var lines := ["DAMAGE GRADE", GameState.grade(score), "  ·  ".join(parts)]
-	var sizes := [18, 84, 13]
+	var sizes := [18, 84, 14]
 	if missed > 0:
 		lines.append("%d fix%s left undone. Replay to finish the job." % [missed, "" if missed == 1 else "es"])
 		sizes.append(12)
@@ -76,7 +76,7 @@ func _stamps() -> void:
 	if GameState.settings["relaxed"]:
 		lines.append("RELAXED TIMERS")
 		sizes.append(14)
-	_stamp(lines, sizes, Vector2(985, 392), -9.0)
+	_stamp(lines, sizes, Vector2(985, 446), -7.0)
 	GameState.trace("grade %s" % GameState.grade(score))
 
 
@@ -210,8 +210,8 @@ func _chronicle_card() -> Control:
 		pv.add_child(Style.label("%s  %s" % [p, PILLAR_STATES[GameState.pillars[p]]], 16, Style.SEPIA, Style.serif_font(700)))
 	pv.add_child(Style.label("Productivity  %d%%" % GameState.productivity_change_percent(), 16, Style.BLOOD, Style.serif_font(700)))
 	pv.add_child(Style.label("Crime  +%d%%" % (GameState.crime * 4), 16, Style.BLOOD, Style.serif_font(700)))
-	var grass := "Genuine moments: %d / 5" % GameState.grass if GameState.grass > 0 else "Genuine moments: ???"
-	pv.add_child(Style.label(grass, 14, Style.SEPIA, Style.serif_font(500)))
+	if not GameState.records["endings"].is_empty():
+		pv.add_child(Style.label("Genuine moments: %d / 5" % GameState.grass, 14, Style.SEPIA, Style.serif_font(500)))
 	pv.add_child(Style.label("Trajectory: %s" % ENDING_NAMES[GameState.ending_preview()], 14, Style.SEPIA, Style.serif_font(500)))
 	return card
 

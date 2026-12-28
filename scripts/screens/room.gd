@@ -10,6 +10,8 @@ const WALK_SPEED := 300.0
 const IDLE_BARK_AFTER := 30.0
 ## Seconds without a new fix before Karen points at one that is ready to do.
 const HINT_AFTER := 75.0
+## Verb gags tried for the full "Grievances logged" points; the rest are for completionists.
+const GAG_TARGET := 12
 const HINTS := ["That %s has had ZERO oversight. Somebody should look into it.", "Is nobody going to do anything about the %s? Fine. Point me at it.", "The %s is looking at me. It knows what it did."]
 
 var data: Dictionary
@@ -115,6 +117,7 @@ func _ready() -> void:
 	add_child(reality_hud)
 	dashboard = Dashboard.new(room.get("dashboard_subtitle", ""), room.get("dashboard_rows", []), fixes(data).map(func(f): return f["flag"]))
 	add_child(dashboard)
+	dashboard.grievance(_tried.size(), _gag_target(), false)
 	verb_bar = VerbBar.new(data["verbs"])
 	verb_bar.lens_pressed.connect(toggle_lens)
 	verb_bar.verb_changed.connect(func(_v): _update_hover(get_local_mouse_position()))
@@ -375,9 +378,10 @@ func _interact(h: Dictionary, verb: String) -> void:
 	karen.flip_h = (r[0] + r[2] / 2.0) < karen.position.x
 	var vars := {"name": h["name"], "impact": GameState.impact, "goal": GameState.impact_goal}
 	var verbs: Dictionary = h["verbs"]
-	if verb != "look" and verbs.has(verb):
+	if verb != "look" and verbs.has(verb) and not _tried.has("%s:%s" % [h["name"], verb]):
 		_tried["%s:%s" % [h["name"], verb]] = true
 		GameState.gags[str(GameState.chapter)] = [_tried.size(), gag_count(data)]
+		dashboard.grievance(_tried.size(), _gag_target(), true)
 	if not verbs.has(verb):
 		await dialogue.play(data["defaults"][verb], vars)
 	else:
@@ -400,6 +404,8 @@ func _interact(h: Dictionary, verb: String) -> void:
 			if h.get("lens_only", false) and entry.has("once"):
 				GameState.record_receipt(data["id"])
 				GameState.trace("receipt")
+				if entry.has("done"):
+					await dialogue.play(entry["done"], vars)
 			if entry.has("event"):
 				await _run_event(data["events"][entry["event"]])
 				return
@@ -487,12 +493,16 @@ static func gag_count(content: Dictionary) -> int:
 	return n
 
 
-## Fixes found are worth 50, grievances logged 30 (half the room's verb gags earns it all; trying
+func _gag_target() -> int:
+	return mini(GAG_TARGET, gag_count(data))
+
+
+## Fixes found are worth 50, grievances logged 30 (GAG_TARGET verb gags earns it all; trying
 ## things is the point of a comedy room) and the receipt 20. Rooms without a receipt scale to 100.
 func room_score() -> float:
 	var n := fix_count(data)
 	var score := 50.0 * fixes_found() / maxf(1.0, n)
-	score += 30.0 * minf(1.0, _tried.size() / maxf(1.0, gag_count(data) * 0.5))
+	score += 30.0 * minf(1.0, _tried.size() / maxf(1.0, float(_gag_target())))
 	var receipt := receipt_flag(data)
 	if receipt == "":
 		return score * 100.0 / 80.0

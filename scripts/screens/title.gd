@@ -181,7 +181,7 @@ func _open_select() -> void:
 		v.add_child(b)
 		if first == null and reached:
 			first = b
-		if i == data["chapters"].size() - 1 and reached:
+		if i == data["chapters"].size() - 1 and reached and not GameState.records["endings"].is_empty():
 			for path in [["posting", "Finale as Posting Karen (every good deed, posted)"], ["offline", "Finale as Offline Karen (kindness, unposted)"]]:
 				var pb := Style.button(path[1], 14, Style.LILAC)
 				pb.pressed.connect(func(): finished.emit("chapter:%d:%s" % [i, path[0]]))

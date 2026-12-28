@@ -27,12 +27,17 @@ var _typos := 0
 var _sign_start := 0
 
 const TYPO_COST := 1.0
+## Picking a letter among four is slower than typing it, so a pad gets more time and a softer typo.
+const PAD_TIME := 1.7
+const PAD_TYPO_COST := 0.5
+## Face-button diamond cells in a 3x3 grid: A bottom, B right, X left, Y top.
+const PAD_CELLS := [7, 5, 3, 1]
 const PAD_BUTTONS := [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y]
 const PAD_NAMES := ["A", "B", "X", "Y"]
 
 var _pad := false
 var _choices: Array = []
-var _choice_row: HBoxContainer
+var _choice_row: GridContainer
 
 
 func _init(content: Dictionary) -> void:
@@ -112,9 +117,11 @@ func _ready() -> void:
 	_timer_bar.add_theme_stylebox_override("background", Style.panel(Color("ece4f7"), 8, Color.TRANSPARENT, 0, false))
 	_timer_bar.add_theme_stylebox_override("fill", Style.panel(Style.PEACH, 8, Color.TRANSPARENT, 0, false))
 	v.add_child(_timer_bar)
-	_choice_row = HBoxContainer.new()
-	_choice_row.add_theme_constant_override("separation", 14)
-	_choice_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_choice_row = GridContainer.new()
+	_choice_row.columns = 3
+	_choice_row.add_theme_constant_override("h_separation", 6)
+	_choice_row.add_theme_constant_override("v_separation", 4)
+	_choice_row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_choice_row.hide()
 	v.add_child(_choice_row)
 	panel.hide()
@@ -173,6 +180,7 @@ func _play_sign(i: int) -> void:
 	_pad = _pad or not Input.get_connected_joypads().is_empty()
 	_active = true
 	if _pad:
+		_pad_time()
 		_roll()
 	GameState.trace("typing %d" % i)
 	while _active:
@@ -227,6 +235,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton and event.button_index in PAD_BUTTONS:
 		if not _pad:
 			_pad = true
+			_pad_time()
 			_roll()
 			return
 		got = _choices[PAD_BUTTONS.find(event.button_index)]
@@ -248,13 +257,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		GameState.trace("typo %d %s %s" % [_index, want, got])
 		_typos += 1
-		_time_left -= TYPO_COST
+		var cost := PAD_TYPO_COST if _pad else TYPO_COST
+		_time_left -= cost
 		_pop.add_theme_color_override("font_color", Style.PEACH)
-		_pop.text = "TYPO! -%.1fs" % TYPO_COST
+		_pop.text = "TYPO! -%.1fs" % cost
 		Audio.play("buzzer", 1.6, -14.0)
 		var t := create_tween()
 		t.tween_property(_target, "position:x", _target.position.x + 6, 0.04)
 		t.tween_property(_target, "position:x", _target.position.x, 0.04)
+
+
+## The last sign stays impossible on purpose, so it gets no pad allowance.
+func _pad_time() -> void:
+	if _index >= g["signs"].size() - 1 or _time_total > float(g["signs"][_index]["time"]) * GameState.timer_scale() * 1.01:
+		return
+	_time_total *= PAD_TIME
+	_time_left *= PAD_TIME
 
 
 ## Controller mode: skip what isn't a letter, then deal the right letter and three decoys.
@@ -277,10 +295,16 @@ func _roll() -> void:
 	_choices.shuffle()
 	for c in _choice_row.get_children():
 		c.queue_free()
-	for i in 4:
-		var l := Style.label("%s  %s" % [PAD_NAMES[i], _choices[i].to_upper()], 26, Style.INK, Style.ui_font(900))
+	for cell in 9:
+		var i := PAD_CELLS.find(cell)
+		if i < 0:
+			var gap := Control.new()
+			gap.custom_minimum_size = Vector2(96, 34)
+			_choice_row.add_child(gap)
+			continue
+		var l := Style.label("%s  %s" % [PAD_NAMES[i], _choices[i].to_upper()], 22, Style.INK, Style.ui_font(900))
 		l.add_theme_stylebox_override("normal", Style.panel(Color("ece4f7"), 10, Style.LILAC, 2, false))
-		l.custom_minimum_size = Vector2(110, 44)
+		l.custom_minimum_size = Vector2(96, 34)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_choice_row.add_child(l)

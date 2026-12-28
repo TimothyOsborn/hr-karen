@@ -234,6 +234,12 @@ func _top_dunks() -> void:
 		return
 	var ranked := _landed.duplicate()
 	ranked.sort_custom(func(a, b): return a[1] and not b[1] if a[1] != b[1] else String(a[0]).length() > String(b[0]).length())
+	var dim := ColorRect.new()
+	Style.full_rect(dim)
+	dim.color = Color(Style.INK, 0.0)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dim)
+	create_tween().tween_property(dim, "color:a", 0.6, 0.25)
 	var panel := PanelContainer.new()
 	var sb := Style.panel(Color(1, 1, 1, 0.97), 14, Style.HAZARD, 4)
 	sb.content_margin_left = 22
@@ -251,13 +257,17 @@ func _top_dunks() -> void:
 	var head := Style.label("TOP DUNKS", 30, Style.HAZARD, Style.ui_font(900))
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(head)
-	var likes := ["48.2K", "12.9K", "3.1K"]
+	var likes: Array[int] = []
+	for i in mini(3, ranked.size()):
+		likes.append(int((18000.0 if ranked[i][1] else 3500.0) * (1.0 + String(ranked[i][0]).length() / 40.0) * randf_range(0.6, 1.5) / (i + 1)))
+	likes.sort()
+	likes.reverse()
 	for i in mini(3, ranked.size()):
 		var row := Style.label("%d.  %s" % [i + 1, ranked[i][0]], 19, Style.INK, Style.ui_font(800))
 		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.custom_minimum_size = Vector2(516, 0)
 		v.add_child(row)
-		var stat := Style.label("%s likes%s" % [likes[i], "  ·  PERFECT RATIO" if ranked[i][1] else ""], 13, Style.LILAC_DARK, Style.ui_font(800))
+		var stat := Style.label("%s likes%s" % [_short(likes[i]), "  ·  PERFECT RATIO" if ranked[i][1] else ""], 13, Style.LILAC_DARK, Style.ui_font(800))
 		v.add_child(stat)
 	add_child(panel)
 	panel.scale = Vector2(0.6, 0.6)
@@ -266,8 +276,18 @@ func _top_dunks() -> void:
 	Audio.play("stamp", 1.1, -4.0)
 
 
+static func _short(n: int) -> String:
+	if n >= 1000:
+		return "%.1fK" % (n / 1000.0)
+	return str(n)
+
+
+## Notes follow the song as heard, shifted by the player's rhythm offset (Bluetooth audio lags).
 func _now() -> float:
-	return (Time.get_ticks_msec() - _start_ms) / 1000.0
+	var t := Audio.track_time() if g.has("track") else -1.0
+	if t < 0.0:
+		t = (Time.get_ticks_msec() - _start_ms) / 1000.0
+	return t - float(GameState.settings["audio_offset"]) / 1000.0
 
 
 func _process(_delta: float) -> void:

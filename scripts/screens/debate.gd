@@ -320,6 +320,7 @@ func _run() -> void:
 					if _cred > 1:
 						await _lose_credibility()
 			await _lose_credibility()
+			await _teach(round["answer"])
 			await _note_retired()
 	await get_tree().create_timer(0.4).timeout
 	GameState.record_score("debate", 100.0 - _wrong * 20.0 - _timeouts * 10.0 - _escorts * 20.0 + _instant * 5.0)
@@ -488,6 +489,33 @@ func _knockout() -> void:
 	await back.finished
 
 
+## After a miss, shows which move would have landed, so a failure teaches the tell.
+func _teach(answer: String) -> void:
+	var m: Dictionary = {}
+	for mv in _d["moves"]:
+		if mv["id"] == answer:
+			m = mv
+	if m.is_empty():
+		return
+	var text := "IT WAS: %s" % m["label"]
+	if m.get("tag", "") != "":
+		text += "   (%s)" % m["tag"]
+	var l := Style.label(text, 26, Color("fff176"), Style.ui_font(900))
+	l.add_theme_color_override("font_outline_color", Style.INK)
+	l.add_theme_constant_override("outline_size", 9)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(1280, 40)
+	l.position = Vector2(0, 410)
+	l.z_index = 4
+	add_child(l)
+	GameState.trace("teach " + answer)
+	var t := create_tween()
+	t.tween_interval(1.4 if not Dialogue.skipping() else 0.3)
+	t.tween_property(l, "modulate:a", 0.0, 0.3)
+	t.tween_callback(l.queue_free)
+	await get_tree().create_timer(0.9 if not Dialogue.skipping() else 0.2).timeout
+
+
 func _float_text(text: String, pos: Vector2, color: Color, size := 30) -> Label:
 	var l := Style.label(text, size, color, Style.ui_font(900))
 	l.add_theme_color_override("font_outline_color", Style.INK)
@@ -577,8 +605,9 @@ func _escorted_out() -> void:
 	GameState.trace("escorted_out")
 	Audio.play("siren", 1.0, -6.0)
 	var lines: Array = _d.get("escort", ESCORT_LINES)
-	await dialogue.play(lines.slice(0, 1))
-	if _escorts > 1:
+	if _escorts == 1:
+		await dialogue.play(lines.slice(0, 1))
+	else:
 		await dialogue.play([ESCORT_REPEAT[mini(_escorts - 2, ESCORT_REPEAT.size() - 1)]])
 	var count := mini(2 * _escorts, 6)
 	var guards: Array[Sprite2D] = []
@@ -603,7 +632,8 @@ func _escorted_out() -> void:
 	var sign: Control = null
 	if count >= 6:
 		sign = _wet_floor()
-	await dialogue.play(lines.slice(1))
+	if _escorts == 1:
+		await dialogue.play(lines.slice(1))
 	# The front pair of guards hoists her: one combined sprite of two raccoons carrying the plank.
 	var carried := _portrait("res://assets/art/karen_escorted_raccoons.png", Vector2(480, 790), 1.15)
 	carried.z_index = 2
@@ -776,6 +806,9 @@ func _camcorder() -> Control:
 	c.add_child(rec)
 	var tc := Style.label("00:%02d:%02d:%02d  ·  1 viewer (Dennis)" % [stamp / 60 % 60, stamp % 60, randi() % 30], 20, Color.WHITE, Style.ui_font(800))
 	tc.position = Vector2(70, 650)
+	tc.add_theme_color_override("font_outline_color", Style.INK)
+	tc.add_theme_constant_override("outline_size", 6)
 	c.add_child(tc)
+	c.z_index = 5
 	add_child(c)
 	return c

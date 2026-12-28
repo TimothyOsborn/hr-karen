@@ -15,6 +15,7 @@ var _toasts: VBoxContainer
 var _confetti: CPUParticles2D
 var _fix_flags: Array
 var _fixes_label: Label
+var _gags_label: Label
 
 
 ## `rows` lists [label, GameState.stat key] pairs shown under the Belonging Score. `fix_flags` are
@@ -57,6 +58,9 @@ func _ready() -> void:
 	_fixes_label = Style.label("", 12, Color(0.5, 0.45, 0.65), Style.ui_font(800))
 	_fixes_label.visible = not _fix_flags.is_empty()
 	v.add_child(_fixes_label)
+	_gags_label = Style.label("", 12, Color(0.5, 0.45, 0.65), Style.ui_font(800))
+	_gags_label.hide()
+	v.add_child(_gags_label)
 	for key in ["Belonging Score"] + _row_specs.map(func(r): return r[0]):
 		var h := HBoxContainer.new()
 		var name_label := Style.label(key, 15, Style.INK, Style.ui_font(650))
@@ -138,3 +142,18 @@ func _on_toast(text: String) -> void:
 		_confetti.restart()
 		_confetti.emitting = true
 		Audio.play("impact", 1.0, -4.0)
+
+
+## The room's "Grievances logged" collection; `fresh` pops the line for a newly tried gag.
+func grievance(count: int, target: int, fresh: bool) -> void:
+	_gags_label.show()
+	_gags_label.text = "Grievances logged: %d / %d" % [count, target] if count < target else "Grievances logged: %d  (max points)" % count
+	if not fresh:
+		return
+	_gags_label.add_theme_color_override("font_color", Style.HAZARD)
+	_gags_label.pivot_offset = Vector2(0, 8)
+	var t := create_tween()
+	t.tween_property(_gags_label, "scale", Vector2(1.25, 1.25), 0.08)
+	t.tween_property(_gags_label, "scale", Vector2.ONE, 0.2)
+	t.tween_callback(func(): _gags_label.add_theme_color_override("font_color", Color(0.5, 0.45, 0.65)))
+	Audio.play("blip_karen", 1.6, -12.0)

@@ -41,6 +41,7 @@ func _ready() -> void:
 	v.add_child(title)
 	v.add_child(_slider_row("Music", "music"))
 	v.add_child(_slider_row("Sound effects", "sfx"))
+	v.add_child(_slider_row("Rhythm offset", "audio_offset", -250.0, 250.0, 10.0))
 	_full = Style.button("", 18, Style.LILAC)
 	_full.pressed.connect(func():
 		GameState.set_setting("fullscreen", not _is_fullscreen())
@@ -54,7 +55,7 @@ func _ready() -> void:
 		GameState.set_setting("relaxed", not GameState.settings["relaxed"])
 		_refresh())
 	v.add_child(_relaxed)
-	var note := Style.label("Relaxed Timers: every timer is 1.5x longer. Grades are marked RELAXED and don't count as personal bests.", 13, Color("5a4a6a"), Style.ui_font(700))
+	var note := Style.label("Relaxed Timers: every timer is 1.5x longer. Grades are marked RELAXED and don't count as personal bests. Rhythm offset: raise it if Pile-On feels early on wireless headphones.", 13, Color("5a4a6a"), Style.ui_font(700))
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.custom_minimum_size = Vector2(480, 0)
 	v.add_child(note)
@@ -98,16 +99,16 @@ func _ready() -> void:
 	close.grab_focus.call_deferred()
 
 
-func _slider_row(text: String, key: String) -> Control:
+func _slider_row(text: String, key: String, lo := 0.0, hi := 1.0, step := 0.05) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	var lbl := Style.label(text, 17, Style.INK, Style.ui_font(800))
 	lbl.custom_minimum_size = Vector2(150, 0)
 	row.add_child(lbl)
 	var s := HSlider.new()
-	s.min_value = 0.0
-	s.max_value = 1.0
-	s.step = 0.05
+	s.min_value = lo
+	s.max_value = hi
+	s.step = step
 	s.value = GameState.settings[key]
 	s.custom_minimum_size = Vector2(320, 30)
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -117,11 +118,21 @@ func _slider_row(text: String, key: String) -> Control:
 	s.add_theme_stylebox_override("slider", track)
 	s.add_theme_stylebox_override("grabber_area", Style.panel(Style.LILAC_DARK, 6, Color.TRANSPARENT, 0, false))
 	s.add_theme_stylebox_override("grabber_area_highlight", Style.panel(Style.LILAC, 6, Color.TRANSPARENT, 0, false))
+	var ms: Label = null
+	if hi > 1.0:
+		s.custom_minimum_size.x = 240
+		ms = Style.label("%+d ms" % int(s.value), 15, Style.INK, Style.ui_font(800))
+		ms.custom_minimum_size = Vector2(70, 0)
+		ms.tooltip_text = "Raise it if Pile-On notes feel early (wireless headphones)."
 	s.value_changed.connect(func(val: float):
 		GameState.set_setting(key, val)
+		if ms:
+			ms.text = "%+d ms" % int(val)
 		if key == "sfx":
 			Audio.play("click"))
 	row.add_child(s)
+	if ms:
+		row.add_child(ms)
 	return row
 
 
