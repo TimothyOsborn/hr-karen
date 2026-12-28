@@ -80,11 +80,13 @@ func _ready() -> void:
 		_rows[key] = value
 
 	_toasts = VBoxContainer.new()
-	_toasts.position = Vector2(978, 236)
 	_toasts.custom_minimum_size = Vector2(288, 0)
 	_toasts.add_theme_constant_override("separation", 6)
 	_toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toasts)
+	# The card grows with the goal text and the Grievances line, so the toasts follow its bottom edge.
+	_card.resized.connect(_place_toasts)
+	_place_toasts()
 
 	_confetti = CPUParticles2D.new()
 	_confetti.emitting = false
@@ -133,6 +135,10 @@ func _refresh() -> void:
 		_rows[r[0]].text = str(GameState.stat(r[1]))
 	var found := _fix_flags.filter(func(f): return GameState.has_flag(f)).size()
 	_fixes_label.text = "Fixes found: %d / %d%s" % [found, _fix_flags.size(), "  (more to find)" if found < _fix_flags.size() and GameState.impact_goal_met() else ""]
+
+
+func _place_toasts() -> void:
+	_toasts.position = Vector2(978, _card.position.y + _card.size.y + 8)
 
 
 func _on_toast(text: String) -> void:

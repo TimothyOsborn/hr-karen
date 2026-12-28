@@ -623,6 +623,7 @@ func _ko_wig(head: Vector2, k: float) -> void:
 	t.tween_property(wig, "rotation", 0.12, 0.1)
 	t.tween_property(wig, "rotation", -0.12, 0.2)
 	t.tween_property(wig, "rotation", 0.0, 0.1)
+	t.tween_interval(0.6)
 	t.tween_property(wig, "position:y", 760.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.parallel().tween_property(wig, "rotation", 2.6, 0.35)
 	t.tween_callback(func(): Audio.play("crack", 0.6, -6.0))

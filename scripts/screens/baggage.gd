@@ -1,7 +1,7 @@
 extends Control
 ## Chapter 5's arrival, "Excess Baggage": Todd's security scale measures Karen's virtue signal and
 ## she's over the limit. The player clicks her accessories off one at a time onto the conveyor;
-## the spray tan comes off last, in one sheet. What's left is small, beige and terrified, so she
+## the spray tan comes off last, in one sheet. What's left is beige and terrified, so she
 ## buys it all back at duty free. Data: `baggage` in the chapter file.
 
 signal finished(next: String)
@@ -161,7 +161,7 @@ func _remove(b: Button, i: int, it: Dictionary) -> void:
 	_removed.emit(i)
 
 
-## The tan comes off in one sheet and leaves a small, pale, beige Karen holding her phone.
+## The tan comes off in one sheet and leaves a pale, beige Karen holding her phone.
 func _peel() -> void:
 	var flash := ColorRect.new()
 	Style.full_rect(flash)
@@ -172,7 +172,6 @@ func _peel() -> void:
 	Audio.play("scratch")
 	_karen.texture = load("res://assets/art/karen_stripped.png")
 	_fit(_karen)
-	_karen.scale = Vector2(0.92, 0.92)
 	var phone := Style.label(g.get("phone", "1 follower (Greg)"), 18, Style.INK, Style.ui_font(900))
 	phone.add_theme_stylebox_override("normal", Style.panel(Color.WHITE, 8, Style.INK, 2))
 	phone.position = KAREN_FEET + Vector2(40, -330)
