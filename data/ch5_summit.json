@@ -418,6 +418,8 @@
           {"who": "karen", "text": "I'd like to speak to the manager of—"},
           {"who": "system", "text": "(Karen has been removed from the Committee of Concern by the Committee of Concern.)"}
         ]},
+      {"phone": {"img": "res://assets/art/apology_1_car.jpg", "live": "a message to my community", "likes": 9, "comments": ["parked car, grey hoodie, we know the drill", "she checked her angles four times", "the tear is doing all the work"]}, "fade": 0.4, "lines": [{"who": "karen", "text": "Hi guys. I've been doing a lot of... reflecting."}, {"who": "karen", "text": "Not on what I did. On how it was RECEIVED."}, {"who": "karen", "text": "Is this my good side? Hang on. Start again. Crying from the top."}]},
+      {"phone": {"img": "res://assets/art/apology_2_blooper.jpg", "live": "BLOOPERS (uploaded by a raccoon)", "likes": 4100000, "comments": ["THE THUMBS UP", "\"was that good?\"", "the bloopers have 4M views, the apology has 9", "the raccoon is the real auteur"]}, "fade": 0.2, "sfx": "scratch", "lines": [{"who": "raccoon", "text": "Blooper reel's at four million, ma'am. The apology's at nine."}, {"who": "karen", "text": "Nine hundred thousand?"}, {"who": "raccoon", "text": "Nine."}]},
       {"bg": "res://assets/art/summit_reality.jpg", "sfx": "sad_trombone",
         "lines": [
           {"who": "narrator", "text": "The revolution, as is its custom, ate its own. Karen asked to speak to its manager. It had none. That had been her idea."}

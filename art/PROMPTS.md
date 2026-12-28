@@ -362,3 +362,14 @@ Shown inside a phone frame by `slides.gd` (`phone` slides). The generator baked 
 
 > Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration, thin dark plum outlines, matching the reference raccoon design. The camera has flipped to the back camera: in the doorway of a cramped pastel pink bathroom at dawn stands a cartoon raccoon in a tan trench coat, caught red-handed, holding up its own small phone with a tiny clip-on ring light, filming the viewer, one paw giving an awkward little wave, an open box of cereal tucked under its arm, a guilty but unbothered expression. Bathroom towels and a ring-light stand visible at the edge. No text, no letters, no logos.
 
+
+## Playtest round 5: The Apology Video (Ratio'd ending)
+
+### apology_1_car (Ratio'd ending, 9:16; reference: karen)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration pushed into caricature, thin dark plum outlines. The same woman as the reference (spiky zebra-foiled blonde hair with dark roots, gold hoops, streaky orange spray tan) filming a tearful apology video in the driver's seat of a parked car, the universal apology-video location: oversized plain grey hoodie, hair scraped back, 'no make-up' make-up, one single perfect tear on her cheek, a wad of tissues held to her chest, eyes cutting sideways to check her own reflection on the phone screen, chin angled for her good side, eyebrows tilted in rehearsed sorrow. Dull car interior, steering wheel, grey daylight through the windscreen. Medium close-up, facing the viewer as if the viewer is her front camera. No text, no letters, no logos.
+
+### apology_2_blooper (9:16; references: karen, raccoon)
+
+> Vertical 9:16 phone-video frame for a 2D satirical comedy video game, flat Corporate Memphis vector illustration, thin dark plum outlines. Blooper shot from the back seat of a parked car: in the foreground a cartoon raccoon in a tan trench coat (matching the second reference image's raccoon) sits in the back seat holding up its own phone, filming; in the front seat the woman from the first reference (spiky zebra-foiled blonde hair, oversized grey hoodie, streaky orange spray tan) has turned around between the seats mid-take, cackling with laughter, mascara running, a tissue in one hand and a thumbs-up in the other, clearly asking 'was that good?'. Grey daylight through the car windows. No text, no letters, no logos.
+
