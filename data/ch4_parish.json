@@ -2,7 +2,7 @@
   "id": "parish",
   "title": "Chapter 4: The Parish",
   "sequence": ["card", "room", "pileon", "debate", "review", "stinger"],
-  "stinger": {"slides": [{"bg": "res://assets/art/parish_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [960, 700], "scale": 1.0, "flip": false}, {"tex": "res://assets/art/raccoon_boss.png", "feet": [1130, 700], "scale": 0.9}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 5", "title": "Forty-One Casseroles", "text": "Abandoned during the tribunal. Dennis now runs Food Bank Logistics.", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "The vicar forgave us before we'd finished stealing them. Weird guy. Love him."}]}]},
+  "stinger": {"slides": [{"bg": "res://assets/art/parish_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [930, 712], "scale": 1.6, "flip": false}, {"tex": "res://assets/art/raccoon_boss.png", "feet": [1140, 712], "scale": 1.35}], "compact_box": true, "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 5", "title": "Forty-One Casseroles", "text": "Abandoned during the tribunal. Dennis now runs Food Bank Logistics.", "width": 640, "y": 150, "dx": -170}, "lines": [{"who": "raccoon", "text": "The vicar forgave us before we'd finished stealing them. Weird guy. Love him."}]}]},
   "impact_goal": 3,
   "card": {
     "number": "CHAPTER FOUR",

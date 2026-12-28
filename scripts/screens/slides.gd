@@ -72,6 +72,7 @@ func _run() -> void:
 		else:
 			await get_tree().create_timer(float(s.get("pause", 0.6))).timeout
 			dialogue.narrator_bottom = s.get("chronicle", "") == "bottom"
+			dialogue.compact = s.get("compact_box", false)
 			await dialogue.play(s["lines"])
 	_done()
 

@@ -15,6 +15,15 @@ static var _rmb_stale := false
 var active := false
 ## Narrator parchment sits at the bottom instead of the top (slides whose top is taken).
 var narrator_bottom := false
+## Speech box shrinks to the left two-thirds, leaving the right of the frame for the cast.
+var compact := false:
+	set(v):
+		compact = v
+		if _box:
+			_box.position.x = 40.0 if v else 150.0
+			_box.custom_minimum_size.x = 740.0 if v else 980.0
+			_box.size.x = _box.custom_minimum_size.x
+			_hint.position.x = 535.0 if v else 905.0
 var _typing := false
 var _choosing := false
 

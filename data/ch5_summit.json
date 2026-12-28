@@ -384,9 +384,9 @@
     "utopia": {"slides": [
       {"bg": "res://assets/art/summit_karen.jpg", "title": "ENDING: UTOPIA ACHIEVED",
         "props": [
-          {"tex": "res://assets/art/karen.png", "feet": [180, 700], "scale": 0.8, "modulate": "#e9dcff"},
-          {"tex": "res://assets/art/karen.png", "feet": [330, 700], "scale": 0.8, "modulate": "#d8f0ea"},
-          {"tex": "res://assets/art/karen.png", "feet": [480, 700], "scale": 0.8, "modulate": "#ffe2d6"},
+          {"tex": "res://assets/art/karen_smug.png", "feet": [180, 700], "scale": 0.8, "modulate": "#e9dcff"},
+          {"tex": "res://assets/art/karen_filming.png", "feet": [330, 700], "scale": 0.8, "modulate": "#d8f0ea"},
+          {"tex": "res://assets/art/karen_outraged.png", "feet": [480, 700], "scale": 0.8, "modulate": "#ffe2d6"},
           {"tex": "res://assets/art/karen.png", "feet": [960, 710], "scale": 1.05, "flip": true}
         ],
         "card": {"parchment": false, "kicker": "THE COMMITTEE (ALSO KAREN) PRESENTS", "title": "A MEDAL FOR SERVICES TO BELONGING", "title_size": 24, "text": "Awarded to Karen, by Karen, on behalf of Karen", "size": 17, "width": 420, "dx": 60, "y": 150},
