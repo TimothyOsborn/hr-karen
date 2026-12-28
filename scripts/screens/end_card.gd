@@ -153,6 +153,9 @@ func _share_card(overall: float) -> Control:
 	_card_status.custom_minimum_size = Vector2(388, 0)
 	v.add_child(_card_status)
 	_card = card
+	(func():
+		await get_tree().process_frame
+		GameState.trace("card_save %d %d" % [save.get_global_rect().get_center().x, save.get_global_rect().get_center().y])).call_deferred()
 	return card
 
 
