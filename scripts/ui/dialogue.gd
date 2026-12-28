@@ -32,7 +32,7 @@ func _init(speaker_data: Dictionary) -> void:
 func _ready() -> void:
 	_box = PanelContainer.new()
 	_box.add_theme_stylebox_override("panel", Style.panel(Color(1, 0.98, 0.95, 0.96), 22, Style.LILAC, 3))
-	_box.position = Vector2(150, 488)
+	_box.position = Vector2(150, 562)
 	_box.size = Vector2(980, 128)
 	_box.custom_minimum_size = Vector2(980, 128)
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -45,7 +45,7 @@ func _ready() -> void:
 	_text = _rich(Style.ui_font(650), 22, Style.INK, Style.ui_italic())
 	v.add_child(_text)
 	_hint = Style.label("click / space »   hold ctrl to skip", 13, Color(0.45, 0.4, 0.6))
-	_hint.position = Vector2(905, 596)
+	_hint.position = Vector2(905, 670)
 	add_child(_hint)
 
 	_narr_box = PanelContainer.new()

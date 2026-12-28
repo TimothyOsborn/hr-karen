@@ -10,7 +10,7 @@ disclosure). This guide keeps generations consistent. Every prompt actually used
 | | Karen View | Reality |
 |---|---|---|
 | Style | Flat "Corporate Memphis" vector, no outlines, geometric blobs, slightly stretched limbs | Same vector style and the *same layout*, redrawn as the aftermath |
-| Palette | Lilac `#B79CE0`, dark lilac `#6D4FA8`, mint `#8FD6C1`, peach `#F7B89A`, cream `#FFF6E9`, ink `#2D2446` | Grey-brown, sickly green, parchment `#EFE3C6`, sepia `#4A3620`, blood `#9C2F2F` |
+| Palette | Lilac `#B79CE0` (Karen herself wears acid chartreuse `#B5E61D`-ish since round 5, recoloured after keying), dark lilac `#6D4FA8`, mint `#8FD6C1`, peach `#F7B89A`, cream `#FFF6E9`, ink `#2D2446` | Grey-brown, sickly green, parchment `#EFE3C6`, sepia `#4A3620`, blood `#9C2F2F` |
 | Mood | Sunny, sparkly, onboarding-deck optimism | Grim, dusty, broken, cobwebs, police tape |
 | Text | None baked in (all text is drawn by the engine so it can change and be localised) | None baked in |
 

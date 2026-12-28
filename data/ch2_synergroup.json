@@ -302,7 +302,7 @@
       {"who": "stapley", "text": "It looks like you're calling an all-hands! I've moved it to 2031!"}
     ]
   },
-  "debate": {"counter": "PER MY LAST EMAIL.", "answer_time": 7, "show_tags": false, 
+  "debate": {"counter": "PER MY LAST EMAIL.", "hits": ["DALE HAS CC'D HR", "DALE IS UPDATING HIS LINKEDIN", ""], "answer_time": 7, "show_tags": false, 
     "title": "ALL-HANDS ON DECK",
     "bg": "res://assets/art/office_karen.jpg",
     "boss": {"speaker": "dale", "label": "DALE", "tex": "res://assets/art/dale.png", "feet": [990, 770], "scale": 1.3},

@@ -348,7 +348,7 @@
       {"who": "narrator", "text": "By nightfall no map matched any street. The ambulances were renamed 'Lost', which was at least accurate."}
     ]
   },
-  "debate": {"counter": "OVERRULED.", 
+  "debate": {"counter": "OVERRULED.", "hits": ["THE GAVEL IS SHAKING", "JUDGE MARSH IS GOOGLING 'VIBES'", ""], 
     "title": "COURT OF PUBLIC OPINION",
     "bg": "res://assets/art/townhall_karen.jpg",
     "boss": {"speaker": "judge", "label": "JUDGE MARSH", "tex": "res://assets/art/judge.png", "feet": [990, 760], "scale": 1.3},

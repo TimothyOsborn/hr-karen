@@ -78,6 +78,7 @@ func _ready() -> void:
 			s.hide()
 		actors[a["id"]] = s
 	karen = _sprite("res://assets/art/karen.png", Vector2(room.get("karen_x", 560), FLOOR_Y))
+	karen.texture = Style.karen_tex()
 
 	sparkles = _make_sparkles()
 	add_child(sparkles)

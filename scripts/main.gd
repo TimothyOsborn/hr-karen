@@ -149,6 +149,7 @@ func _begin_chapter(index: int) -> void:
 
 func _show(index: int, at_step: int) -> void:
 	chapter = index
+	Style.outfit = chapters[index].get("karen_outfit", "")
 	step = at_step
 	_switch(chapters[index]["sequence"][at_step], chapters[index])
 

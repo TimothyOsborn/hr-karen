@@ -20,9 +20,13 @@ static var _cache := {}
 
 
 ## Karen's sprite for a mood ("smug", "outraged", "filming", "escorted"); "" is her default pose.
+## The chapter's outfit for Karen's neutral sprite ("blue" in chapter 3: the clip-on streak).
+static var outfit := ""
+
+
 static func karen_tex(mood := "") -> Texture2D:
-	var path := "res://assets/art/karen_%s.png" % mood
-	if mood == "" or not ResourceLoader.exists(path):
+	var path := "res://assets/art/karen_%s.png" % (mood if mood != "" else outfit)
+	if (mood == "" and outfit == "") or not ResourceLoader.exists(path):
 		path = "res://assets/art/karen.png"
 	return load(path)
 

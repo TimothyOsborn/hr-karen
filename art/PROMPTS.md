@@ -297,3 +297,47 @@ Each prompt below ends with: *"Same character, outfit, hair, outline and flat ve
 ### karens_museum (epilogue reveal; reference: karen)
 
 > Video game scene, flat vector illustration with thin dark outlines, muted parchment, sepia and dusty teal palette, 16:9. A far-future museum archaeology exhibit: a wooden specimen table under a single warm spotlight holding three glass display cases, each containing the reference woman (spiky blonde bob, lilac cardigan, hot-pink phone) frozen in golden amber mid-complaint: one with finger raised, one filming with her phone, one mouth open shouting. Two archaeologists in sleek white futuristic suits lean in, baffled, one taking notes. Dark museum background. Leave a clear empty area at the bottom centre for a placard. No text, no letters, no logos.
+
+
+## Playtest round 5: meaner Karen, chartreuse cardigan
+
+The art director asked for an uglier, louder Karen. The two posed variants were regenerated from the shipped
+`karen` reference (the v2 renders are kept in `source/` as `*_v2.jpg`), and three new images were added.
+
+### karen_smug (v2.1; reference: karen)
+
+> Recreate the same character as the reference image: full-body character for a 2D satirical comedy video game, flat Corporate Memphis vector illustration style pushed into caricature, clean geometric shapes, thin dark plum outline around the whole figure. Same spiky zebra-foiled blonde hair with dark roots, white sunglasses pushed up on her head, gold hoops, pastel lilac cardigan with a brown latte stain, white top, lanyard crammed with pins, beige capri pants, chunky white sneakers, cream tote with lilac base stuffed with complaint forms, streaky orange spray tan. Pose: standing square with her feet planted wide, arms folded high and tight across her chest, the hot-pink rhinestone phone held in one folded hand with its screen facing outward showing a selfie of her own smug face, chin raised, head tilted back, looking down her nose at the viewer through half-closed eyes, one corner of her mouth pulled up in a sour smirk, one thin drawn-on eyebrow arched to the hairline. Insufferable, not flirty, not attractive; comedic caricature. Fully visible head to toe, facing right, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karen_filming (v2.1; reference: karen)
+
+> Recreate the same character as the reference image: full-body character for a 2D satirical comedy video game, flat Corporate Memphis vector illustration style pushed into caricature, clean geometric shapes, thin dark plum outline around the whole figure. Same spiky zebra-foiled blonde hair with dark roots, white sunglasses pushed up on her head, gold hoops, pastel lilac cardigan with a brown latte stain, white top, lanyard crammed with pins, beige capri pants, chunky white sneakers, cream tote with lilac base stuffed with complaint forms, streaky orange spray tan. Pose: stomping forward toward the right with one foot planted heavily ahead, leaning in from the waist, the hot-pink rhinestone phone shoved out at full arm's length toward the right, its ring light blazing and its small red recording light on, her other hand pointing at the phone screen, mouth open narrating mid-sentence, eyebrows raised in theatrical fake concern, the lanyard swinging. Aggressive, invasive, gleeful, not cute. Fully visible head to toe, facing right, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karen_blue (chapters 3 and 5 outfit; reference: karen)
+
+> Recreate the same character, pose, outfit and flat Corporate Memphis caricature vector style as the reference image exactly (index finger raised, hot-pink rhinestone phone with ring light held up, spiky zebra-foiled blonde hair with dark roots, white sunglasses pushed up, gold hoops, pastel lilac cardigan with latte stain, white top, lanyard full of pins, beige capris, chunky white sneakers, cream tote stuffed with forms, streaky orange spray tan, thin dark plum outline). Additions for a costume she bought to look young and edgy at a university: one thick bright electric-blue clip-on hair extension streak hanging down the front of her blonde hair, with a white paper price tag still dangling from it on a little string, and a fake silver clip-on septum ring on her nose. Same smug sour expression. Fully visible head to toe, facing right, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karen_bust_outraged (debate shout cut-in; reference: karen_outraged)
+
+> Head-and-shoulders portrait of the same woman as the reference, for a 2D satirical comedy video game, flat Corporate Memphis vector illustration style pushed into caricature, clean geometric shapes, thin dark plum outline. Facing three-quarters toward the right, leaning into the camera, mouth wide open in a square bellow, eyes bulging, thin drawn-on eyebrows slammed down, a vein on her temple, nostrils flared, face flushed red under a streaky orange spray tan, the index finger of one hand stabbing toward the viewer in the foreground, large and slightly out of proportion, the hot-pink rhinestone phone held up beside her head with its ring light glowing. Spiky zebra-foiled blonde hair with dark roots quivering upright, white sunglasses on her head, gold hoops, lanyard pins visible at the collar, pastel lilac cardigan. Cropped at mid-chest, top of the hair touching the top edge. Pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karen_escorted_raccoons (escort freeze frame; references: karen_escorted, raccoon)
+
+> Video game character group, flat Corporate Memphis vector illustration style pushed into caricature, clean geometric shapes, thin dark plum outline, 4:3. Two cartoon raccoons in tan trench coats and small black security caps with a coiled earpiece wire, walking toward the right in step, carrying the same woman as the first reference image above their heads like a stiff plank: the front raccoon holds her shoulders, the back raccoon holds her ankles, both with arms fully raised, faces calm and professional like bored bouncers. The raccoons match the second reference image's raccoon design. She is rigid and perfectly horizontal, head on the right, arms clamped to her sides except one hand still filming with the hot-pink rhinestone phone, mouth open mid-complaint, spiky blonde hair blown back, white sunglasses askew, pastel lilac cardigan with latte stain, beige capris, white sneakers, complaint forms flying out of her tote. Whole group fully visible with space around it, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### karens_museum (v2, epilogue reveal; references: karens_museum v1, hr_vp)
+
+> Recreate the first reference image exactly (same dark far-future museum room, spotlight from above, wooden table with three glass display cases glowing amber, two archaeologists in white field suits on the right peering in with a tablet, flat vector illustration style with thin dark outlines, 16:9), with one change: the MIDDLE case now holds a frozen young man from the second reference image (backwards baseball cap, smug face, lanyard and a chest covered in enamel slogan pins, hoodie), mid-rant with a phone, preserved in amber like the women either side. The left and right cases keep the same spiky-blonde woman with white sunglasses on her head, pink phone, lanyard and pins as the first reference, but her cardigan is acid chartreuse green instead of lilac. Pins carry only blank shapes or simple slogans, no flags, no pronouns. No text, no letters, no logos.
+
+### Chartreuse recolour (post-processing, not a generation)
+
+Every keyed `karen*.png` sprite is passed through `tools/recolor_cardigan.py`, which shifts the lilac hue band
+(240-295 degrees, saturation above 0.12, value above 0.4) to acid chartreuse (72 degrees) with boosted saturation,
+so the cardigan, tote base and lanyard read as a colour nobody would choose. The flat key art (`title_art`,
+`burning_office`) uses `tools/recolor_title.py`, which flood-fills the same hue band from seed points inside the
+cardigan so the lilac background stays lilac. The untouched renders are kept as `title_art_v2.jpg` and
+`burning_office_v2.jpg`.
+
+| Image | Seeds (x,y at 1280x720) |
+|---|---|
+| title_art | 171,469 484,469 427,597 150,560 |
+| burning_office | 700,400 800,380 640,420 760,460 590,410 560,360 600,470 575,440 610,330 |

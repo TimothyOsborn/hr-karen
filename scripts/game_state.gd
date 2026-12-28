@@ -46,7 +46,7 @@ var lens_on := false
 # Per-chapter scores (0-100) for the room, the mini-game and the debate, keyed by chapter index.
 var scores := {}
 # Kept across runs: endings seen, the best score per chapter, and raccoon receipts found.
-var records := {"endings": [], "best": {}, "receipts": []}
+var records := {"endings": [], "best": {}, "receipts": [], "moves": {}}
 # A run started from chapter select: scores count, endings don't.
 var practice := false
 ## Player settings, saved apart from the run. `relaxed` makes every timer 1.5x longer, marks grades
@@ -305,12 +305,23 @@ func _load_records() -> void:
 		records["endings"] = d.get("endings", [])
 		records["best"] = d.get("best", {})
 		records["receipts"] = d.get("receipts", [])
+		records["moves"] = d.get("moves", {})
 
 
 func record_receipt(chapter_id: String) -> void:
 	if not chapter_id in records["receipts"]:
 		records["receipts"].append(chapter_id)
 		_save_records()
+
+
+## Debate moves landed, across every run: a move's "beats:" tell hides once it has landed twice.
+func count_move(id: String) -> void:
+	records["moves"][id] = int(records["moves"].get(id, 0)) + 1
+	_save_records()
+
+
+func move_count(id: String) -> int:
+	return int(records["moves"].get(id, 0))
 
 
 ## Keeps the highest value seen for a run statistic (best combo and so on).

@@ -236,7 +236,7 @@
       {"who": "system", "text": "A MANAGER APPROACHES. Prepare your rhetoric."}
     ]}
   },
-  "debate": {"counter": "NO, MA'AM.", 
+  "debate": {"counter": "NO, MA'AM.", "hits": ["GARY IS SWEATING THROUGH HIS LANYARD", "GARY IS TEXTING HIS MUM", ""], 
     "title": "STAKEHOLDER DIALOGUE",
     "bg": "res://assets/art/cafe_karen.jpg",
     "boss": {"speaker": "manager", "label": "GARY", "tex": "res://assets/art/manager.png", "feet": [990, 770], "scale": 1.35},

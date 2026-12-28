@@ -1,5 +1,6 @@
 {
   "id": "st_agora",
+  "karen_outfit": "blue",
   "title": "Chapter 3: St. Agora University",
   "sequence": ["card", "room", "redact", "debate", "review", "stinger"],
   "stinger": {"slides": [{"bg": "res://assets/art/quad_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [1000, 700], "scale": 1.0, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 4", "title": "The Entire Library", "text": "Easy job. It was one word long. Dennis is now a Visiting Scholar (Borrowed).", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "We left them 'the'. We're not monsters."}]}]},
@@ -310,7 +311,7 @@
       {"who": "karen", "text": "The case, Socrates, is QUESTIONS. We'll settle it with feelings."}
     ]
   },
-  "debate": {"counter": "...BUT WHY?", "answer_time": 6, "show_tags": false, 
+  "debate": {"counter": "...BUT WHY?", "hits": ["SOCRATES HAS NO FOLLOW-UP QUESTIONS", "SOCRATES IS ASKING ABOUT THE HEMLOCK", ""], "answer_time": 6, "show_tags": false, 
     "title": "THE TRIAL OF SOCRATES (AGAIN)",
     "bg": "res://assets/art/quad_karen.jpg",
     "boss": {"speaker": "socrates", "label": "SOCRATES", "tex": "res://assets/art/socrates.png", "feet": [990, 770], "scale": 1.3},

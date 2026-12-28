@@ -1,5 +1,6 @@
 {
   "id": "summit",
+  "karen_outfit": "blue",
   "title": "Chapter 5: The Summit of Concern",
   "sequence": ["card", "room", "acknowledge", "debate", "review", "ending", "epilogue"],
   "impact_goal": 3,
@@ -301,7 +302,7 @@
       {"who": "karen", "text": "Quill boy. I heard that. Get out here."}
     ]
   },
-  "debate": {"counter": "[CITATION NEEDED]", "answer_time": 5, "show_tags": false, 
+  "debate": {"counter": "[CITATION NEEDED]", "hits": ["THE HISTORIAN HAS SKIPPED A CENTURY", "THE QUILL HAS SNAPPED", ""], "answer_time": 5, "show_tags": false, 
     "title": "KAREN VS. THE CHRONICLE",
     "bg": "res://assets/art/summit_karen.jpg",
     "boss": {"speaker": "historian", "label": "THE HISTORIAN", "tex": "res://assets/art/narrator.png", "feet": [990, 770], "scale": 1.25},
