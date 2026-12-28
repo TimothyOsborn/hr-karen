@@ -216,6 +216,19 @@ func _test_endings(s: Node) -> void:
 	check(s.ending_preview() == "ratiod", "purity should override grass")
 	s.meta = 3
 	check(s.ending_preview() == "manager_of_reality", "meta should override everything")
+	check(_choice_purity_only(), "purity should only come from moral choices, so wrong guesses and complaints can't force Ratio'd")
+
+
+## Purity decides Ratio'd, so only the performative side of a moral choice may raise it.
+func _choice_purity_only() -> bool:
+	var ok := true
+	for c in load("res://scripts/content.gd").load_chapters():
+		for h in c["hotspots"]:
+			for e in h["verbs"].values():
+				if e.get("effects", {}).get("purity", 0) > 0:
+					ok = false
+	var src := FileAccess.get_file_as_string("res://scripts/screens/debate.gd")
+	return ok and not src.contains("\"purity\"")
 
 
 func _test_save_round_trip(s: Node) -> void:

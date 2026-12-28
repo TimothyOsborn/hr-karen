@@ -212,7 +212,7 @@
           {"who": "karen", "text": "Herb, you're loitering."},
           {"who": "herb", "text": "I'm sitting."},
           {"who": "karen", "text": "Seated loitering. It's worse."}
-        ], "effects": {"complaint": 1, "purity": 1}},
+        ], "effects": {"complaint": 1, "belonging": 2}},
         "committee": {"lines": [
           {"who": "karen", "text": "Herb, would you like to join a committee?"},
           {"who": "herb", "text": "Are there biscuits?"},

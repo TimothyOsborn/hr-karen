@@ -206,7 +206,7 @@
         "complaint": {"lines": [
           {"who": "karen", "text": "Sam, you're carrying index cards. Index cards are for ARGUMENTS."},
           {"who": "student", "text": "Yes?"}
-        ], "effects": {"complaint": 1, "purity": 1}},
+        ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not a 'student.' You're a 'learner experiencing curiosity.' We'll treat that."}]},
         "training": {"lines": [{"who": "student", "text": "I've done six trainings this term. I've done zero philosophy."}]},
         "warning": {"lines": [{"who": "karen", "text": "Sam, I'm putting a content warning on your index cards."}, {"who": "student", "text": "They're just notes on Aristotle."}, {"who": "karen", "text": "Exactly."}]},

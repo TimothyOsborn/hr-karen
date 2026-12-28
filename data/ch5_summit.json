@@ -182,7 +182,7 @@
       "id": "barista", "name": "Jess", "rect": [925, 255, 131, 400], "walk_x": 860,
       "verbs": {
         "manager": {"lines": [{"who": "barista", "text": "My manager's on a jet. They're all on jets."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Jess, your apron is off-message."}, {"who": "barista", "text": "My apron is wet, Karen."}], "effects": {"complaint": 1, "purity": 1}},
+        "complaint": {"lines": [{"who": "karen", "text": "Jess, your apron is off-message."}, {"who": "barista", "text": "My apron is wet, Karen."}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not catering staff. You're a 'Nourishment Ambassador.'"}, {"who": "barista", "text": "Still minimum wage."}]},
         "committee": {"lines": [{"who": "karen", "text": "Jess, how would you feel about a committee on oat milk?"}, {"who": "barista", "text": "Please don't."}]},
         "statement": {"lines": [{"who": "karen", "text": "I'd like to issue a statement acknowledging the catering staff."}, {"who": "barista", "text": "Could you acknowledge us with a pay rise?"}, {"who": "karen", "text": "...That's not what statements are FOR, Jess."}]},

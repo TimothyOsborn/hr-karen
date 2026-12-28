@@ -189,7 +189,7 @@
       "id": "edith", "name": "Edith", "rect": [388, 296, 136, 290], "walk_x": 600,
       "verbs": {
         "manager": {"lines": [{"who": "edith", "text": "My manager? That was Harold, for fifty-one years. Now it's just me and the Lord, dear, and He's very patient."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Edith, that hat is a LOT."}, {"who": "edith", "text": "Thank you, dear!"}], "effects": {"complaint": 1, "purity": 1}},
+        "complaint": {"lines": [{"who": "karen", "text": "Edith, that hat is a LOT."}, {"who": "edith", "text": "Thank you, dear!"}], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [{"who": "karen", "text": "You're not 'elderly,' Edith. You're 'chronologically experienced.'"}, {"who": "edith", "text": "I'm eighty-seven, dear."}]},
         "committee": {"lines": [{"who": "edith", "text": "I've been on the flower committee since 1972. We have never once agreed about chrysanthemums."}]},
         "post": {"lines": [{"who": "karen", "text": "I'll post about Edith in a minute. I should LOOK at her first. For the angle."}]},

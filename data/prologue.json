@@ -151,7 +151,7 @@
         "complaint": {"lines": [
           {"who": "karen", "text": "He's been sitting in that chair for fifty years. That's gentrification of a chair."},
           {"who": "herb", "text": "Eh?"}
-        ], "effects": {"purity": 1, "complaint": 1}},
+        ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [
           {"who": "karen", "text": "Herb, I'm renaming you 'Legacy Customer.' It's more dignified."},
           {"who": "herb", "text": "I've been called worse. By you. Last Tuesday."}
@@ -198,7 +198,7 @@
           {"who": "karen", "text": "I'd like to file a complaint about your face."},
           {"who": "barista", "text": "My face?"},
           {"who": "karen", "text": "Your FACIAL EXPRESSION. It's giving 'judgement.' Write that down."}
-        ], "effects": {"complaint": 1, "purity": 1}},
+        ], "effects": {"complaint": 1, "belonging": 2}},
         "rename": {"lines": [
           {"who": "karen", "text": "From now on, you're 'Coffee Ally.'"},
           {"who": "barista", "text": "My name's Jess."},

@@ -180,7 +180,7 @@ func _run() -> void:
 				await dialogue.play(round["win"])
 				_lose_composure()
 				break
-			GameState.apply({"purity": 1})
+			GameState.apply({"count": {"fumbles": 1}})
 			await dialogue.play(round["wrong"].get(move, d["wrong_default"]))
 	await get_tree().create_timer(0.4).timeout
 	GameState.set_flag("%s_debate_won" % data["id"])
