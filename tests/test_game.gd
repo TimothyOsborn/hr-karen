@@ -140,6 +140,9 @@ func _test_chapter(c: Dictionary) -> void:
 		for p in rd["passages"]:
 			check(" the " in (" " + String(p["text"]).to_lower() + " "), "%s: every passage should contain 'the' (it's what survives)" % id)
 			check(p.has("source"), "%s: passages need a source" % id)
+			var rd_script: GDScript = load("res://scripts/screens/redact.gd")
+			var hits: int = Array(String(p["text"]).split(" ", false)).filter(func(w): return rd_script.matches(p["rule"], w)).size()
+			check(hits >= 3, "%s: the Guideline '%s' should cover at least 3 words, covers %d" % [id, p["rule"].get("label", ""), hits])
 
 	if c.has("pileon"):
 		var po: Dictionary = c["pileon"]

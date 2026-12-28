@@ -1,8 +1,9 @@
 extends Control
 ## Chapter 3 mini-game, "Sensitivity Read": red-pen the classics against the clock. Each passage
-## comes with a Guideline naming what's unsafe this time; click the words it covers. Redacting a
-## word the Guideline doesn't cover is a paperwork error. When time runs out (or the Guideline is
-## satisfied) Karen finishes the job herself and redacts everything except "the".
+## comes with a mechanical Guideline (capitalised words, long words, negatives, syllables, then
+## everything), so the targets are worked out from the text, not hand-tagged. Redacting a word the
+## Guideline doesn't cover is a paperwork error. When time runs out (or the Guideline is satisfied)
+## Karen finishes the job herself and redacts everything except "the", which is always safe.
 
 signal finished(next: String)
 
@@ -23,7 +24,7 @@ var _active := false
 var _time_left := 0.0
 var _time_total := 1.0
 var _rule: Label
-var _targets: Array = []
+var _spec: Dictionary = {}
 var _hits := 0
 var _errors := 0
 var _target_total := 0
@@ -121,7 +122,42 @@ static func _is_the(word: String) -> bool:
 
 
 func _is_target(b: Button) -> bool:
-	return _bare(b.text) in _targets
+	return matches(_spec, b.text)
+
+
+## Whether a Guideline covers a word. Rule types: caps, min_len (n), list (words), syllables
+## (more than one), all_but_the.
+static func matches(rule: Dictionary, word: String) -> bool:
+	var bare := _bare(word)
+	if bare == "the" or bare == "":
+		return false
+	match rule.get("type", ""):
+		"caps":
+			var w := word.strip_edges().lstrip("'\"")
+			return w.length() > 0 and w[0] != w[0].to_lower()
+		"min_len":
+			return bare.length() >= int(rule["n"])
+		"list":
+			return bare in rule["words"]
+		"syllables":
+			return syllables(bare) > 1
+		"all_but_the":
+			return true
+	return false
+
+
+## Vowel groups, less a silent final "e"; good enough for a Guideline written by Karen.
+static func syllables(word: String) -> int:
+	var groups := 0
+	var prev := false
+	for ch in word:
+		var v := ch in "aeiouy"
+		if v and not prev:
+			groups += 1
+		prev = v
+	if groups > 1 and word.ends_with("e") and not word.ends_with("le"):
+		groups -= 1
+	return maxi(1, groups)
 
 
 func _run() -> void:
@@ -155,8 +191,8 @@ func _play_passage(i: int) -> void:
 	_redacted = 0
 	_pop.text = ""
 	_source.text = p["source"]
-	_targets = p.get("targets", [])
-	_rule.text = "GUIDELINE: " + p.get("rule", "redact anything unsafe")
+	_spec = p["rule"]
+	_rule.text = "GUIDELINE: " + _spec["label"]
 	for w in String(p["text"]).split(" ", false):
 		var b := Button.new()
 		b.text = w
@@ -216,7 +252,7 @@ func _redact(b: Button, by_player: bool) -> void:
 	if not by_player:
 		Audio.play("click", randf_range(0.8, 1.1), -14.0)
 		return
-	if _is_target(b) or _targets.is_empty():
+	if _is_target(b):
 		_hits += 1
 		Audio.play("click", randf_range(0.8, 1.1), -8.0)
 		_pop.add_theme_color_override("font_color", Style.MINT)
@@ -227,7 +263,7 @@ func _redact(b: Button, by_player: bool) -> void:
 		Audio.play("buzzer", 1.5, -12.0)
 		_pop.add_theme_color_override("font_color", Style.PEACH)
 		_pop.text = "'%s' isn't in the Guideline. Karen has to fill in a form about that." % _bare(b.text)
-	if _words.all(func(w): return w.has_meta("redacted") or not _is_target(w)) and not _targets.is_empty():
+	if _words.all(func(w): return w.has_meta("redacted") or not _is_target(w)):
 		_active = false
 
 

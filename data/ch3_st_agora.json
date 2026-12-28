@@ -289,15 +289,17 @@
   "redact": {
     "title": "SENSITIVITY READ",
     "hint": "Follow the Guideline. Karen will finish whatever you miss.",
-    "time": 9.0,
+    "time": 7.0,
     "intro": [
-      {"who": "karen", "text": "Homer. Plato. Shakespeare. Dead men with OPINIONS. Let's make them safe."},
-      {"who": "system", "text": "Each passage has a Guideline. Click the words it covers before time runs out. Redact anything else and it's a paperwork error. Karen will handle the rest."}
+      {"who": "karen", "text": "Homer. Plato. Shakespeare. Newton. Dead men with OPINIONS. Let's make them safe."},
+      {"who": "system", "text": "Each passage has a Guideline. Click every word it covers before time runs out. Redact anything else and it's a paperwork error. 'The' is always safe."}
     ],
     "passages": [
-      {"source": "Homer, The Iliad, Book I (trans. Samuel Butler, 1898)", "text": "Sing, O goddess, the anger of Achilles son of Peleus, that brought countless ills upon the Achaeans.", "rule": "anything GENDERED or ANGRY", "targets": ["goddess", "anger", "son"], "verdict": "'Goddess' is gendered. 'Anger' is unsafe. 'Achaeans' is under review."},
-      {"source": "Plato, Apology (trans. Benjamin Jowett, 1871; abridged)", "text": "Daily to discourse about virtue is the greatest good of man, and the unexamined life is not worth living.", "rule": "anything about MEN or that JUDGES a life", "targets": ["man", "virtue", "unexamined", "worth"], "verdict": "'Unexamined' implies some lives need examining. Problematic. Also: 'of man'."},
-      {"source": "Shakespeare, Hamlet, Act III, Scene 1", "text": "To be, or not to be, that is the question: whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune.", "rule": "anything BINARY, VIOLENT or NEGATIVE", "targets": ["or", "not", "suffer", "slings", "arrows", "outrageous"], "verdict": "'To be or not to be' is a binary. 'Slings and arrows' is weapons content."}
+      {"source": "Homer, The Iliad, Book I (trans. Samuel Butler, 1898)", "text": "Sing, O goddess, the anger of Achilles son of Peleus, that brought countless ills upon the Achaeans.", "rule": {"type": "caps", "label": "CAPITALISED words (hierarchical)"}, "verdict": "Capital letters are a hierarchy. Achilles was literally standing on a capital A."},
+      {"source": "Plato, Apology (trans. Benjamin Jowett, 1871; abridged)", "text": "Daily to discourse about virtue is the greatest good of man, and the unexamined life is not worth living.", "rule": {"type": "min_len", "n": 7, "label": "words longer than 6 letters (elitist)"}, "verdict": "Long words gatekeep short people. Plato was very tall, philosophically."},
+      {"source": "Shakespeare, Sonnet 116", "text": "Let me not to the marriage of true minds admit impediments. Love is not love which alters when it alteration finds. O no, it is an ever-fixed mark.", "rule": {"type": "list", "words": ["not", "no", "never", "nor"], "label": "NEGATIVE words: not, no, never, nor (toxic)"}, "verdict": "Love is love. Which alters. Whenever it finds alteration. Much more positive."},
+      {"source": "Shakespeare, Hamlet, Act III, Scene 1", "text": "To be, or not to be, that is the question: whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune.", "rule": {"type": "syllables", "label": "words with more than one syllable (overcomplicated)"}, "verdict": "'To be or not to be.' Simple. Clear. Still a binary, but we'll get to that."},
+      {"source": "Isaac Newton, letter to Robert Hooke, 1675", "text": "If I have seen further it is by standing on the shoulders of giants.", "rule": {"type": "all_but_the", "label": "EVERYTHING except 'the' (to be safe)"}, "time": 9.0, "verdict": "Giants are a height-based hierarchy. Shoulders are body content. 'The' stays. 'The' is fine."}
     ],
     "final_source": "What remains of the Western canon:",
     "done": "The canon is now completely safe. It is also just 'the'.",
