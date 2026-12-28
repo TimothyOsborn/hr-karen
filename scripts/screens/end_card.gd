@@ -71,7 +71,7 @@ func _ready() -> void:
 	again.grab_focus.call_deferred()
 	if share:
 		add_child(_share_card(overall))
-	var credits := Style.label("Version 0.8  ·  All art AI-generated  ·  Audio synthesised in code  ·  Fonts: Nunito, EB Garamond (SIL OFL)  ·  Made with Godot Engine", 13, Color(0.85, 0.8, 0.95), Style.ui_font(600))
+	var credits := Style.label("Version 0.8  ·  All art AI-generated  ·  Audio synthesised in code  ·  Fonts: Nunito, EB Garamond, Anton (SIL OFL)  ·  Made with Godot Engine", 13, Color(0.85, 0.8, 0.95), Style.ui_font(600))
 	credits.position = Vector2(0, 690)
 	credits.size = Vector2(1280, 20)
 	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -99,12 +99,32 @@ func _share_card(overall: float) -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	card.add_child(v)
-	var head := Style.label("KAREN SAVES THE WORLD  ·  MY RUN", 16, Style.LILAC_DARK, Style.ui_font(900))
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	head.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(head)
+	var bust := TextureRect.new()
+	bust.texture = load("res://assets/art/karen_bust_outraged.png")
+	bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	bust.custom_minimum_size = Vector2(100, 104)
+	head.add_child(bust)
+	var logo := VBoxContainer.new()
+	logo.add_theme_constant_override("separation", -10)
+	logo.alignment = BoxContainer.ALIGNMENT_CENTER
+	head.add_child(logo)
+	var k_word := Style.label("KAREN", 54, Style.HAZARD, Style.ui_font(900))
+	k_word.add_theme_color_override("font_outline_color", Style.INK)
+	k_word.add_theme_constant_override("outline_size", 8)
+	logo.add_child(k_word)
+	var s_word := Style.label("SAVES THE WORLD", 22, Color.WHITE, Style.ui_font(900))
+	s_word.add_theme_color_override("font_outline_color", Style.INK)
+	s_word.add_theme_constant_override("outline_size", 7)
+	logo.add_child(s_word)
+	logo.add_child(Style.label("MY RUN", 14, Style.LILAC_DARK, Style.ui_font(900)))
 	var letter := GameState.grade(overall)
 	var rank: String = FREQUENT_FLYER if GameState.stat("escorts") >= 3 else RANKS.get(letter, RANKS["D"])
-	var grade := Style.label(letter, 100, Style.BLOOD, Style.ui_font(900))
+	var grade := Style.label(letter, 84, Style.BLOOD, Style.ui_font(900))
 	grade.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(grade)
 	var sub := Style.label("DAMAGE GRADE  ·  %d%% harmful" % roundi(overall), 18, Style.INK, Style.ui_font(900))

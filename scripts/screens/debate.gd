@@ -25,6 +25,7 @@ var _composure := 3
 var _d: Dictionary
 var _composure_bar: HBoxContainer
 var _flash: ColorRect
+var _hud: Array[CanvasItem] = []
 var _slam: Label
 var _lines: Control
 var _cred := CREDIBILITY
@@ -77,8 +78,13 @@ func _ready() -> void:
 	var bg := Sprite2D.new()
 	bg.texture = load(_d["bg"])
 	bg.centered = false
-	bg.modulate = Color(0.55, 0.45, 0.7)
+	bg.material = _desaturate(0.6)
 	_stage.add_child(bg)
+	var wash := ColorRect.new()
+	wash.size = Vector2(1280, 720)
+	wash.color = Color(_d.get("wash", "#2D2446"), 0.45 if not _d.has("wash") else 0.3)
+	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(wash)
 	_lines = Control.new()
 	_lines.size = Vector2(1280, 720)
 	_lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -187,13 +193,16 @@ func _ready() -> void:
 		b.pressed.connect(func(): _move_chosen.emit(m["id"]))
 		_moves.add_child(b)
 	_show_moves(false)
+	for c in get_children():
+		if c != _stage:
+			_hud.append(c)
 
 	_flash = ColorRect.new()
 	Style.full_rect(_flash)
 	_flash.color = Color(1, 1, 1, 0)
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_flash)
-	_slam = Style.label("", 40, Color("fff176"), Style.ui_font(900))
+	_slam = Style.label("", 54, Color("fff176"), Style.impact_font())
 	_slam.add_theme_color_override("font_outline_color", Style.INK)
 	_slam.add_theme_constant_override("outline_size", 12)
 	_slam.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -204,15 +213,37 @@ func _ready() -> void:
 	strip.border_width_top = 4
 	strip.border_width_bottom = 4
 	_slam.add_theme_stylebox_override("normal", strip)
-	_slam.size = Vector2(1280, 70)
-	_slam.position = Vector2(0, 112)
-	_slam.pivot_offset = Vector2(640, 35)
+	_slam.size = Vector2(1280, 84)
+	_slam.position = Vector2(0, 180)
+	_slam.pivot_offset = Vector2(640, 42)
 	_slam.hide()
 	add_child(_slam)
 
 	dialogue = Dialogue.new(data["speakers"])
 	add_child(dialogue)
 	_run.call_deferred()
+
+
+static func _desaturate(amount: float) -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """shader_type canvas_item;
+uniform float amount;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV) * COLOR;
+	float g = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+	COLOR = vec4(mix(c.rgb, vec3(g), amount), c.a);
+}"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("amount", amount)
+	return m
+
+
+## Fades the bars, prompt and move buttons out of the way of a freeze frame (or back in).
+func _set_hud(on: bool) -> void:
+	var t := create_tween().set_parallel(true)
+	for c in _hud:
+		t.tween_property(c, "modulate:a", 1.0 if on else 0.0, 0.12)
 
 
 func _portrait(path: String, feet: Vector2, k: float) -> Sprite2D:
@@ -320,6 +351,7 @@ func _run() -> void:
 					if _cred > 1:
 						await _lose_credibility()
 			await _lose_credibility()
+			await _teach(round["answer"])
 			await _note_retired()
 	await get_tree().create_timer(0.4).timeout
 	GameState.record_score("debate", 100.0 - _wrong * 20.0 - _timeouts * 10.0 - _escorts * 20.0 + _instant * 5.0)
@@ -372,6 +404,10 @@ func _excuse_me(instant := false, round_index := 0) -> void:
 	var hits: Array = _d.get("hits", [])
 	_slam.text = hits[round_index] if round_index < hits.size() else SLAMS[power - 1]
 	_slam.visible = _slam.text != ""
+	var fs := 54
+	while fs > 28 and _slam.get_theme_font("font").get_string_size(_slam.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 1080.0:
+		fs -= 2
+	_slam.add_theme_font_size_override("font_size", fs)
 	_slam.scale = Vector2(1.0, 2.2)
 	_flash.color.a = 0.85
 	var t := create_tween().set_parallel(true)
@@ -385,7 +421,7 @@ func _excuse_me(instant := false, round_index := 0) -> void:
 		tags.append("COMBO x%d" % _combo)
 	if instant:
 		tags.append("INSTANT TAKE +5")
-		_float_text("\"You're welcome, %s. That was ME.\"" % GameState.streamer_vars()["streamer"], Vector2(70, 330), Color.WHITE, 22)
+		_float_text("\"You're welcome, %s. That was ME.\"" % GameState.streamer_vars()["streamer"], Vector2(400, 300), Color.WHITE, 22)
 	_combo_label.text = "   ".join(tags)
 	if not tags.is_empty():
 		Audio.play("combo", 0.9 + 0.1 * power, -4.0)
@@ -427,10 +463,7 @@ func _lose_composure() -> void:
 	await _knockout()
 	Audio.play("sad_trombone", 1.0, -8.0)
 	if _d.get("boss_topple", true):
-		var fall := create_tween().set_parallel(true)
-		fall.tween_property(_boss, "rotation", deg_to_rad(84.0), 0.55).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-		fall.tween_property(_boss, "position:y", _boss.position.y + 20.0, 0.55)
-		Audio.play("impact", 0.7, -4.0)
+		_blast_off()
 	if _d.has("boss_fall"):
 		var cap := Style.label(_d["boss_fall"], 40, Color.WHITE, Style.ui_font(900))
 		cap.add_theme_color_override("font_outline_color", Style.BLOOD)
@@ -459,18 +492,23 @@ func _knockout() -> void:
 	Audio.play("impact", 0.6, -2.0)
 	var z := create_tween().set_parallel(true)
 	z.tween_property(_flash, "color:a", 0.0, 0.25)
-	z.tween_property(_stage, "scale", Vector2(1.3, 1.3), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	var focus := (Vector2(640, 330) - Vector2(_boss_x, 330) * 1.3).clamp(Vector2(1280, 720) * -0.3, Vector2.ZERO)
+	z.tween_property(_stage, "scale", Vector2(1.2, 1.2), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var mid := (_karen.position.x + _boss_x) / 2.0
+	var focus := (Vector2(640, 330) - Vector2(mid, 330) * 1.2).clamp(Vector2(1280, 720) * -0.2, Vector2.ZERO)
+	_set_hud(false)
 	z.tween_property(_stage, "position", focus, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	z.tween_property(_stage, "modulate", Color(0.8, 0.78, 0.85), 0.25)
 	await z.finished
-	var ko := Style.label("K.O.", 190, Style.HAZARD, Style.ui_font(900))
-	ko.add_theme_color_override("font_outline_color", Color.WHITE)
-	ko.add_theme_constant_override("outline_size", 22)
+	var ko := Style.label("K.O.", 280, Color("ffd23f"), Style.impact_font())
+	ko.add_theme_color_override("font_outline_color", Style.INK)
+	ko.add_theme_constant_override("outline_size", 30)
+	ko.add_theme_color_override("font_shadow_color", Style.BLOOD)
+	ko.add_theme_constant_override("shadow_offset_x", 12)
+	ko.add_theme_constant_override("shadow_offset_y", 12)
 	ko.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ko.size = Vector2(1280, 240)
-	ko.position = Vector2(0, 250)
-	ko.pivot_offset = Vector2(640, 120)
+	ko.size = Vector2(1280, 420)
+	ko.position = Vector2(0, 120)
+	ko.pivot_offset = Vector2(640, 210)
 	ko.rotation_degrees = -10
 	ko.scale = Vector2(3, 3)
 	add_child(ko)
@@ -486,6 +524,61 @@ func _knockout() -> void:
 	back.tween_property(_stage, "position", Vector2.ZERO, 0.25)
 	back.tween_property(_stage, "modulate", Color.WHITE, 0.25)
 	await back.finished
+	_set_hud(true)
+
+
+## Cartoon exit: the beaten boss spins up and out of frame and leaves a twinkle behind.
+func _blast_off() -> void:
+	Audio.play("impact", 0.7, -4.0)
+	var k := _boss.scale.x
+	var fly := create_tween().set_parallel(true)
+	fly.tween_property(_boss, "position", Vector2(1200, 150), 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	fly.tween_property(_boss, "rotation", TAU * 2.5, 0.7)
+	fly.tween_property(_boss, "scale", Vector2(k, k) * 0.08, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await fly.finished
+	_boss.hide()
+	var star := Polygon2D.new()
+	var pts := PackedVector2Array()
+	for i in 8:
+		pts.append(Vector2.from_angle(i * TAU / 8.0) * (34.0 if i % 2 == 0 else 8.0))
+	star.polygon = pts
+	star.color = Color("fff6a8")
+	star.position = Vector2(1200, 150)
+	star.scale = Vector2.ZERO
+	add_child(star)
+	Audio.play("combo", 2.0, -6.0)
+	var tw := create_tween()
+	tw.tween_property(star, "scale", Vector2.ONE * 1.4, 0.12)
+	tw.parallel().tween_property(star, "rotation", PI / 2.0, 0.5)
+	tw.tween_property(star, "scale", Vector2.ZERO, 0.3)
+	tw.tween_callback(star.queue_free)
+
+
+## After a miss, shows which move would have landed, so a failure teaches the tell.
+func _teach(answer: String) -> void:
+	var m: Dictionary = {}
+	for mv in _d["moves"]:
+		if mv["id"] == answer:
+			m = mv
+	if m.is_empty():
+		return
+	var text := "IT WAS: %s" % m["label"]
+	if m.get("tag", "") != "":
+		text += "   (%s)" % m["tag"]
+	var l := Style.label(text, 26, Color("fff176"), Style.ui_font(900))
+	l.add_theme_color_override("font_outline_color", Style.INK)
+	l.add_theme_constant_override("outline_size", 9)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(1280, 40)
+	l.position = Vector2(0, 410)
+	l.z_index = 4
+	add_child(l)
+	GameState.trace("teach " + answer)
+	var t := create_tween()
+	t.tween_interval(1.4 if not Dialogue.skipping() else 0.3)
+	t.tween_property(l, "modulate:a", 0.0, 0.3)
+	t.tween_callback(l.queue_free)
+	await get_tree().create_timer(0.9 if not Dialogue.skipping() else 0.2).timeout
 
 
 func _float_text(text: String, pos: Vector2, color: Color, size := 30) -> Label:
@@ -546,8 +639,9 @@ func _paint_cred() -> void:
 func _lose_credibility() -> void:
 	_cred -= 1
 	_paint_cred()
-	_karen.modulate = Color(1.0, 0.35, 0.35)
-	create_tween().tween_property(_karen, "modulate", _flush(), 0.5)
+	_karen.modulate = Color(1.0, 0.55, 0.55)
+	create_tween().tween_property(_karen, "modulate", Color.WHITE, 0.4)
+	_flush()
 	var barks: Array = data.get("strike_barks", [])
 	if _cred > 0 and not barks.is_empty():
 		_float_text("\"%s\"" % barks[(_wrong + _timeouts) % barks.size()], Vector2(70, 200), Color.WHITE, 22)
@@ -560,13 +654,30 @@ func _lose_credibility() -> void:
 	await _escorted_out()
 	_cred = CREDIBILITY
 	_paint_cred()
-	_karen.modulate = _flush()
+	_flush()
 
 
-## Karen stays redder with every strike, so any frame of a debate shows who is losing.
-func _flush() -> Color:
-	var lost := float(CREDIBILITY - _cred)
-	return Color(1.0, 1.0 - 0.22 * lost, 1.0 - 0.25 * lost)
+## Karen's skin goes blotchier with every strike (jacket and hair keep their colour), so any
+## frame of a debate shows who is losing.
+func _flush() -> void:
+	if _karen.material == null:
+		var sh := Shader.new()
+		sh.code = """shader_type canvas_item;
+uniform float amount = 0.0;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV) * COLOR;
+	float ratio = c.g / max(c.r, 0.001);
+	float skin = (1.0 - smoothstep(0.66, 0.74, ratio)) * smoothstep(0.4, 0.5, ratio) * step(0.45, c.r);
+	float blotch = 0.5 + 0.5 * sin(UV.x * 61.0 + sin(UV.y * 37.0) * 3.0) * sin(UV.y * 53.0 + UV.x * 11.0);
+	vec3 hot = c.rgb * vec3(1.12, 0.72, 0.7);
+	COLOR = vec4(mix(c.rgb, hot, clamp(amount * skin * blotch, 0.0, 0.85)), c.a);
+}"""
+		_karen.material = ShaderMaterial.new()
+		(_karen.material as ShaderMaterial).shader = sh
+		(_karen.material as ShaderMaterial).set_shader_parameter("amount", 0.0)
+	var lost := float(CREDIBILITY - _cred) / CREDIBILITY
+	create_tween().tween_method(func(v: float): (_karen.material as ShaderMaterial).set_shader_parameter("amount", v),
+			float((_karen.material as ShaderMaterial).get_shader_parameter("amount")), lost, 0.4)
 
 
 ## The fail state: raccoon security lifts Karen like a plank and the frame freezes on it. More
@@ -577,8 +688,9 @@ func _escorted_out() -> void:
 	GameState.trace("escorted_out")
 	Audio.play("siren", 1.0, -6.0)
 	var lines: Array = _d.get("escort", ESCORT_LINES)
-	await dialogue.play(lines.slice(0, 1))
-	if _escorts > 1:
+	if _escorts == 1:
+		await dialogue.play(lines.slice(0, 1))
+	else:
 		await dialogue.play([ESCORT_REPEAT[mini(_escorts - 2, ESCORT_REPEAT.size() - 1)]])
 	var count := mini(2 * _escorts, 6)
 	var guards: Array[Sprite2D] = []
@@ -586,7 +698,7 @@ func _escorted_out() -> void:
 	for i in count:
 		var left := i % 2 == 0
 		var row := i / 2
-		var r := _portrait("res://assets/art/raccoon.png", Vector2(-120.0 - 80.0 * row if left else 1400.0 + 80.0 * row, 760.0 - 14.0 * row), 1.5 - 0.15 * row)
+		var r := _portrait("res://assets/art/raccoon.png", Vector2(-120.0 - 80.0 * row if left else 1400.0 + 80.0 * row, 690.0 - 14.0 * row), 1.35 - 0.12 * row)
 		r.flip_h = not left
 		r.z_index = -row
 		guards.append(r)
@@ -603,27 +715,31 @@ func _escorted_out() -> void:
 	var sign: Control = null
 	if count >= 6:
 		sign = _wet_floor()
-	await dialogue.play(lines.slice(1))
+	if _escorts == 1:
+		await dialogue.play(lines.slice(1))
 	# The front pair of guards hoists her: one combined sprite of two raccoons carrying the plank.
-	var carried := _portrait("res://assets/art/karen_escorted_raccoons.png", Vector2(480, 790), 1.15)
+	var carried := _portrait("res://assets/art/karen_escorted_raccoons.png", Vector2(480, 720), 1.15)
 	carried.z_index = 2
 	_karen.visible = false
 	for g in guards.slice(0, 2):
 		g.visible = false
 	var lift := create_tween()
-	lift.tween_property(carried, "position:y", 750.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	lift.tween_property(carried, "position:y", 655.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await lift.finished
 	badge.queue_free()
 	# Freeze frame on the plank, then the stamp lands on her.
 	Audio.play("scratch")
+	_set_hud(false)
+	_flash.color.a = 0.9
 	var zoom := create_tween().set_parallel(true)
+	zoom.tween_property(_flash, "color:a", 0.0, 0.3)
 	zoom.tween_property(_stage, "modulate", Color(0.62, 0.6, 0.66), 0.12)
 	zoom.tween_property(_stage, "scale", Vector2(1.12, 1.12), 0.12)
 	zoom.tween_property(_stage, "position", Vector2(-70, -55), 0.12)
 	await zoom.finished
 	var rec := _camcorder()
 	var stamp_text: String = STAMPS[mini(_escorts - 1, STAMPS.size() - 1)]
-	var stamp := Style.label(stamp_text, 110 if stamp_text.length() <= 20 else 64, Style.HAZARD, Style.ui_font(900))
+	var stamp := Style.label(stamp_text, 120 if stamp_text.length() <= 20 else 72, Style.HAZARD, Style.impact_font())
 	stamp.add_theme_color_override("font_outline_color", Color.WHITE)
 	stamp.add_theme_constant_override("outline_size", 18)
 	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -658,6 +774,7 @@ func _escorted_out() -> void:
 	unfreeze.tween_property(_stage, "modulate", Color.WHITE, 0.15)
 	unfreeze.tween_property(_stage, "scale", Vector2.ONE, 0.15)
 	unfreeze.tween_property(_stage, "position", Vector2.ZERO, 0.15)
+	_set_hud(true)
 	var away := create_tween().set_parallel(true)
 	away.tween_property(carried, "position:x", carried.position.x + 1100.0, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	for n in guards:
@@ -776,6 +893,9 @@ func _camcorder() -> Control:
 	c.add_child(rec)
 	var tc := Style.label("00:%02d:%02d:%02d  ·  1 viewer (Dennis)" % [stamp / 60 % 60, stamp % 60, randi() % 30], 20, Color.WHITE, Style.ui_font(800))
 	tc.position = Vector2(70, 650)
+	tc.add_theme_color_override("font_outline_color", Style.INK)
+	tc.add_theme_constant_override("outline_size", 6)
 	c.add_child(tc)
+	c.z_index = 5
 	add_child(c)
 	return c

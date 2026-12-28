@@ -34,6 +34,7 @@ var _status: Label
 var _skip: Button
 var _panel: PanelContainer
 var _prompts: Array = []
+var _pads: Array[Panel] = []
 var _prompt_row: HBoxContainer
 var _need := 6
 var _wrong := 0
@@ -106,6 +107,16 @@ func _ready() -> void:
 	_prompt_row.position = Vector2(560, 470)
 	add_child(_prompt_row)
 	_rng.seed = 7
+	for d in 4:
+		var pad := Panel.new()
+		pad.custom_minimum_size = Vector2(60, 60)
+		pad.size = Vector2(60, 60)
+		pad.position = Vector2(560 + d * 72, 560)
+		pad.add_theme_stylebox_override("panel", Style.panel(Style.MINT.lightened(0.25), 30, Style.INK, 3))
+		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pad.draw.connect(func(): _draw_arrow(pad, d, 60.0))
+		add_child(pad)
+		_pads.append(pad)
 
 	_status = Style.label("", 28, Color("fff176"), Style.ui_font(900))
 	_status.position = Vector2(860, 462)
@@ -114,7 +125,7 @@ func _ready() -> void:
 	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_status)
 	_skip = Style.button("Skip (max grade: C. Karen will claim credit anyway)", 16, Color("6b6b80"))
-	_skip.position = Vector2(560, 600)
+	_skip.position = Vector2(560, 650)
 	_skip.hide()
 	_skip.pressed.connect(func():
 		_skipped = true
@@ -242,8 +253,10 @@ func _input(event: InputEvent) -> void:
 		if d >= 0:
 			_press(d)
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if _prompt_row.get_child_count() > 0 and _prompt_row.get_child(0).get_global_rect().has_point(event.position):
-			_press(_prompts[0])
+		for d in _pads.size():
+			if _pads[d].get_global_rect().has_point(event.position):
+				_press(d)
+				return
 
 
 func _process(delta: float) -> void:

@@ -1,5 +1,5 @@
 extends Control
-## Chapter 2 mini-game, "Calendar Tetris": drop meetings into the founder's week until he has no
+## Chapter 2 mini-game, "Block Booking": drop meetings into the founder's week until he has no
 ## time left to work. Click a day (or pick one with the arrow keys and press Space) to drop the
 ## next meeting into it. The next two meetings are previewed, a ghost shows where the current one
 ## would land (red if it would double-book), the biggest meeting is announced from the start, and
@@ -62,7 +62,7 @@ func _ready() -> void:
 	bg.modulate = Color(0.5, 0.45, 0.6)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
-	var title := Style.label("CALENDAR TETRIS", 34, Color.WHITE, Style.ui_font(900))
+	var title := Style.label("BLOCK BOOKING", 34, Color.WHITE, Style.ui_font(900))
 	title.add_theme_color_override("font_outline_color", Style.LILAC_DARK)
 	title.add_theme_constant_override("outline_size", 10)
 	title.position = Vector2(40, 22)
@@ -159,8 +159,8 @@ func _ready() -> void:
 
 	var karen := TextureRect.new()
 	karen.texture = Style.karen_tex("filming")
-	karen.position = Vector2(40, 300)
-	karen.scale = Vector2(0.9, 0.9)
+	karen.position = Vector2(4, 400)
+	karen.scale = Vector2(0.68, 0.68)
 	karen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(karen)
 
@@ -180,7 +180,7 @@ func _run() -> void:
 	GameState.record_score("minigame", 100.0 - _doubles * 15.0 - _autos * 10.0)
 	_timer_bar.hide()
 	_highlight.hide()
-	_pop.text = g.get("done", "Calendar Tetris!")
+	_pop.text = g.get("done", "Block booked!")
 	Audio.play("objection")
 	GameState.trace("calendar_done")
 	await get_tree().create_timer(1.6).timeout

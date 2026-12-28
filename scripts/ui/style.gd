@@ -51,6 +51,11 @@ static func serif_italic(weight := 500) -> Font:
 	return _variation("res://assets/fonts/EBGaramond-Italic.ttf", weight)
 
 
+## Heavy condensed display face for stamps and hit captions.
+static func impact_font() -> Font:
+	return load("res://assets/fonts/Anton.ttf")
+
+
 static func _variation(path: String, weight: int) -> Font:
 	var key := "%s:%d" % [path, weight]
 	if not _cache.has(key):

@@ -47,6 +47,13 @@ func play_track(name: String) -> void:
 	_track.play()
 
 
+## Seconds into the playing track as heard (mix chunk and output latency included), or -1.
+func track_time() -> float:
+	if not _track.playing:
+		return -1.0
+	return _track.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
+
+
 func stop_track() -> void:
 	_track.stop()
 

@@ -223,6 +223,8 @@ func _fast_forward(c: Dictionary, finished_chapter: bool) -> void:
 			GameState.apply(e["effects"])
 			GameState.set_flag(e["once"])
 			applied += 1
+	if finished_chapter:
+		GameState.scores[str(chapters.find(c))] = {"room": 72.0, "debate": 80.0}
 	if finished_chapter and c.has("debate"):
 		GameState.set_flag("%s_debate_won" % c["id"])
 		GameState.apply(c["debate"].get("effects", {}))

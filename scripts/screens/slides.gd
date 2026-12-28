@@ -13,6 +13,7 @@ var dialogue: Dialogue
 var _layer: Control
 var _bg_layer: Control
 var _likes := 0
+var _mouse_idle := 9.0
 
 
 func _init(content: Dictionary) -> void:
@@ -36,7 +37,25 @@ func _ready() -> void:
 	add_child(_bg_layer)
 	dialogue = Dialogue.new(data["speakers"])
 	add_child(dialogue)
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_run.call_deferred()
+
+
+## Cutscenes hide the cursor so clips don't show it; moving the mouse brings it back briefly.
+func _process(delta: float) -> void:
+	_mouse_idle += delta
+	var want := Input.MOUSE_MODE_VISIBLE if _mouse_idle < 1.5 or dialogue._choosing else Input.MOUSE_MODE_HIDDEN
+	if Input.mouse_mode != want:
+		Input.mouse_mode = want
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and event.relative.length() > 2.0:
+		_mouse_idle = 0.0
+
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _run() -> void:
@@ -52,6 +71,8 @@ func _run() -> void:
 			await get_tree().create_timer(float(s.get("hold", 2.5))).timeout
 		else:
 			await get_tree().create_timer(float(s.get("pause", 0.6))).timeout
+			dialogue.narrator_bottom = s.get("chronicle", "") == "bottom"
+			dialogue.compact = s.get("compact_box", false)
 			await dialogue.play(s["lines"])
 	_done()
 
@@ -127,7 +148,8 @@ func _freeze(layer: Control, f: Dictionary) -> void:
 	var target := Vector2(f["target"][0], f["target"][1])
 	var radius: float = f.get("radius", 100.0)
 	layer.pivot_offset = target
-	create_tween().tween_property(layer, "scale", Vector2(1.3, 1.3), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if f.get("zoom", true):
+		create_tween().tween_property(layer, "scale", Vector2(1.3, 1.3), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	var ring := Control.new()
 	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ring.position = target
@@ -139,7 +161,7 @@ func _freeze(layer: Control, f: Dictionary) -> void:
 	var label := Style.label(f.get("label", ""), 44, Color("e53935"), Style.ui_font(900))
 	label.add_theme_color_override("font_outline_color", Color.WHITE)
 	label.add_theme_constant_override("outline_size", 10)
-	label.position = target + Vector2(radius * 1.3 + 10, -radius * 1.3 - 10)
+	label.position = Vector2(f["label_at"][0], f["label_at"][1]) if f.has("label_at") else target + Vector2(radius * 1.3 + 10, -radius * 1.3 - 10)
 	label.rotation_degrees = -8
 	label.modulate.a = 0.0
 	_bg_layer.add_child(label)
@@ -167,7 +189,7 @@ func _card(c: Dictionary) -> Control:
 	panel.add_child(v)
 	var ink := Style.SEPIA if parchment else Style.INK
 	if c.has("kicker"):
-		var k := Style.label(c["kicker"], 18, Color(ink, 0.75), Style.serif_italic() if parchment else Style.ui_font(800))
+		var k := Style.label(c["kicker"], int(c.get("kicker_size", 18)), Color(ink, 0.75), Style.serif_italic() if parchment else Style.ui_font(800))
 		k.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(k)
 	if c.has("title"):

@@ -53,7 +53,7 @@ var records := {"endings": [], "best": {}, "receipts": [], "moves": {}}
 var practice := false
 ## Player settings, saved apart from the run. `relaxed` makes every timer 1.5x longer, marks grades
 ## RELAXED and keeps them out of the personal bests.
-var settings := {"music": 0.8, "sfx": 0.9, "fullscreen": false, "text_speed": 1.0, "relaxed": false, "streamer": ""}
+var settings := {"music": 0.8, "sfx": 0.9, "fullscreen": false, "text_speed": 1.0, "relaxed": false, "streamer": "", "audio_offset": 0.0}
 
 var _trace: FileAccess
 

@@ -9,7 +9,7 @@
     "look": {"label": "Look", "default": [{"who": "karen", "text": "The {name}. I'm not offended yet. Give me a second. I'm loading."}]},
     "manager": {"label": "Speak to the Manager", "default": [{"who": "karen", "text": "Who manages the {name}? ...Nobody? So it's LAWLESS. Noted. Escalated. Filed."}]},
     "complaint": {"label": "File a Complaint", "default": [{"who": "karen", "text": "The {name} hasn't done anything wrong. Yet. I'm pre-filing."}]},
-    "rename": {"label": "Rename It", "default": [{"who": "karen", "text": "The {name} is fine as a name. For now. I'm watching it."}]},
+    "rename": {"label": "Rename It", "default": [{"who": "karen", "text": "The {name} is fine as a name, which is suspicious. Nothing is fine. I'll be back with a lanyard."}]},
     "committee": {"label": "Form a Committee", "default": [{"who": "karen", "text": "A committee on the {name}? First, a committee on whether it needs one."}]},
     "training": {"label": "Mandate a Training", "default": [{"who": "karen", "text": "I'd mandate a training for the {name}, but it doesn't have a calendar. Yet."}]},
     "warning": {"label": "Add a Content Warning", "default": [{"who": "karen", "text": "CONTENT WARNING: {name}. ...Not dangerous enough. Yet."}]},
@@ -32,7 +32,7 @@
     "research": {"tag": "beats: knowledge · learning", "words": ["learn", "know nothing", "study", "evidence"]},
     "tears": {"tag": "beats: duty · 'it means YOU'", "words": ["do the work", "means you", "your job", "duty"]}
   },
-  "strike_barks": ["That was a TEST.", "I'm not losing. I'm DOCUMENTING.", "That wasn't me. That was AI.", "Chat, stop typing 'L'. I can SEE it.", "Mods? MODS?", "I'm not crashing out. I'm crashing IN.", "Clip that. No, not THAT.", "I'm going to need that in writing."],
+  "strike_barks": ["That was a TEST.", "I'm not losing. I'm DOCUMENTING.", "That wasn't me. That was AI.", "Chat, stop typing 'L'. I can SEE it.", "Mods? MODS?", "I'm not crashing out. I'm crashing IN.", "Clip that. No, not THAT.", "Screenshot that. Crop HIM out."],
   "idle_barks": [
     [{"who": "karen", "text": "Are you reading this out loud? Do my voice."}, {"who": "karen", "text": "...Not like THAT."}],
     [{"who": "karen", "text": "Respectfully? I've been standing here thirty seconds. That's a hostile environment. Filed."}],

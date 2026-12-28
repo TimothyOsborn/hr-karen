@@ -85,7 +85,7 @@ started.
 3. Moral choice: Marcus wants to see his daughter's school play. Post about it, or quietly cover
    his shift.
 4. With 3 impact goals, ask Brayden for his manager to bring in Dale, the founder, and start
-   **Calendar Tetris**: drop meetings into Dale's week until he has no time left to work.
+   **Block Booking**: drop meetings into Dale's week until he has no time left to work.
 5. The **All-Hands** debate against Dale, with the new move *Weaponised Tears*.
 
 ### Chapter 3: St. Agora University (the fall of Greek reason)
@@ -191,7 +191,7 @@ godot --path . -- --start=end_card             # or title
 | Reality Lens | `Tab` or `R`, or the lens button | Y |
 | Advance dialogue / mash in the ladder | Click, `Space` or `Enter` | A |
 | Rename Everything | Type the name shown (capitals don't matter) | — |
-| Calendar Tetris (a ghost shows where the block lands; red means it double-books) | Click a day, or arrow keys then `Space` | D-pad then A |
+| Block Booking (a ghost shows where the block lands; red means it double-books) | Click a day, or arrow keys then `Space` | D-pad then A |
 | Sensitivity Read | Click words to redact them | — |
 | Pile-On | `Left`/`Down`/`Right` or `A`/`S`/`D` on the beat, or click a lane; let hearts pass | D-pad left / down / right |
 | The Acknowledgements | Hold `Space` (or the left mouse button) and let go in the green zone | Hold A |
@@ -259,8 +259,9 @@ slide shown) so a driver such as `xdotool` can wait on the game instead of guess
 - **All visual art is AI-generated** (prompts in `art/PROMPTS.md`). The Steam store page must
   carry the matching AI content disclosure; see the plan.
 - Music and sound effects are synthesised by `tools/gen_audio.py` (placeholders).
-- Fonts: [Nunito](https://fonts.google.com/specimen/Nunito) and
-  [EB Garamond](https://fonts.google.com/specimen/EB+Garamond), SIL Open Font License 1.1
+- Fonts: [Nunito](https://fonts.google.com/specimen/Nunito),
+  [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) and
+  [Anton](https://fonts.google.com/specimen/Anton), SIL Open Font License 1.1
   (licence texts in `assets/fonts/`).
 - Made with [Godot Engine](https://godotengine.org) (MIT).
 - Satire targets ideas, institutions and Karen herself, never protected groups. Crime is committed
