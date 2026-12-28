@@ -91,7 +91,7 @@ func _stamp(lines: Array, sizes: Array, pos: Vector2, angle: float) -> void:
 		v.add_child(l)
 	add_child(p)
 	p.reset_size()
-	p.position = pos
+	p.position = Vector2(minf(pos.x, 1255.0 - p.size.x), pos.y)
 	p.pivot_offset = p.size / 2.0
 	p.rotation_degrees = angle
 	p.scale = Vector2(2.2, 2.2)

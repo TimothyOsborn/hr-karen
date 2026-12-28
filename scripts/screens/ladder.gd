@@ -100,7 +100,10 @@ func _ready() -> void:
 	_rng.seed = 7
 
 	_status = Style.label("", 28, Color("fff176"), Style.ui_font(900))
-	_status.position = Vector2(900, 480)
+	_status.position = Vector2(860, 462)
+	_status.size = Vector2(400, 80)
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_status)
 	_skip = Style.button("Skip (Karen will claim credit anyway)", 16, Color("6b6b80"))
 	_skip.position = Vector2(560, 600)
@@ -289,7 +292,8 @@ func _finish() -> void:
 	t.tween_property(_karen_icon, "position:y", TOP_Y - 70, 0.6).set_trans(Tween.TRANS_BACK)
 	_status.text = "HEAD OF ESCALATIONS REACHED"
 	_panel.hide()
-	_status.position.y = 200
+	_status.position = Vector2(450, 200)
+	_status.size.x = 780
 	await t.finished
 	GameState.set_flag("ladder_done")
 	GameState.apply({"pillar": "LEX", "decline": 0.1, "belonging": 40, "headline": "WOMAN REACHES 'HEAD OF ESCALATIONS'; HEAVEN ISSUES STATEMENT"})

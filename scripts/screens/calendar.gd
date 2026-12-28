@@ -77,6 +77,8 @@ func _ready() -> void:
 	_next_label.add_theme_color_override("font_outline_color", Style.INK)
 	_next_label.add_theme_constant_override("outline_size", 6)
 	_next_label.position = Vector2(GRID.position.x, 48)
+	_next_label.size = Vector2(1260 - GRID.position.x, 60)
+	_next_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	add_child(_next_label)
 	_timer_bar = ProgressBar.new()
 	_timer_bar.show_percentage = false

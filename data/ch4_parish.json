@@ -268,7 +268,7 @@
   },
   "pileon": {
     "title": "PILE-ON",
-    "hint": "Left / Down / Right (or A / S / D) as each dunk hits its pad. Let the <3 replies pass.",
+    "hint": "Hit each dunk on its pad. Let the <3 replies pass.",
     "beat": 0.5,
     "lead": 2.5,
     "travel": 1.8,
