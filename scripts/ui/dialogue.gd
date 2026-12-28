@@ -149,6 +149,7 @@ func _show_line(line: Dictionary, vars: Dictionary) -> void:
 		await get_tree().create_timer(delay / float(GameState.settings["text_speed"])).timeout
 	label.visible_characters = -1
 	_typing = false
+	GameState.trace("words %d" % text.split(" ", false).size())
 	GameState.trace("line " + who)
 	await _wait_advance()
 	Audio.play("click", 1.0, -10.0)
