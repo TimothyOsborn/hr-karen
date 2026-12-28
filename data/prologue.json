@@ -299,12 +299,12 @@
   },
   "ladder": {
     "rungs": [
-      {"name": "Gary", "title": "Store Manager", "patience": 3.6, "bark": "Please, ma'am, I have a family."},
-      {"name": "Deb", "title": "Regional Manager", "patience": 3.4, "bark": "Is this about the raccoon again?"},
-      {"name": "Chad Bexley", "title": "CEO, BeanCorp Holdings", "patience": 3.2, "bark": "Who gave you this number? Is this my yacht line?"},
-      {"name": "The Board", "title": "Seven Gregs on speakerphone", "patience": 3.0, "bark": "We'll circle back. Forever. (Hi, honey.)"},
-      {"name": "The Shareholders", "title": "Every pension fund at once", "patience": 2.8, "bark": "Line go down? LINE GO DOWN?!"},
-      {"name": "Head of Escalations", "title": "Heaven (Main Office)", "patience": 2.6, "bark": "We have been expecting you, Karen. Please hold for eternity."}
+      {"name": "Gary", "title": "Store Manager", "patience": 3.0, "bark": "Please, ma'am, I have a family."},
+      {"name": "Deb", "title": "Regional Manager", "patience": 3.2, "bark": "Is this about the raccoon again?"},
+      {"name": "Chad Bexley", "title": "CEO, BeanCorp Holdings", "patience": 3.4, "bark": "Who gave you this number? Is this my yacht line?"},
+      {"name": "The Board", "title": "Seven Gregs on speakerphone", "patience": 3.5, "bark": "We'll circle back. Forever. (Hi, honey.)"},
+      {"name": "The Shareholders", "title": "Every pension fund at once", "patience": 3.6, "bark": "Line go down? LINE GO DOWN?!"},
+      {"name": "Head of Escalations", "title": "Heaven (Main Office)", "patience": 3.7, "bark": "We have been expecting you, Karen. Please hold for eternity."}
     ],
     "outro": [
       {"who": "system", "text": "HEAVEN: ...Fine. FINE. Here. Take the certificate. Just please stop calling."},
