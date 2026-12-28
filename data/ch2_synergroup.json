@@ -1,7 +1,8 @@
 {
   "id": "synergroup",
   "title": "Chapter 2: SynerGroup Ltd",
-  "sequence": ["card", "room", "calendar", "debate", "review"],
+  "sequence": ["card", "room", "calendar", "debate", "review", "stinger"],
+  "stinger": {"slides": [{"bg": "res://assets/art/office_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [960, 700], "scale": 1.0, "flip": false}, {"tex": "res://assets/art/raccoon.png", "feet": [1120, 700], "scale": 0.85, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 3", "title": "The Servers", "text": "Nobody noticed. Everybody was in a Sync About the Sync.", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "Ctrl-C. Ctrl-V. Belonging."}]}]},
   "impact_goal": 3,
   "card": {
     "number": "CHAPTER TWO",

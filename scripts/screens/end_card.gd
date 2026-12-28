@@ -58,7 +58,15 @@ func _ready() -> void:
 	quit.pressed.connect(func(): get_tree().quit())
 	buttons.add_child(quit)
 	again.grab_focus.call_deferred()
-	var credits := Style.label("Prototype v0.6 (Prologue + Chapters 1-5, four endings)  ·  All art AI-generated  ·  Audio synthesised in code  ·  Fonts: Nunito, EB Garamond (SIL OFL)  ·  Made with Godot Engine", 13, Color(0.85, 0.8, 0.95), Style.ui_font(600))
+	var overall := GameState.overall_score()
+	if overall >= 0.0:
+		var grade := Style.label("OVERALL DAMAGE GRADE: %s\nEndings found: %d / 4" % [GameState.grade(overall), GameState.records["endings"].size()], 20, Color("fff176"), Style.ui_font(900))
+		grade.add_theme_color_override("font_outline_color", Style.BLOOD)
+		grade.add_theme_constant_override("outline_size", 8)
+		grade.position = Vector2(1000, 24)
+		grade.rotation_degrees = 6
+		add_child(grade)
+	var credits := Style.label("Version 0.7 (Prologue + Chapters 1-5, four endings)  ·  All art AI-generated  ·  Audio synthesised in code  ·  Fonts: Nunito, EB Garamond (SIL OFL)  ·  Made with Godot Engine", 13, Color(0.85, 0.8, 0.95), Style.ui_font(600))
 	credits.position = Vector2(0, 690)
 	credits.size = Vector2(1280, 20)
 	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless checks for every chapter's content and the shared state logic.
 ## Run: godot --headless --path . --script res://tests/test_game.gd
 
-const SCREENS := ["card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
+const SCREENS := ["cold_open", "stinger", "card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
 const ENDINGS := ["utopia", "ratiod", "touch_grass", "manager_of_reality"]
 ## Screens whose data lives under a differently named section.
 const SECTIONS := {"ending": "endings"}
@@ -50,6 +50,9 @@ func _test_chapter(c: Dictionary) -> void:
 			check(c.has(section), "%s: sequence uses %s but there is no %s section" % [id, screen, section])
 
 	_check_lines(id + "/intro", c.get("intro", []), speakers)
+	_check_lines(id + "/tabout_bark", c["tabout_bark"], speakers)
+	for bark in c["idle_barks"]:
+		_check_lines(id + "/idle bark", bark, speakers)
 	_check_lines(id + "/lens_first_time", c.get("lens_first_time", []), speakers)
 	for name in c.get("events", {}):
 		_check_lines(id + "/event " + name, c["events"][name]["lines"], speakers)
@@ -157,6 +160,9 @@ func _test_chapter(c: Dictionary) -> void:
 			_check_slides("%s/ending %s" % [id, e], c["endings"].get(e, {}).get("slides", []), speakers)
 	if c.has("epilogue"):
 		_check_slides(id + "/epilogue", c["epilogue"]["slides"], speakers)
+	for section in ["cold_open", "stinger"]:
+		if c.has(section):
+			_check_slides("%s/%s" % [id, section], c[section]["slides"], speakers)
 
 	var review: Dictionary = c["review"]
 	for f in review.get("facts", []):
@@ -177,7 +183,7 @@ func _check_slides(where: String, slides: Array, speakers: Dictionary) -> void:
 			check(ResourceLoader.exists(s["bg"]), "%s: missing slide background %s" % [where, s["bg"]])
 		for p in s.get("props", []):
 			check(ResourceLoader.exists(p["tex"]), "%s: missing slide prop %s" % [where, p["tex"]])
-		check(s.has("lines") or s.has("card") or s.has("title"), "%s: a slide needs lines, a card or a title" % where)
+		check(s.has("lines") or s.has("card") or s.has("title") or s.has("steam_review"), "%s: a slide needs lines, a card, a title or a review" % where)
 
 
 func _all_lines(e: Dictionary) -> Array:

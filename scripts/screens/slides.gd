@@ -1,7 +1,7 @@
 extends Control
-## A data-driven sequence of illustrated slides (the endings and the epilogue). Each slide can
-## have a background, character props, a big title, a centred card, a social feed, or a form,
-## plus dialogue lines; slides without lines hold for `hold` seconds. Subclasses pick the slides.
+## A data-driven sequence of illustrated slides (the cold open, the "Meanwhile..." stingers, the
+## endings and the epilogue). Each slide can have a background, character props, a big title, a
+## centred card, a social feed, a form or a store review, plus dialogue lines; slides without lines hold for `hold` seconds. Subclasses pick the slides.
 
 signal finished(next: String)
 
@@ -105,6 +105,8 @@ func _show(s: Dictionary) -> void:
 		layer.add_child(_feed(s["posts"]))
 	if s.has("form"):
 		layer.add_child(_form(s["form"]))
+	if s.has("steam_review"):
+		layer.add_child(_steam_review(s["steam_review"]))
 	var old: Array = _bg_layer.get_children().slice(0, -1)
 	var tw := create_tween()
 	tw.tween_property(layer, "modulate:a", 1.0, float(s.get("fade", 0.7)))
@@ -220,4 +222,48 @@ func _form(f: Dictionary) -> Control:
 		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		st.rotation_degrees = -6
 		v.add_child(st)
+	return panel
+
+
+## A store-page user review, in the dark style every PC gamer will recognise.
+func _steam_review(r: Dictionary) -> Control:
+	var panel := PanelContainer.new()
+	var sb := Style.panel(Color("1b2838"), 4, Color("2a475e"), 2, false)
+	sb.content_margin_left = 24
+	sb.content_margin_right = 24
+	sb.content_margin_top = 18
+	sb.content_margin_bottom = 18
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.position = Vector2(220, float(r.get("y", 150)))
+	panel.custom_minimum_size = Vector2(840, 0)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
+	v.add_child(head)
+	var thumb := PanelContainer.new()
+	thumb.add_theme_stylebox_override("panel", Style.panel(Color("a34c25"), 4, Color.TRANSPARENT, 0, false))
+	thumb.custom_minimum_size = Vector2(56, 56)
+	var down := Style.label("-1", 26, Color.WHITE, Style.ui_font(900))
+	down.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	down.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	thumb.add_child(down)
+	head.add_child(thumb)
+	var who := VBoxContainer.new()
+	who.add_theme_constant_override("separation", 0)
+	head.add_child(who)
+	who.add_child(Style.label(r.get("verdict", "Not Recommended"), 26, Color("d6d7d8"), Style.ui_font(800)))
+	who.add_child(Style.label(r.get("hours", ""), 15, Color("8f98a0"), Style.ui_font(700)))
+	v.add_child(Style.label(r.get("author", ""), 14, Color("66c0f4"), Style.ui_font(800)))
+	var body := Style.label(r["text"], 20, Color("acb2b8"), Style.ui_font(600))
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.custom_minimum_size = Vector2(790, 0)
+	v.add_child(body)
+	var rule := ColorRect.new()
+	rule.color = Color("2a475e")
+	rule.custom_minimum_size = Vector2(790, 1)
+	v.add_child(rule)
+	v.add_child(Style.label(r.get("footer", ""), 14, Color("8f98a0"), Style.ui_font(700)))
 	return panel

@@ -11,5 +11,6 @@ func _slides() -> Array:
 	if not data["endings"].has(id):
 		id = "utopia"
 	GameState.set_flag("ending_" + id)
+	GameState.record_ending(id)
 	GameState.trace("ending " + id)
 	return data["endings"][id]["slides"]

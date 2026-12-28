@@ -1,7 +1,8 @@
 {
   "id": "st_agora",
   "title": "Chapter 3: St. Agora University",
-  "sequence": ["card", "room", "redact", "debate", "review"],
+  "sequence": ["card", "room", "redact", "debate", "review", "stinger"],
+  "stinger": {"slides": [{"bg": "res://assets/art/quad_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [1000, 700], "scale": 1.0, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 4", "title": "The Entire Library", "text": "Easy job. It was one word long.", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "We left them 'the'. We're not monsters."}]}]},
   "impact_goal": 3,
   "card": {
     "number": "CHAPTER THREE",

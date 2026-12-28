@@ -4,6 +4,7 @@ extends Control
 signal finished(next: String)
 
 ## {"subtitle": String, "continue": chapter title to resume, or ""}
+## The ending gallery reads GameState.records, which persist across runs.
 var data: Dictionary
 
 
@@ -54,7 +55,8 @@ func _ready() -> void:
 	quit.pressed.connect(func(): get_tree().quit())
 	buttons.add_child(quit)
 	start.grab_focus.call_deferred()
-	var hint := Style.label("Mouse: click to act, right-click to look  ·  number keys / wheel: verbs  ·  TAB: Reality Lens  ·  ESC: Wellness Break", 15, Style.INK, Style.ui_font(700))
+	add_child(_gallery())
+	var hint := Style.label("Click: act  ·  right-click: look  ·  1-9 / wheel: verbs  ·  TAB: Reality Lens  ·  hold CTRL: fast-forward  ·  ESC: Wellness Break", 15, Style.INK, Style.ui_font(700))
 	hint.position = Vector2(0, 686)
 	hint.size = Vector2(1280, 24)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -62,3 +64,37 @@ func _ready() -> void:
 	var studio := Style.label("a [Pseudonymous Studio TBD] production", 14, Color(0.3, 0.25, 0.4), Style.serif_font(600))
 	studio.position = Vector2(20, 660)
 	add_child(studio)
+
+
+const ENDINGS := [
+	["utopia", "Utopia Achieved", "Just keep saving the world. What could go wrong?"],
+	["ratiod", "Ratio'd", "Post every good deed. Every single one."],
+	["touch_grass", "Touch Grass", "Some kindnesses are better left unposted."],
+	["manager_of_reality", "Speak to the Manager of Reality", "The pause menu has a manager. Be persistent."],
+]
+
+
+func _gallery() -> Control:
+	var seen: Array = GameState.records["endings"]
+	var panel := PanelContainer.new()
+	var sb := Style.panel(Color(1, 1, 1, 0.9), 16, Style.LILAC, 3)
+	sb.content_margin_left = 16
+	sb.content_margin_right = 16
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 12
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.position = Vector2(930, 380)
+	panel.custom_minimum_size = Vector2(320, 0)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	panel.add_child(v)
+	v.add_child(Style.label("ENDINGS FOUND  %d / %d" % [seen.size(), ENDINGS.size()], 18, Style.LILAC_DARK, Style.ui_font(900)))
+	for e in ENDINGS:
+		var found: bool = e[0] in seen
+		v.add_child(Style.label(e[1] if found else "???", 16, Style.INK if found else Color(0.45, 0.4, 0.55), Style.ui_font(900)))
+		if not found:
+			var hint := Style.label(e[2], 13, Color(0.45, 0.4, 0.55), Style.ui_italic(600))
+			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			hint.custom_minimum_size = Vector2(288, 0)
+			v.add_child(hint)
+	return panel

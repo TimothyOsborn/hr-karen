@@ -46,6 +46,7 @@ static func merge(common: Dictionary, chapter: Dictionary) -> Dictionary:
 	c["verbs"] = c["verbs"].map(func(id): return {"id": id, "label": common["verbs"][id]["label"]})
 	if c.has("debate"):
 		c["debate"]["moves"] = c["debate"]["moves"].map(func(id): return {"id": id, "label": common["moves"][id]})
-	if not c.has("pause_manager"):
-		c["pause_manager"] = common["pause_manager"]
+	for key in ["pause_manager", "idle_barks", "tabout_bark"]:
+		if not c.has(key):
+			c[key] = common[key]
 	return c

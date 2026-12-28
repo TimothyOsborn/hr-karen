@@ -1,7 +1,8 @@
 {
   "id": "town_hall",
   "title": "Chapter 1: Town Hall",
-  "sequence": ["card", "room", "rename_game", "debate", "review"],
+  "sequence": ["card", "room", "rename_game", "debate", "review", "stinger"],
+  "stinger": {"slides": [{"bg": "res://assets/art/townhall_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon_boss.png", "feet": [960, 700], "scale": 1.0}, {"tex": "res://assets/art/raccoon.png", "feet": [1130, 700], "scale": 0.85, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 2", "title": "The Courthouse", "text": "No break-in required. The doors had been renamed 'Welcome Gaps'.", "width": 640, "y": 150}, "lines": [{"who": "raccoon_boss", "text": "We didn't break in. We were INCLUDED."}]}]},
   "impact_goal": 3,
   "card": {
     "number": "CHAPTER ONE",

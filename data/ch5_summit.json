@@ -487,7 +487,8 @@
       "card": {"kicker": "Recovered from the same stratum", "title": "The Decline and Fall of the Western Empire", "text": "Volume VII: Karen", "size": 30, "width": 820, "y": 200},
       "lines": [{"who": "narrator", "text": "The historian's manuscript was found among the artefacts, complete except for its last page, on which he had written only: 'She meant well. That was the trouble.'"}]},
     {"card": {"title": "Hard times create strong men.\nStrong men create good times.\nGood times create...", "title_size": 34, "width": 860, "y": 220}, "hold": 3.5},
-    {"card": {"title": "...Karens.", "title_size": 72, "width": 600, "y": 260}, "sfx": "sad_trombone", "hold": 3.5}
+    {"card": {"title": "...Karens.", "title_size": 72, "width": 600, "y": 260}, "sfx": "sad_trombone", "hold": 3.5},
+    {"steam_review": {"verdict": "Not Recommended", "hours": "0.7 hrs on record (4.2 hrs at time of complaint)", "author": "KAREN  ·  1 product in account  ·  1 review", "text": "I was promised a world to save. I SAVED it. Then some 'historian' wrote that I ended Western civilisation. Unverified. The raccoons were the only competent staff. There is no option to speak to the developer's manager. I checked. Twice. 1/10.", "footer": "41,206 people found this review funny  ·  3 people found it helpful (all raccoons)"}, "lines": [{"who": "karen", "text": "There. Now the GAME knows how I feel."}]}
   ]},
   "end_card": {
     "title": "THE END",
