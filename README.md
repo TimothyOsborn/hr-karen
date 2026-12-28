@@ -19,7 +19,8 @@ started.
   refuses (with a joke) until another fix has gone in first, e.g. the tip jar can't be abolished
   while the espresso machine is still judging you. The Impact Dashboard counts *Fixes found*.
   Each room also hides a **raccoon receipt** that only exists in the Reality Lens (`Tab`) once
-  its heist has started; file a complaint about it to collect it. The room score rewards fixes
+  its heist has started. Collect it with the right verb (each chapter wants a different one;
+  looking at the raccoon hints which). The room score rewards fixes
   found, few wasted actions and the receipt.
 - **Debate.** Each boss argument has a *tell*: a word or phrase that the right move answers, shown
   as a small tag under each move button (*since / tradition* → *That's Problematic*). You have 8
