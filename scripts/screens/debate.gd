@@ -551,7 +551,8 @@ func _escorted_out() -> void:
 	_karen.z_index = 2
 	_set_karen("escorted")
 	var lift := create_tween().set_parallel(true)
-	lift.tween_property(_karen, "position", Vector2(480, 470), 0.35).set_trans(Tween.TRANS_BACK)
+	lift.tween_property(_karen, "position", Vector2(470, 560), 0.35).set_trans(Tween.TRANS_BACK)
+	lift.tween_property(_karen, "modulate", Color.WHITE, 0.2)
 	await lift.finished
 	badge.queue_free()
 	# Freeze frame on the plank, then the stamp lands on her.
@@ -568,7 +569,7 @@ func _escorted_out() -> void:
 	stamp.add_theme_constant_override("outline_size", 18)
 	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stamp.size = Vector2(1280, 150)
-	stamp.position = Vector2(0, 150)
+	stamp.position = Vector2(0, 70)
 	stamp.pivot_offset = Vector2(640, 75)
 	stamp.rotation_degrees = -8
 	stamp.scale = Vector2(2.5, 2.5)
@@ -578,7 +579,7 @@ func _escorted_out() -> void:
 	var tally := Style.label("Times escorted out: %d" % GameState.stat("escorts"), 22, Color.WHITE, Style.ui_font(900))
 	tally.add_theme_color_override("font_outline_color", Style.BLOOD)
 	tally.add_theme_constant_override("outline_size", 8)
-	tally.position = Vector2(500, 300)
+	tally.position = Vector2(820, 640)
 	add_child(tally)
 	var retry := Style.button(RETURNS[mini(_escorts - 1, RETURNS.size() - 1)], 26, Style.BLOOD)
 	retry.position = Vector2(500, 620)

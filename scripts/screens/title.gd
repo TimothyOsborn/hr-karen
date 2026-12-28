@@ -94,6 +94,7 @@ func _ready() -> void:
 		if b != start and b != quit:
 			b.add_theme_stylebox_override("focus", Style.panel(Style.CREAM, 14, Style.LILAC_DARK, 3))
 	start.grab_focus.call_deferred()
+	GameState.trace("title_buttons " + ",".join(buttons.get_children().map(func(b): return b.text.get_slice(":", 0))))
 	var gallery := _gallery()
 	gallery.hide()
 	add_child(gallery)
