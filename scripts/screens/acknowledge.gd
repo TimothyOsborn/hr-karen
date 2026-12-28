@@ -24,6 +24,9 @@ var _need := 1.0
 var _idle := 0.0
 var _elapsed := 0.0
 var _crowd := 0
+var _crowd_start := 1
+## Silhouettes in the stalls, in the order they walk out.
+var _heads: Array[Control] = []
 var _was_holding := false
 var _armed := false
 var _zone := 0.3
@@ -40,6 +43,7 @@ func _init(content: Dictionary) -> void:
 	g = data["acknowledge"]
 	Style.full_rect(self)
 	_crowd = int(g.get("audience", 4000))
+	_crowd_start = maxi(1, _crowd)
 
 
 func _ready() -> void:
@@ -70,6 +74,7 @@ func _ready() -> void:
 	hint.position = Vector2(PANEL.position.x, 100)
 	add_child(hint)
 
+	_build_crowd()
 	var panel := PanelContainer.new()
 	var sb := Style.panel(Color(1, 1, 1, 0.96), 16, Style.LILAC, 3)
 	sb.content_margin_left = 30
@@ -266,3 +271,40 @@ func _update_hud() -> void:
 	else:
 		_clock.text = "Keynote overdue by %dh %02dm" % [minutes / 60, minutes % 60]
 	_audience.text = "Audience: %s" % String.num_int64(_crowd)
+	var keep := ceili(_heads.size() * float(_crowd) / _crowd_start)
+	for i in range(keep, _heads.size()):
+		var h := _heads[i]
+		if h.has_meta("gone"):
+			continue
+		h.set_meta("gone", true)
+		var t := create_tween().set_parallel(true)
+		t.tween_property(h, "position:x", h.position.x + (380.0 if h.position.x > 800 else -380.0), 1.2).set_delay(randf() * 0.4)
+		t.tween_property(h, "modulate:a", 0.0, 1.2).set_delay(randf() * 0.4)
+
+
+func _build_crowd() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for row in 3:
+		for col in 18:
+			var x := 340.0 + col * 52.0 + (26.0 if row % 2 else 0.0) + rng.randf_range(-6, 6)
+			var y := 618.0 + row * 34.0 + rng.randf_range(-4, 4)
+			var shade := Color(0.13, 0.1, 0.19).lerp(Color(0.2, 0.16, 0.27), row / 2.0)
+			var person := Control.new()
+			person.position = Vector2(x, y)
+			person.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var head := Panel.new()
+			head.add_theme_stylebox_override("panel", Style.panel(shade, 18, Color.TRANSPARENT, 0, false))
+			head.size = Vector2(34, 38)
+			head.position = Vector2(8, 0)
+			head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var body := Panel.new()
+			body.add_theme_stylebox_override("panel", Style.panel(shade, 20, Color.TRANSPARENT, 0, false))
+			body.size = Vector2(52, 60)
+			body.position = Vector2(-1, 30)
+			body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			person.add_child(body)
+			person.add_child(head)
+			add_child(person)
+			_heads.append(person)
+	_heads.shuffle()
