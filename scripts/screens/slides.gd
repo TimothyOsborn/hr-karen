@@ -287,7 +287,7 @@ func _steam_review(r: Dictionary) -> Control:
 	who.add_child(Style.label(r.get("verdict", "Not Recommended"), 26, Color("d6d7d8"), Style.ui_font(800)))
 	var stats := _review_stats()
 	who.add_child(Style.label(String(r.get("hours", "")).format(stats), 15, Color("8f98a0"), Style.ui_font(700)))
-	v.add_child(Style.label(r.get("author", ""), 14, Color("66c0f4"), Style.ui_font(800)))
+	v.add_child(Style.label(String(r.get("author", "")).format(stats), 14, Color("66c0f4"), Style.ui_font(800)))
 	var body := Style.label(String(r["text"]).format(stats), 20, Color("acb2b8"), Style.ui_font(600))
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.custom_minimum_size = Vector2(790, 0)

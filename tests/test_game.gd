@@ -227,6 +227,10 @@ func _check_slides(where: String, slides: Array, speakers: Dictionary) -> void:
 		for p in s.get("props", []):
 			check(ResourceLoader.exists(p["tex"]), "%s: missing slide prop %s" % [where, p["tex"]])
 		check(s.has("lines") or s.has("card") or s.has("title") or s.has("steam_review"), "%s: a slide needs lines, a card, a title or a review" % where)
+		if s.has("steam_review"):
+			var stats := {"streamer": "x", "Streamer": "x", "streamers": "x", "hours": 1, "complaint_hours": 1, "escorts": 0, "grade": "A", "receipts": 6, "escort_line": "x"}
+			for key in s["steam_review"]:
+				check(not String(s["steam_review"][key]).format(stats).contains("{"), "%s: unfilled placeholder in steam_review.%s" % [where, key])
 
 
 func _all_lines(e: Dictionary) -> Array:
