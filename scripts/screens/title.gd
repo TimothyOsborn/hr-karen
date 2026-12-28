@@ -3,9 +3,11 @@ extends Control
 
 signal finished(next: String)
 
-## {"subtitle": String, "continue": chapter title to resume, or ""}
-## The ending gallery reads GameState.records, which persist across runs.
+## {"subtitle": String, "continue": chapter title to resume, or "", "chapters": [{id, title}]}
+## The ending gallery, receipts and chapter select read GameState.records, which persist across runs.
 var data: Dictionary
+var _buttons: VBoxContainer
+var _select: PanelContainer
 
 
 func _init(content: Dictionary) -> void:
@@ -38,6 +40,7 @@ func _ready() -> void:
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	logo.add_child(sub)
 	var buttons := VBoxContainer.new()
+	_buttons = buttons
 	buttons.position = Vector2(560, 390)
 	buttons.custom_minimum_size = Vector2(200, 0)
 	buttons.add_theme_constant_override("separation", 12)
@@ -51,6 +54,10 @@ func _ready() -> void:
 		buttons.add_child(cont)
 		buttons.position.x = 640 - 150
 		buttons.custom_minimum_size.x = 300
+	if not GameState.records["best"].is_empty() and data.has("chapters"):
+		var sel := Style.button("Chapter Select", 18, Style.LILAC)
+		sel.pressed.connect(_open_select)
+		buttons.add_child(sel)
 	var quit := Style.button("Quit", 20, Color("8a7fa8"))
 	quit.pressed.connect(func(): get_tree().quit())
 	buttons.add_child(quit)
@@ -97,4 +104,52 @@ func _gallery() -> Control:
 			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			hint.custom_minimum_size = Vector2(288, 0)
 			v.add_child(hint)
+	var receipts: Array = GameState.records.get("receipts", [])
+	var r := Style.label("RACCOON RECEIPTS  %d / %d" % [receipts.size(), data.get("chapters", []).size()], 15, Style.LILAC_DARK, Style.ui_font(900))
+	v.add_child(r)
+	if receipts.is_empty():
+		var rh := Style.label("Some things only show up in the Reality Lens.", 13, Color(0.45, 0.4, 0.55), Style.ui_italic(600))
+		rh.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		rh.custom_minimum_size = Vector2(288, 0)
+		v.add_child(rh)
 	return panel
+
+
+## Replay any chapter that has been reached, with its best Damage Grade and receipt shown.
+func _open_select() -> void:
+	_buttons.hide()
+	_select = PanelContainer.new()
+	var sb := Style.panel(Color(1, 1, 1, 0.95), 18, Style.LILAC_DARK, 3)
+	sb.content_margin_left = 18
+	sb.content_margin_right = 18
+	sb.content_margin_top = 12
+	sb.content_margin_bottom = 14
+	_select.add_theme_stylebox_override("panel", sb)
+	_select.position = Vector2(430, 300)
+	_select.custom_minimum_size = Vector2(420, 0)
+	add_child(_select)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	_select.add_child(v)
+	v.add_child(Style.label("CHAPTER SELECT (practice: no endings, no save)", 14, Style.LILAC_DARK, Style.ui_font(900)))
+	var best: Dictionary = GameState.records["best"]
+	var receipts: Array = GameState.records.get("receipts", [])
+	var first: Button = null
+	for i in data["chapters"].size():
+		var c: Dictionary = data["chapters"][i]
+		var reached: bool = i == 0 or best.has(data["chapters"][i - 1]["id"])
+		var grade: String = GameState.grade(float(best[c["id"]])) if best.has(c["id"]) else "-"
+		var b := Style.button("%s    %s%s" % [c["title"], grade, "   + receipt" if c["id"] in receipts else ""], 16, Style.LILAC if reached else Color("b0a8c4"))
+		b.disabled = not reached
+		b.pressed.connect(func(): finished.emit("chapter:%d" % i))
+		v.add_child(b)
+		if first == null and reached:
+			first = b
+	var back := Style.button("Back", 16, Color("8a7fa8"))
+	back.pressed.connect(func():
+		_select.queue_free()
+		_buttons.show()
+		_buttons.get_child(0).grab_focus())
+	v.add_child(back)
+	if first:
+		first.grab_focus.call_deferred()

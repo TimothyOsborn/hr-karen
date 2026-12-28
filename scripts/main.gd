@@ -112,7 +112,20 @@ func goto(target: String) -> void:
 			Audio.stop_music()
 			_switch("title", _title_content())
 		_:
-			_switch(target, chapters[chapter])
+			if target.begins_with("chapter:"):
+				_practice(int(target.trim_prefix("chapter:")))
+			else:
+				_switch(target, chapters[chapter])
+
+
+## Chapter select: earlier chapters are fast-forwarded and the run is a practice run, so it keeps
+## scores and bests but never touches the save or the endings gallery.
+func _practice(index: int) -> void:
+	GameState.reset()
+	GameState.practice = true
+	for i in index:
+		_fast_forward(chapters[i], true)
+	_enter(index, 0)
 
 
 func _enter(index: int, at_step: int) -> void:
@@ -123,7 +136,8 @@ func _enter(index: int, at_step: int) -> void:
 func _begin_chapter(index: int) -> void:
 	var c: Dictionary = chapters[index]
 	GameState.start_chapter(index, int(c.get("impact_goal", 3)), c["room"].get("productivity_label", "Output / hour"))
-	GameState.save_game()
+	if not GameState.practice:
+		GameState.save_game()
 
 
 func _show(index: int, at_step: int) -> void:
@@ -161,6 +175,7 @@ func _title_content() -> Dictionary:
 	return {
 		"subtitle": "%d chapters  ·  4 endings  ·  1 manager" % chapters.size(),
 		"continue": chapters[saved]["title"] if saved > 0 and saved < chapters.size() else "",
+		"chapters": chapters.map(func(c): return {"id": c["id"], "title": c["title"]}),
 	}
 
 
