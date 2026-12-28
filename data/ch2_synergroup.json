@@ -351,7 +351,7 @@
         "answer": "your_manager",
         "win": [
           {"who": "karen", "text": "I'd like to speak to YOUR manager, Dale."},
-          {"who": "shareholders", "text": "My chart's going UP, Dale. Yours is going DOWN. Funny how the chart I drew agrees with me. Who pays your accountant, Dale? YOU do. Follow the money."},
+          {"who": "shareholders", "text": "Dale. Her chart is going UP. Yours is going DOWN. Explain."},
           {"who": "dale", "text": "Because mine is MONEY."},
           {"who": "shareholders", "text": "Sounds problematic, Dale."}
         ],
