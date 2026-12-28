@@ -52,12 +52,12 @@ func _ready() -> void:
 	sticker.position = Vector2(520, 230)
 	sticker.rotation_degrees = 8
 	logo.add_child(sticker)
-	var sub := Style.label(data.get("subtitle", ""), 20, Color.WHITE, Style.serif_font(600))
-	sub.add_theme_color_override("font_outline_color", Style.INK)
-	sub.add_theme_constant_override("outline_size", 6)
+	var sub := Style.label(data.get("subtitle", ""), 20, Color.WHITE, Style.ui_font(800))
+	sub.add_theme_stylebox_override("normal", Style.panel(Color(Style.INK, 0.88), 17, Color.TRANSPARENT, 0, false))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.size = Vector2(700, 30)
-	sub.position = Vector2(0, 280)
+	sub.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	sub.size = Vector2(420, 36)
+	sub.position = Vector2(110, 286)
 	logo.add_child(sub)
 	var buttons := VBoxContainer.new()
 	_buttons = buttons
