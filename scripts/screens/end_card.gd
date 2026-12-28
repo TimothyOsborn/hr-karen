@@ -89,7 +89,6 @@ func _share_card(overall: float) -> Control:
 	card.add_theme_stylebox_override("panel", sb)
 	card.position = Vector2(800, 70)
 	card.custom_minimum_size = Vector2(440, 0)
-	card.rotation_degrees = 2
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	card.add_child(v)
