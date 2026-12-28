@@ -48,6 +48,7 @@ func _ready() -> void:
 	_fade.z_index = 100
 	add_child(_fade)
 	_build_pause()
+	GameState.apply_settings()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--start="):
 			_dev_start(arg.trim_prefix("--start="))
@@ -244,7 +245,7 @@ func _build_pause() -> void:
 	var sub := Style.label("The game is paused. So is civilisation, briefly.", 16, Style.INK, Style.ui_font(600))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(sub)
-	for spec in [["Resume", _toggle_pause], ["Speak to the Manager", _speak_to_manager], ["Quit to Title", _quit_to_title], ["Quit Game", func(): get_tree().quit()]]:
+	for spec in [["Resume", _toggle_pause], ["Settings", func(): _pause.add_child(SettingsPanel.new())], ["Speak to the Manager", _speak_to_manager], ["Quit to Title", _quit_to_title], ["Quit Game", func(): get_tree().quit()]]:
 		var b := Style.button(spec[0], 20, Style.LILAC_DARK)
 		b.pressed.connect(spec[1])
 		v.add_child(b)
@@ -274,7 +275,7 @@ func _speak_to_manager() -> void:
 	_manager_lines += 1
 	GameState.meta += 1
 	var count: Array = ["", " (That's ONE.)", " (That's TWO.)", " (That's THREE. Something has changed.)"]
-	_pause_line.text = lines[mini(_manager_lines - 1, lines.size() - 1)] + (count[_manager_lines] if _manager_lines < count.size() else "")
+	_pause_line.text = String(lines[mini(_manager_lines - 1, lines.size() - 1)]).format(GameState.streamer_vars()) + (count[_manager_lines] if _manager_lines < count.size() else "")
 	Audio.play("blip_karen")
 
 

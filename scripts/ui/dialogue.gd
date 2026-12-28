@@ -113,7 +113,9 @@ func play(lines: Array, vars := {}) -> void:
 
 func _show_line(line: Dictionary, vars: Dictionary) -> void:
 	var who: String = line.get("who", "system")
-	var text: String = String(line.get("text", "")).format(vars)
+	var all := GameState.streamer_vars()
+	all.merge(vars, true)
+	var text: String = String(line.get("text", "")).format(all)
 	var spk: Dictionary = speakers.get(who, speakers.get("system", {}))
 	var label: RichTextLabel
 	var delay := CHAR_DELAY
@@ -144,7 +146,7 @@ func _show_line(line: Dictionary, vars: Dictionary) -> void:
 		label.visible_characters = shown
 		if blip != "" and shown % 4 == 1:
 			Audio.play(blip, float(spk.get("pitch", 1.0)) * randf_range(0.95, 1.05), -6.0)
-		await get_tree().create_timer(delay).timeout
+		await get_tree().create_timer(delay / float(GameState.settings["text_speed"])).timeout
 	label.visible_characters = -1
 	_typing = false
 	GameState.trace("line " + who)

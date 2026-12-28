@@ -304,10 +304,14 @@ func _steam_review(r: Dictionary) -> Control:
 func _review_stats() -> Dictionary:
 	var hours := Time.get_ticks_msec() / 3600000.0
 	var overall := GameState.overall_score()
-	return {
+	var escorts := GameState.stat("escorts")
+	var stats := GameState.streamer_vars()
+	stats.merge({
 		"hours": "%.1f" % hours,
 		"complaint_hours": "%.1f" % (hours * 6.0),
-		"escorts": GameState.stat("escorts"),
+		"escorts": escorts,
 		"grade": GameState.grade(overall) if overall >= 0.0 else "C",
 		"receipts": GameState.records.get("receipts", []).size(),
-	}
+		"escort_line": "Never escorted out once, which proves the raccoons were scared of me." if escorts == 0 else "Escorted out %d time%s by raccoon security. Unprovoked." % [escorts, "" if escorts == 1 else "s"],
+	})
+	return stats

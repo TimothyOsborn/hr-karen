@@ -173,7 +173,7 @@ func _play_item(i: int) -> void:
 	rng.seed = 7919 + i
 	_need = float(it.get("hold", 1.4)) * rng.randf_range(0.75, 1.25)
 	var t := clampf(float(i) / maxf(1.0, g["items"].size() - 1.0), 0.0, 1.0)
-	_zone = clampf(float(it.get("window", lerpf(0.40, 0.14, t))) / _need, 0.06, 0.5)
+	_zone = clampf(float(it.get("window", lerpf(0.40, 0.14, t))) * GameState.timer_scale() / _need, 0.06, 0.5)
 	_held = 0.0
 	_idle = 0.0
 	_meter.value = 0.0

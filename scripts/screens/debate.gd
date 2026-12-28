@@ -132,7 +132,7 @@ func _ready() -> void:
 	_timer_bar.show_percentage = false
 	_timer_bar.position = Vector2(560, 390)
 	_timer_bar.size = Vector2(570, 20)
-	_timer_bar.max_value = ANSWER_TIME
+	_timer_bar.max_value = _answer_time()
 	_timer_bar.add_theme_stylebox_override("background", Style.panel(Color(0, 0, 0, 0.45), 8, Color.WHITE, 2, false))
 	_timer_bar.add_theme_stylebox_override("fill", Style.panel(Style.MINT, 8, Color.WHITE, 0, false))
 	_timer_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -215,7 +215,7 @@ func _show_moves(on: bool) -> void:
 	_prompt.visible = on
 	_timer_bar.visible = on
 	_timing = on
-	_time_left = ANSWER_TIME
+	_time_left = _answer_time()
 	_argument.get_parent().visible = on
 	if on:
 		for b in _moves.get_children():
@@ -247,7 +247,7 @@ func _run() -> void:
 			_show_moves(true)
 			GameState.trace("debate_moves")
 			var move: String = await _move_chosen
-			var took := ANSWER_TIME - _time_left
+			var took := _answer_time() - _time_left
 			_show_moves(false)
 			Audio.play("click")
 			if d.get("consume_moves", false) and move != "" and not move in later:
@@ -424,7 +424,7 @@ func _process(delta: float) -> void:
 	_time_left -= delta
 	_timer_bar.value = _time_left
 	var fill := _timer_bar.get_theme_stylebox("fill") as StyleBoxFlat
-	fill.bg_color = Style.MINT if _time_left > ANSWER_TIME * 0.35 else Style.BLOOD
+	fill.bg_color = Style.MINT if _time_left > _answer_time() * 0.35 else Style.BLOOD
 	if _time_left <= 0.0:
 		_timing = false
 		_move_chosen.emit("")
@@ -563,3 +563,7 @@ func _wet_floor() -> Control:
 	p.rotation_degrees = 5
 	add_child(p)
 	return p
+
+
+func _answer_time() -> float:
+	return ANSWER_TIME * GameState.timer_scale()

@@ -250,7 +250,7 @@ func _process(delta: float) -> void:
 	if _state != "calling":
 		return
 	var r: Dictionary = rungs[_index]
-	_patience -= delta / float(r["patience"])
+	_patience -= delta / (float(r["patience"]) * GameState.timer_scale())
 	_outrage = maxf(0.0, _outrage - OUTRAGE_DECAY * delta)
 	_patience_bar.value = _patience
 	_outrage_bar.value = _outrage

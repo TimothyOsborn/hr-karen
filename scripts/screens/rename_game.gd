@@ -152,7 +152,7 @@ func _play_sign(i: int) -> void:
 	_old.add_theme_font_size_override("font_size", 46)
 	_sign.rotation = 0.0
 	_pop.text = ""
-	_time_total = float(s["time"])
+	_time_total = float(s["time"]) * (GameState.timer_scale() if i < g["signs"].size() - 1 else 1.0)
 	_time_left = _time_total
 	_render()
 	Audio.play("ring", 1.4, -10.0)

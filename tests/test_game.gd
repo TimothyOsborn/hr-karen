@@ -25,6 +25,7 @@ func _initialize() -> void:
 	_test_endings(state)
 	_test_save_round_trip(state)
 	_test_scores(state)
+	_test_settings(state)
 	_test_scripts_compile("res://scripts")
 	state.free()
 	print("%s: %d failure(s) across %d chapter(s)" % ["FAIL" if failures else "PASS", failures, chapters.size()])
@@ -318,3 +319,18 @@ func _test_scores(s: Node) -> void:
 	check(s.grade(91.0) == "A", "S should need 92")
 	s.reset()
 	check(s.scores.is_empty(), "reset should clear scores")
+
+
+func _test_settings(s: Node) -> void:
+	var saved: Dictionary = s.settings.duplicate()
+	s.settings["relaxed"] = true
+	check(is_equal_approx(s.timer_scale(), 1.5), "Relaxed Timers should stretch timers 1.5x")
+	var before: Dictionary = s.records["best"].duplicate()
+	check(not s.record_best("prologue", 1000.0) and s.records["best"] == before, "relaxed runs must not set personal bests")
+	s.settings["relaxed"] = false
+	check(is_equal_approx(s.timer_scale(), 1.0), "normal timers")
+	s.settings["streamer"] = ""
+	check(s.streamer_vars()["Streamer"] == "You" and s.streamer_vars()["streamers"] == "your", "an empty streamer name falls back to 'you'")
+	s.settings["streamer"] = "Dee"
+	check("{Streamer} tabbed out.".format(s.streamer_vars()) == "Dee tabbed out." and s.streamer_vars()["streamers"] == "Dee's", "streamer name substitution")
+	s.settings = saved

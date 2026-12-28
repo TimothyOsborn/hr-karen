@@ -70,6 +70,9 @@ func _stamps() -> void:
 	if best:
 		lines.append("NEW PERSONAL BEST")
 		sizes.append(14)
+	if GameState.settings["relaxed"]:
+		lines.append("RELAXED TIMERS")
+		sizes.append(14)
 	_stamp(lines, sizes, Vector2(985, 392), -9.0)
 	GameState.trace("grade %s" % GameState.grade(score))
 

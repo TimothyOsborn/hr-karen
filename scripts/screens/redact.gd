@@ -214,7 +214,7 @@ func _play_passage(i: int) -> void:
 	for j in _words.size():
 		var r := _words[j].get_global_rect()
 		GameState.trace("word %d %d %d %d" % [i, j, int(r.get_center().x), int(r.get_center().y)])
-	_time_total = float(p.get("time", g.get("time", 12.0)))
+	_time_total = float(p.get("time", g.get("time", 12.0))) * GameState.timer_scale()
 	_time_left = _time_total
 	_active = true
 	GameState.trace("passage %d" % i)

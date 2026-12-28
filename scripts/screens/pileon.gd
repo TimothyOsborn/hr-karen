@@ -17,6 +17,7 @@ const LANE_GLYPHS := ["<\nA", "v\nS", ">\nD"]
 const LANE_COLORS := ["f7b89a", "8fd6c1", "b79ce0"]
 const PAD := 76.0
 const WINDOW := 0.13
+const RELAXED_WINDOW := 0.18
 const PERFECT := 0.06
 const FEED := Rect2(40, 96, 560, 500)
 const FEED_MAX := 4
@@ -247,7 +248,7 @@ func _process(_delta: float) -> void:
 			n["node"] = _make_note(n)
 		var node: Control = n["node"]
 		node.position.x = HIT_X - PAD / 2.0 + dt / n["travel"] * (SPAWN_X - HIT_X)
-		if dt < -WINDOW:
+		if dt < -_window():
 			if n["heart"]:
 				_spare(n)
 			else:
@@ -357,7 +358,7 @@ func _update_counter() -> void:
 func _press(lane: int) -> void:
 	var now := _now()
 	var best: Dictionary = {}
-	var best_err := WINDOW + 1.0
+	var best_err := _window() + 1.0
 	for n in _notes:
 		if n["done"] or n["lane"] != lane:
 			continue
@@ -365,7 +366,7 @@ func _press(lane: int) -> void:
 		if err < best_err:
 			best_err = err
 			best = n
-	if not best.is_empty() and best_err <= WINDOW:
+	if not best.is_empty() and best_err <= _window():
 		if best["heart"]:
 			_dunk_heart(best)
 		else:
@@ -394,3 +395,7 @@ func _input(event: InputEvent) -> void:
 				_press(lane)
 				get_viewport().set_input_as_handled()
 				return
+
+
+func _window() -> float:
+	return RELAXED_WINDOW if GameState.settings["relaxed"] else WINDOW

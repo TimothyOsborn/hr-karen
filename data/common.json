@@ -37,17 +37,18 @@
     [{"who": "karen", "text": "Are you reading this out loud? Do my voice."}, {"who": "karen", "text": "...Not like THAT."}],
     [{"who": "karen", "text": "Hello? I'm on a CLOCK. Belonging doesn't scale itself."}],
     [{"who": "karen", "text": "If you're streaming this, tell chat I said hi. Then tell chat I'd like to speak to THEIR manager."}],
-    [{"who": "karen", "text": "I can see you not clicking. That's a choice. I'm noting it."}],
-    [{"who": "karen", "text": "Fine. I'll just stand here. Being right. Unacknowledged."}]
+    [{"who": "karen", "text": "I can see {streamer} not clicking. That's a choice. I'm noting it."}],
+    [{"who": "karen", "text": "Fine. I'll just stand here. Being right. Unacknowledged."}],
+    [{"who": "karen", "text": "{Streamer}. Yes, YOU. Chat can hear me. Click something."}]
   ],
   "tabout_bark": [
-    {"who": "karen", "text": "You tabbed out. While I was MID-CRUSADE."},
+    {"who": "karen", "text": "{Streamer} tabbed out. While I was MID-CRUSADE."},
     {"who": "karen", "text": "What was it? Another game? Is she prettier than me? Does she have a CLIPBOARD?"}
   ],
   "pause_manager": [
     "KAREN: I'd like to speak to the manager of this pause menu.",
     "KAREN: Hello? I KNOW someone designed this. I can see the rounded corners.",
-    "KAREN: Fine. I'm leaving a one-star review of the concept of pausing.",
+    "KAREN: Fine. {Streamer} can expect a one-star review of the concept of pausing.",
     "THE CHRONICLE: The historian notes, with some alarm, that she has begun to suspect him.",
     "KAREN: Whoever is writing this: I can hear your quill. Put it down. We need to talk."
   ]

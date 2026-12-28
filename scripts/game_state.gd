@@ -12,6 +12,7 @@ const PILLAR_MAX := 5
 const PRODUCTIVITY_BASE := 120.0
 const SAVE_PATH := "user://save.json"
 const RECORDS_PATH := "user://records.json"
+const SETTINGS_PATH := "user://settings.cfg"
 const GRADES := [[92.0, "S"], [78.0, "A"], [58.0, "B"], [38.0, "C"], [0.0, "D"]]
 const SCORE_WEIGHTS := {"room": 0.30, "minigame": 0.35, "debate": 0.35}
 
@@ -48,6 +49,9 @@ var scores := {}
 var records := {"endings": [], "best": {}, "receipts": []}
 # A run started from chapter select: scores count, endings don't.
 var practice := false
+## Player settings, saved apart from the run. `relaxed` makes every timer 1.5x longer, marks grades
+## RELAXED and keeps them out of the personal bests.
+var settings := {"music": 0.8, "sfx": 0.9, "fullscreen": false, "text_speed": 1.0, "relaxed": false, "streamer": ""}
 
 var _trace: FileAccess
 
@@ -57,6 +61,7 @@ func _ready() -> void:
 		if arg.begins_with("--trace="):
 			_trace = FileAccess.open(arg.trim_prefix("--trace="), FileAccess.WRITE)
 	_load_records()
+	_load_settings()
 	reset()
 
 
@@ -276,6 +281,8 @@ static func grade(score: float) -> String:
 
 ## Stores a chapter's score if it beats the best so far; returns true for a new best.
 func record_best(chapter_id: String, score: float) -> bool:
+	if settings["relaxed"]:
+		return false
 	var best: Dictionary = records["best"]
 	if score <= float(best.get(chapter_id, -1.0)):
 		return false
@@ -311,6 +318,44 @@ func record_receipt(chapter_id: String) -> void:
 ## Keeps the highest value seen for a run statistic (best combo and so on).
 func count_max(key: String, value: int) -> void:
 	counts[key] = maxi(int(counts.get(key, 0)), value)
+
+
+func timer_scale() -> float:
+	return 1.5 if settings["relaxed"] else 1.0
+
+
+## The streamer's name for Karen to use, or "you" when none is set.
+func streamer_vars() -> Dictionary:
+	var name: String = settings["streamer"]
+	if name == "":
+		return {"streamer": "you", "Streamer": "You", "streamers": "your"}
+	return {"streamer": name, "Streamer": name, "streamers": name + "'s"}
+
+
+func set_setting(key: String, value) -> void:
+	settings[key] = value
+	apply_settings(key)
+	var cfg := ConfigFile.new()
+	for k in settings:
+		cfg.set_value("settings", k, settings[k])
+	cfg.save(SETTINGS_PATH)
+
+
+func apply_settings(only := "") -> void:
+	if only in ["", "music", "sfx"]:
+		Audio.set_volumes(settings["music"], settings["sfx"])
+	if only == "fullscreen" or (only == "" and settings["fullscreen"]):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if settings["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED)
+
+
+func _load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) != OK:
+		return
+	for k in settings:
+		var v = cfg.get_value("settings", k, settings[k])
+		if typeof(v) == typeof(settings[k]):
+			settings[k] = v
 
 
 func _save_records() -> void:
