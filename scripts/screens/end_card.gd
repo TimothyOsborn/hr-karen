@@ -5,7 +5,14 @@ extends Control
 
 signal finished(next: String)
 
+const RANKS := {"S": "Manager of the World Ending", "A": "Head of Escalations", "B": "Regional Karen", "C": "Karen (Probationary)", "D": "Asked to Leave the Café"}
+const FREQUENT_FLYER := "Raccoon Security Frequent Flyer"
+
 var data: Dictionary
+var _card: Control
+var _card_buttons: Control
+var _card_status: Label
+var _summary := ""
 
 
 func _init(content: Dictionary) -> void:
@@ -95,12 +102,17 @@ func _share_card(overall: float) -> Control:
 	var head := Style.label("KAREN SAVES THE WORLD  ·  MY RUN", 16, Style.LILAC_DARK, Style.ui_font(900))
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(head)
-	var grade := Style.label(GameState.grade(overall), 120, Style.BLOOD, Style.ui_font(900))
+	var letter := GameState.grade(overall)
+	var rank: String = FREQUENT_FLYER if GameState.stat("escorts") >= 3 else RANKS.get(letter, RANKS["D"])
+	var grade := Style.label(letter, 100, Style.BLOOD, Style.ui_font(900))
 	grade.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(grade)
 	var sub := Style.label("DAMAGE GRADE  ·  %d%% harmful" % roundi(overall), 18, Style.INK, Style.ui_font(900))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(sub)
+	var rank_label := Style.label("KAREN RANK: %s" % rank.to_upper(), 17, Style.LILAC_DARK, Style.ui_font(900))
+	rank_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(rank_label)
 	var rows := [
 		["Ending", _ending_title()],
 		["Endings found", "%d / 4" % GameState.records["endings"].size()],
@@ -122,4 +134,39 @@ func _share_card(overall: float) -> Control:
 	var foot := Style.label("Screenshot this. Karen already has.", 14, Color("8a7fa8"), Style.ui_font(800))
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(foot)
+	_summary = "Karen Saves the World · Damage Grade %s (%d%% harmful) · Karen Rank: %s · %s · escorted out %d× · receipts %d/6" % [letter, roundi(overall), rank, _ending_title(), GameState.stat("escorts"), GameState.records.get("receipts", []).size()]
+	_card_buttons = HBoxContainer.new()
+	_card_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	_card_buttons.add_theme_constant_override("separation", 12)
+	var save := Style.button("Save card", 16, Style.LILAC_DARK)
+	save.pressed.connect(_save_card)
+	_card_buttons.add_child(save)
+	var copy := Style.button("Copy", 16, Style.LILAC)
+	copy.pressed.connect(func():
+		DisplayServer.clipboard_set(_summary)
+		_card_status.text = "Copied. Paste it somewhere Karen can see.")
+	_card_buttons.add_child(copy)
+	v.add_child(_card_buttons)
+	_card_status = Style.label("", 12, Color("5a4a6a"), Style.ui_font(700))
+	_card_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_card_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_card_status.custom_minimum_size = Vector2(388, 0)
+	v.add_child(_card_status)
+	_card = card
 	return card
+
+
+## Saves just the card as a PNG in the user folder, with its buttons hidden for the shot.
+func _save_card() -> void:
+	_card_buttons.modulate.a = 0.0
+	_card_status.text = ""
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	_card_buttons.modulate.a = 1.0
+	var k := Vector2(img.get_size()) / get_viewport_rect().size
+	var r := _card.get_global_rect()
+	var region := Rect2i(Vector2i(r.position * k), Vector2i(r.size * k)).intersection(Rect2i(Vector2i.ZERO, img.get_size()))
+	var path := "user://karen-run-%s.png" % Time.get_datetime_string_from_system().replace(":", "").replace("T", "-")
+	var err := img.get_region(region).save_png(path)
+	_card_status.text = ("Saved to %s" % ProjectSettings.globalize_path(path)) if err == OK else "Couldn't save the card. Karen blames the developer."
+	GameState.trace("card_saved")
