@@ -73,7 +73,11 @@ func _ready() -> void:
 	var title := Style.label("THE ESCALATION LADDER", 34, Color.WHITE, Style.ui_font(900))
 	title.position = Vector2(560, 40)
 	add_child(title)
-	var how := Style.label("Hit the ARROWS (or WASD / click the pads) to escalate before they hang up!", 18, Style.MINT, Style.ui_font(800))
+	title.add_theme_color_override("font_outline_color", Style.INK)
+	title.add_theme_constant_override("outline_size", 10)
+	var how := Style.label("Hit the ARROWS (or WASD / click the pads) to escalate before they hang up!", 18, Color.WHITE, Style.ui_font(800))
+	how.add_theme_color_override("font_outline_color", Style.INK)
+	how.add_theme_constant_override("outline_size", 7)
 	how.position = Vector2(560, 88)
 	add_child(how)
 

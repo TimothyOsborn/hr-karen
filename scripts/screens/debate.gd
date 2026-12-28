@@ -373,6 +373,7 @@ func _lose_composure() -> void:
 	var t := create_tween()
 	t.tween_property(_boss, "position:x", _boss_x + push, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(_boss, "scale", Vector2(k * 1.12, k * 0.88), 0.1)
+	t.parallel().tween_property(_boss, "rotation", deg_to_rad(5.0 * (_d["rounds"].size() - _composure)), 0.1)
 	t.tween_property(_boss, "scale", Vector2(k, k), 0.25).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	_boss.modulate = Color(1, 0.9, 0.9).darkened(0.36 * (1.0 - float(_composure) / _d["rounds"].size()))
 	_float_text("-1 COMPOSURE", Vector2(_boss_x - 40, 150), Color("fff176"))
@@ -461,7 +462,7 @@ func _lose_credibility() -> void:
 	_cred -= 1
 	_paint_cred()
 	_karen.modulate = Color(1.0, 0.35, 0.35)
-	create_tween().tween_property(_karen, "modulate", Color.WHITE, 0.5)
+	create_tween().tween_property(_karen, "modulate", _flush(), 0.5)
 	var barks: Array = data.get("strike_barks", [])
 	if _cred > 0 and not barks.is_empty():
 		_float_text("\"%s\"" % barks[(_wrong + _timeouts) % barks.size()], Vector2(70, 200), Color.WHITE, 22)
@@ -474,6 +475,13 @@ func _lose_credibility() -> void:
 	await _escorted_out()
 	_cred = CREDIBILITY
 	_paint_cred()
+	_karen.modulate = _flush()
+
+
+## Karen stays redder with every strike, so any frame of a debate shows who is losing.
+func _flush() -> Color:
+	var lost := float(CREDIBILITY - _cred)
+	return Color(1.0, 1.0 - 0.14 * lost, 1.0 - 0.16 * lost)
 
 
 ## The fail state: raccoon security lifts Karen like a plank and the frame freezes on it. More

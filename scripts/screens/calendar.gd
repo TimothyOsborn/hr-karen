@@ -195,8 +195,8 @@ func _play_block(i: int) -> void:
 	_hours = int(b["hours"])
 	_warning.visible = i < _big
 	var blocks: Array = g["blocks"]
-	var then := blocks.slice(i + 1, i + 3).map(func(x): return "%s (%dh)" % [x["name"], int(x["hours"])])
-	_next_label.text = "Next: %s  ·  %d h" % [b["name"], int(b["hours"])] + ("\nThen: " + ",  ".join(then) if not then.is_empty() else "")
+	var then := blocks.slice(i + 1, i + 3).map(func(x): return "%d h" % int(x["hours"]))
+	_next_label.text = "Next: %s  ·  %d h" % [b["name"], int(b["hours"])] + ("\nAfter that: " + ", then ".join(then) if not then.is_empty() else "")
 	var t := float(i) / maxf(1.0, blocks.size() - 1.0)
 	_time_total = lerpf(float(g.get("time", 6.0)), float(g.get("time_end", g.get("time", 6.0))), t) * GameState.timer_scale()
 	_time_left = _time_total
