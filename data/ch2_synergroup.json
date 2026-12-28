@@ -338,7 +338,7 @@
         }
       },
       {
-        "argument": "We hired Jo because she was the best at the job. That's the entire point of hiring someone.",
+        "argument": "We hired Jo because she was the best at the job. That's the entire point of hiring someone. And don't cry about it, Karen. Crying isn't your job.", "preempt": "tears",
         "answer": "problematic",
         "win": [
           {"who": "karen", "text": "'BEST'? Ranking people is violence, Dale. Problematic."},

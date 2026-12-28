@@ -347,7 +347,7 @@
         }
       },
       {
-        "argument": "The father runs to his son before the boy has even finished apologising. That's grace. You don't earn it. That's the whole point of it.",
+        "argument": "The father runs to his son before the boy has even finished apologising. That's grace. You don't earn it. And no, love, there isn't a study on it. I checked.", "preempt": "research",
         "answer": "your_manager",
         "win": [
           {"who": "karen", "text": "Forgiveness with no HR process? I'd like to speak to YOUR manager."},

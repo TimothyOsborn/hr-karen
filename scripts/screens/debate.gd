@@ -244,11 +244,13 @@ func _run() -> void:
 		while true:
 			await dialogue.play([{"who": boss["speaker"], "text": round["argument"]}])
 			_argument.text = "%s: \"%s\"" % [boss["label"], round["argument"]]
+			_preempt(round.get("preempt", ""))
 			_show_moves(true)
 			GameState.trace("debate_moves")
 			var move: String = await _move_chosen
 			var took := _answer_time() - _time_left
 			_show_moves(false)
+			_preempt("")
 			Audio.play("click")
 			if d.get("consume_moves", false) and move != "" and not move in later:
 				_retire(move)
@@ -292,6 +294,24 @@ func _retire(move: String) -> void:
 			b.set_meta("locked", true)
 			b.disabled = true
 			b.text = "RECORDED: %s" % b.get_meta("label")
+
+
+## The boss shuts one move down before Karen can use it, so the player has to read past the
+## obvious keyword. An empty move restores every pre-empted button.
+func _preempt(move: String) -> void:
+	for b in _moves.get_children():
+		if not (b is Button and b.has_meta("label")):
+			continue
+		if b.has_meta("preempted"):
+			b.remove_meta("preempted")
+			b.remove_meta("locked")
+			b.text = b.get_meta("label")
+		if move != "" and _move_id(b) == move and not b.has_meta("locked"):
+			b.set_meta("preempted", true)
+			b.set_meta("locked", true)
+			b.text = "PRE-EMPTED: %s" % b.get_meta("label")
+			GameState.trace("preempt " + move)
+			_float_text("PRE-EMPTED", b.global_position + Vector2(b.size.x / 2.0 - 60, -10), Style.BLOOD)
 
 
 func _move_id(b: Button) -> String:

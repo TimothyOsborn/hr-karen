@@ -112,8 +112,11 @@ func _test_chapter(c: Dictionary) -> void:
 				var told: bool = m["words"].any(func(w): return arg.contains(w))
 				if m["id"] == r["answer"]:
 					check(told, "%s: the argument '%s' has no tell for its answer %s" % [id, r["argument"], m["id"]])
+				elif m["id"] == r.get("preempt", ""):
+					check(told, "%s: the argument '%s' pre-empts %s without its tell" % [id, r["argument"], m["id"]])
 				else:
 					check(not told, "%s: the argument '%s' also shows a tell for %s" % [id, r["argument"], m["id"]])
+			check(r.get("preempt", "") != r["answer"], "%s: a round cannot pre-empt its own answer" % id)
 			check(d.has("boss_fall"), "%s: the debate needs a boss_fall caption" % id)
 
 	if c.has("rename_game"):

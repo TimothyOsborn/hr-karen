@@ -342,7 +342,7 @@
         }
       },
       {
-        "argument": "If an idea cannot survive a single question, perhaps it is not a very good idea.",
+        "argument": "If an idea cannot survive a single question, perhaps it is not a very good idea. And please, Karen, do not tell me a question is a danger.", "preempt": "unsafe",
         "answer": "lived",
         "win": [
           {"who": "karen", "text": "My lived experience, Socrates, is that my ideas are GREAT."},
