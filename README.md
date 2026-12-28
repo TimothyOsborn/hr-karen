@@ -256,6 +256,7 @@ slide shown) so a driver such as `xdotool` can wait on the game instead of guess
 
 ### Credits, licences and AI disclosure
 
+- Developed and published by **Problematic Software**.
 - **All visual art is AI-generated** (prompts in `art/PROMPTS.md`). The Steam store page must
   carry the matching AI content disclosure; see the plan.
 - Music and sound effects are synthesised by `tools/gen_audio.py` (placeholders).

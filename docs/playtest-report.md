@@ -104,6 +104,6 @@ Getting a typical first run to 55 minutes means cutting about 5 minutes. Reading
 7. **Pile-On feed posts are the old, tamer text.** Dex's rewrites were longer than the rhythm lanes allow.
 8. **GRWM has no in-phone captions.** The vertical-video gag would read faster with burned-in captions.
 9. **Steam Deck gaps.** Sensitivity Read is still mouse-only, and Manager Mode (the post-credits mode) is not built.
-10. **Credits placeholder.** The credits still read "[Pseudonymous Studio TBD]". The owner needs to pick a studio name.
+10. **Credits placeholder (resolved).** The owner picked the studio name **Problematic Software**; the credits and README now use it.
 11. **No trailer.** The clips exist (title scream, K.O. blast-off, plank escort, GRWM flip, the walk-out audience); nobody has cut them.
 12. **The round 6 build is unjudged and unrecorded.** The fixes above have previews and one debate clip but no full re-recorded playthrough or critic round. A round 7 with the same panel would confirm whether 7.0 became 8.
