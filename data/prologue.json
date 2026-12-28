@@ -2,7 +2,7 @@
   "id": "prologue",
   "title": "Prologue: The Café",
   "sequence": ["cold_open", "room", "debate", "ladder", "review", "stinger"],
-  "cold_open": {"slides": [{"bg": "res://assets/art/summit_reality.jpg", "tint": "#d8c8c0", "props": [{"tex": "res://assets/art/karen.png", "feet": [430, 710], "scale": 1.15}, {"tex": "res://assets/art/barista.png", "feet": [880, 710], "scale": 1.15, "flip": true}], "lines": [{"who": "karen", "text": "I'd like to speak to the manager."}, {"who": "barista", "text": "Ma'am, the world is ENDING."}, {"who": "karen", "text": "Then I'd like to speak to the manager of the world ending."}]}, {"bg": "res://assets/art/summit_reality.jpg", "tint": "#8c8c8c", "props": [{"tex": "res://assets/art/karen.png", "feet": [430, 710], "scale": 1.15, "modulate": "#b0b0b0"}, {"tex": "res://assets/art/barista.png", "feet": [880, 710], "scale": 1.15, "flip": true, "modulate": "#b0b0b0"}], "freeze": {"target": [430, 300], "radius": 100, "label": "<-- me"}, "sfx": "scratch", "fade": 0.08, "pause": 1.2, "lines": [{"who": "karen", "text": "Yep. That's me. You're probably wondering how I got here."}, {"who": "narrator", "text": "She was not. Nobody was. The historian will explain anyway."}]}, {"card": {"title": "Six chapters earlier.", "title_size": 44, "width": 620, "y": 280}, "hold": 1.8}]},
+  "cold_open": {"slides": [{"bg": "res://assets/art/summit_reality.jpg", "tint": "#d8c8c0", "props": [{"tex": "res://assets/art/karen.png", "feet": [430, 710], "scale": 1.15}, {"tex": "res://assets/art/barista.png", "feet": [880, 710], "scale": 1.15, "flip": true}], "lines": [{"who": "karen", "text": "I'd like to speak to the manager."}, {"who": "barista", "text": "Ma'am, the world is ENDING."}, {"who": "karen", "text": "Then I'd like to speak to the manager of the world ending."}]}, {"bg": "res://assets/art/summit_reality.jpg", "tint": "#8c8c8c", "props": [{"tex": "res://assets/art/karen.png", "feet": [430, 710], "scale": 1.15, "modulate": "#b0b0b0"}, {"tex": "res://assets/art/barista.png", "feet": [880, 710], "scale": 1.15, "flip": true, "modulate": "#b0b0b0"}], "freeze": {"target": [430, 300], "radius": 100, "label": "<-- me"}, "sfx": "scratch", "fade": 0.08, "pause": 1.2, "lines": [{"who": "karen", "text": "Yep. That's me. You're probably wondering how I got here."}, {"who": "narrator", "text": "Nobody was. The historian will explain anyway."}]}, {"card": {"title": "Six chapters earlier.", "title_size": 44, "width": 620, "y": 280}, "hold": 1.8}]},
   "stinger": {"slides": [{"bg": "res://assets/art/cafe_reality.jpg", "tint": "#9a8fb0", "props": [{"tex": "res://assets/art/raccoon.png", "feet": [980, 700], "scale": 1.0, "flip": true}], "title": "MEANWHILE...", "sfx": "whoosh", "card": {"kicker": "RACCOON HEIST No. 1", "title": "The Tip Jar", "text": "Lifted during the menu crisis. Dennis is now Restroom Sovereign.", "width": 640, "y": 150}, "lines": [{"who": "raccoon", "text": "Gratitude was abolished. We're just tidying up."}]}]},
   "speakers": {
     "barista": {"name": "JESS (BARISTA)", "color": "#2f8f78", "blip": "blip_npc", "pitch": 1.25},
@@ -47,11 +47,11 @@
     {"who": "system", "text": "Some things only exist in the Lens. Each chapter hides one raccoon with a receipt. Each wants a different verb."}
   ],
   "hotspots": [
-    {"id": "receipt", "name": "raccoon in a trench coat", "rect": [858, 250, 94, 150], "walk_x": 870, "show_flag": "tipjar_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon in a trench coat. Emotional support animal, obviously. Mine's a clipboard."}]}, "manager": {"lines": [{"who": "raccoon", "text": "I AM management now, ma'am. Of the bins."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me. Are you STEALING that tip jar?"}, {"who": "raccoon", "text": "Redistributing, ma'am. Here's your receipt."}, {"who": "karen", "text": "...Itemised. Finally, someone in this café with standards."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON ISSUES ONLY RECEIPT IN CAFÉ'S FIFTY-YEAR HISTORY"}, "done": [{"who": "karen", "text": "I have the receipt. I'm keeping it. For my records. And my lawyer."}]}}},
+    {"id": "receipt", "name": "raccoon in a trench coat", "rect": [858, 250, 94, 150], "walk_x": 870, "show_flag": "tipjar_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon in a trench coat. Emotional support animal, obviously. Mine's a clipboard."}]}, "manager": {"lines": [{"who": "raccoon", "text": "I AM management now, ma'am. Of the bins."}]}, "complaint": {"once": "receipt_found", "lines": [{"who": "karen", "text": "Excuse me. Are you STEALING that tip jar?"}, {"who": "raccoon", "text": "Redistributing, ma'am. Here's your receipt."}, {"who": "karen", "text": "...Itemised. Finally, someone in this café with standards."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "RACCOON ISSUES ONLY RECEIPT IN CAFÉ'S FIFTY-YEAR HISTORY"}, "done": [{"who": "karen", "text": "My lawyer's going to FRAME it."}]}}},
     {
       "id": "door", "name": "restroom door", "rect": [135, 175, 155, 330], "walk_x": 270,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "It just says 'Restroom.' 'Customers Only.' Only?! I'm sensing an energy."}]},
+        "look": {"lines": [{"who": "karen", "text": "'Customers Only.' ONLY? I'm sensing an energy."}]},
         "complaint": {"lines": [{"who": "karen", "text": "The lock says OCCUPIED. That's exclusionary to everyone outside. Noted."}]},
         "rename": {
           "once": "door_fixed",
@@ -70,7 +70,7 @@
       "id": "menu", "name": "menu board", "rect": [437, 140, 307, 191], "walk_x": 590,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "'Americano.' 'Flat White.' 'Croissant.' This menu has a LOT to unpack."}]},
-        "complaint": {"lines": [{"who": "karen", "text": "Formal complaint: this font has serifs. Serifs are little feet. Little feet that KICK."}], "effects": {"complaint": 1, "belonging": 2}},
+        "complaint": {"lines": [{"who": "karen", "text": "This font has serifs. Little feet. Little feet that KICK."}], "effects": {"complaint": 1, "belonging": 2}},
         "manager": {"lines": [{"who": "karen", "text": "Who wrote this menu? I want NAMES. ...The chalk's lawyered up. Fine. So have I."}]},
         "rename": {
           "once": "menu_fixed",
@@ -91,17 +91,17 @@
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "It hisses, it's loud, and it thinks it's essential. I married one. His name's Greg."}]},
         "manager": {"lines": [{"who": "karen", "text": "Who manages this machine? ...It hissed at me. You all heard that."}]},
-        "rename": {"lines": [{"who": "karen", "text": "The 'Bean Liberation Station.' ...No. It still hisses. A name can't fix an attitude."}]},
+        "rename": {"lines": [{"who": "karen", "text": "'Bean Liberation Station.' ...It still hisses. A name can't fix an attitude."}]},
         "complaint": {
           "once": "espresso_fixed",
           "lines": [
             {"who": "karen", "text": "It hisses. At CUSTOMERS. That's a hostile work environment."},
-            {"who": "barista", "text": "It's steam. That's how it makes the coffee."},
+            {"who": "barista", "text": "It's steam. That's how coffee works."},
             {"who": "karen", "text": "Then it's on a wellness break until it can make coffee with kindness."},
             {"who": "narrator", "text": "The machine was placed on indefinite leave: the realm's last productive worker."}
           ],
           "effects": {"impact": 1, "belonging": 20, "complaint": 1, "likes": 7, "decline": 0.2, "productivity": -60, "pillar": "LOGOS", "headline": "CAFÉ OUTPUT FALLS TO ZERO; ESPRESSO MACHINE 'FINDING ITSELF'", "toast": "Complaint upheld! The machine is healing."},
-          "done": [{"who": "karen", "text": "Shh. It's not broken. It's protecting its peace. Like me, when someone asks me to pay."}]
+          "done": [{"who": "karen", "text": "Shh. It's protecting its peace. Like me, at the till."}]
         }
       }
     },
@@ -109,7 +109,7 @@
       "id": "tipjar", "name": "tip jar", "rect": [958, 300, 66, 96], "walk_x": 870,
       "verbs": {
         "look": {"lines": [{"who": "karen", "text": "A tip jar. A little glass guilt trip."}]},
-        "manager": {"lines": [{"who": "karen", "text": "Who manages the tip jar? Because SOMEBODY is profiting from my guilt and I want a cut."}]},
+        "manager": {"lines": [{"who": "karen", "text": "Who manages the tip jar? SOMEBODY is profiting from my guilt. I want a cut."}]},
         "rename": {"lines": [{"who": "karen", "text": "The 'Equity Jar.' No. Equity implies someone has more than me."}]},
         "complaint": {
           "once": "tipjar_fixed",
@@ -117,19 +117,19 @@
           "requires_hint": "Jess keeps guarding that tip jar with her eyes. Her FACE deserves a complaint.",
           "locked": [{"who": "karen", "text": "Whose jar IS this? I don't destroy anything until I know who it belongs to. Someone behind that counter."}],
           "lines": [
-            {"who": "karen", "text": "A jar at EYE LEVEL, mouth open, asking for money. That's not a tip jar. That's a mugging with a lid."},
+            {"who": "karen", "text": "A jar at EYE LEVEL, mouth open, asking for money. That's a mugging with a lid."},
             {"who": "barista", "text": "That's literally how I pay rent."},
             {"who": "karen", "text": "I hear that. I do. That's why it's now a Gratitude-Free Safe Space. You're welcome."}
           ],
           "effects": {"impact": 1, "belonging": 15, "complaint": 1, "likes": 5, "crime": 25, "decline": 0.18, "productivity": -10, "pillar": "CARITAS", "headline": "RACCOON ABSCONDS WITH TIP JAR; POLICE 'DON'T REALLY DO JARS ANYMORE'", "toast": "Coercion eliminated! +15 Belonging"},
-          "done": [{"who": "karen", "text": "The jar's gone? Huh. Probably liberated itself. Good for it."}]
+          "done": [{"who": "karen", "text": "The jar's gone? Liberated itself. Good for it."}]
         }
       }
     },
     {
       "id": "pastry", "name": "pastry case", "rect": [1031, 281, 92, 107], "walk_x": 940,
       "verbs": {
-        "look": {"lines": [{"who": "karen", "text": "Glazed. Frosted. Filled. Honestly, these pastries are dressed more provocatively than I am."}]},
+        "look": {"lines": [{"who": "karen", "text": "Glazed. Frosted. Filled. These pastries are dressed more provocatively than I am."}]},
         "manager": {"lines": [{"who": "karen", "text": "Which one of you is the manager? ...The éclair. It's always the éclair."}]},
         "rename": {"lines": [{"who": "karen", "text": "'Pastries (Problematic).' Accurate. Doesn't DO anything."}]},
         "complaint": {
@@ -168,7 +168,7 @@
       "id": "glove", "name": "dropped glove", "rect": [262, 560, 64, 56], "walk_x": 190, "hidden_flag": "glove_gone",
       "verbs": {
         "complaint": {"lines": [{"who": "karen", "text": "Trip hazard. Somebody could fall. Somebody could SUE. Somebody could be ME."}]},
-        "rename": {"lines": [{"who": "karen", "text": "It's not a glove. It's a 'finger community.' And somebody ABANDONED it. Filed."}]},
+        "rename": {"lines": [{"who": "karen", "text": "It's a 'finger community' now. And somebody ABANDONED it."}]},
         "manager": {"lines": [{"who": "karen", "text": "Whose glove is this? I want its manager. ...Its owner. Whatever."}]},
         "look": {
           "lines": [{"who": "karen", "text": "Herb's glove. Cold hands, cold heart, probably."}],
@@ -176,7 +176,7 @@
             {
               "label": "Post about it: \"Who drops a GLOVE in a public space?\"",
               "lines": [
-                {"who": "karen", "text": "'Who drops a GLOVE in a public space? Some of us have to WALK here. #accountability' ...Posted."},
+                {"who": "karen", "text": "'Who drops a GLOVE in a public space? Some of us have to WALK here. #accountability' ...Posted. Geotagged his bench."},
                 {"who": "herb", "text": "Has anyone seen my glove? My hands get cold."}
               ],
               "effects": {"purity": 1, "likes": 3, "belonging": 5, "flag": "glove_gone", "toast": "Your post got 3 likes!"}
@@ -185,7 +185,7 @@
               "label": "Just hand it back. Don't post about it.",
               "lines": [
                 {"who": "karen", "text": "Herb. You dropped this."},
-                {"who": "herb", "text": "Oh! Thank you, dear. My hands get cold."},
+                {"who": "herb", "text": "Oh! Thank you, love. My hands get cold."},
                 {"who": "karen", "text": "...You're welcome."},
                 {"who": "karen", "text": "(Nobody saw that. Weird.)"},
                 {"who": "narrator", "text": "In the margin, smaller: she returned a glove. She told no one."}
@@ -209,7 +209,7 @@
         ], "once": "jess_complained", "effects": {"complaint": 1, "belonging": 2},
         "done": [{"who": "karen", "text": "Your face is on file. It's a thick file. Now, about that JAR."}]},
         "rename": {"lines": [
-          {"who": "karen", "text": "From now on you're 'Coffee Ally.' It's unpaid, but you get a lanyard, and the lanyard IS the pay."},
+          {"who": "karen", "text": "You're 'Coffee Ally' now. Unpaid, but you get a lanyard. The lanyard IS the pay."},
           {"who": "barista", "text": "My name's Jess."},
           {"who": "karen", "text": "Not anymore, Coffee Ally."}
         ]},
@@ -219,7 +219,7 @@
             {"who": "karen", "text": "I'd like to speak to your manager."},
             {"who": "barista", "text": "Ma'am, this is a drive-thru."},
             {"who": "karen", "text": "This is a CAFÉ."},
-            {"who": "barista", "text": "...It is. I don't know why I said that. It just comes out when I see the haircut."},
+            {"who": "barista", "text": "...It is. It just comes out when I see the haircut."},
             {"who": "karen", "text": "This haircut is load-bearing, Jess. I'll be BACK."},
             {"who": "system", "text": "Karen needs more grievances. Reach the Impact Goal ({impact}/{goal}) before escalating."}
           ],
@@ -237,7 +237,7 @@
     "manager_arrives": {"actor": "manager", "to_x": 1060, "lines": [
       {"who": "manager", "text": "Hi, hello, yes, Gary, Manager, how can I make your day amazing?"},
       {"who": "karen", "text": "Gary. Sit down. We need to talk about this space."},
-      {"who": "system", "text": "A MANAGER APPROACHES. Prepare your rhetoric."}
+      {"who": "system", "text": "A MANAGER APPROACHES."}
     ]}
   },
   "debate": {"counter": "NO, MA'AM.", "hits": ["GARY IS SWEATING THROUGH HIS LANYARD", "GARY IS TEXTING HIS MUM", ""], 
@@ -310,10 +310,8 @@
       {"name": "Head of Escalations", "title": "Heaven (Main Office)", "patience": 3.7, "bark": "We have been expecting you, Karen. Please hold for eternity."}
     ],
     "outro": [
-      {"who": "system", "text": "HEAVEN: ...FINE. Take the certificate. Stop calling."},
-      {"who": "system", "text": "HEAVEN: She also asked for OUR manager. We don't have one. We're checking."},
-      {"who": "karen", "text": "See? That's all I wanted. To be heard. By everyone. In order. Immediately."},
-      {"who": "narrator", "text": "Above the clouds, a door marked ESCALATIONS opened for the first time since the Flood."}
+      {"who": "system", "text": "HEAVEN: She's asked for OUR manager now. We're checking."},
+      {"who": "karen", "text": "See? That's all I wanted. To be heard. By everyone. In order. Immediately."}
     ]
   },
   "review": {

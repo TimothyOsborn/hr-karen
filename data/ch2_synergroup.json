@@ -8,7 +8,7 @@
     "number": "CHAPTER TWO",
     "title": "SynerGroup Ltd",
     "tagline": "Nobody remembers hiring Karen. HR has already been renamed.",
-    "narrator": "Beneath every civilisation lies not marble but work: the dull, daily miracle of people doing things for one another. It had never once been audited for belonging."
+    "narrator": "Beneath every civilisation lies not marble but work: people doing things for one another. It had never once been audited for belonging."
   },
   "speakers": {
     "hr_vp": {"name": "BRAYDEN (VP, PEOPLE & BELONGING & CULTURE & SNACKS)", "color": "#2f5f9c", "blip": "blip_npc", "pitch": 1.1},
@@ -53,7 +53,7 @@
     {"who": "system", "text": "New verb: MANDATE A TRAINING (key 6). Removes workers from work, for their own good."}
   ],
   "hotspots": [
-    {"id": "receipt", "name": "raccoon at the printer", "rect": [1050, 550, 60, 90], "walk_x": 1000, "show_flag": "training_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon at the printer. Nobody's touched that printer since 2019. Initiative! Has it done its TRAINING, though?"}]}, "manager": {"lines": [{"who": "raccoon", "text": "Everyone's manager is in the training, ma'am. I report to the printer."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "HR is in the training, ma'am. Everyone is. Except me."}]}, "training": {"once": "receipt_found", "lines": [{"who": "karen", "text": "You. Raccoon. You're overdue for Unpacking Your Lunch."}, {"who": "raccoon", "text": "Completed it, ma'am. Certified, promoted, and taking the printer. Here's your receipt."}, {"who": "karen", "text": "Double-sided. Finally, someone here who cares about the planet."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "ONLY EMPLOYEE NOT IN TRAINING IS A RACCOON; PAYROLL 'ROBUST'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer would look at it, but he's in a training."}]}}},
+    {"id": "receipt", "name": "raccoon at the printer", "rect": [1050, 550, 60, 90], "walk_x": 1000, "show_flag": "training_fixed", "lens_only": true, "verbs": {"look": {"lines": [{"who": "karen", "text": "A raccoon at the printer. Initiative! Has it done its TRAINING, though?"}]}, "manager": {"lines": [{"who": "raccoon", "text": "Everyone's manager is in the training, ma'am. I report to the printer."}]}, "complaint": {"lines": [{"who": "raccoon", "text": "HR is in the training, ma'am. Everyone is. Except me."}]}, "training": {"once": "receipt_found", "lines": [{"who": "karen", "text": "You. Raccoon. You're overdue for Unpacking Your Lunch."}, {"who": "raccoon", "text": "Completed it, ma'am. Certified, promoted, and taking the printer. Here's your receipt."}, {"who": "karen", "text": "Double-sided. Finally, someone here who cares about the planet."}], "effects": {"count": {"receipts": 1}, "belonging": 5, "headline": "ONLY EMPLOYEE NOT IN TRAINING IS A RACCOON; PAYROLL 'ROBUST'"}, "done": [{"who": "karen", "text": "I have the receipt. My lawyer would look at it, but he's in a training."}]}}},
     {
       "id": "screen", "name": "lobby screen", "rect": [410, 186, 270, 130], "walk_x": 545,
       "verbs": {
@@ -64,9 +64,7 @@
         "committee": {
           "once": "stonks_fixed",
           "lines": [
-            {"who": "karen", "text": "I'm forming the Metrics & Feelings Committee. First motion: we stop measuring output."},
-            {"who": "hr_vp", "text": "What do we measure instead?"},
-            {"who": "karen", "text": "Belonging. It only goes up, because I'm the one who measures it."},
+            {"who": "karen", "text": "Metrics & Feelings Committee. First motion: we stop measuring output and measure Belonging. It only goes up. I measure it."},
             {"who": "hr_vp", "text": "We're so back."},
             {"who": "narrator", "text": "The feelings rose. The output, unobserved, died."}
           ],
@@ -107,8 +105,8 @@
             {"who": "karen", "text": "Brayden. Mandatory training. Everyone. Now."},
             {"who": "hr_vp", "text": "On what?"},
             {"who": "karen", "text": "'Unpacking Your Lunch.' Four hours. Everyone stands in a circle, confesses what their sandwich has done, and thanks the group for the feedback."},
-            {"who": "hr_vp", "text": "Four hours? Do we clap at the end?"},
-            {"who": "karen", "text": "You clap THROUGHOUT. Silence is violence. And wear more pins. Pins tell people you're good without the hassle of doing anything."},
+            {"who": "hr_vp", "text": "Do we clap at the end?"},
+            {"who": "karen", "text": "You clap THROUGHOUT. Silence is violence. And more pins. Allyship is measured in enamel."},
             {"who": "narrator", "text": "Lunch, unrepentant, was eaten during the module."}
           ],
           "effects": {"impact": 1, "belonging": 20, "count": {"trainings": 1}, "likes": 7, "crime": 10, "decline": 0.22, "productivity": -35, "pillar": "CARITAS", "headline": "ENTIRE STAFF IN 'UNPACKING YOUR LUNCH'; NO ONE ANSWERS PHONES", "toast": "Training mandated! +20 Belonging"},
@@ -124,7 +122,7 @@
           ],
           "lines": [
             {"who": "karen", "text": "Brayden. Your manager. Now."},
-            {"who": "hr_vp", "text": "Dale's in the warehouse doing the actual... you know. The thing we sell."},
+            {"who": "hr_vp", "text": "Dale's in the warehouse. Doing the... thing we sell."},
             {"who": "karen", "text": "Doing it HIMSELF? Without a single meeting? Get him up here."}
           ],
           "event": "dale_arrives"
@@ -175,10 +173,10 @@
         "rename": {
           "once": "stapley_fixed",
           "lines": [
-            {"who": "karen", "text": "You are no longer a stapler. You are STAPLEY, SynerGroup's AI Belonging Assistant."},
+            {"who": "karen", "text": "You're not a stapler. You're STAPLEY, our AI Belonging Assistant."},
             {"who": "stapley", "text": "Hi! It looks like you're trying to finish a task! Would you like to schedule a meeting about it instead?"},
             {"who": "karen", "text": "Perfect. Every desk. Remove the uninstall button."},
-            {"who": "stapley", "text": "It looks like you're trying to leave! Would you like to fill out a feedback survey first? It's 90 questions!"}
+            {"who": "stapley", "text": "It looks like you're trying to leave! First, a 90-question survey!"}
           ],
           "effects": {"impact": 1, "belonging": 18, "rename": 1, "likes": 10, "decline": 0.16, "productivity": -25, "pillar": "LOGOS", "headline": "'STAPLEY' ASSISTANT INTERRUPTS 11,000 TASKS; CANNOT BE UNINSTALLED", "toast": "AI deployed! +18 Belonging"},
           "done": [{"who": "stapley", "text": "It looks like you're reading this! Would you like to book a meeting to discuss it?"}]
@@ -220,7 +218,7 @@
             {
               "label": "Post about it: \"Some of us don't leave early for school plays #grind\"",
               "lines": [
-                {"who": "karen", "text": "'Some of us don't get to leave early for SCHOOL PLAYS. Some of us are BUILDING SOMETHING. #grind #belonging' ...Posted."},
+                {"who": "karen", "text": "'Some of us don't get to leave early for SCHOOL PLAYS. Some of us are BUILDING SOMETHING. #grind #belonging' ...Posted. Tagged the school."},
                 {"who": "coworker", "text": "You know I can see that, right? We're two metres apart."}
               ],
               "effects": {"purity": 1, "likes": 8, "belonging": 6, "toast": "Your post got 8 likes!"}
@@ -264,10 +262,10 @@
   "events": {
     "dale_arrives": {"actor": "dale", "to_x": 1100, "sfx": "ring", "lines": [
       {"who": "dale", "text": "Sorry. I was packing orders. Everyone's in a training about lunch."},
-      {"who": "karen", "text": "Dale. Your calendar is EMPTY. What does that say about your commitment to belonging?"},
+      {"who": "karen", "text": "Respectfully, Dale? Your calendar is EMPTY. That says a LOT about your commitment to belonging."},
       {"who": "dale", "text": "That I have time to do my job?"},
       {"who": "karen", "text": "Exactly. Give me your calendar."},
-      {"who": "system", "text": "MINI-GAME: CALENDAR TETRIS."}
+      {"who": "system", "text": "MINI-GAME: BLOCK BOOKING."}
     ]}
   },
   "calendar": {
@@ -276,7 +274,7 @@
     "time": 4.0,
     "time_end": 2.5,
     "intro": [
-      {"who": "karen", "text": "Every empty hour in a calendar is an hour somebody could be WORKING. Unsupervised. Unbelonging."},
+      {"who": "karen", "text": "Every empty hour is an hour somebody could be WORKING. Unsupervised."},
       {"who": "system", "text": "Drop each meeting into a day. Plan ahead: the week fits exactly."}
     ],
     "blocks": [
@@ -293,16 +291,16 @@
     ],
     "per_block": {"count": {"meetings": 1}, "belonging": 2, "productivity": -1},
     "double_effects": {"belonging": 3, "purity": 0},
-    "done": "CALENDAR TETRIS! Dale's focus time: 0 hours.",
+    "done": "BLOCK BOOKED! Dale's focus time: 0 hours.",
     "effects": {"flag": "calendar_full", "decline": 0.08, "headline": "FOUNDER'S CALENDAR 100% MEETINGS; ORDERS SHIPPED THIS WEEK: 0"},
     "outro": [
       {"who": "dale", "text": "Karen. There's no time left to do anything."},
-      {"who": "karen", "text": "I know! Isn't it beautiful? Nobody can do anything wrong if nobody can do anything."},
+      {"who": "karen", "text": "I know. Nobody can do anything wrong if nobody can do anything. You're welcome."},
       {"who": "dale", "text": "That's it. I'm calling an all-hands."},
       {"who": "stapley", "text": "It looks like you're calling an all-hands! I've moved it to 2031!"}
     ]
   },
-  "debate": {"counter": "PER MY LAST EMAIL.", "hits": ["DALE HAS CC'D HR", "DALE IS UPDATING HIS LINKEDIN", ""], "answer_time": 7, "show_tags": false, 
+  "debate": {"counter": "PER MY LAST EMAIL.", "hits": ["DALE HAS CC'D HR. HR IS KAREN.", "DALE HAS SET HIS STATUS TO 'OPEN TO WORK'", ""], "answer_time": 7, "show_tags": false, 
     "title": "ALL-HANDS ON DECK",
     "bg": "res://assets/art/office_karen.jpg",
     "boss": {"speaker": "dale", "label": "DALE", "tex": "res://assets/art/dale.png", "feet": [990, 770], "scale": 1.3},
@@ -333,12 +331,12 @@
         }
       },
       {
-        "argument": "We hired Jo because she was the best at the job. And don't cry about it, Karen. Crying isn't your job.", "preempt": "tears",
+        "argument": "We hired Jo because she was the best at the job. And don't cry, Karen. Crying isn't your job.", "preempt": "tears",
         "answer": "problematic",
         "win": [
           {"who": "karen", "text": "'BEST'? Ranking people is violence, Dale. Problematic."},
           {"who": "dale", "text": "So how do we choose who to hire?"},
-          {"who": "karen", "text": "Vibes, a lanyard, and whether they've ever made me feel small in a meeting. Jo did. Every meeting. By being good at her job."}
+          {"who": "karen", "text": "Vibes, a lanyard, and whether they've ever made me feel small in a meeting. Jo did. By being good at her job."}
         ],
         "wrong": {
           "unsafe": [{"who": "dale", "text": "Jo made everyone feel safe. Mostly because the company wasn't going bankrupt."}],
@@ -349,12 +347,10 @@
         }
       },
       {
-        "argument": "If nobody works, the company dies. Then nobody gets paid. Including you.",
+        "argument": "If nobody works, the company dies. Then nobody gets paid.",
         "answer": "your_manager",
         "win": [
           {"who": "karen", "text": "I'd like to speak to YOUR manager, Dale."},
-          {"who": "dale", "text": "I'm the founder. I don't have a—"},
-          {"who": "karen", "text": "The SHAREHOLDERS."},
           {"who": "shareholders", "text": "Dale. The Belonging chart is going UP. Why is yours going DOWN?"},
           {"who": "dale", "text": "Because mine is MONEY."},
           {"who": "shareholders", "text": "Sounds problematic, Dale."}
@@ -380,8 +376,6 @@
     "award": "Awarded: EMPLOYEE OF THE MONTH (every month, retroactively)",
     "rows": [["Trainings Mandated", "trainings"], ["Meetings Booked", "meetings"], ["Top Performers Released", "performers"], ["Things Renamed", "renames"], ["Likes", "likes"]],
     "facts": [
-      {"flag": "calendar_full", "text": "The founder's week was filled with meetings until there was no week left."},
-      {"flag": "synergroup_debate_won", "text": "The founder appealed to arithmetic; the shareholders appealed to the chart that went up."},
       {"flag": "grass_shift", "text": "A woman covered a shift so a man could watch a school play. The historian underlined it."}
     ]
   },
