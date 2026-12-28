@@ -49,6 +49,8 @@ var _hearts_hit := 0
 var _hearts_spared := 0
 var _travel_fast := 1.35
 var _perfects := 0
+## Dunks that landed, [text, perfect], for the TOP DUNKS recap.
+var _landed: Array = []
 var _strays := 0
 var _cold := 0
 var _shadowbans := 0
@@ -219,10 +221,49 @@ func _run() -> void:
 	var dunks := _notes.filter(func(n): return not n["heart"]).size()
 	GameState.record_score("minigame", (_hits + 0.5 * _perfects) * 100.0 / maxf(1.0, dunks) - _hearts_hit * 15.0 - _strays * 2.0 - _shadowbans * 10.0)
 	GameState.trace("pileon_done %d %d" % [_hits, _notes.size()])
-	await get_tree().create_timer(2.4).timeout
+	_top_dunks()
+	await get_tree().create_timer(3.2).timeout
 	await dialogue.play(g["outro"])
 	GameState.apply(g["effects"])
 	finished.emit("next")
+
+
+## The three best dunks, perfects first then the longest, with numbers Karen will screenshot.
+func _top_dunks() -> void:
+	if _landed.is_empty():
+		return
+	var ranked := _landed.duplicate()
+	ranked.sort_custom(func(a, b): return a[1] and not b[1] if a[1] != b[1] else String(a[0]).length() > String(b[0]).length())
+	var panel := PanelContainer.new()
+	var sb := Style.panel(Color(1, 1, 1, 0.97), 14, Style.HAZARD, 4)
+	sb.content_margin_left = 22
+	sb.content_margin_right = 22
+	sb.content_margin_top = 14
+	sb.content_margin_bottom = 16
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.custom_minimum_size = Vector2(560, 0)
+	panel.position = Vector2(360, 150)
+	panel.rotation_degrees = -2
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	panel.add_child(v)
+	var head := Style.label("TOP DUNKS", 30, Style.HAZARD, Style.ui_font(900))
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(head)
+	var likes := ["48.2K", "12.9K", "3.1K"]
+	for i in mini(3, ranked.size()):
+		var row := Style.label("%d.  %s" % [i + 1, ranked[i][0]], 19, Style.INK, Style.ui_font(800))
+		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.custom_minimum_size = Vector2(516, 0)
+		v.add_child(row)
+		var stat := Style.label("%s likes%s" % [likes[i], "  ·  PERFECT RATIO" if ranked[i][1] else ""], 13, Style.LILAC_DARK, Style.ui_font(800))
+		v.add_child(stat)
+	add_child(panel)
+	panel.scale = Vector2(0.6, 0.6)
+	panel.pivot_offset = Vector2(280, 120)
+	create_tween().tween_property(panel, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK)
+	Audio.play("stamp", 1.1, -4.0)
 
 
 func _now() -> float:
@@ -322,6 +363,7 @@ func _judge(n: Dictionary, hit: bool, err: float) -> void:
 		_cold = 0
 		if err <= PERFECT:
 			_perfects += 1
+		_landed.append([n["text"], err <= PERFECT])
 		_best_combo = maxi(_best_combo, _combo)
 		GameState.apply(g.get("per_hit", {}))
 		_flash(("PERFECT RATIO! x1.5" if err <= PERFECT else "QUOTE-POSTED!") + ("  x%d" % _combo if _combo >= 3 else ""), Style.MINT)
