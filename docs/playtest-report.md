@@ -4,10 +4,10 @@ This report covers eight rounds of critical persona playtests on Karen Saves the
 
 ## Headline
 
-- **Score:** the critic panel went from an average of 4.25/10 in round 1 to TODO_R8_AVG/10 in round 8. Round 4 brought in harsher critics on purpose, so the scale reset there (5.25), and the four of them have climbed from 5.25 to 6.25, 7.0, 7.6 and TODO_R8_AVG since.
+- **Score:** the critic panel went from an average of 4.25/10 in round 1 to 8.0/10 in round 8. Round 4 brought in harsher critics on purpose, so the scale reset there (5.25), and the four of them have climbed from 5.25 to 6.25, 7.0, 7.6 and 8.0 since.
 - **Playtime:** the critical path is about 50 minutes at a bot's reading pace (+1:27 against the round 6 build when both run side by side), and a typical first run models at about 61 minutes, a minute and a half over round 6. Chapter 1's Doorbell Cam is most of it (+41 s after trims).
 - **The content round** (this PR) turns every room into one puzzle with a goal, gives each boss its own knockout, adds the Doorbell Cam (chapter 1) and Excess Baggage (chapter 5) set pieces, and replaces the last v2 Karen faces. The new content is paid for inside its own chapters with script trims; see [Playtime](#playtime).
-- **The biggest open problems** are TODO_OPEN_PROBLEMS. The full ranked list is at the end.
+- **The biggest open problems** are that boss-fall captions still cross Karen's face, the title art still has a white band, and the two GRWM stills still use the prettier face. The full ranked list is at the end.
 
 ## Rounds and scores
 
@@ -20,7 +20,9 @@ This report covers eight rounds of critical persona playtests on Karen Saves the
 | 5 | Dex (shock YouTuber), Mags (Steam reviewer), Imogen (script editor), Rui (art director) | 6, 6.5, 6.5, 6 | 6.25 | Round 4 fixes |
 | 6 | Same four | 7, 7, 7, 7 | 7.0 | Round 5 fixes (PR #8) |
 | 7 | Same four | 8, 7.5, 7.5, 7.5 | 7.6 | Round 6 fixes (PR #9) |
-| 8 | Same four | TODO_R8_SCORES | TODO_R8_AVG | Round 7 fixes and the content round (this PR) |
+| 8 | Same four | 8.5, 8.0, 8.0, 7.5 | 8.0 | Round 7 fixes and the content round (this PR) |
+
+Round 8 judged the content-round build. Imogen scored `56372f3`, and her 22 edits landed afterwards in `9f1d544`.
 
 The round 1–3 panel was too easy to please once the obvious problems were fixed, so round 4 swapped in critics whose job was to hate the game: a streamer who thought it was "a polite BBC sitcom in a Karen costume", an art director who said "Karen is camouflaged in her own game", and a hardcore gamer who called it "adult jokes at kids' difficulty". Rounds 5 to 8 kept a four-person panel covering edge and clips (Dex), Steam value (Mags), script (Imogen) and art (Rui).
 
@@ -33,7 +35,7 @@ The round 1–3 panel was too easy to please once the obvious problems were fixe
 5. **Round 5:** chartreuse cardigan on every Karen, the purchased blue streak with its price tag, Get Ready With Karen, the outraged cut-in bust, per-boss hit captions, the K.O. beat, the raccoon plank escort, a 15% script cut, the Brayden museum case.
 6. **Round 6 (PR #9):** the Escalation Ladder exploit closed, "IT WAS: …" on wrong answers, fair tells on three trick rounds, Grievances n/12, Pile-On on the audio clock with a rhythm offset, Imogen's 140-edit pass and Dex's 24 meaner lines, Karen v3's sour face and fake tan, the screaming title art.
 7. **Round 7 fixes (this PR):**
-   - **Guardrails:** the pink triangle on the judge's sash is painted out in robe navy, the clown wig on the review card is a single orange, and the art log's face template no longer uses age or body words (see `art/PROMPTS.md`).
+   - **Guardrails:** the pink triangle on the judge's sash is painted out in robe navy, and the clown wig on the review card is a single orange. The logged Karen prompts in `art/PROMPTS.md` are unchanged historical records and still say "bags under the eyes", "frown lines" and "double chin"; later prompts were told to drop those phrases.
    - **Gameplay:** Pile-On is pause-safe (the song and the note clock both stop), the debate's "IT WAS" label clears when the buttons come back and the timer bar shows a full green bar during the reading grace, the review card counts Grievances out of 12, and chapter 2's soft third round now argues from company rules.
    - **Script:** Imogen's 44 round 7 edits, including the $199 streak line in the GRWM, and 14 of Dex's 18 meaner lines (two had already been rewritten by Imogen's pass, one hotspot became a red herring, and one would have undone a continuity fix).
    - **Debates:** the hit strip and the instant-take text sit clear of both faces.
@@ -41,7 +43,7 @@ The round 1–3 panel was too easy to please once the obvious problems were fixe
    - **Rooms as one puzzle.** Each room states one GOAL on the Impact Dashboard (prologue: make Jess crack; chapter 1: postpone the bake sale; chapter 2: get the whole floor into a training; chapter 3: make the quad a Safe Space; chapter 4: rebrand the parish and make its charity public; chapter 5: earn the keynote). The goal fix refuses, with a line that says what's missing, until the steps before it are done, and escalating needs the goal as well as 3 impact. The chapter's new verb opens exactly one fix instead of being a master key. Every room has one red herring. The raccoon receipts moved to an older verb, and their Looks hint without naming it. Stuck hints point at the next step towards the goal first.
    - **A knockout per boss.** Gary's MANAGER badge flips to FORMER and he scurries off; Judge Marsh drops through the floor and his wig hangs in the air for a beat; Dale greys out behind bouncing out-of-office replies; Socrates tips over, his chamomile goes flying and he is MUTED; the vicar picks up the kettle and pops off to make tea ("Back in a tick! Biscuit?"); the historian's quill snaps and his account's history is hidden.
    - **Doorbell Cam** (chapter 1, replacing its stinger): Karen films a complaint at her own front door through a fisheye doorbell camera. The player picks one of three escalations (lean into the lens, demand the doorbell's manager, film the doorbell filming her, which nests the feed in her phone) while two raccoons take the parcel behind her. Dennis posts it: 4.7M views, against Karen's best-ever 212.
-   - **Excess Baggage** (chapter 5 opener): Karen's Virtue Signal reads 940 dB at summit security against a 100 dB limit. The player puts her lanyards, slogan pins, clip-on septum, $199 blue streak and café loyalty cards on the belt, then peels the spray tan, leaving a woman in beige with one follower (Greg). She runs to duty free and comes back at 1,280 dB with an Activist Starter Kit receipt. Todd waves her through: duty free is exempt.
+   - **Excess Baggage** (chapter 5 opener): Karen's Virtue Signal reads 940 dB at summit security against a 100 dB limit. The player puts her lanyards, slogan pins, clip-on septum, $199 blue streak and café loyalty cards on the belt, then peels the spray tan, leaving her in beige with one follower (Greg). She runs to duty free and comes back at 1,280 dB with an Activist Starter Kit receipt. Todd waves her through: duty free is exempt.
    - **The last v2 faces** are gone: the outraged sprite, the raccoon plank escort and the museum specimens use the v3 face.
    - **Studio name:** the credits and README now say **Problematic Software**.
 
@@ -100,11 +102,17 @@ So the content round costs a typical first run about a minute and a half, 41 sec
 
 ## Remaining issues, ranked
 
-1. **Playtime is about a minute and a half over round 6.** A typical first run models at about 61 minutes. Chapter 1's Doorbell Cam is most of it (+41 s after trims); chapter 5's Excess Baggage adds 25 s and chapter 4's new gate 11 s. The options to win it back are listed under [Playtime](#playtime); the cheap ones cost punchlines.
-2. **The typewriter slows down on a busy machine.** It schedules one timer per character, so a loaded PC or a slow Steam Deck frame makes every line take longer than its nominal speed. Driving it from elapsed time would make lines take the same time everywhere. It was left alone this round so the timings stay comparable with round 6.
-3. **Round 7 asks not yet in.** The Escalation Ladder still uses a fixed seed and has no ceiling, Sensitivity Read is still mouse-only, the Acknowledgements line can overrun the screen edge, debate retries don't shuffle the buttons, and Pile-On has no offset hint. Each is a small, separate fix.
-4. **Imogen's structural asks.** One of Karen's worst acts on the main path in every chapter, and the Apology Video for every ending. Both add content, so each would need its own offset.
-5. **No Steam capsule set and no trailer.** The clips for both now exist: the title scream, six knockouts, the plank escort, the GRWM flip, the Doorbell Cam parcel heist and the spray-tan peel.
-6. **Steam Deck gaps.** Sensitivity Read is mouse-only, and Manager Mode (the post-credits mode) is not built.
-7. **Rui's remaining art asks.** The flush shader, the title band and menu, and sell frames for the prologue.
-8. **GRWM has no in-phone captions.**
+1. **Boss-fall captions sit at y 220, and the HUD comes back first.** In `scripts/screens/debate.gd` the caption is placed at `Vector2(0, 220)`, and `_knockout()` calls `_set_hud(true)` before that caption is shown. On `ko_gary_sheet.png` the caption sits across Karen and the VS badge is back on the caption. Move the caption off her face and keep the HUD off until the caption has faded.
+2. **The title art still has a white band.** `assets/art/title_art.jpg` is 1280×720, and rows 0–136 sample as near-white except where the hair crosses. Sky colour starts at row 137. The menu in `scripts/screens/title.gd` is still at `(760, 350)`.
+3. **The two GRWM stills still use the prettier face.** `assets/art/grwm_1_tan.jpg` and `assets/art/grwm_3_lanyards.jpg` have lashes, blue eyes and glossy lips. The tan, the ring light, the blue streak, the price tag and the pins are right. The face is not the v3 face.
+4. **Playtime is about a minute and a half over round 6.** A typical first run models at about 61 minutes. Chapter 1's Doorbell Cam is most of it (+41 s after trims); chapter 5's Excess Baggage adds 25 s and chapter 4's new gate 11 s. The options to win it back are listed under [Playtime](#playtime); the cheap ones cost punchlines.
+5. **The typewriter slows down on a busy machine.** It schedules one timer per character, so a loaded PC or a slow Steam Deck frame makes every line take longer than its nominal speed. Driving it from elapsed time would make lines take the same time everywhere. It was left alone this round so the timings stay comparable with round 6.
+6. **Excess Baggage leaves the costume on until the tan.** In `scripts/screens/baggage.gd`, `_remove()` moves the chip to the belt and updates the readout and the quip. The sprite changes only in `_peel()`, when the tan comes off. Each click should take that item off her.
+7. **The Impact Dashboard covers the speaker.** The card sits at `(978, 14)` and is 288 px wide (`scripts/ui/dashboard.gd`). On the town-hall stills it covers the top of Bev's head; on the prologue dashboard still it covers Jess's head. The GOAL line itself reads. Toasts now sit under the card.
+8. **The flush shader has no blue/red gate.** In `scripts/screens/debate.gd` the skin test is still a green/red ratio, with no blue/red check, so cloth that matches that ratio can take the flush. A zero-credibility frame was not rechecked here.
+9. **The logged Karen prompts still use the old face words.** `art/PROMPTS.md` still logs the historical prompts with "bags under the eyes", "frown lines" and "double chin". Those logged prompts are unchanged historical records; later prompts were told to drop the phrases. The next generation will reuse the logged wording unless those lines are edited.
+10. **Round 7 asks not yet in.** The Escalation Ladder still uses seed 7 and Skip after one hold, and it still has no seventh rung. Sensitivity Read word buttons are still `FOCUS_NONE`. The Acknowledgements crowd can hit zero before the last item (`acknowledge.gd` stops the queue while `_crowd > 0`, and `_crowd` is not clamped above zero). Debate retries re-enable the same four buttons without shuffling them. Pile-On's hint is still "Hit each dunk on its pad. Let the <3 replies pass.", with the rhythm offset only in Settings. Each is a small, separate fix.
+11. **Imogen's structural asks.** One of Karen's worst acts is still an optional click: filming Edith, and the school-play post that tags the school. The Apology Video is still only on the Ratio'd ending. Both add content, so each would need its own offset. Her round 8 edits are already in, including the doorbell nameplate and Gary's "GARY IS FORMER MANAGEMENT." caption.
+12. **Dex's other 11 line rewrites, and no Steam capsule set or trailer.** The tan-quip guardrail line is now "the face the tan was hiding." The other eleven rewrites are still the current strings. The clips for a capsule and a trailer now exist: the title scream, six knockouts, the plank escort, the GRWM flip, the Doorbell Cam parcel heist and the spray-tan peel.
+13. **Steam Deck gaps.** Sensitivity Read is mouse-only, the verb bar and the Reality Lens button are `FOCUS_NONE`, and Manager Mode (the post-credits mode) is not built.
+14. **GRWM has no in-phone captions.** The phone stills carry a live label, likes and comments. Karen's lines play in the dialogue box under the phone.
