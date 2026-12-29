@@ -66,6 +66,18 @@ Generator: Cursor's built-in image generation tool, December 2026.
 | `burning_office.jpg` | `karen.jpg` | generated at 1280x720 → `assets/art/burning_office.jpg` (Utopia ending) |
 | `ladder_bg.jpg` | none | generated at 1280x720 → `assets/art/ladder_bg.jpg` |
 | `karens_museum.jpg` | `karen.jpg` | generated at 1280x720 → `assets/art/karens_museum.jpg` (epilogue reveal) |
+| **Art fixes: title sky, GRWM attempts, Excess Baggage stages** | | |
+| `title_art_whiteband.jpg` | shipped `title_art.jpg` before this fix | kept; previous near-white top band |
+| `title_art_skyfill.jpg` | `title_art.jpg` | resized to 1280x720 → `assets/art/title_art.jpg` |
+| `grwm_*_pretty.jpg` | shipped GRWM stills before this round | kept; GRWM stills were not replaced |
+| `grwm_*_v3_attempt1.jpg` … `attempt5.jpg`, `grwm_*_v3b_rejected.jpg` … `v3h_rejected.jpg` | v3 face and prior stills | not shipped: eyelashes, eyeliner, or lipstick |
+| `karen_bag_nolanyards.jpg` | `karen_blue_v3.jpg` | green-keyed, 420 px, chartreuse recolour → `assets/art/karen_bag_nolanyards.png` |
+| `karen_bag_nopins.jpg` | `karen_bag_nolanyards.jpg` | green-keyed, 420 px, chartreuse recolour → `assets/art/karen_bag_nopins.png` |
+| `karen_bag_noseptum.jpg` | `karen_bag_nopins.jpg` | green-keyed, 420 px, chartreuse recolour → `assets/art/karen_bag_noseptum.png` |
+| `karen_bag_nostreak_b_rejected.jpg`, `karen_bag_nostreak_brown_rejected.jpg`, `karen_bag_nocards_brown_rejected.jpg` | earlier stage edits | not shipped: hair colour or pose drifted |
+| `karen_bag_nostreak_c_pinkcards.jpg` | `karen_bag_noseptum.jpg` | not shipped as-is: loyalty cards turned pink |
+| `karen_bag_nostreak.jpg` | `karen_bag_nostreak_c_pinkcards.jpg` plus navy cards from `karen_bag_noseptum.jpg` | green-keyed, 420 px, chartreuse recolour → `assets/art/karen_bag_nostreak.png` |
+| `karen_bag_nocards.jpg` | `karen_bag_nostreak_c_pinkcards.jpg` | green-keyed, 420 px, chartreuse recolour → `assets/art/karen_bag_nocards.png` |
 
 ## cafe_karen
 
@@ -519,3 +531,77 @@ Excess Baggage background (chapter 5 opener). Resized to 1280x720 → `assets/ar
 Excess Baggage: Karen with every purchased accessory removed. → `assets/art/karen_stripped.png`.
 
 > The same character as the reference image, same face shape and flat Corporate Memphis caricature vector style with thin dark plum outlines, but stripped of every accessory and costume: her natural pale skin with no fake tan at all, a plain shapeless beige turtleneck jumper tucked into plain beige trousers, plain beige flat shoes, NO cardigan, NO lanyard, NO pins, NO earrings, NO sunglasses, NO tote bag, NO blue streak. Her spiky zebra-foiled platinum hair has gone flat and limp with dark roots. She stands hunched and small, knees together, shoulders up by her ears, clutching a plain cracked phone to her chest with both hands, the phone screen facing out showing a tiny blank profile, eyes wide and terrified, mouth a tiny wobbling line, thin drawn-on eyebrows raised in panic, sweat drop on her forehead. Pathetic and deflated, comedic caricature, not attractive, not cute. Fully visible head to toe, facing right, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients.
+
+
+# Art fixes: title sky, GRWM attempts, Excess Baggage stages
+
+December 2026. Title art is shipped. Excess Baggage stage sprites are shipped. GRWM stills are unchanged: every regenerated face still had eyelashes, and pixel cleanups damaged the eyes, so the shipped stills were left in place.
+
+Exact prompt text for the title sky fill, the first baggage sprites (`karen_bag_nolanyards`, `karen_bag_nopins`, `karen_bag_noseptum`, and the rejected brown-hair and `nostreak_b` edits), and GRWM attempts through v3f was not retained after the session context reset. Those files are kept in `source/`. The prompts below are the ones whose wording was retained, quoted exactly.
+
+## title_art_skyfill (16:9; reference: previous title_art)
+
+Filled the near-white band at the top of the title art with the sky already below it. Previous file kept as `source/title_art_whiteband.jpg`. Output kept as `source/title_art_skyfill.jpg`, 1280x720 → `assets/art/title_art.jpg`. No text was added. The title menu stays at (760, 350): that region is the courthouse and raccoons, not Karen's face.
+
+The exact generation prompt was not retained.
+
+## GRWM stills (not shipped)
+
+`grwm_1_tan.jpg`, `grwm_2_blue.jpg`, and `grwm_3_lanyards.jpg` stay as shipped. `grwm_4_raccoon.jpg` was left alone. Previous stills are kept as `source/grwm_*_pretty.jpg`.
+
+Rejected generations, all for eyelashes, winged liner, or lipstick (blue v3h also smiled and had gloss; lanyards v3h also had pinkish lips):
+
+- `source/grwm_1_tan_v3_attempt1.jpg` through `attempt5.jpg`, and the matching blue and lanyards attempts. Attempt 5 is the v3e still.
+- `source/grwm_*_v3b_rejected.jpg`, `v3c`, `v3d`, `v3f`, `v3g`, and `v3h`.
+
+Exact prompts for attempts 1-5 and v3b, v3c, v3d, and v3f were not retained.
+
+Pixel cleanups of the v3e eyes were rejected because they damaged the lids or left lashes. Those cleanups were not generations and were not shipped.
+
+### grwm_1_tan_v3g (rejected; 9:16; references: karen_v3 face crop, grwm_1_tan_v3e)
+
+> Edit the second reference image only. Keep the exact same composition, camera, bathroom, oval mirror, ring light, pink wall, paint roller with orange tan, orange handprints, bottles, chartreuse cardigan, half-painted orange face, sunglasses on her head, gold hoop, and sour expression. Replace ONLY her face makeup details so she matches the first reference face: narrowed judgemental eyes under a thick slab of frosted blue eyeshadow, eyebrows pencilled far too high and too round, chin jutting forward while she looks down her nose, visible fake streaky orange spray tan, a pale sunglasses stripe. Her eyelids have a thin dark lid line and NO eyelashes, no lash spikes, no winged eyeliner, no mascara. Her lips are a thin matte natural mouth the same orange as her fake tan, no lipstick, no pink lips, no gloss. Not cute, not attractive, comedic caricature. Flat Corporate Memphis vector style. No text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients, no pink triangles, no pink badges.
+
+### grwm_2_blue_v3g (rejected; 9:16; references: karen_blue_v3 face crop, grwm_2_blue_v3e)
+
+> Edit the second reference image only. Keep the exact same composition: bathroom mirror, blonde hair with a bright blue streak, white sunglasses on her head, gold hoops, silver septum ring, chartreuse cardigan, price tag, paper bag, and her hands holding the blue streak. Keep her wincing sour face. Match the first reference face: narrowed judgemental eyes under a thick slab of frosted blue eyeshadow, eyebrows pencilled far too high and too round, chin jutting forward while she looks down her nose, fake streaky orange spray tan, pale sunglasses stripe. Thin dark lid line only. NO eyelashes, no lash spikes, no winged eyeliner, no mascara. Lips are a thin matte mouth the same orange as the fake tan, no lipstick, no pink lips, no gloss. Not cute, not attractive, comedic caricature. Flat Corporate Memphis vector style. No text except the price tag may stay blank. No logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients, no pink triangles, no pink badges.
+
+### grwm_3_lanyards_v3g (rejected; 9:16; references: karen_v3 face crop, grwm_3_lanyards_v3e)
+
+> Edit the second reference image only. Keep the exact same composition: pink tiled bathroom, ring light, plant, soap, chartreuse stained cardigan, green lanyard, three round white slogan pins, journal titled GRIEVANCES, quill, blue hair streak, sunglasses on her head, gold hoops, orange tan streaks, pale sunglasses stripe across the nose. Match the first reference face: narrowed judgemental eyes under a thick slab of frosted blue eyeshadow, eyebrows pencilled far too high and too round, chin jutting forward while she looks down her nose. Thin dark lid line only. NO eyelashes, no lash spikes, no winged eyeliner, no mascara. Lips are a thin matte mouth the same orange as the fake tan, no lipstick, no pink lips, no gloss. Not cute, not attractive, comedic caricature. Flat Corporate Memphis vector style. Keep the existing pin words and the journal title exactly as in the second reference. No other text. No logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients, no pink triangles, no pink badges.
+
+### grwm_1_tan_v3h (rejected; 9:16; references: karen_bag_face_ref, grwm_1_tan_v3e)
+
+> Edit the second reference image only. Keep the exact same composition, camera, bathroom, oval mirror, ring light, pink wall, paint roller with orange tan, orange handprints, bottles, chartreuse cardigan, half-painted orange face, sunglasses on her head, and gold hoop. Replace her face so it matches the first reference: narrowed judgemental eyes under a thick slab of frosted blue eyeshadow, eyebrows pencilled far too high and too round, chin jutting forward while she looks down her nose, fake streaky orange spray tan, pale sunglasses stripe. Draw the eyes the same way as the first reference: a thin dark upper lid line, a visible iris, and absolutely no eyelashes, no lash lines made of spikes, no winged eyeliner, no mascara, no lower lashes. The mouth is a thin closed matte line the same orange as the fake tan, with no lipstick colour, no pink, no red, no gloss, no shine. Not cute, not attractive, comedic caricature. Flat Corporate Memphis vector style. No text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients, no pink triangles, no pink badges.
+
+### grwm_2_blue_v3h (rejected; 9:16; references: karen_bag_face_ref, grwm_2_blue_v3e)
+
+> Edit the second reference image only. Keep the exact same composition: bathroom mirror, blonde hair with a bright blue streak, white sunglasses on her head, gold hoops, silver septum ring, chartreuse cardigan, blank price tag, paper bag, and her hands holding the blue streak. Keep a wincing sour expression, not a smile. Match the first reference face: narrowed judgemental eyes under a thick slab of frosted blue eyeshadow, eyebrows pencilled far too high and too round, chin jutting forward while she looks down her nose, fake streaky orange spray tan, pale sunglasses stripe. Draw the eyes like the first reference: thin dark upper lid line and visible iris, absolutely no eyelashes, no lash spikes, no winged eyeliner, no mascara, no lower lashes. Mouth is a thin matte line the same orange as the fake tan, no lipstick, no pink lips, no red lips, no gloss. Not cute, not attractive, comedic caricature. Flat Corporate Memphis vector style. No text except a blank price tag. No logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients, no pink triangles, no pink badges.
+
+### grwm_3_lanyards_v3h (rejected; 9:16; references: karen_bag_face_ref, grwm_3_lanyards_v3e)
+
+> Edit the second reference image only. Keep the exact same composition: pink tiled bathroom, ring light, plant, soap, chartreuse stained cardigan, green lanyard, three round white slogan pins, journal titled GRIEVANCES, quill, blue hair streak, sunglasses on her head, gold hoops, orange tan streaks, pale sunglasses stripe across the nose. Match the first reference face: narrowed judgemental eyes under a thick slab of frosted blue eyeshadow, eyebrows pencilled far too high and too round, chin jutting forward while she looks down her nose. Draw the eyes like the first reference: thin dark upper lid line and visible iris, absolutely no eyelashes, no lash spikes, no winged eyeliner, no mascara, no lower lashes. Mouth is a thin matte line the same orange as the fake tan, no lipstick, no pink lips, no red lips, no gloss. Not cute, not attractive, comedic caricature. Flat Corporate Memphis vector style. Keep the existing pin words and the journal title exactly as in the second reference. No other text. No logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients, no pink triangles, no pink badges.
+
+## Excess Baggage stage sprites
+
+Chapter 5 starts in the blue outfit. Each stage removes one more item, in the order in `data/ch5_summit.json`: lanyards, pins, septum, streak, cards. Sources are on chroma green. Each shipped PNG was green-keyed with `tools/key_sprites.py` to height 420, recoloured with `tools/recolor_cardigan.py`, and placed on a 175x420 canvas with the feet on the bottom row.
+
+A hair recolour of the brown-haired nostreak and nocards renders was rejected as muddy and was not shipped.
+
+Exact prompts for `karen_bag_nolanyards`, `karen_bag_nopins`, `karen_bag_noseptum`, and the rejected earlier nostreak and nocards renders were not retained. Accepted sources: `source/karen_bag_nolanyards.jpg`, `source/karen_bag_nopins.jpg`, `source/karen_bag_noseptum.jpg`.
+
+### karen_bag_nostreak_c (reference: karen_bag_noseptum)
+
+Regenerated because the previous nostreak render had brown hair. Kept as `source/karen_bag_nostreak_c_pinkcards.jpg`. Pose matched, blue streak and price tag gone, but the navy LOYAL cards were redrawn pink. Not shipped until the cards were restored.
+
+> Edit the reference image and keep the same character, pose, scale, camera, and flat chroma-key green background. Keep the spiky blonde hair exactly the same pale gold colour and shape, white sunglasses on her head, gold hoop earrings, narrowed judgemental eyes under a thick slab of frosted blue eyeshadow, eyebrows pencilled far too high and too round, chin jutting forward while she looks down her nose, fake streaky orange spray tan, lilac cardigan, white shirt with coffee stain, beige trousers, white sneakers, raised index finger, pink phone, tote bag, and the cafe loyalty cards clipped at her waist. The ONLY changes: remove the bright blue hair streak so every strand is the same blonde as the surrounding hair, and remove the white $199 price tag. No septum ring, no slogan pins, no lanyard, no blue streak, no price tag. Same full-body pose, feet fully visible, facing the same direction. Flat Corporate Memphis caricature vector style with thin dark outlines. No new text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients, no pink triangles, no pink badges.
+
+### karen_bag_nostreak (post-process of karen_bag_nostreak_c)
+
+Not a new generation. The navy LOYAL card holders from `source/karen_bag_noseptum.jpg` were copied onto the pink card holders, shifted 2 px down to match. The LOYAL papers and pose were left as generated. Result saved as `source/karen_bag_nostreak.jpg`. Green-keyed to 420 px, chartreuse recolour, 175x420 → `assets/art/karen_bag_nostreak.png`.
+
+### karen_bag_nocards_c (reference: karen_bag_nostreak_c)
+
+Accepted. Saved as `source/karen_bag_nocards.jpg`. Cards gone; spray tan, cardigan, sunglasses, phone, and tote remain. Green-keyed to 420 px, chartreuse recolour, 175x420 → `assets/art/karen_bag_nocards.png`.
+
+> Edit the reference image and keep the same character, pose, scale, camera, and flat chroma-key green background. Keep the spiky pale-gold blonde hair with no blue streak, white sunglasses on her head, gold hoop earrings, narrowed judgemental eyes under a thick slab of frosted blue eyeshadow, eyebrows pencilled far too high and too round, chin jutting forward while she looks down her nose, fake streaky orange spray tan, lilac cardigan, white shirt with coffee stain, beige trousers, white sneakers, raised index finger, pink phone, and tote bag. The ONLY change: remove both cafe loyalty cards clipped at her waist so the beige trousers are uninterrupted there. No loyalty cards, no septum ring, no slogan pins, no lanyard, no blue streak, no price tag. Same full-body pose, feet fully visible, facing the same direction. Flat Corporate Memphis caricature vector style with thin dark outlines. No text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients, no pink triangles, no pink badges.
