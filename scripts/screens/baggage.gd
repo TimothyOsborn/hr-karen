@@ -10,6 +10,15 @@ signal _removed(index: int)
 const KAREN_FEET := Vector2(628, 566)
 const BELT_IN := Vector2(700, 430)
 const BELT_OUT := Vector2(1080, 380)
+## Texture after each accessory comes off. Missing files keep the current sprite so the scene
+## still runs before the art lands. The tan still peels to karen_stripped.png in `_peel()`.
+const BAG_TEX := {
+	"lanyards": "res://assets/art/karen_bag_nolanyards.png",
+	"pins": "res://assets/art/karen_bag_nopins.png",
+	"septum": "res://assets/art/karen_bag_noseptum.png",
+	"streak": "res://assets/art/karen_bag_nostreak.png",
+	"cards": "res://assets/art/karen_bag_nocards.png",
+}
 
 var data: Dictionary
 var g: Dictionary
@@ -157,8 +166,19 @@ func _remove(b: Button, i: int, it: Dictionary) -> void:
 	_caption.text = it["quip"]
 	if it.get("last", false):
 		_peel()
+	else:
+		_wear(String(it["id"]))
 	_left -= 1
 	_removed.emit(i)
+
+
+## Swaps Karen to the matching stripped texture, or keeps the current one if the file is missing.
+func _wear(item_id: String) -> void:
+	var path: String = BAG_TEX.get(item_id, "")
+	if path == "" or not ResourceLoader.exists(path):
+		return
+	_karen.texture = load(path)
+	_fit(_karen)
 
 
 ## The tan comes off in one sheet and leaves a pale, beige Karen holding her phone.
