@@ -180,6 +180,7 @@ func _ready() -> void:
 		b.clip_text = true
 		b.add_theme_stylebox_override("disabled", Style.panel(Color(0.32, 0.28, 0.42), 14))
 		b.set_meta("label", m["label"])
+		b.set_meta("id", m["id"])
 		var tag: String = m.get("tag", "") if _show_tag(m["id"]) else ""
 		if tag != "":
 			b.custom_minimum_size.y = 62
@@ -393,7 +394,16 @@ func _preempt(move: String) -> void:
 
 
 func _move_id(b: Button) -> String:
-	return _d["moves"][b.get_index()]["id"]
+	return String(b.get_meta("id"))
+
+
+## After an escort the four buttons change seats, so the retry is a read, not the same click.
+## The tell still names the same move; only the seats change.
+func _shuffle_moves() -> void:
+	var buttons: Array = _moves.get_children()
+	buttons.shuffle()
+	for i in buttons.size():
+		_moves.move_child(buttons[i], i)
 
 
 func _note_retired() -> void:
@@ -460,8 +470,8 @@ func _lose_composure() -> void:
 	t.parallel().tween_property(_boss, "rotation", deg_to_rad(5.0 * (_d["rounds"].size() - _composure)), 0.1)
 	t.tween_property(_boss, "scale", Vector2(k, k), 0.25).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	_boss.modulate = Color(1, 0.9, 0.9).darkened(0.36 * (1.0 - float(_composure) / _d["rounds"].size()))
-	_float_text("-1 COMPOSURE", Vector2(_boss_x - 40, 150), Color("fff176"))
 	if _composure > 0:
+		_float_text("-1 COMPOSURE", Vector2(_boss_x - 40, 150), Color("fff176"))
 		Audio.play("crack", 1.3, -6.0)
 		return
 	await t.finished
@@ -474,9 +484,11 @@ func _lose_composure() -> void:
 		cap.add_theme_constant_override("outline_size", 12)
 		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cap.size = Vector2(1280, 60)
-		cap.position = Vector2(0, 220)
+		# Above Karen's face (her head starts near y 193) and clear of the hidden HUD.
+		cap.position = Vector2(0, 36)
 		cap.pivot_offset = Vector2(640, 30)
 		cap.scale = Vector2(1.8, 1.8)
+		cap.z_index = 6
 		add_child(cap)
 		GameState.trace("boss_fall")
 		var ct := create_tween()
@@ -484,7 +496,11 @@ func _lose_composure() -> void:
 		ct.tween_interval(2.0 if not Dialogue.skipping() else 0.4)
 		ct.tween_property(cap, "modulate:a", 0.0, 0.4)
 		ct.tween_callback(cap.queue_free)
-	await get_tree().create_timer(maxf(1.2, exit_time) if not Dialogue.skipping() else 0.3).timeout
+		await ct.finished
+	else:
+		await get_tree().create_timer(maxf(1.2, exit_time) if not Dialogue.skipping() else 0.3).timeout
+	_set_hud(true)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 ## Fighting-game finish on the last hit: white flash, the frame freezes and pushes in on the boss,
@@ -492,6 +508,7 @@ func _lose_composure() -> void:
 func _knockout() -> void:
 	GameState.trace("knockout")
 	var quick := Dialogue.skipping()
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_flash.color.a = 1.0
 	Audio.play("impact", 0.6, -2.0)
 	var z := create_tween().set_parallel(true)
@@ -519,7 +536,7 @@ func _knockout() -> void:
 	Audio.play("stamp", 0.8)
 	var k := create_tween()
 	k.tween_property(ko, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK)
-	k.tween_interval(0.2 if quick else 0.75)
+	k.tween_interval(0.2 if quick else 1.2)
 	k.tween_property(ko, "modulate:a", 0.0, 0.2)
 	k.tween_callback(ko.queue_free)
 	await k.finished
@@ -528,7 +545,6 @@ func _knockout() -> void:
 	back.tween_property(_stage, "position", Vector2.ZERO, 0.25)
 	back.tween_property(_stage, "modulate", Color.WHITE, 0.25)
 	await back.finished
-	_set_hud(true)
 
 
 ## Each boss leaves in character (data key `ko`). Starts the gag's tweens and returns how long
@@ -1008,6 +1024,7 @@ func _escorted_out() -> void:
 	back.tween_property(_karen, "position", Vector2(300, 760), 0.4).set_trans(Tween.TRANS_BACK)
 	await back.finished
 	await dialogue.play([{"who": "karen", "text": RETURN_LINES[(GameState.stat("escorts") - 1) % RETURN_LINES.size()]}])
+	_shuffle_moves()
 
 
 func _wet_floor() -> Control:
