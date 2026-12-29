@@ -86,8 +86,10 @@ func _ready() -> void:
 	_counter.size = Vector2(600, 30)
 	_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_counter)
-	var hint := Style.label(g.get("hint", ""), 18, Color.WHITE, Style.ui_font(800))
+	var hint := Style.label("%s  (now %+d ms)" % [g.get("hint", ""), int(GameState.settings.get("audio_offset", 0))], 16, Color.WHITE, Style.ui_font(800))
 	hint.position = Vector2(HIT_X - PAD / 2.0, 226)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.size = Vector2(560, 48)
 	add_child(hint)
 
 	_build_feed()

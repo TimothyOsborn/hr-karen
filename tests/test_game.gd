@@ -26,6 +26,9 @@ func _initialize() -> void:
 	_test_save_round_trip(state)
 	_test_scores(state)
 	_test_settings(state)
+	await _test_ladder(chapters[0])
+	await _test_debate_shuffle(chapters[0])
+	_test_crowd_clamp()
 	_test_scripts_compile("res://scripts")
 	state.free()
 	print("%s: %d failure(s) across %d chapter(s)" % ["FAIL" if failures else "PASS", failures, chapters.size()])
@@ -374,6 +377,60 @@ func _test_scores(s: Node) -> void:
 	check(s.grade(91.0) == "A", "S should need 92")
 	s.reset()
 	check(s.scores.is_empty(), "reset should clear scores")
+
+
+func _test_ladder(prologue: Dictionary) -> void:
+	var rungs: Array = prologue["ladder"]["rungs"]
+	check(rungs.size() == 7, "the ladder needs a seventh rung")
+	var heaven: Dictionary = rungs[5]
+	check(heaven.get("name", "") == "Heaven's Customer Service", "the sixth rung should be Heaven's Customer Service")
+	check(heaven.get("mirror", false), "Heaven's Customer Service should mirror the arrows")
+	check(is_equal_approx(float(heaven.get("timer_scale", 1.0)), 0.8), "Heaven's Customer Service should run a 0.8x timer")
+	check(heaven.get("status", "") == "Heaven has a different keyboard layout.", "the mirrored rung needs its status line")
+	check(rungs[6].get("name", "") == "Head of Escalations", "the Head of Escalations stays the last rung")
+	var ladder: GDScript = load("res://scripts/screens/ladder.gd")
+	check(ladder.fixed_seed_requested(), "the headless test should keep the ladder seed fixed")
+	check(ladder.mirror_dir(0) == 3 and ladder.mirror_dir(3) == 0 and ladder.mirror_dir(1) == 1, "mirrored arrows swap left and right only")
+	var src := FileAccess.get_file_as_string("res://scripts/screens/ladder.gd")
+	check(src.contains("KAREN_LADDER_SEED") and src.contains("_holds >= 2"), "ladder seed flag and Skip-after-two-holds should be in the script")
+	var node: Control = ladder.new(prologue)
+	root.add_child(node)
+	await process_frame
+	check(node._rng.seed == 7, "a headless ladder should keep seed 7")
+	node.queue_free()
+
+
+func _test_debate_shuffle(prologue: Dictionary) -> void:
+	var debate: GDScript = load("res://scripts/screens/debate.gd")
+	var node: Control = debate.new(prologue)
+	root.add_child(node)
+	await process_frame
+	var before: Array = []
+	for b in node._moves.get_children():
+		before.append(b.get_meta("label"))
+		check(node._move_id(b) != "", "each debate button should keep its move id")
+	node._shuffle_moves()
+	var after: Array = []
+	for b in node._moves.get_children():
+		after.append(b.get_meta("label"))
+		var found := false
+		for m in prologue["debate"]["moves"]:
+			if m["label"] == b.get_meta("label"):
+				check(node._move_id(b) == m["id"], "shuffle must keep the tell's move on the labelled button")
+				found = true
+		check(found, "shuffled button label %s is still a debate move" % b.get_meta("label"))
+	check(before.size() == after.size() and before.size() > 0, "shuffle should keep every move button")
+	node.queue_free()
+
+
+func _test_crowd_clamp() -> void:
+	var ack: GDScript = load("res://scripts/screens/acknowledge.gd")
+	check(ack.crowd_after(50, 120, true) == 1, "the crowd should stay at least 1 until the last acknowledgement")
+	check(ack.crowd_after(50, 120, false) == 0, "the last acknowledgement may empty the room")
+	check(ack.crowd_after(10, 4, false) == 6, "a remaining crowd should just subtract")
+	var src := FileAccess.get_file_as_string("res://scripts/screens/acknowledge.gd")
+	check(src.contains("while i < _queue.size():"), "the acknowledgement queue should finish even if the crowd hits zero")
+	check(not src.contains("_crowd > 0"), "the acknowledgement queue should not stop when the crowd hits zero")
 
 
 func _test_settings(s: Node) -> void:

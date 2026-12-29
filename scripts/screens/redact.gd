@@ -197,7 +197,7 @@ func _play_passage(i: int) -> void:
 		var b := Button.new()
 		b.text = w
 		b.flat = true
-		b.focus_mode = Control.FOCUS_NONE
+		b.focus_mode = Control.FOCUS_ALL
 		b.add_theme_font_override("font", Style.serif_font(600))
 		b.add_theme_font_size_override("font_size", 32)
 		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -211,6 +211,7 @@ func _play_passage(i: int) -> void:
 			_target_total += 1
 	await get_tree().process_frame
 	await get_tree().process_frame
+	_focus_word(0)
 	for j in _words.size():
 		var r := _words[j].get_global_rect()
 		GameState.trace("word %d %d %d %d" % [i, j, int(r.get_center().x), int(r.get_center().y)])
@@ -269,6 +270,76 @@ func _redact(b: Button, by_player: bool) -> void:
 
 func _update_counter() -> void:
 	_counter.text = "Words redacted: %d" % _total_redacted
+
+
+func _focus_word(i: int) -> void:
+	if _words.is_empty():
+		return
+	i = clampi(i, 0, _words.size() - 1)
+	_words[i].grab_focus()
+
+
+func _focused_index() -> int:
+	var owner := get_viewport().gui_get_focus_owner()
+	return _words.find(owner)
+
+
+## D-pad / arrows: left and right walk words, up and down walk lines. A redacts. Start submits.
+func _input(event: InputEvent) -> void:
+	if not _active or _words.is_empty():
+		return
+	if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_START:
+		_active = false
+		get_viewport().set_input_as_handled()
+		return
+	var idx := _focused_index()
+	if idx < 0:
+		idx = 0
+	if event.is_action_pressed("ui_left"):
+		_focus_word(idx - 1)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_right"):
+		_focus_word(idx + 1)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_up"):
+		_focus_word(_word_on_line(idx, -1))
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_down"):
+		_focus_word(_word_on_line(idx, 1))
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_accept") or (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_A):
+		_redact(_words[idx], true)
+		get_viewport().set_input_as_handled()
+		_focus_next_open(idx)
+
+
+func _word_on_line(idx: int, step: int) -> int:
+	var y := _words[idx].get_global_rect().get_center().y
+	var x := _words[idx].get_global_rect().get_center().x
+	var best := idx
+	var best_dx := INF
+	for i in _words.size():
+		var c := _words[i].get_global_rect().get_center()
+		if step < 0 and c.y >= y - 8.0:
+			continue
+		if step > 0 and c.y <= y + 8.0:
+			continue
+		var dx := absf(c.x - x)
+		if dx < best_dx:
+			best_dx = dx
+			best = i
+	return best
+
+
+func _focus_next_open(from: int) -> void:
+	for i in range(from + 1, _words.size()):
+		if not _words[i].has_meta("redacted"):
+			_focus_word(i)
+			return
+	for i in _words.size():
+		if not _words[i].has_meta("redacted"):
+			_focus_word(i)
+			return
 
 
 func _process(delta: float) -> void:

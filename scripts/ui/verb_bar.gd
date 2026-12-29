@@ -34,7 +34,7 @@ func _ready() -> void:
 	for id in _labels:
 		var b := Style.button(_labels[id], font_size, Style.LILAC_DARK)
 		b.toggle_mode = true
-		b.focus_mode = Control.FOCUS_NONE
+		b.focus_mode = Control.FOCUS_ALL
 		b.custom_minimum_size = Vector2(0, 46)
 		b.pressed.connect(select.bind(id))
 		h.add_child(b)
@@ -44,7 +44,7 @@ func _ready() -> void:
 	h.add_child(spacer)
 	_lens_button = Style.button("Reality Lens [TAB]", font_size, Color("4b4b4b"))
 	_lens_button.custom_minimum_size = Vector2(0, 46)
-	_lens_button.focus_mode = Control.FOCUS_NONE
+	_lens_button.focus_mode = Control.FOCUS_ALL
 	_lens_button.pressed.connect(func(): lens_pressed.emit())
 	h.add_child(_lens_button)
 
@@ -87,3 +87,15 @@ func set_enabled(on: bool) -> void:
 	for b in _buttons.values():
 		b.disabled = not on
 	_lens_button.disabled = not on
+
+
+func _input(event: InputEvent) -> void:
+	if not _lens_button or _lens_button.disabled:
+		return
+	if get_viewport().gui_get_focus_owner() != null:
+		return
+	for action in ["ui_left", "ui_right", "ui_up", "ui_down"]:
+		if event.is_action_pressed(action):
+			(_buttons[verb] as Button).grab_focus()
+			get_viewport().set_input_as_handled()
+			return

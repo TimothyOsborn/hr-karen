@@ -244,13 +244,11 @@
     }
   ],
   "events": {
-    "pile_on": {"sfx": "ring", "lines": [
-      {"who": "system", "text": "MINI-GAME: PILE-ON."}
-    ]}
+    "pile_on": {"sfx": "ring", "lines": []}
   },
   "pileon": {
     "title": "PILE-ON",
-    "hint": "Hit each dunk on its pad. Let the <3 replies pass.",
+    "hint": "Hit each dunk on its pad. Let the <3 replies pass. Notes early or late? Pause, Settings, Rhythm offset.",
     "beat": 0.5,
     "lead": 2.5,
     "travel": 1.8,

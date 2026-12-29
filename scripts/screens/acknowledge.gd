@@ -138,7 +138,7 @@ func _run() -> void:
 	_queue = g["items"].duplicate()
 	_extras = g.get("extras", []).duplicate()
 	var i := 0
-	while i < _queue.size() and _crowd > 0:
+	while i < _queue.size():
 		await _play_item(i)
 		match _outcome:
 			"early":
@@ -205,14 +205,14 @@ func _from_the_top(i: int) -> void:
 		_elapsed += 0.6
 		_update_hud()
 		await get_tree().create_timer(0.16).timeout
-	_crowd = maxi(0, _crowd - int(g.get("restart_leave", 120)))
+	_crowd = crowd_after(_crowd, int(g.get("restart_leave", 120)), i < _queue.size() - 1)
 	_update_hud()
 
 
 func _finish_item(i: int) -> void:
 	var it: Dictionary = _queue[i]
 	GameState.apply(g.get("per_item", {}))
-	_crowd = maxi(0, _crowd - int(it.get("leave", 300)))
+	_crowd = crowd_after(_crowd, int(it.get("leave", 300)), i < _queue.size() - 1)
 	var done := Style.label("+ " + String(it["text"]), 14, Color("7a6f99"), Style.ui_font(700))
 	_done_list.add_child(done)
 	while _done_list.get_child_count() > 3:
@@ -231,6 +231,11 @@ func _finish_item(i: int) -> void:
 	Audio.play("impact", 1.0 + 0.03 * i, -6.0)
 	GameState.trace("ack_done %d" % i)
 	_update_hud()
+
+
+## Crowd never goes negative. Until the last item, keep at least one so the punchline can still play.
+static func crowd_after(crowd: int, leave: int, keep_last: bool) -> int:
+	return maxi(1 if keep_last else 0, crowd - leave)
 
 
 func _holding() -> bool:

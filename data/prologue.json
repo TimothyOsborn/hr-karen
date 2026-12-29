@@ -278,6 +278,7 @@
       {"name": "Chad Bexley", "title": "CEO, BeanCorp Holdings", "patience": 3.4, "bark": "Is this my yacht line?"},
       {"name": "The Board", "title": "Seven Gregs on speakerphone", "patience": 3.5, "bark": "We'll circle back. Forever. (Hi, honey.)"},
       {"name": "The Shareholders", "title": "Every pension fund at once", "patience": 3.6, "bark": "Line go down? LINE GO DOWN?!"},
+      {"name": "Heaven's Customer Service", "title": "Heaven (Hold Music Division)", "patience": 3.8, "timer_scale": 0.8, "mirror": true, "status": "Heaven has a different keyboard layout.", "bark": "Your call is important to us. Please enjoy this eternity."},
       {"name": "Head of Escalations", "title": "Heaven (Main Office)", "patience": 3.7, "bark": "We have been expecting you, Karen. Please hold for eternity."}
     ],
     "outro": [
@@ -291,7 +292,7 @@
     "chronicle_close": "And so the café was saved. It closed on a Tuesday.",
     "quote": "\"Honestly? Transformational. I'd hire me.\"\n— Karen, on Karen",
     "award": "Awarded: CERTIFICATE OF IMPACT (Heaven, Main Office)",
-    "rows": [["Complaints Filed", "complaints"], ["Things Renamed", "renames"], ["Likes", "likes"], ["Managers Escalated Past", "=6"], ["Spaces Made Safer", "#fixes"]],
+    "rows": [["Complaints Filed", "complaints"], ["Things Renamed", "renames"], ["Likes", "likes"], ["Managers Escalated Past", "=7"], ["Spaces Made Safer", "#fixes"]],
     "facts": [
       {"flag": "door_fixed", "text": "The restroom was opened to all, and annexed by one."},
       {"flag": "pastry_fixed", "text": "Bread, which had fed Rome, was banished for its own safety."},

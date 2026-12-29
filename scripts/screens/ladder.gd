@@ -73,7 +73,7 @@ func _ready() -> void:
 	add_child(title)
 	title.add_theme_color_override("font_outline_color", Style.INK)
 	title.add_theme_constant_override("outline_size", 10)
-	var how := Style.label("Hit the ARROWS (or WASD / click the pads) to escalate before they hang up!", 18, Color.WHITE, Style.ui_font(800))
+	var how := Style.label("Hit the ARROWS (WASD, d-pad, or click the pads) to escalate before they hang up!", 18, Color.WHITE, Style.ui_font(800))
 	how.add_theme_color_override("font_outline_color", Style.INK)
 	how.add_theme_constant_override("outline_size", 7)
 	how.position = Vector2(560, 88)
@@ -106,7 +106,7 @@ func _ready() -> void:
 	_prompt_row.add_theme_constant_override("separation", 14)
 	_prompt_row.position = Vector2(560, 470)
 	add_child(_prompt_row)
-	_rng.seed = 7
+	_seed_rng()
 	for d in 4:
 		var pad := Panel.new()
 		pad.custom_minimum_size = Vector2(60, 60)
@@ -135,6 +135,26 @@ func _ready() -> void:
 	dialogue = Dialogue.new(data["speakers"])
 	add_child(dialogue)
 	_begin_rung()
+
+
+## Tests and an explicit flag keep seed 7 so the arrows stay deterministic.
+## A normal run randomises, so the ladder is not one memorised tune.
+static func fixed_seed_requested() -> bool:
+	if OS.get_environment("KAREN_LADDER_SEED") != "":
+		return true
+	if DisplayServer.get_name() == "headless":
+		return true
+	for arg in OS.get_cmdline_args() + OS.get_cmdline_user_args():
+		if arg == "--seed" or arg.begins_with("--seed="):
+			return true
+	return false
+
+
+func _seed_rng() -> void:
+	if fixed_seed_requested():
+		_rng.seed = 7
+	else:
+		_rng.randomize()
 
 
 func _bar(color: Color) -> ProgressBar:
@@ -179,7 +199,7 @@ func _begin_rung() -> void:
 	for i in _need:
 		_prompts.append(_rng.randi_range(0, 3))
 	_render_prompts()
-	_status.text = "RING RING..."
+	_status.text = String(r.get("status", "RING RING..."))
 	Audio.play("ring", 1.0 + _index * 0.05, -4.0)
 	_canvas.queue_redraw()
 	_state = "calling"
@@ -191,7 +211,7 @@ func _render_prompts() -> void:
 	for c in _prompt_row.get_children():
 		c.queue_free()
 	for i in mini(4, _prompts.size()):
-		var dir: int = _prompts[i]
+		var dir: int = _shown_dir(_prompts[i])
 		var size := 78.0 if i == 0 else 52.0
 		var tile := Panel.new()
 		tile.custom_minimum_size = Vector2(size, size)
@@ -200,6 +220,25 @@ func _render_prompts() -> void:
 		tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.draw.connect(func(): _draw_arrow(tile, dir, size))
 		_prompt_row.add_child(tile)
+
+
+## Heaven's Customer Service mirrors left and right: the prompt shows one side, the player presses the other.
+func _shown_dir(dir: int) -> int:
+	if not rungs[_index].get("mirror", false):
+		return dir
+	if dir == 0:
+		return 3
+	if dir == 3:
+		return 0
+	return dir
+
+
+static func mirror_dir(dir: int) -> int:
+	if dir == 0:
+		return 3
+	if dir == 3:
+		return 0
+	return dir
 
 
 static func _draw_arrow(c: Control, dir: int, size: float) -> void:
@@ -232,7 +271,7 @@ func _press(dir: int) -> void:
 	else:
 		_wrong += 1
 		_outrage = maxf(0.0, _outrage - 1.0 / _need)
-		_patience -= WRONG_COST / (float(rungs[_index]["patience"]) * GameState.timer_scale())
+		_patience -= WRONG_COST / (float(rungs[_index]["patience"]) * float(rungs[_index].get("timer_scale", 1.0)) * GameState.timer_scale())
 		_prompts.push_front(_rng.randi_range(0, 3))
 		_status.text = "WRONG BUTTON. Karen calls back."
 		Audio.play("buzzer", 1.4, -10.0)
@@ -264,7 +303,7 @@ func _process(delta: float) -> void:
 	if _state != "calling":
 		return
 	var r: Dictionary = rungs[_index]
-	_patience -= delta / (float(r["patience"]) * GameState.timer_scale())
+	_patience -= delta / (float(r["patience"]) * float(r.get("timer_scale", 1.0)) * GameState.timer_scale())
 	_outrage = maxf(0.0, _outrage - OUTRAGE_DECAY * delta)
 	_patience_bar.value = _patience
 	_outrage_bar.value = _outrage
@@ -293,7 +332,7 @@ func _on_hold() -> void:
 	_holds += 1
 	_status.text = "...You have been placed on hold."
 	Audio.play("sad_trombone", 1.0, -10.0)
-	if _holds >= 1:
+	if _holds >= 2:
 		_skip.show()
 	await get_tree().create_timer(1.6).timeout
 	if _state == "hold":

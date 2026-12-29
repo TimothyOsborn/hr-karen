@@ -263,7 +263,7 @@
     "time_end": 2.5,
     "intro": [
       {"who": "karen", "text": "Every empty hour is an hour somebody could be WORKING. Unsupervised."},
-      {"who": "system", "text": "Drop each meeting into a day. Plan ahead: the week fits exactly."}
+      {"who": "system", "text": "Drop each meeting into a day: click it, or arrows then Space. On a pad, d-pad then A. Plan ahead: the week fits exactly."}
     ],
     "blocks": [
       {"name": "Sync About the Sync", "hours": 3},

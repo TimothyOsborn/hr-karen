@@ -87,9 +87,7 @@
           "once": "jets_fixed",
           "lines": [
             {"who": "karen", "text": "Statement. Effective immediately, we are banning private jets."},
-            {"who": "system", "text": "(She presses BAN PRIVATE JETS.)"},
-            {"who": "karen", "text": "...Effective after my flight home."},
-            {"who": "system", "text": "(She presses the other button too.)"}
+            {"who": "karen", "text": "...Effective after my flight home."}
           ],
           "effects": {"impact": 1, "belonging": 22, "count": {"statements": 1}, "likes": 18, "crime": 5, "decline": 0.15, "productivity": -20, "pillar": "LEX", "headline": "SUMMIT BANS PRIVATE JETS 'EFFECTIVE AFTER WE FLY HOME'", "toast": "Both buttons pressed! +22 Belonging"},
           "done": [{"who": "karen", "text": "Pressed both. That's called LEADERSHIP."}]
@@ -232,14 +230,12 @@
   ],
   "events": {
     "keynote": {"sfx": "ring", "lines": [
-      {"who": "system", "text": "(Silence.)"},
-      {"who": "karen", "text": "Thank you. Before I begin, a few acknowledgements."},
-      {"who": "system", "text": "MINI-GAME: THE ACKNOWLEDGEMENTS."}
+      {"who": "karen", "text": "Thank you. Before I begin, a few acknowledgements."}
     ]}
   },
   "acknowledge": {
     "title": "THE ACKNOWLEDGEMENTS",
-    "hint": "Hold SPACE (or the mouse button), let go in the GREEN. Too early: from the top. Too late: she adds one.",
+    "hint": "Hold SPACE, A, or the mouse button, let go in the GREEN. Too early: from the top. Too late: she adds one.",
     "lead": "Before we begin, I'd like to acknowledge...",
     "audience": 4000,
     "minutes_to_start": 5,

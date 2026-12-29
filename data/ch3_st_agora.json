@@ -271,7 +271,7 @@
   },
   "redact": {
     "title": "SENSITIVITY READ",
-    "hint": "Follow the Guideline. Karen will finish whatever you miss.",
+    "hint": "Click a word, or move with the d-pad and press A. Start submits. Karen finishes whatever you miss.",
     "time": 7.0,
     "intro": [
       {"who": "karen", "text": "Homer. Plato. Shakespeare. Newton. Dead men with OPINIONS. Let's make them safe."},

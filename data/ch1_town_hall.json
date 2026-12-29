@@ -271,14 +271,13 @@
   ],
   "events": {
     "rename_spree": {"sfx": "ring", "lines": [
-      {"who": "chair", "text": "Fine. The renaming keyboard's in the basement. Unused since 1066."},
-      {"who": "system", "text": "MINI-GAME: RENAME EVERYTHING."}
+      {"who": "chair", "text": "Fine. The renaming keyboard's in the basement. Unused since 1066."}
     ]}
   },
   "rename_game": {
     "intro": [
       {"who": "karen", "text": "Every street here is named after a king, a church, a battle or a shop. Four oppressions."},
-      {"who": "system", "text": "Type each name before the sign resets. Typos cost time."}
+      {"who": "system", "text": "Type each name before the sign resets. Typos cost time. On a pad, pick the next letter with A, B, X or Y."}
     ],
     "signs": [
       {"old": "Main Street", "new": "Equal Street", "time": 4.7, "pop": "+ No street is the main street now!"},
