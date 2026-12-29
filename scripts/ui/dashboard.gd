@@ -33,26 +33,33 @@ func _ready() -> void:
 	Style.full_rect(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card = PanelContainer.new()
-	_card.add_theme_stylebox_override("panel", Style.panel(Color(1, 1, 1, 0.93), 22, Style.LILAC, 3))
-	_card.position = Vector2(978, 14)
-	_card.custom_minimum_size = Vector2(288, 0)
+	var card_panel := Style.panel(Color(1, 1, 1, 0.93), 18, Style.LILAC, 3)
+	card_panel.content_margin_left = 12
+	card_panel.content_margin_right = 12
+	card_panel.content_margin_top = 6
+	card_panel.content_margin_bottom = 6
+	_card.add_theme_stylebox_override("panel", card_panel)
+	# Narrower and tighter so the card ends above the right-hand speaker's head
+	# (Jess in the café and the summit, Bev in the town hall, Derek in the parish).
+	_card.position = Vector2(1004, 8)
+	_card.custom_minimum_size = Vector2(264, 0)
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_card)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
+	v.add_theme_constant_override("separation", 2)
 	_card.add_child(v)
-	v.add_child(Style.label("IMPACT DASHBOARD", 17, Style.LILAC_DARK, Style.ui_font(900)))
-	v.add_child(Style.label(_subtitle, 12, Color(0.5, 0.45, 0.65)))
-	_goal_text = Style.label("", 14, Style.HAZARD, Style.ui_font(900))
+	v.add_child(Style.label("IMPACT DASHBOARD", 15, Style.LILAC_DARK, Style.ui_font(900)))
+	v.add_child(Style.label(_subtitle, 11, Color(0.5, 0.45, 0.65)))
+	_goal_text = Style.label("", 13, Style.HAZARD, Style.ui_font(900))
 	_goal_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_goal_text.custom_minimum_size = Vector2(264, 0)
+	_goal_text.custom_minimum_size = Vector2(240, 0)
 	_goal_text.visible = _goal.has("text")
 	v.add_child(_goal_text)
-	_goal_label = Style.label("", 15, Style.INK, Style.ui_font(800))
+	_goal_label = Style.label("", 14, Style.INK, Style.ui_font(800))
 	v.add_child(_goal_label)
 	_goal_bar = ProgressBar.new()
 	_goal_bar.show_percentage = false
-	_goal_bar.custom_minimum_size = Vector2(0, 14)
+	_goal_bar.custom_minimum_size = Vector2(0, 12)
 	_goal_bar.max_value = GameState.impact_goal
 	var bg := Style.panel(Color("ece4f7"), 7, Color.TRANSPARENT, 0, false)
 	bg.content_margin_top = 0
@@ -71,16 +78,16 @@ func _ready() -> void:
 	v.add_child(_gags_label)
 	for key in ["Belonging Score"] + _row_specs.map(func(r): return r[0]):
 		var h := HBoxContainer.new()
-		var name_label := Style.label(key, 15, Style.INK, Style.ui_font(650))
+		var name_label := Style.label(key, 13, Style.INK, Style.ui_font(650))
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(name_label)
-		var value := Style.label("0", 17, Style.LILAC_DARK, Style.ui_font(900))
+		var value := Style.label("0", 15, Style.LILAC_DARK, Style.ui_font(900))
 		h.add_child(value)
 		v.add_child(h)
 		_rows[key] = value
 
 	_toasts = VBoxContainer.new()
-	_toasts.custom_minimum_size = Vector2(288, 0)
+	_toasts.custom_minimum_size = Vector2(264, 0)
 	_toasts.add_theme_constant_override("separation", 6)
 	_toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toasts)
@@ -94,7 +101,7 @@ func _ready() -> void:
 	_confetti.amount = 90
 	_confetti.lifetime = 1.6
 	_confetti.explosiveness = 0.95
-	_confetti.position = Vector2(1120, 120)
+	_confetti.position = Vector2(1136, 90)
 	_confetti.direction = Vector2(0, -1)
 	_confetti.spread = 80
 	_confetti.initial_velocity_min = 220
@@ -138,7 +145,7 @@ func _refresh() -> void:
 
 
 func _place_toasts() -> void:
-	_toasts.position = Vector2(978, _card.position.y + _card.size.y + 8)
+	_toasts.position = Vector2(_card.position.x, _card.position.y + _card.size.y + 8)
 
 
 func _on_toast(text: String) -> void:
@@ -147,7 +154,7 @@ func _on_toast(text: String) -> void:
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var l := Style.label("+ " + text, 15, Style.INK, Style.ui_font(800))
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(250, 0)
+	l.custom_minimum_size = Vector2(228, 0)
 	p.add_child(l)
 	_toasts.add_child(p)
 	p.modulate.a = 0.0
