@@ -195,6 +195,11 @@ def sfx():
         mix_into(choir, tone(midi_hz(n_), 2.4, "saw", attack=0.25, release=0.9, vibrato=0.006), 0.0, 0.16)
     out["choir"] = lowpass(choir, 0.18)
     out["mmhmm"] = mmhmm()
+    dong = np.zeros(int(1.5 * SR))
+    mix_into(dong, tone(midi_hz(76), 0.9, "bell"), 0.0)
+    mix_into(dong, tone(midi_hz(72), 1.1, "bell"), 0.42)
+    out["doorbell"] = dong
+    out["beep"] = tone(1800, 0.09, "sine", attack=0.002, release=0.02)
     return out
 
 

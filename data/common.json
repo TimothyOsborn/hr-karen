@@ -11,10 +11,10 @@
     "complaint": {"label": "File a Complaint", "default": [{"who": "karen", "text": "The {name} hasn't done anything wrong. Yet. I'm pre-filing."}]},
     "rename": {"label": "Rename It", "default": [{"who": "karen", "text": "The {name} is fine as a name, which is suspicious. Nothing is fine. I'll be back with a lanyard."}]},
     "committee": {"label": "Form a Committee", "default": [{"who": "karen", "text": "A committee on the {name}? First, a committee on whether it needs one."}]},
-    "training": {"label": "Mandate a Training", "default": [{"who": "karen", "text": "I'd mandate a training for the {name}, but it doesn't have a calendar. Yet."}]},
-    "warning": {"label": "Add a Content Warning", "default": [{"who": "karen", "text": "CONTENT WARNING: {name}. ...Not dangerous enough. Yet."}]},
+    "training": {"label": "Mandate a Training", "default": [{"who": "karen", "text": "I'd mandate a training for the {name}, but it doesn't have a calendar. I've sent it one."}]},
+    "warning": {"label": "Add a Content Warning", "default": [{"who": "karen", "text": "CONTENT WARNING: {name}. ...Nobody flinched. I'll be back with a bigger font."}]},
     "post": {"label": "Post About It", "default": [{"who": "karen", "text": "Nobody would engage with a post about the {name}. The algorithm craves VILLAINS."}]},
-    "statement": {"label": "Issue a Statement", "default": [{"who": "karen", "text": "'We are aware of the {name}.' ...Nobody asked? Then I'll issue it later, with more feeling."}]}
+    "statement": {"label": "Issue a Statement", "default": [{"who": "karen", "text": "'We are aware of the {name}, and we are on a journey.' Comments off. Journeys don't take questions."}]}
   },
   "moves": {
     "problematic": "That's Problematic",

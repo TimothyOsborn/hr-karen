@@ -10,6 +10,8 @@ const SCREENS := {
 	"title": preload("res://scripts/screens/title.gd"),
 	"cold_open": preload("res://scripts/screens/cold_open.gd"),
 	"stinger": preload("res://scripts/screens/stinger.gd"),
+	"doorbell": preload("res://scripts/screens/doorbell.gd"),
+	"baggage": preload("res://scripts/screens/baggage.gd"),
 	"grwm": preload("res://scripts/screens/grwm.gd"),
 	"card": preload("res://scripts/screens/card.gd"),
 	"room": preload("res://scripts/screens/room.gd"),
@@ -214,9 +216,17 @@ func _dev_start(spec: String) -> void:
 ## otherwise) so a jumped-to screen has a plausible state behind it.
 func _fast_forward(c: Dictionary, finished_chapter: bool) -> void:
 	var applied := 0
+	var chain: Array = load("res://scripts/screens/room.gd").goal_chain(c)
 	for h in c.get("hotspots", []):
 		for e in h["verbs"].values():
-			if not e.has("once") or e.get("effects", {}).get("impact", 0) <= 0:
+			if e.get("once", "") in chain and not GameState.has_flag(e["once"]):
+				GameState.apply(e.get("effects", {}))
+				GameState.set_flag(e["once"])
+				if e.get("effects", {}).get("impact", 0) > 0:
+					applied += 1
+	for h in c.get("hotspots", []):
+		for e in h["verbs"].values():
+			if not e.has("once") or e.get("effects", {}).get("impact", 0) <= 0 or GameState.has_flag(e["once"]):
 				continue
 			if not finished_chapter and applied >= int(c.get("impact_goal", 3)):
 				continue

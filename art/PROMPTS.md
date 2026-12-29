@@ -426,3 +426,96 @@ replaces the burning church (the church stays warm). Resized to the original siz
 `assets/art/title_art.jpg`.
 
 > Steam store key art for a satirical comedy video game, 16:9, matching the composition and flat caricature vector style with thin dark plum outlines of the first reference image. The woman from the second reference image (spiky zebra-foiled platinum blonde hair with dark roots, white sunglasses on her head, gold hoops, acid chartreuse cardigan with a brown latte stain, lanyard with plain round slogan pins, obviously fake streaky orange spray tan) fills the left 45% of the frame from the chest up, very large, 3/4 view facing right, leaning into the camera mid-scream: mouth wide open in a square bellow, eyes bulging, a vein on her temple, face flushed red under the fake tan, one index finger stabbing straight at the viewer large in the foreground, the other hand holding her hot-pink rhinestone phone up to film us, ring light glowing. Behind her on the left: a sickly-sweet pastel lilac and mint sky with hearts and confetti. On the right, at the same horizon: a classical marble courthouse and a glass corporate office tower burning in orange flames and black smoke under a red sky, small cartoon raccoons in tan trench coats running off carrying marble columns, a tip jar and a box of cereal. A hard diagonal seam splits the two halves through her phone. A clean empty pale band across the top third, right of centre, for a logo. Very high contrast, readable at thumbnail size. No church, no religious buildings. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients. No text, no letters, no logos.
+
+
+## Content round: bespoke knockouts, set pieces and the last v2 faces
+
+Round 7 found a small pink triangle in the judge's sash, so from this round every prompt's
+guardrail line also carries "no pink triangles, no badges or patches in pink", and any shipped art
+is checked for them by eye.
+`judge.png` had it painted out in flat navy.
+
+Ugliness has to come from Karen's choices, never her age, body or sex. The three v3 regenerations
+below were made before that rule was tightened and their prompts still say "bags under the eyes",
+"frown lines" and "double chin"; they are logged exactly as used. From now on, every Karen prompt
+replaces those three phrases with:
+
+- "narrowed judgemental eyes under a thick slab of frosted blue eyeshadow"
+- "eyebrows pencilled far too high and too round"
+- "chin jutting forward while she looks down her nose"
+
+Character sprites were green-keyed with `tools/key_sprites.py` and the cardigan recoloured with
+`tools/recolor_cardigan.py`, as in round 6. Props were keyed the same way. Earlier renders stay in
+`source/`.
+
+### karen_outraged_v3 (references: karen_v3, karen_outraged)
+
+Replaces the v2 face on `assets/art/karen_outraged.png` (debate shouts, the doorbell cam).
+
+> Recreate the same character as the first reference image (same sour unglamorous face, thin drawn-on eyebrows, bags under the eyes, frown lines, double chin, visibly fake streaky orange spray tan with a hard tide-mark at the jaw and a pale stripe across the nose where sunglasses sat, spiky zebra-foiled platinum blonde hair with obvious dark roots, white sunglasses pushed up, gold hoops, pastel lilac cardigan with a brown latte stain, white top, lanyard with plain round slogan pins, beige capri pants, chunky white sneakers, cream tote with lilac base stuffed with complaint forms, thin dark plum outline, flat Corporate Memphis caricature vector style) in the pose of the second reference image: lunging forward toward the right with knees bent, jabbing an index finger forward, the hot-pink rhinestone phone with ring light held high in the other hand. Expression: full-volume outrage, mouth wide open in a square bellow showing teeth, eyes bulging, a throbbing vein on her temple, blotchy red flush breaking through the orange fake tan, nostrils flared, drawn-on eyebrows slammed together. No eyelashes, no glossy lipstick, no pout. Ugly with rage, comedic caricature, not cute, not attractive. Fully visible head to toe, facing right, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients.
+
+### karen_escorted_raccoons_v3 (references: karen_v3, karen_escorted_raccoons)
+
+Replaces `assets/art/karen_escorted_raccoons.png` (escort freeze frame).
+
+> Recreate the composition of the second reference image exactly: two cartoon raccoons in tan trench coats and small black flat caps walking to the left in step, each holding one end of a stiff woman over their heads like a plank, papers fluttering from her tote. Replace the woman with the character from the first reference image, keeping her body horizontal and rigid like a plank, feet at the left, head at the right, facing right: same sour unglamorous face design with thin drawn-on eyebrows, bags under the eyes, frown lines, visibly fake streaky orange spray tan with a hard tide-mark at the jaw and a pale stripe across the nose, spiky zebra-foiled platinum blonde hair with dark roots, white sunglasses pushed up, gold hoops, pastel lilac cardigan with a brown latte stain, white top, lanyard with plain round slogan pins, beige capris, chunky white sneakers, cream tote with lilac base stuffed with complaint forms dangling below her. Her expression: furious and indignant, mouth wide open yelling, eyebrows slammed together, a vein on her temple, still holding her hot-pink rhinestone phone out at arm's length filming the whole thing with its red recording light on. No eyelashes, no glossy lipstick, not attractive, comedic caricature. Same flat Corporate Memphis caricature vector style with thin dark plum outlines. Isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients.
+
+### karens_museum_v3 (references: karens_museum, karen_v3)
+
+Replaces `assets/art/karens_museum.jpg` (epilogue reveal), resized to the original size.
+
+> Recreate the first reference image's composition and flat caricature vector style exactly, 16:9: a dim museum storeroom with a teal wall and a warm spotlight, three tall glass display cases on a long wooden table, each with a glowing amber block at its base, and two archaeologists in white clean-suits on the right peering at the cases with a tablet and stylus. Changes: the woman frozen in the LEFT case and the woman in the RIGHT case are both the character from the second reference image, with her unglamorous design: thin drawn-on eyebrows, bags under the eyes, frown lines, double chin, visibly fake streaky orange spray tan with a tide-mark at the jaw, spiky zebra-foiled platinum blonde hair with dark roots, white sunglasses pushed up, gold hoops, acid chartreuse yellow-green cardigan with a brown latte stain, white top, lanyard with plain cream round slogan pins. Left case: she raises one index finger and holds up a hot-pink phone, sour smug face. Right case: she yells with her mouth wide open, holding a hot-pink phone. The MIDDLE case holds the same smug young man as in the first reference image (purple backwards cap, lilac hoodie under a navy blazer, lanyard, hot-pink phone), but his pins are plain cream round badges with no colours or symbols. Keep the archaeologists' worried expressions. No eyelashes or glossy lips on the women; comedic caricature, not attractive. No text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients, no multicoloured pins.
+
+### ko_wig (no reference)
+
+Judge Marsh's knockout: he drops through the floor and his wig hangs in the air for a beat. → `assets/art/ko_wig.png`.
+
+> A single cartoon prop: an old-fashioned white curly British judge's horsehair wig with rows of tight grey-white curls and two short tails at the back, slightly askew, flat Corporate Memphis caricature vector style with thin dark plum outlines and simple soft shading, centred, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### ko_kettle (no reference)
+
+The vicar's knockout: no hard feelings, he picks up the kettle and pops off to make tea. → `assets/art/ko_kettle.png`.
+
+> A single cartoon prop: a cosy old-fashioned cream enamel stovetop kettle with a black handle and a little puff of white steam from the spout, friendly and homely, flat Corporate Memphis caricature vector style with thin dark plum outlines and simple soft shading, centred, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### ko_cup (no reference)
+
+Socrates' knockout: he tips over and his chamomile (not hemlock) goes flying. → `assets/art/ko_cup.png`.
+
+> A single cartoon prop: a small white ancient-Greek-style ceramic cup (a kylix with two little handles) full of pale yellow chamomile tea with a tiny daisy-like chamomile flower floating on top, a small splash of tea flying out of it, flat Corporate Memphis caricature vector style with thin dark plum outlines and simple soft shading, centred, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### ko_quill (no reference)
+
+The Historian's knockout: his quill snaps in two and he is shadowbanned from his own chronicle. → `assets/art/ko_quill.png`.
+
+> A single cartoon prop: a long elegant cream-white feather quill pen with a dark ink-stained nib, drawn diagonally from bottom-left to top-right, flat Corporate Memphis caricature vector style with thin dark plum outlines and simple soft shading, centred, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos.
+
+### doorstep (16:9; reference: townhall_karen)
+
+First Doorbell Cam background. Shipped briefly, then replaced by `doorstep_empty` because the parcel needed to be a separate sprite the raccoons can carry.
+
+> 16:9 background for a cartoon video game, flat Corporate Memphis caricature vector style with thin dark plum outlines, matching the style of the reference image. The view straight out from a front-door doorbell camera at night on a bland suburban porch: in the foreground a doormat reading nothing, a beige front path, a squashed cardboard delivery parcel lying upside down half inside a hedge on the left, a porch light casting a harsh cone of yellow light, a mailbox, a neat lawn and a dark street with a parked hatchback behind, a garden gnome. The middle of the frame is an empty space on the path where a person will stand close to the camera. Muted desaturated night colours, slightly eerie. No people, no animals, no text, no letters, no logos, no house numbers. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients.
+
+### doorstep_empty (16:9; reference: doorstep)
+
+Reference edit of `doorstep` with the box removed. Resized to 1280x720 → `assets/art/doorstep.jpg`.
+
+> Edit the reference image: reproduce it exactly, same composition, same camera, same colours, same line style, same car, gnome, mailbox, hedges, porch pillars, lamp light cone and doormat in exactly the same positions. The ONLY change: remove the open cardboard box from the grass in front of the left hedge, and fill that spot with the same grass and hedge so it looks like the box was never there. No text, no people, no animals, no rainbow, no flag colour sequences, no pink-and-blue gradients.
+
+### parcel (no reference)
+
+The parcel the raccoons steal on the Doorbell Cam. → `assets/art/parcel.png`.
+
+> Cartoon comedy game prop sprite, thick clean dark ink outlines, flat cel shading, muted night-time palette: a single open, slightly crushed brown cardboard delivery parcel with flaps open, a white shipping label on its side, a bit of tape hanging off. Seen from a three-quarter front view, slightly above. Centred on a solid pure #00FF00 green background, no shadow on the background, no text on the label other than squiggly lines, no logos, no brands, no rainbow, no flag colour sequences, no pink-and-blue gradients.
+
+### summit_security (16:9; reference: summit_karen)
+
+Excess Baggage background (chapter 5 opener). Resized to 1280x720 → `assets/art/summit_security.jpg`.
+
+> 16:9 background for a cartoon video game, flat Corporate Memphis caricature vector style with thin dark plum outlines, matching the style of the reference image. A glossy conference-centre security checkpoint at a pompous climate summit: a big industrial floor scale platform in the centre-left with a large blank digital readout panel on a post above it, a long grey conveyor belt running from the scale off to the right with empty grey plastic trays, an X-ray tunnel on the right, velvet rope queue stands, potted ferns, floor-to-ceiling windows behind showing dozens of private jets parked on a runway under a hazy sky, a blank banner area hanging from the ceiling. Clean cool corporate colours with mint and cream accents. Empty space on and around the scale where people will stand. No people, no text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients.
+
+### karen_stripped (reference: karen_v3)
+
+Excess Baggage: Karen with every purchased accessory removed. → `assets/art/karen_stripped.png`.
+
+> The same character as the reference image, same face shape and flat Corporate Memphis caricature vector style with thin dark plum outlines, but stripped of every accessory and costume: her natural pale skin with no fake tan at all, a plain shapeless beige turtleneck jumper tucked into plain beige trousers, plain beige flat shoes, NO cardigan, NO lanyard, NO pins, NO earrings, NO sunglasses, NO tote bag, NO blue streak. Her spiky zebra-foiled platinum hair has gone flat and limp with dark roots. She stands hunched and small, knees together, shoulders up by her ears, clutching a plain cracked phone to her chest with both hands, the phone screen facing out showing a tiny blank profile, eyes wide and terrified, mouth a tiny wobbling line, thin drawn-on eyebrows raised in panic, sweat drop on her forehead. Pathetic and deflated, comedic caricature, not attractive, not cute. Fully visible head to toe, facing right, isolated on a pure flat solid chroma-key green background (#00FF00), no shadow, no text, no letters, no logos. Strictly no rainbow colours, no flag colour sequences, no pink-and-blue gradients.

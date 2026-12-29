@@ -115,7 +115,7 @@ func _ready() -> void:
 	reality_hud.modulate.a = 0.0
 	reality_hud.hide()
 	add_child(reality_hud)
-	dashboard = Dashboard.new(room.get("dashboard_subtitle", ""), room.get("dashboard_rows", []), fixes(data).map(func(f): return f["flag"]))
+	dashboard = Dashboard.new(room.get("dashboard_subtitle", ""), room.get("dashboard_rows", []), fixes(data).map(func(f): return f["flag"]), room.get("goal", {}))
 	add_child(dashboard)
 	dashboard.grievance(_tried.size(), _gag_target(), false)
 	verb_bar = VerbBar.new(data["verbs"])
@@ -380,7 +380,7 @@ func _interact(h: Dictionary, verb: String) -> void:
 	var verbs: Dictionary = h["verbs"]
 	if verb != "look" and verbs.has(verb) and not _tried.has("%s:%s" % [h["name"], verb]):
 		_tried["%s:%s" % [h["name"], verb]] = true
-		GameState.gags[str(GameState.chapter)] = [_tried.size(), gag_count(data)]
+		GameState.gags[str(GameState.chapter)] = [_tried.size(), _gag_target()]
 		dashboard.grievance(_tried.size(), _gag_target(), true)
 	if not verbs.has(verb):
 		await dialogue.play(data["defaults"][verb], vars)
@@ -391,8 +391,9 @@ func _interact(h: Dictionary, verb: String) -> void:
 		elif entry.has("requires") and not GameState.has_flag(entry["requires"]):
 			GameState.trace("locked %s" % h["id"])
 			await dialogue.play(entry["locked"], vars)
-		elif entry.get("gate", "") == "impact" and not GameState.impact_goal_met():
-			await dialogue.play(entry["locked"], vars)
+		elif entry.get("gate", "") == "impact" and not goal_met(data):
+			var goal: Dictionary = data["room"].get("goal", {})
+			await dialogue.play(goal["locked"] if GameState.impact_goal_met() and goal.has("locked") else entry["locked"], vars)
 		elif entry.has("choice"):
 			await dialogue.play(entry["lines"], vars)
 			var labels: Array = entry["choice"].map(func(o): return o["label"])
@@ -467,6 +468,27 @@ static func fixes(content: Dictionary) -> Array:
 	return out
 
 
+## The room's one puzzle: escalation waits for the goal's flag as well as the impact goal.
+static func goal_met(content: Dictionary) -> bool:
+	var flag: String = content["room"].get("goal", {}).get("flag", "")
+	return GameState.impact_goal_met() and (flag == "" or GameState.has_flag(flag))
+
+
+## The goal's flag and every flag it waits on, last step first.
+static func goal_chain(content: Dictionary) -> Array:
+	var chain := []
+	var flag: String = content["room"].get("goal", {}).get("flag", "")
+	while flag != "" and not flag in chain:
+		chain.append(flag)
+		var next := ""
+		for h in content.get("hotspots", []):
+			for e in h["verbs"].values():
+				if e.get("once", "") == flag:
+					next = e.get("requires", "")
+		flag = next
+	return chain
+
+
 static func fix_count(content: Dictionary) -> int:
 	return fixes(content).size()
 
@@ -520,7 +542,10 @@ func _check_stuck(delta: float) -> void:
 	if _since_fix < HINT_AFTER or busy:
 		return
 	_since_fix = 0.0
-	for f in fixes(data):
+	var chain := goal_chain(data)
+	var ordered := fixes(data)
+	ordered.sort_custom(func(a, b): return (a["flag"] in chain) and not (b["flag"] in chain))
+	for f in ordered:
 		if GameState.has_flag(f["flag"]) or _hinted.has(f["flag"]):
 			continue
 		if f["requires"] != "" and not GameState.has_flag(f["requires"]):

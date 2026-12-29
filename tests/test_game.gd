@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless checks for every chapter's content and the shared state logic.
 ## Run: godot --headless --path . --script res://tests/test_game.gd
 
-const SCREENS := ["cold_open", "stinger", "grwm", "card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
+const SCREENS := ["cold_open", "stinger", "doorbell", "baggage", "grwm", "card", "room", "debate", "ladder", "rename_game", "calendar", "redact", "pileon", "acknowledge", "review", "ending", "epilogue"]
 const ENDINGS := ["utopia", "ratiod", "touch_grass", "manager_of_reality"]
 ## Screens whose data lives under a differently named section.
 const SECTIONS := {"ending": "endings"}
@@ -93,6 +93,7 @@ func _test_chapter(c: Dictionary) -> void:
 		var moves: Array = d["moves"].map(func(m): return m["id"])
 		check(ResourceLoader.exists(d["boss"]["tex"]), "%s: missing debate boss texture" % id)
 		check(speakers.has(d["boss"]["speaker"]), "%s: unknown debate boss speaker" % id)
+		check(d.get("ko", "") in ["badge", "wig", "autoreply", "tip_over", "kettle", "quill", "blast"], "%s: the boss needs a known K.O. exit" % id)
 		_check_lines(id + "/debate intro", d["intro"], speakers)
 		_check_lines(id + "/debate outro", d["outro"], speakers)
 		_check_lines(id + "/debate wrong_default", d.get("wrong_default", []), speakers)
@@ -181,6 +182,26 @@ func _test_chapter(c: Dictionary) -> void:
 	for section in ["cold_open", "stinger"]:
 		if c.has(section):
 			_check_slides("%s/%s" % [id, section], c[section]["slides"], speakers)
+	if c.has("doorbell"):
+		var db: Dictionary = c["doorbell"]
+		for key in ["intro", "heist", "payoff", "outro"]:
+			_check_lines("%s/doorbell %s" % [id, key], db.get(key, []), speakers)
+		check(db["choices"].size() > int(db.get("picks", 2)), "%s: the doorbell needs more escalations than picks, so one is left unseen" % id)
+		for ch in db["choices"]:
+			check(ch["id"] in ["lens", "manager", "film"], "%s: unknown doorbell escalation %s" % [id, ch["id"]])
+			_check_lines("%s/doorbell %s" % [id, ch["id"]], ch["lines"], speakers)
+		check(db["post"].has("kicker") and db["post"]["kicker"].begins_with("RACCOON HEIST"), "%s: the doorbell clip is this chapter's raccoon heist" % id)
+	if c.has("baggage"):
+		var bg: Dictionary = c["baggage"]
+		for key in ["intro", "before_tan", "stripped", "outro"]:
+			_check_lines("%s/baggage %s" % [id, key], bg.get(key, []), speakers)
+		var items: Array = bg["items"]
+		check(items[-1].get("last", false) and items.filter(func(it): return it.get("last", false)).size() == 1, "%s: the spray tan comes off last, and only it" % id)
+		var sig := int(bg["start"])
+		for it in items:
+			check(int(it["signal"]) < sig, "%s: each item off the scale should lower the signal" % id)
+			sig = int(it["signal"])
+		check(sig == 0 and int(bg["after"]) > int(bg["start"]), "%s: stripped Karen reads zero, and duty free puts her over where she started" % id)
 
 	var review: Dictionary = c["review"]
 	for f in review.get("facts", []):
@@ -212,8 +233,31 @@ func _test_room_puzzles(c: Dictionary) -> void:
 			receipts += 1
 			check(not h.has("show_flag") or fix_flags.has(h["show_flag"]), "%s: the receipt should appear after a fix" % id)
 			check(h["verbs"].values().any(func(e): return e.has("once") and e.get("effects", {}).get("impact", 0) == 0), "%s: the receipt should be collectable and not count as a fix" % id)
-	check(gated >= 1, "%s: the room needs at least one two-step fix" % id)
+	check(gated >= 2, "%s: the room needs at least two gates that depend on something learned" % id)
 	check(receipts == 1, "%s: the room should hide exactly one receipt, found %d" % [id, receipts])
+
+	var goal: Dictionary = c["room"].get("goal", {})
+	check(goal.has("text") and goal.has("locked") and once_flags.has(goal.get("flag", "")), "%s: the room needs one goal, set by a once flag in the room, with locked lines" % id)
+	var chain: Array = load("res://scripts/screens/room.gd").goal_chain(c)
+	check(chain.size() >= 2, "%s: the goal should wait on an earlier step, chain %s" % [id, chain])
+	var herrings: Array = c["hotspots"].filter(func(h): return h.get("herring", false))
+	check(herrings.size() == 1, "%s: the room needs exactly one red herring, found %d" % [id, herrings.size()])
+	for h in herrings:
+		check(not h["verbs"].values().any(func(e): return e.has("once")), "%s: the red herring %s must not hide a fix" % [id, h["id"]])
+	if c["index"] > 0:
+		var newest: String = c["verbs"][-1]["id"]
+		var opens := 0
+		for h in c["hotspots"]:
+			if h["verbs"].has(newest) and fix_flags.has(h["verbs"][newest].get("once", "")):
+				opens += 1
+		check(opens == 1, "%s: the newest verb %s should open exactly one fix, opens %d" % [id, newest, opens])
+		for h in c["hotspots"]:
+			if h.get("lens_only", false):
+				for v in h["verbs"]:
+					if h["verbs"][v].has("once"):
+						check(v != newest, "%s: the receipt should use an older verb than %s" % [id, newest])
+						var look: String = " ".join(h["verbs"]["look"]["lines"].map(func(l): return l["text"])).to_lower()
+						check(not look.contains(v), "%s: the receipt's Look line names its verb %s" % [id, v])
 
 
 func _check_lines(where: String, lines: Array, speakers: Dictionary) -> void:
