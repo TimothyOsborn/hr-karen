@@ -158,14 +158,22 @@ func _show_line(line: Dictionary, vars: Dictionary) -> void:
 	var total := label.get_total_character_count()
 	var shown := 0
 	var blip: String = spk.get("blip", "")
-	while _typing and shown < total:
+	# Drive the reveal from elapsed time so a hitch skips ahead instead of slowing the line.
+	var step := delay / float(GameState.settings["text_speed"])
+	var started := Time.get_ticks_msec()
+	while _typing:
 		if skipping():
 			break
-		shown += 1
-		label.visible_characters = shown
-		if blip != "" and shown % 4 == 1:
-			Audio.play(blip, float(spk.get("pitch", 1.0)) * randf_range(0.95, 1.05), -6.0)
-		await get_tree().create_timer(delay / float(GameState.settings["text_speed"])).timeout
+		var elapsed := (Time.get_ticks_msec() - started) / 1000.0
+		var want := mini(total, int(elapsed / step) + 1)
+		while shown < want:
+			shown += 1
+			label.visible_characters = shown
+			if blip != "" and shown % 4 == 1:
+				Audio.play(blip, float(spk.get("pitch", 1.0)) * randf_range(0.95, 1.05), -6.0)
+		if shown >= total and elapsed >= total * step:
+			break
+		await get_tree().process_frame
 	label.visible_characters = -1
 	_typing = false
 	GameState.trace("words %d" % text.split(" ", false).size())
